@@ -1,0 +1,227 @@
+{
+  "run_id": "web-a1f6e82c5e2e4fe0",
+  "total_steps": 22,
+  "total_duration": 263.85,
+  "steps": [
+    {
+      "index": 1,
+      "skill": "grasp_with_vertical_lift",
+      "label": "Pick up black tape",
+      "start": 0.0,
+      "end": 13.55,
+      "duration": 13.55,
+      "external_boxes": 0,
+      "wrist_boxes": 1
+    },
+    {
+      "index": 2,
+      "skill": "online_rim_drop",
+      "label": "Drop black tape into mug",
+      "start": 13.55,
+      "end": 27.3,
+      "duration": 13.75,
+      "external_boxes": 1,
+      "wrist_boxes": 0
+    },
+    {
+      "index": 3,
+      "skill": "grasp_with_vertical_lift",
+      "label": "Pick up orange tape",
+      "start": 27.3,
+      "end": 36.75,
+      "duration": 9.45,
+      "external_boxes": 0,
+      "wrist_boxes": 1
+    },
+    {
+      "index": 4,
+      "skill": "online_rim_drop",
+      "label": "Drop orange tape into mug",
+      "start": 36.75,
+      "end": 49.05,
+      "duration": 12.3,
+      "external_boxes": 1,
+      "wrist_boxes": 0
+    },
+    {
+      "index": 5,
+      "skill": "grasp_with_vertical_lift",
+      "label": "Pick up blue tape",
+      "start": 49.05,
+      "end": 59.55,
+      "duration": 10.5,
+      "external_boxes": 1,
+      "wrist_boxes": 0
+    },
+    {
+      "index": 6,
+      "skill": "online_rim_drop",
+      "label": "Drop blue tape into mug",
+      "start": 59.55,
+      "end": 73.25,
+      "duration": 13.7,
+      "external_boxes": 1,
+      "wrist_boxes": 0
+    },
+    {
+      "index": 7,
+      "skill": "grasp_with_vertical_lift",
+      "label": "Pick up eraser",
+      "start": 73.25,
+      "end": 84.15,
+      "duration": 10.9,
+      "external_boxes": 0,
+      "wrist_boxes": 1
+    },
+    {
+      "index": 8,
+      "skill": "online_rim_drop",
+      "label": "Drop eraser into mug",
+      "start": 84.15,
+      "end": 93.2,
+      "duration": 9.05,
+      "external_boxes": 1,
+      "wrist_boxes": 0
+    },
+    {
+      "index": 9,
+      "skill": "grasp_with_vertical_lift",
+      "label": "Pick up headphones",
+      "start": 93.2,
+      "end": 104.35,
+      "duration": 11.15,
+      "external_boxes": 0,
+      "wrist_boxes": 1
+    },
+    {
+      "index": 10,
+      "skill": "online_hang_depth",
+      "label": "Hang headphones on stand",
+      "start": 104.35,
+      "end": 117.05,
+      "duration": 12.7,
+      "external_boxes": 5,
+      "wrist_boxes": 0
+    },
+    {
+      "index": 11,
+      "skill": "grasp_with_vertical_lift",
+      "label": "Attempt to lift keyboard",
+      "start": 117.05,
+      "end": 129.2,
+      "duration": 12.15,
+      "external_boxes": 0,
+      "wrist_boxes": 1
+    },
+    {
+      "index": 12,
+      "skill": "view_localized_target",
+      "label": "Inspect drawer handle",
+      "start": 129.2,
+      "end": 132.35,
+      "duration": 3.15,
+      "external_boxes": 1,
+      "wrist_boxes": 0
+    },
+    {
+      "index": 13,
+      "skill": "online_drawer_stroke",
+      "label": "Open drawer",
+      "start": 132.35,
+      "end": 149.65,
+      "duration": 17.3,
+      "external_boxes": 0,
+      "wrist_boxes": 3
+    },
+    {
+      "index": 14,
+      "skill": "grasp_with_vertical_lift",
+      "label": "Pick up mouse",
+      "start": 149.65,
+      "end": 161.55,
+      "duration": 11.9,
+      "external_boxes": 1,
+      "wrist_boxes": 0
+    },
+    {
+      "index": 15,
+      "skill": "online_release_at_opening",
+      "label": "Release mouse into drawer",
+      "start": 161.55,
+      "end": 171.55,
+      "duration": 10.0,
+      "external_boxes": 4,
+      "wrist_boxes": 0
+    },
+    {
+      "index": 16,
+      "skill": "online_close_tray",
+      "label": "Close drawer",
+      "start": 171.55,
+      "end": 189.7,
+      "duration": 18.15,
+      "external_boxes": 4,
+      "wrist_boxes": 0
+    },
+    {
+      "index": 17,
+      "skill": "online_square_push",
+      "label": "Push keyboard (1)",
+      "start": 189.7,
+      "end": 204.05,
+      "duration": 14.35,
+      "external_boxes": 2,
+      "wrist_boxes": 1
+    },
+    {
+      "index": 18,
+      "skill": "online_square_push",
+      "label": "Push keyboard (2)",
+      "start": 204.05,
+      "end": 214.7,
+      "duration": 10.65,
+      "external_boxes": 2,
+      "wrist_boxes": 1
+    },
+    {
+      "index": 19,
+      "skill": "online_slide_upright",
+      "label": "Slide mug aside",
+      "start": 214.7,
+      "end": 233.45,
+      "duration": 18.75,
+      "external_boxes": 2,
+      "wrist_boxes": 0
+    },
+    {
+      "index": 20,
+      "skill": "online_square_push",
+      "label": "Push keyboard (3)",
+      "start": 233.45,
+      "end": 252.4,
+      "duration": 18.95,
+      "external_boxes": 3,
+      "wrist_boxes": 0
+    },
+    {
+      "index": 21,
+      "skill": "view_localized_target",
+      "label": "Inspect keyboard",
+      "start": 252.4,
+      "end": 255.05,
+      "duration": 2.65,
+      "external_boxes": 1,
+      "wrist_boxes": 0
+    },
+    {
+      "index": 22,
+      "skill": "online_finish_push",
+      "label": "Final keyboard push",
+      "start": 255.05,
+      "end": 263.85,
+      "duration": 8.8,
+      "external_boxes": 2,
+      "wrist_boxes": 1
+    }
+  ]
+}

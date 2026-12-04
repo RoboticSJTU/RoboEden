@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="480" viewBox="0 0 480 480">
+  <g fill="#a985bb" opacity=".87" aria-label="Obstacle point cloud" transform="translate(199 260) scale(1.4) translate(-230 -232)">
+    <circle cx="217.5" cy="215.0" r="3.1"/>
+    <circle cx="223.1" cy="215.9" r="3.0"/>
+    <circle cx="231.5" cy="216.0" r="2.4"/>
+    <circle cx="208.6" cy="225.6" r="2.4"/>
+    <circle cx="213.7" cy="223.9" r="2.7"/>
+    <circle cx="223.9" cy="223.5" r="2.8"/>
+    <circle cx="229.8" cy="223.1" r="2.4"/>
+    <circle cx="239.2" cy="224.2" r="2.8"/>
+    <circle cx="248.5" cy="223.4" r="2.6"/>
+    <circle cx="202.9" cy="233.4" r="2.5"/>
+    <circle cx="210.3" cy="231.8" r="2.9"/>
+    <circle cx="218.3" cy="231.0" r="2.9"/>
+    <circle cx="227.3" cy="232.3" r="2.3"/>
+    <circle cx="234.1" cy="230.7" r="2.6"/>
+    <circle cx="244.4" cy="233.6" r="3.0"/>
+    <circle cx="250.6" cy="232.2" r="3.0"/>
+    <circle cx="207.5" cy="239.7" r="2.9"/>
+    <circle cx="215.5" cy="239.9" r="2.6"/>
+    <circle cx="225.1" cy="240.1" r="2.4"/>
+    <circle cx="230.4" cy="240.5" r="2.4"/>
+    <circle cx="240.6" cy="239.1" r="2.7"/>
+    <circle cx="247.5" cy="240.5" r="2.4"/>
+    <circle cx="216.7" cy="248.5" r="2.5"/>
+    <circle cx="226.7" cy="249.6" r="3.1"/>
+    <circle cx="234.5" cy="249.4" r="2.8"/>
+    <circle cx="242.1" cy="247.7" r="2.4"/>
+  </g>
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M92 342L249 331L303 196" stroke="#789bb5" stroke-width="10" stroke-dasharray="12 9"/>
+    <circle cx="249" cy="331" r="10" fill="#789bb5"/>
+    <path d="M92 342L137 191L303 196" stroke="#355f80" stroke-width="12"/>
+    <circle cx="137" cy="191" r="11" fill="#355f80"/>
+    <circle cx="92" cy="342" r="13" fill="#355f80"/>
+    <path d="M55 363h74" stroke="#355f80" stroke-width="9"/>
+    <path d="M303 196h16m44-24h-44v48h44" stroke="#b66475" stroke-width="8"/>
+    <circle cx="303" cy="196" r="16" stroke="#3f7366" stroke-width="4"/>
+    <path d="M303 196h37m-8-5 8 5-8 5M303 196v-45m-5 8 5-8 5 8" stroke="#3f7366" stroke-width="4"/>
+  </g>
+</svg>

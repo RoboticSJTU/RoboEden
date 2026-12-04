@@ -1,0 +1,237 @@
+{
+  "run_id": "web-1f939a80fec8cda3",
+  "total_steps": 23,
+  "total_duration": 268.8,
+  "steps": [
+    {
+      "index": 1,
+      "skill": "grasp_and_extract_from_shelf",
+      "label": "Grasp and extract from shelf",
+      "start": 0.0,
+      "end": 13.4,
+      "duration": 13.4,
+      "external_boxes": 2,
+      "wrist_boxes": 1
+    },
+    {
+      "index": 2,
+      "skill": "place_on_horizontal_surface",
+      "label": "Place object",
+      "start": 13.4,
+      "end": 23.95,
+      "duration": 10.55,
+      "external_boxes": 1,
+      "wrist_boxes": 0
+    },
+    {
+      "index": 3,
+      "skill": "slide_cabinet_door_left",
+      "label": "Slide cabinet door left",
+      "start": 23.95,
+      "end": 44.65,
+      "duration": 20.7,
+      "external_boxes": 2,
+      "wrist_boxes": 0
+    },
+    {
+      "index": 4,
+      "skill": "grasp_with_vertical_lift",
+      "label": "Grasp wine bottle",
+      "start": 44.65,
+      "end": 65.4,
+      "duration": 20.75,
+      "external_boxes": 2,
+      "wrist_boxes": 0
+    },
+    {
+      "index": 5,
+      "skill": "place_on_shelf",
+      "label": "Place on shelf",
+      "start": 65.4,
+      "end": 77.95,
+      "duration": 12.55,
+      "external_boxes": 2,
+      "wrist_boxes": 0
+    },
+    {
+      "index": 6,
+      "skill": "grasp_loop_by_band",
+      "label": "Grasp loop by band",
+      "start": 77.95,
+      "end": 92.25,
+      "duration": 14.3,
+      "external_boxes": 1,
+      "wrist_boxes": 2
+    },
+    {
+      "index": 7,
+      "skill": "hang_loop_on_hook",
+      "label": "Hang loop on hook",
+      "start": 92.25,
+      "end": 106.65,
+      "duration": 14.4,
+      "external_boxes": 1,
+      "wrist_boxes": 0
+    },
+    {
+      "index": 8,
+      "skill": "pull_drawer_open",
+      "label": "Open drawer",
+      "start": 106.65,
+      "end": 124.25,
+      "duration": 17.6,
+      "external_boxes": 1,
+      "wrist_boxes": 0
+    },
+    {
+      "index": 9,
+      "skill": "grasp_with_vertical_lift",
+      "label": "Grasp eraser",
+      "start": 124.25,
+      "end": 135.05,
+      "duration": 10.8,
+      "external_boxes": 1,
+      "wrist_boxes": 1
+    },
+    {
+      "index": 10,
+      "skill": "place_in_open_drawer",
+      "label": "Place in open drawer",
+      "start": 135.05,
+      "end": 142.25,
+      "duration": 7.2,
+      "external_boxes": 0,
+      "wrist_boxes": 2
+    },
+    {
+      "index": 11,
+      "skill": "grasp_with_vertical_lift",
+      "label": "Grasp eraser",
+      "start": 142.25,
+      "end": 151.75,
+      "duration": 9.5,
+      "external_boxes": 0,
+      "wrist_boxes": 1
+    },
+    {
+      "index": 12,
+      "skill": "view_localized_target",
+      "label": "Look at open blue drawer interior",
+      "start": 151.75,
+      "end": 153.7,
+      "duration": 1.95,
+      "external_boxes": 1,
+      "wrist_boxes": 0
+    },
+    {
+      "index": 13,
+      "skill": "repair_trial:place_in_open_drawer@f9d6f881a167f14e43a4a6610d14bbf33bfd04980dcd52e2b6ebb0624427802b",
+      "label": "Place in open drawer",
+      "start": 153.7,
+      "end": 163.5,
+      "duration": 9.8,
+      "external_boxes": 0,
+      "wrist_boxes": 2
+    },
+    {
+      "index": 14,
+      "skill": "grasp_loop_rim",
+      "label": "Grasp loop rim",
+      "start": 163.5,
+      "end": 176.7,
+      "duration": 13.2,
+      "external_boxes": 1,
+      "wrist_boxes": 1
+    },
+    {
+      "index": 15,
+      "skill": "view_localized_target",
+      "label": "Look at blue drawer interior",
+      "start": 176.7,
+      "end": 178.75,
+      "duration": 2.05,
+      "external_boxes": 1,
+      "wrist_boxes": 0
+    },
+    {
+      "index": 16,
+      "skill": "place_in_open_drawer@f9d6f881a167f14e43a4a6610d14bbf33bfd04980dcd52e2b6ebb0624427802b",
+      "label": "Place in open drawer",
+      "start": 178.75,
+      "end": 188.2,
+      "duration": 9.45,
+      "external_boxes": 0,
+      "wrist_boxes": 2
+    },
+    {
+      "index": 17,
+      "skill": "grasp_loop_rim",
+      "label": "Grasp loop rim",
+      "start": 188.2,
+      "end": 203.05,
+      "duration": 14.85,
+      "external_boxes": 1,
+      "wrist_boxes": 1
+    },
+    {
+      "index": 18,
+      "skill": "view_localized_target",
+      "label": "Look at blue drawer inside",
+      "start": 203.05,
+      "end": 206.55,
+      "duration": 3.5,
+      "external_boxes": 1,
+      "wrist_boxes": 0
+    },
+    {
+      "index": 19,
+      "skill": "place_in_open_drawer@f9d6f881a167f14e43a4a6610d14bbf33bfd04980dcd52e2b6ebb0624427802b",
+      "label": "Place in open drawer",
+      "start": 206.55,
+      "end": 218.05,
+      "duration": 11.5,
+      "external_boxes": 0,
+      "wrist_boxes": 2
+    },
+    {
+      "index": 20,
+      "skill": "grasp_with_vertical_lift",
+      "label": "Grasp pink figurine",
+      "start": 218.05,
+      "end": 231.35,
+      "duration": 13.3,
+      "external_boxes": 1,
+      "wrist_boxes": 1
+    },
+    {
+      "index": 21,
+      "skill": "view_localized_target",
+      "label": "Look at blue drawer floor",
+      "start": 231.35,
+      "end": 237.35,
+      "duration": 6.0,
+      "external_boxes": 1,
+      "wrist_boxes": 0
+    },
+    {
+      "index": 22,
+      "skill": "place_in_open_drawer@f9d6f881a167f14e43a4a6610d14bbf33bfd04980dcd52e2b6ebb0624427802b",
+      "label": "Place in open drawer",
+      "start": 237.35,
+      "end": 248.4,
+      "duration": 11.05,
+      "external_boxes": 1,
+      "wrist_boxes": 1
+    },
+    {
+      "index": 23,
+      "skill": "push_drawer_closed",
+      "label": "Close drawer",
+      "start": 248.4,
+      "end": 268.8,
+      "duration": 20.4,
+      "external_boxes": 1,
+      "wrist_boxes": 0
+    }
+  ]
+}

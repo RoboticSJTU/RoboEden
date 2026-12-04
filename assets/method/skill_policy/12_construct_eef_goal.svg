@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="126" height="160" viewBox="265.0 159.0 126.0 160.0">
+<defs><marker id="motion-head" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="3" markerHeight="3" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#3f7366"/></marker></defs>
+<path d="M377 173v132" fill="none" stroke="#a69ab9" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M350 239h18" fill="none" stroke="#a985bb" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" />
+<circle cx="341" cy="239" r="10" fill="#76528c"/>
+<path d="M279 239h17m61-24h-61v48h61" fill="none" stroke="#b66475" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" opacity="1"/>
+<path d="M279 239H341" fill="none" stroke="#3f7366" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 7"/>
+<path d="M279 239l39 0" fill="none" stroke="#3f7366" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#motion-head)"/>
+<path d="M279 239l0 -61" fill="none" stroke="#3f7366" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#motion-head)"/>
+<circle cx="279" cy="239" r="6" fill="#3f7366"/>
+</svg>

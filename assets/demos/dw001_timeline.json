@@ -1,0 +1,207 @@
+{
+  "run_id": "web-94429bab2f03d228",
+  "total_steps": 20,
+  "total_duration": 248.7,
+  "steps": [
+    {
+      "index": 1,
+      "skill": "pull_sliding_handle",
+      "label": "Pull sliding handle",
+      "start": 0.0,
+      "end": 15.9,
+      "duration": 15.9,
+      "external_boxes": 0,
+      "wrist_boxes": 2
+    },
+    {
+      "index": 2,
+      "skill": "grasp_with_vertical_lift",
+      "label": "Grasp upper egg tart",
+      "start": 15.9,
+      "end": 31.85,
+      "duration": 15.95,
+      "external_boxes": 0,
+      "wrist_boxes": 1
+    },
+    {
+      "index": 3,
+      "skill": "view_localized_target",
+      "label": "Look at open fryer basket",
+      "start": 31.85,
+      "end": 35.3,
+      "duration": 3.45,
+      "external_boxes": 1,
+      "wrist_boxes": 0
+    },
+    {
+      "index": 4,
+      "skill": "place_in_open_container",
+      "label": "Place in open container",
+      "start": 35.3,
+      "end": 47.3,
+      "duration": 12.0,
+      "external_boxes": 0,
+      "wrist_boxes": 2
+    },
+    {
+      "index": 5,
+      "skill": "grasp_with_vertical_lift",
+      "label": "Grasp remaining egg tart",
+      "start": 47.3,
+      "end": 64.25,
+      "duration": 16.95,
+      "external_boxes": 0,
+      "wrist_boxes": 1
+    },
+    {
+      "index": 6,
+      "skill": "view_localized_target",
+      "label": "Look at basket free right side",
+      "start": 64.25,
+      "end": 67.45,
+      "duration": 3.2,
+      "external_boxes": 1,
+      "wrist_boxes": 0
+    },
+    {
+      "index": 7,
+      "skill": "place_in_open_container",
+      "label": "Place in open container",
+      "start": 67.45,
+      "end": 79.4,
+      "duration": 11.95,
+      "external_boxes": 0,
+      "wrist_boxes": 2
+    },
+    {
+      "index": 8,
+      "skill": "push_sliding_handle",
+      "label": "Push sliding handle",
+      "start": 79.4,
+      "end": 93.95,
+      "duration": 14.55,
+      "external_boxes": 3,
+      "wrist_boxes": 0
+    },
+    {
+      "index": 9,
+      "skill": "turn_rotary_dial",
+      "label": "Turn rotary dial",
+      "start": 93.95,
+      "end": 112.45,
+      "duration": 18.5,
+      "external_boxes": 2,
+      "wrist_boxes": 0
+    },
+    {
+      "index": 10,
+      "skill": "grasp_with_vertical_lift",
+      "label": "Grasp cream upper plate",
+      "start": 112.45,
+      "end": 121.75,
+      "duration": 9.3,
+      "external_boxes": 0,
+      "wrist_boxes": 2
+    },
+    {
+      "index": 11,
+      "skill": "seat_plate_in_rack",
+      "label": "Seat plate in rack",
+      "start": 121.75,
+      "end": 132.35,
+      "duration": 10.6,
+      "external_boxes": 3,
+      "wrist_boxes": 0
+    },
+    {
+      "index": 12,
+      "skill": "grasp_with_vertical_lift",
+      "label": "Grasp green plate",
+      "start": 132.35,
+      "end": 145.05,
+      "duration": 12.7,
+      "external_boxes": 0,
+      "wrist_boxes": 2
+    },
+    {
+      "index": 13,
+      "skill": "seat_plate_in_rack",
+      "label": "Seat plate in rack",
+      "start": 145.05,
+      "end": 154.5,
+      "duration": 9.45,
+      "external_boxes": 3,
+      "wrist_boxes": 0
+    },
+    {
+      "index": 14,
+      "skill": "pull_horizontal_handle",
+      "label": "Pull horizontal handle",
+      "start": 154.5,
+      "end": 172.25,
+      "duration": 17.75,
+      "external_boxes": 0,
+      "wrist_boxes": 1
+    },
+    {
+      "index": 15,
+      "skill": "grasp_with_vertical_lift",
+      "label": "Grasp blue bowl",
+      "start": 172.25,
+      "end": 185.25,
+      "duration": 13.0,
+      "external_boxes": 2,
+      "wrist_boxes": 0
+    },
+    {
+      "index": 16,
+      "skill": "place_in_open_container",
+      "label": "Place in open container",
+      "start": 185.25,
+      "end": 196.0,
+      "duration": 10.75,
+      "external_boxes": 0,
+      "wrist_boxes": 2
+    },
+    {
+      "index": 17,
+      "skill": "grasp_with_vertical_lift",
+      "label": "Grasp green bowl",
+      "start": 196.0,
+      "end": 212.25,
+      "duration": 16.25,
+      "external_boxes": 2,
+      "wrist_boxes": 0
+    },
+    {
+      "index": 18,
+      "skill": "grasp_with_vertical_lift",
+      "label": "Grasp green bowl left rim",
+      "start": 212.25,
+      "end": 225.95,
+      "duration": 13.7,
+      "external_boxes": 2,
+      "wrist_boxes": 0
+    },
+    {
+      "index": 19,
+      "skill": "nest_held_bowl",
+      "label": "Nest held bowl",
+      "start": 225.95,
+      "end": 236.1,
+      "duration": 10.15,
+      "external_boxes": 0,
+      "wrist_boxes": 1
+    },
+    {
+      "index": 20,
+      "skill": "push_horizontal_handle",
+      "label": "Push horizontal handle",
+      "start": 236.1,
+      "end": 248.7,
+      "duration": 12.6,
+      "external_boxes": 1,
+      "wrist_boxes": 2
+    }
+  ]
+}

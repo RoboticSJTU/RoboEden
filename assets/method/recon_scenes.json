@@ -1,0 +1,246 @@
+{
+  "ws001": {
+    "name": "Workstation Desk",
+    "dir": "assets/method/recon_ws001",
+    "rigid": [
+      "monitor",
+      "headphone_stand",
+      "headphones",
+      "keyboard",
+      "mouse",
+      "mug",
+      "blue_tape",
+      "orange_tape",
+      "black_tape",
+      "eraser"
+    ],
+    "articulated": [
+      {
+        "name": "drawer_box",
+        "video": "assets/method/recon_ws001/drawer_articulation.mp4"
+      }
+    ],
+    "boxes": [
+      {
+        "x": 22,
+        "y": 54,
+        "w": 14,
+        "h": 22,
+        "kind": "rigid"
+      },
+      {
+        "x": 40,
+        "y": 49,
+        "w": 20,
+        "h": 27,
+        "kind": "rigid"
+      },
+      {
+        "x": 35,
+        "y": 34,
+        "w": 6.8,
+        "h": 13,
+        "kind": "rigid"
+      },
+      {
+        "x": 63,
+        "y": 20,
+        "w": 15,
+        "h": 19,
+        "kind": "art"
+      }
+    ]
+  },
+  "cd001": {
+    "name": "Cabinet & Drawers",
+    "dir": "assets/method/recon_cd001",
+    "rigid": [
+      "bottle",
+      "jar",
+      "stand",
+      "smartwatch",
+      "analog_watch",
+      "rabbit",
+      "bus",
+      "blue_tape",
+      "gray_tape",
+      "orange_tape",
+      "eraser"
+    ],
+    "articulated": [
+      {
+        "name": "cabinet",
+        "video": "assets/method/recon_cd001/art_cabinet.mp4"
+      },
+      {
+        "name": "drawers",
+        "video": "assets/method/recon_cd001/art_drawers.mp4"
+      }
+    ],
+    "boxes": [
+      {
+        "x": 5,
+        "y": 5,
+        "w": 39,
+        "h": 46,
+        "kind": "art"
+      },
+      {
+        "x": 52.5,
+        "y": 14,
+        "w": 17.5,
+        "h": 31,
+        "kind": "art"
+      },
+      {
+        "x": 5.5,
+        "y": 44,
+        "w": 11.5,
+        "h": 19,
+        "kind": "rigid"
+      },
+      {
+        "x": 23,
+        "y": 66.5,
+        "w": 8.5,
+        "h": 12,
+        "kind": "rigid"
+      },
+      {
+        "x": 64.5,
+        "y": 51.5,
+        "w": 4.5,
+        "h": 8.5,
+        "kind": "rigid"
+      }
+    ]
+  },
+  "ts001": {
+    "name": "Cluttered Tabletop",
+    "dir": "assets/method/recon_ts001",
+    "rigid": [
+      "basket",
+      "red_bowl",
+      "tan_bowl",
+      "purple_bowl",
+      "cyan_bowl",
+      "white_dish",
+      "blue_dish",
+      "green_cup",
+      "teal_cup",
+      "blue_cup",
+      "magenta_cup",
+      "blue_bus",
+      "yellow_bus",
+      "pink_wheeled_toy",
+      "green_wheeled_toy",
+      "green_figure",
+      "yellow_figure",
+      "blue_figure",
+      "pink_figure",
+      "blue_a_block",
+      "green_a_block",
+      "red_roof",
+      "yellow_roof"
+    ],
+    "articulated": [],
+    "boxes": [
+      {
+        "x": 15.5,
+        "y": 28,
+        "w": 20,
+        "h": 33.5,
+        "kind": "rigid"
+      },
+      {
+        "x": 25,
+        "y": 59.5,
+        "w": 7,
+        "h": 12,
+        "kind": "rigid"
+      },
+      {
+        "x": 42,
+        "y": 31.5,
+        "w": 5.5,
+        "h": 8,
+        "kind": "rigid"
+      },
+      {
+        "x": 57,
+        "y": 44,
+        "w": 6.5,
+        "h": 9.5,
+        "kind": "rigid"
+      },
+      {
+        "x": 57.5,
+        "y": 60.5,
+        "w": 5,
+        "h": 10,
+        "kind": "rigid"
+      }
+    ]
+  },
+  "dw001": {
+    "name": "Kitchen Counter",
+    "dir": "assets/method/recon_dw001",
+    "rigid": [
+      "blue_bowl",
+      "green_bowl",
+      "pink_bowl",
+      "pink_plate",
+      "cream_plate",
+      "green_plate",
+      "rear_tart",
+      "front_tart"
+    ],
+    "articulated": [
+      {
+        "name": "air_fryer",
+        "video": "assets/method/recon_dw001/art_air_fryer.mp4"
+      },
+      {
+        "name": "dish_rack",
+        "video": "assets/method/recon_dw001/art_dish_rack.mp4"
+      }
+    ],
+    "boxes": [
+      {
+        "x": 22,
+        "y": 4,
+        "w": 19.5,
+        "h": 42,
+        "kind": "art"
+      },
+      {
+        "x": 48,
+        "y": 15,
+        "w": 29,
+        "h": 42,
+        "kind": "art"
+      },
+      {
+        "x": 22,
+        "y": 64.5,
+        "w": 12.5,
+        "h": 25,
+        "kind": "rigid"
+      },
+      {
+        "x": 39.5,
+        "y": 66.5,
+        "w": 4.5,
+        "h": 7,
+        "kind": "rigid"
+      },
+      {
+        "x": 38.5,
+        "y": 76.5,
+        "w": 4.5,
+        "h": 8,
+        "kind": "rigid"
+      }
+    ]
+  }
+}

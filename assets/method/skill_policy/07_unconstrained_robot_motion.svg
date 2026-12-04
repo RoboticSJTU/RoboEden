@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="458" height="284" viewBox="28.7 124.1 458.2 284.3">
+  <defs><path id="open-gripper" d="M0 0h14m25-21H14v42h25"/></defs>
+  <g fill="#a985bb" opacity=".87" aria-label="Obstacle point cloud" transform="translate(43 54)">
+    <circle cx="249.4" cy="206.7" r="3.0"/>
+    <circle cx="259.3" cy="207.1" r="3.0"/>
+    <circle cx="268.1" cy="206.7" r="2.6"/>
+    <circle cx="278.3" cy="206.0" r="3.5"/>
+    <circle cx="289.9" cy="207.2" r="3.4"/>
+    <circle cx="301.7" cy="207.3" r="2.8"/>
+    <circle cx="235.1" cy="216.4" r="3.5"/>
+    <circle cx="243.0" cy="216.5" r="3.2"/>
+    <circle cx="255.4" cy="217.2" r="3.3"/>
+    <circle cx="263.9" cy="218.4" r="3.4"/>
+    <circle cx="273.0" cy="216.3" r="2.9"/>
+    <circle cx="284.5" cy="217.2" r="2.8"/>
+    <circle cx="295.6" cy="218.6" r="3.4"/>
+    <circle cx="306.5" cy="215.8" r="3.3"/>
+    <circle cx="316.1" cy="217.4" r="3.2"/>
+    <circle cx="217.1" cy="228.1" r="2.8"/>
+    <circle cx="228.2" cy="226.0" r="3.1"/>
+    <circle cx="236.1" cy="226.2" r="3.3"/>
+    <circle cx="247.0" cy="228.0" r="3.3"/>
+    <circle cx="258.4" cy="227.5" r="2.8"/>
+    <circle cx="267.9" cy="228.9" r="3.5"/>
+    <circle cx="278.2" cy="226.8" r="3.5"/>
+    <circle cx="288.2" cy="228.3" r="2.7"/>
+    <circle cx="297.0" cy="228.3" r="3.1"/>
+    <circle cx="309.2" cy="226.7" r="3.4"/>
+    <circle cx="316.0" cy="226.0" r="3.2"/>
+    <circle cx="328.1" cy="227.7" r="3.0"/>
+    <circle cx="225.9" cy="238.3" r="2.9"/>
+    <circle cx="233.0" cy="235.9" r="2.9"/>
+    <circle cx="247.1" cy="238.9" r="3.2"/>
+    <circle cx="253.6" cy="238.8" r="2.7"/>
+    <circle cx="263.5" cy="238.2" r="2.9"/>
+    <circle cx="274.5" cy="236.0" r="2.6"/>
+    <circle cx="283.4" cy="235.2" r="2.6"/>
+    <circle cx="293.1" cy="235.7" r="3.1"/>
+    <circle cx="305.0" cy="238.2" r="3.3"/>
+    <circle cx="315.1" cy="237.3" r="2.6"/>
+    <circle cx="323.2" cy="238.4" r="3.4"/>
+    <circle cx="334.3" cy="238.5" r="3.4"/>
+    <circle cx="233.9" cy="245.2" r="2.7"/>
+    <circle cx="243.3" cy="245.1" r="3.1"/>
+    <circle cx="253.9" cy="248.7" r="3.1"/>
+    <circle cx="265.2" cy="248.1" r="3.2"/>
+    <circle cx="277.1" cy="245.2" r="3.0"/>
+    <circle cx="285.2" cy="248.9" r="3.0"/>
+    <circle cx="294.4" cy="246.2" r="3.4"/>
+    <circle cx="305.0" cy="245.5" r="3.5"/>
+    <circle cx="313.4" cy="246.8" r="3.3"/>
+    <circle cx="326.4" cy="246.7" r="3.1"/>
+    <circle cx="257.1" cy="255.2" r="3.3"/>
+    <circle cx="267.2" cy="257.0" r="2.7"/>
+    <circle cx="274.9" cy="258.2" r="2.8"/>
+    <circle cx="284.0" cy="255.3" r="3.0"/>
+    <circle cx="295.8" cy="256.1" r="3.1"/>
+    <circle cx="306.8" cy="258.8" r="3.5"/>
+  </g>
+  <rect x="447" y="200.41" width="19" height="106" rx="5" fill="#a69ab9"/>
+  <path d="M435 253.41H447" stroke="#a985bb" stroke-width="8" stroke-linecap="round"/>
+  <circle cx="430" cy="253.41" r="10" fill="#76528c"/>
+  <g stroke-linecap="round" stroke-linejoin="round">
+    <polyline points="94.00,371.00 59.49,270.78 88.06,147.03 208.60,157.58" fill="none" stroke="#9bb3c6" stroke-width="12"/>
+    <circle cx="59.49" cy="270.78" r="10" fill="#9bb3c6"/>
+    <circle cx="88.06" cy="147.03" r="10" fill="#9bb3c6"/>
+    <circle cx="208.60" cy="157.58" r="7" fill="#9bb3c6"/>
+    <use href="#open-gripper" x="208.60" y="157.58" fill="none" stroke="#d5a7b1" stroke-width="7"/>
+  </g>
+  <g stroke-linecap="round" stroke-linejoin="round">
+    <polyline points="94.00,371.00 92.15,265.02 198.66,195.85 318.76,181.10" fill="none" stroke="#7598b4" stroke-width="12"/>
+    <circle cx="92.15" cy="265.02" r="10" fill="#7598b4"/>
+    <circle cx="198.66" cy="195.85" r="10" fill="#7598b4"/>
+    <circle cx="318.76" cy="181.10" r="7" fill="#7598b4"/>
+    <use href="#open-gripper" x="318.76" y="181.10" fill="none" stroke="#cb8e9d" stroke-width="7"/>
+  </g>
+  <g stroke-linecap="round" stroke-linejoin="round">
+    <polyline points="94.00,371.00 138.80,274.93 258.67,232.99 377.94,253.41" fill="none" stroke="#355f80" stroke-width="12"/>
+    <circle cx="138.80" cy="274.93" r="10" fill="#355f80"/>
+    <circle cx="258.67" cy="232.99" r="10" fill="#355f80"/>
+    <circle cx="377.94" cy="253.41" r="7" fill="#355f80"/>
+    <use href="#open-gripper" x="377.94" y="253.41" fill="none" stroke="#b66475" stroke-width="7"/>
+  </g>
+  <circle cx="94" cy="371" r="14" fill="#355f80"/>
+  <path d="M60 391h68" fill="none" stroke="#355f80" stroke-width="9" stroke-linecap="round"/>
+</svg>

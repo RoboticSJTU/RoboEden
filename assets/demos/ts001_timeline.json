@@ -1,0 +1,167 @@
+{
+  "run_id": "web-7346c11d5b22be66",
+  "total_steps": 16,
+  "total_duration": 170.5,
+  "steps": [
+    {
+      "index": 1,
+      "skill": "grasp_upright_round_rim",
+      "label": "Grasp upright round rim",
+      "start": 0.0,
+      "end": 13.15,
+      "duration": 13.15,
+      "external_boxes": 0,
+      "wrist_boxes": 1
+    },
+    {
+      "index": 2,
+      "skill": "place_on_horizontal_surface",
+      "label": "Place object",
+      "start": 13.15,
+      "end": 20.7,
+      "duration": 7.55,
+      "external_boxes": 0,
+      "wrist_boxes": 1
+    },
+    {
+      "index": 3,
+      "skill": "grasp_upright_round_rim",
+      "label": "Grasp upright round rim",
+      "start": 20.7,
+      "end": 34.5,
+      "duration": 13.8,
+      "external_boxes": 1,
+      "wrist_boxes": 0
+    },
+    {
+      "index": 4,
+      "skill": "nest_held_bowl",
+      "label": "Nest held bowl",
+      "start": 34.5,
+      "end": 40.9,
+      "duration": 6.4,
+      "external_boxes": 0,
+      "wrist_boxes": 1
+    },
+    {
+      "index": 5,
+      "skill": "grasp_upright_round_rim",
+      "label": "Grasp upright round rim",
+      "start": 40.9,
+      "end": 56.6,
+      "duration": 15.7,
+      "external_boxes": 1,
+      "wrist_boxes": 0
+    },
+    {
+      "index": 6,
+      "skill": "nest_held_bowl",
+      "label": "Nest held bowl",
+      "start": 56.6,
+      "end": 63.95,
+      "duration": 7.35,
+      "external_boxes": 1,
+      "wrist_boxes": 0
+    },
+    {
+      "index": 7,
+      "skill": "grasp_upright_round_rim",
+      "label": "Grasp upright round rim",
+      "start": 63.95,
+      "end": 75.05,
+      "duration": 11.1,
+      "external_boxes": 1,
+      "wrist_boxes": 0
+    },
+    {
+      "index": 8,
+      "skill": "nest_held_bowl",
+      "label": "Nest held bowl",
+      "start": 75.05,
+      "end": 82.6,
+      "duration": 7.55,
+      "external_boxes": 0,
+      "wrist_boxes": 1
+    },
+    {
+      "index": 9,
+      "skill": "grasp_upright_round_rim",
+      "label": "Grasp upright round rim",
+      "start": 82.6,
+      "end": 95.35,
+      "duration": 12.75,
+      "external_boxes": 1,
+      "wrist_boxes": 0
+    },
+    {
+      "index": 10,
+      "skill": "place_on_horizontal_surface",
+      "label": "Place object",
+      "start": 95.35,
+      "end": 104.25,
+      "duration": 8.9,
+      "external_boxes": 0,
+      "wrist_boxes": 1
+    },
+    {
+      "index": 11,
+      "skill": "grasp_upright_round_rim",
+      "label": "Grasp upright round rim",
+      "start": 104.25,
+      "end": 115.65,
+      "duration": 11.4,
+      "external_boxes": 1,
+      "wrist_boxes": 0
+    },
+    {
+      "index": 12,
+      "skill": "nest_held_bowl",
+      "label": "Nest held bowl",
+      "start": 115.65,
+      "end": 123.45,
+      "duration": 7.8,
+      "external_boxes": 0,
+      "wrist_boxes": 1
+    },
+    {
+      "index": 13,
+      "skill": "grasp_upright_round_rim",
+      "label": "Grasp upright round rim",
+      "start": 123.45,
+      "end": 136.9,
+      "duration": 13.45,
+      "external_boxes": 1,
+      "wrist_boxes": 0
+    },
+    {
+      "index": 14,
+      "skill": "place_on_horizontal_surface",
+      "label": "Place object",
+      "start": 136.9,
+      "end": 149.0,
+      "duration": 12.1,
+      "external_boxes": 1,
+      "wrist_boxes": 0
+    },
+    {
+      "index": 15,
+      "skill": "grasp_upright_round_rim",
+      "label": "Grasp upright round rim",
+      "start": 149.0,
+      "end": 161.15,
+      "duration": 12.15,
+      "external_boxes": 1,
+      "wrist_boxes": 0
+    },
+    {
+      "index": 16,
+      "skill": "repair_trial:nest_held_bowl@b9ee6ca16049b4961cedecfb47cba5f45b689087967bda2af9579616048f1167",
+      "label": "Nest held bowl",
+      "start": 161.15,
+      "end": 170.5,
+      "duration": 9.35,
+      "external_boxes": 0,
+      "wrist_boxes": 1
+    }
+  ]
+}
