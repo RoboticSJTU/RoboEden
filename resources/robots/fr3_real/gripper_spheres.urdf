@@ -1,0 +1,770 @@
+<?xml version='1.0' encoding='utf-8'?>
+<robot name="fr3v2_1_gripper">
+  <link name="fr3v2_1_grasp" />
+  <joint name="fr3v2_1_hand_joint" type="fixed">
+    <parent link="fr3v2_1_grasp" />
+    <child link="fr3v2_1_hand" />
+    <origin rpy="0 0 -1.5707963267948966" xyz="0 0 0" />
+  </joint>
+  <link name="fr3v2_1_hand">
+    <visual name="fr3v2_1_hand_visual">
+      <geometry>
+        <mesh filename="./assets/franka_description/meshes/robot_ee/franka_hand_white/visual/hand.dae" />
+      </geometry>
+    </visual>
+    <inertial>
+      <origin rpy="0 0 0" xyz="-0.0000376 0.0119128 0.0207260" />
+      <mass value="0.6544" />
+      <inertia ixx="0.00186" ixy="0.0" ixz="0.0" iyy="0.0003" iyz="-2e-05" izz="0.00174" />
+    </inertial>
+    <collision name="sphere_0">
+      <origin xyz="-0.0004565580931741725 0.008654821475869226 0.012071161427631608" rpy="0 0 0" />
+      <geometry>
+        <sphere radius="0.02872847698303009" />
+      </geometry>
+    </collision>
+    <collision name="sphere_1">
+      <origin xyz="-3.514966325181279e-05 -0.058146368080939356 0.02857099993142309" rpy="0 0 0" />
+      <geometry>
+        <sphere radius="0.02292524573365488" />
+      </geometry>
+    </collision>
+    <collision name="sphere_2">
+      <origin xyz="-8.196626980392502e-05 0.07432994881688029 0.0312938358143378" rpy="0 0 0" />
+      <geometry>
+        <sphere radius="0.022781420063154183" />
+      </geometry>
+    </collision>
+    <collision name="sphere_3">
+      <origin xyz="0.00020807802755919147 -0.08027563596903518 0.007932084814051908" rpy="0 0 0" />
+      <geometry>
+        <sphere radius="0.01842538531980527" />
+      </geometry>
+    </collision>
+    <collision name="sphere_4">
+      <origin xyz="4.6779855727784037e-05 0.0002686685902703184 0.04283107115778892" rpy="0 0 0" />
+      <geometry>
+        <sphere radius="0.021557518830633348" />
+      </geometry>
+    </collision>
+    <collision name="sphere_5">
+      <origin xyz="9.484097010072773e-05 -0.07876233411401545 0.04312673681811635" rpy="0 0 0" />
+      <geometry>
+        <sphere radius="0.019967818395454567" />
+      </geometry>
+    </collision>
+    <collision name="sphere_6">
+      <origin xyz="-0.00034644836668866474 0.04731921602733069 0.014144147262033939" rpy="0 0 0" />
+      <geometry>
+        <sphere radius="0.02601375374767677" />
+      </geometry>
+    </collision>
+    <collision name="sphere_7">
+      <origin xyz="-0.000812517990729341 -0.01584896295105316 0.011717925957425566" rpy="0 0 0" />
+      <geometry>
+        <sphere radius="0.02837508776993911" />
+      </geometry>
+    </collision>
+    <collision name="sphere_8">
+      <origin xyz="7.495292015551741e-05 0.04701304921806174 0.044078806622199915" rpy="0 0 0" />
+      <geometry>
+        <sphere radius="0.021175090757342876" />
+      </geometry>
+    </collision>
+    <collision name="sphere_9">
+      <origin xyz="0.0013935920033322849 -0.034104233909220696 0.046530032320163964" rpy="0 0 0" />
+      <geometry>
+        <sphere radius="0.019366374627647686" />
+      </geometry>
+    </collision>
+    <collision name="sphere_10">
+      <origin xyz="0.0003575765516478438 0.07147333791966548 0.016691652360410765" rpy="0 0 0" />
+      <geometry>
+        <sphere radius="0.024387000727067374" />
+      </geometry>
+    </collision>
+    <collision name="sphere_11">
+      <origin xyz="-0.0023069212349761774 0.08191962150402796 0.04808016437564311" rpy="0 0 0" />
+      <geometry>
+        <sphere radius="0.01781668542717444" />
+      </geometry>
+    </collision>
+    <collision name="sphere_12">
+      <origin xyz="-0.001711767399013825 -0.04746851524193105 0.0004460301079165195" rpy="0 0 0" />
+      <geometry>
+        <sphere radius="0.019289585622123236" />
+      </geometry>
+    </collision>
+    <collision name="sphere_13">
+      <origin xyz="0.00039658770401911764 0.025221295340902228 0.04214545101677618" rpy="0 0 0" />
+      <geometry>
+        <sphere radius="0.021361004705590384" />
+      </geometry>
+    </collision>
+    <collision name="sphere_14">
+      <origin xyz="-0.0006471034993782848 -0.06600609330523763 0.04509207509358901" rpy="0 0 0" />
+      <geometry>
+        <sphere radius="0.02047817974143065" />
+      </geometry>
+    </collision>
+    <collision name="sphere_15">
+      <origin xyz="0.00016831682249226348 -0.06669415385417654 -0.00017836695230361369" rpy="0 0 0" />
+      <geometry>
+        <sphere radius="0.017885387697627243" />
+      </geometry>
+    </collision>
+    <collision name="sphere_16">
+      <origin xyz="0.00015382935552178678 -0.03637174342627095 0.02436693228226222" rpy="0 0 0" />
+      <geometry>
+        <sphere radius="0.025941718533299185" />
+      </geometry>
+    </collision>
+    <collision name="sphere_17">
+      <origin xyz="0.009719593828089228 0.02069138166646213 0.0052517943574245905" rpy="0 0 0" />
+      <geometry>
+        <sphere radius="0.020117758229295183" />
+      </geometry>
+    </collision>
+    <collision name="sphere_18">
+      <origin xyz="0.00023556423402749244 -0.025520482807520922 0.0017096086542362186" rpy="0 0 0" />
+      <geometry>
+        <sphere radius="0.022752908494017416" />
+      </geometry>
+    </collision>
+    <collision name="sphere_19">
+      <origin xyz="0.0006305770177842118 -0.08645849274840618 0.01950657843497145" rpy="0 0 0" />
+      <geometry>
+        <sphere radius="0.016498328500092002" />
+      </geometry>
+    </collision>
+    <collision name="sphere_20">
+      <origin xyz="-0.00026195461354529964 -0.08338630571301259 -0.008002731256502537" rpy="0 0 0" />
+      <geometry>
+        <sphere radius="0.011481230247359121" />
+      </geometry>
+    </collision>
+    <collision name="sphere_21">
+      <origin xyz="-0.0037112814325228755 -0.08840342881157433 0.053859596764701784" rpy="0 0 0" />
+      <geometry>
+        <sphere radius="0.011929710631837603" />
+      </geometry>
+    </collision>
+    <collision name="sphere_22">
+      <origin xyz="-0.009647840773068489 0.027858339925710046 0.00598788776506147" rpy="0 0 0" />
+      <geometry>
+        <sphere radius="0.0195765673264517" />
+      </geometry>
+    </collision>
+    <collision name="sphere_23">
+      <origin xyz="-0.0006860998779740744 0.06108854512965492 0.04458151822911295" rpy="0 0 0" />
+      <geometry>
+        <sphere radius="0.020574313062937128" />
+      </geometry>
+    </collision>
+    <collision name="sphere_24">
+      <origin xyz="0.00028880994158442946 -0.009576200258990628 0.008797411774813683" rpy="0 0 0" />
+      <geometry>
+        <sphere radius="0.02817316516860315" />
+      </geometry>
+    </collision>
+    <collision name="sphere_25">
+      <origin xyz="-4.581913922163672e-06 0.030167259588409517 0.021227991815953424" rpy="0 0 0" />
+      <geometry>
+        <sphere radius="0.02688459864117612" />
+      </geometry>
+    </collision>
+    <collision name="sphere_26">
+      <origin xyz="-0.0018149077028403217 -0.022926093158008642 0.047082904549974325" rpy="0 0 0" />
+      <geometry>
+        <sphere radius="0.018821935929407212" />
+      </geometry>
+    </collision>
+    <collision name="sphere_27">
+      <origin xyz="-0.01566514522445772 0.0801285439127167 0.004105130896973737" rpy="0 0 0" />
+      <geometry>
+        <sphere radius="0.009727273684171523" />
+      </geometry>
+    </collision>
+    <collision name="sphere_28">
+      <origin xyz="0.014929896320067505 0.07115302544626739 0.0027945452648034316" rpy="0 0 0" />
+      <geometry>
+        <sphere radius="0.011138425989924134" />
+      </geometry>
+    </collision>
+    <collision name="sphere_29">
+      <origin xyz="0.013003136350206466 0.0397118492284835 0.0025145554929203832" rpy="0 0 0" />
+      <geometry>
+        <sphere radius="0.015462856107990352" />
+      </geometry>
+    </collision>
+    <collision name="sphere_30">
+      <origin xyz="-0.0008210891072135615 -0.05389507237927347 0.04475690711075639" rpy="0 0 0" />
+      <geometry>
+        <sphere radius="0.020392156415325362" />
+      </geometry>
+    </collision>
+    <collision name="sphere_31">
+      <origin xyz="0.0066834928314692815 0.08314764330977908 0.05290957373062441" rpy="0 0 0" />
+      <geometry>
+        <sphere radius="0.012504158368406458" />
+      </geometry>
+    </collision>
+    <collision name="sphere_32">
+      <origin xyz="0.004725851645673844 -0.08570538102595048 0.050404686818072406" rpy="0 0 0" />
+      <geometry>
+        <sphere radius="0.014171504015644537" />
+      </geometry>
+    </collision>
+    <collision name="sphere_33">
+      <origin xyz="-0.012015746167173082 0.06154838856399378 0.003821277167690082" rpy="0 0 0" />
+      <geometry>
+        <sphere radius="0.013518890354904983" />
+      </geometry>
+    </collision>
+    <collision name="sphere_34">
+      <origin xyz="0.00023341208527333235 -0.016813835027011018 0.03356781253417608" rpy="0 0 0" />
+      <geometry>
+        <sphere radius="0.023670518522299372" />
+      </geometry>
+    </collision>
+    <collision name="sphere_35">
+      <origin xyz="-0.0006767150499041967 -0.09381610332782087 -0.0003296257238920401" rpy="0 0 0" />
+      <geometry>
+        <sphere radius="0.00927969892250221" />
+      </geometry>
+    </collision>
+    <collision name="sphere_36">
+      <origin xyz="-0.0018977526211876455 0.012266921412772608 0.047240191313201674" rpy="0 0 0" />
+      <geometry>
+        <sphere radius="0.01866335300657566" />
+      </geometry>
+    </collision>
+    <collision name="sphere_37">
+      <origin xyz="-0.00011753889901373882 -0.057295162441393016 0.013401663409256158" rpy="0 0 0" />
+      <geometry>
+        <sphere radius="0.022505485505766264" />
+      </geometry>
+    </collision>
+    <collision name="sphere_38">
+      <origin xyz="8.41487266136573e-05 -0.047246837998315125 -0.011170204188372666" rpy="0 0 0" />
+      <geometry>
+        <sphere radius="0.012791260569873161" />
+      </geometry>
+    </collision>
+    <collision name="sphere_39">
+      <origin xyz="0.011039440884523181 0.08948157801677664 0.040685759881547795" rpy="0 0 0" />
+      <geometry>
+        <sphere radius="0.010112737422772425" />
+      </geometry>
+    </collision>
+    <collision name="sphere_40">
+      <origin xyz="0.013443589247057242 0.08618923230646888 0.015921751508422052" rpy="0 0 0" />
+      <geometry>
+        <sphere radius="0.009638864797822163" />
+      </geometry>
+    </collision>
+    <collision name="sphere_41">
+      <origin xyz="0.001861661327721885 -0.08463295017729461 0.03266859503587776" rpy="0 0 0" />
+      <geometry>
+        <sphere radius="0.01697197126002887" />
+      </geometry>
+    </collision>
+    <collision name="sphere_42">
+      <origin xyz="0.0013375025830725668 -0.03705070032752948 0.009783977389326598" rpy="0 0 0" />
+      <geometry>
+        <sphere radius="0.02442158979657628" />
+      </geometry>
+    </collision>
+    <collision name="sphere_43">
+      <origin xyz="-0.0005668214960937862 0.057172316491653385 0.03271920082666337" rpy="0 0 0" />
+      <geometry>
+        <sphere radius="0.023388728642457075" />
+      </geometry>
+    </collision>
+    <collision name="sphere_44">
+      <origin xyz="-0.000560697361551607 0.03789871768986827 0.04631205796727231" rpy="0 0 0" />
+      <geometry>
+        <sphere radius="0.01961734105127945" />
+      </geometry>
+    </collision>
+    <collision name="sphere_45">
+      <origin xyz="0.018036673623466497 0.08454870722837171 0.004252456325594456" rpy="0 0 0" />
+      <geometry>
+        <sphere radius="0.006679184986150491" />
+      </geometry>
+    </collision>
+    <collision name="sphere_46">
+      <origin xyz="-0.012311286435798697 0.08669072257041657 0.020444545194609497" rpy="0 0 0" />
+      <geometry>
+        <sphere radius="0.010067149171441905" />
+      </geometry>
+    </collision>
+    <collision name="sphere_47">
+      <origin xyz="0.009091379672537883 -0.007202724348831055 0.05791550381964215" rpy="0 0 0" />
+      <geometry>
+        <sphere radius="0.007844640060561228" />
+      </geometry>
+    </collision>
+    <collision name="sphere_48">
+      <origin xyz="0.0035725663858598433 0.07099634565673904 0.04953402446008927" rpy="0 0 0" />
+      <geometry>
+        <sphere radius="0.016328807452366173" />
+      </geometry>
+    </collision>
+    <collision name="sphere_49">
+      <origin xyz="0.0006219958395605185 -0.07030799513268808 -0.011978414856108649" rpy="0 0 0" />
+      <geometry>
+        <sphere radius="0.010796981759601185" />
+      </geometry>
+    </collision>
+    <collision name="sphere_50">
+      <origin xyz="0.00560249494482197 0.0008156499781551835 0.008264491491627883" rpy="0 0 0" />
+      <geometry>
+        <sphere radius="0.024350426300853798" />
+      </geometry>
+    </collision>
+    <collision name="sphere_51">
+      <origin xyz="-0.009406386966738439 -0.07676832505201325 0.05720008251036382" rpy="0 0 0" />
+      <geometry>
+        <sphere radius="0.008559581602140853" />
+      </geometry>
+    </collision>
+    <collision name="sphere_52">
+      <origin xyz="-0.01042696569497326 0.0889761428970228 0.0388492885575233" rpy="0 0 0" />
+      <geometry>
+        <sphere radius="0.010225749479964364" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="fr3v2_1_hand_tcp" />
+  <joint name="fr3v2_1_hand_tcp_joint" type="fixed">
+    <origin rpy="0 0 0" xyz="0 0 0.1034" />
+    <parent link="fr3v2_1_hand" />
+    <child link="fr3v2_1_hand_tcp" />
+  </joint>
+  <link name="fr3v2_1_leftfinger">
+    <visual name="fr3v2_1_leftfinger_visual">
+      <geometry>
+        <mesh filename="./assets/franka_description/meshes/robot_ee/franka_hand_white/visual/finger.dae" />
+      </geometry>
+    </visual>
+    <inertial>
+      <origin rpy="0 0 0" xyz="0 0.0152850 0.0219675" />
+      <mass value="0.0291" />
+      <inertia ixx="8.49e-06" ixy="0.0" ixz="0.0" iyy="8.53e-06" iyz="-1.06e-06" izz="1.77e-06" />
+    </inertial>
+    <collision name="sphere_0">
+      <origin xyz="0.0008946607886650901 0.018496553433167286 0.010575494383221598" rpy="0 0 0" />
+      <geometry>
+        <sphere radius="0.007476553433167286" />
+      </geometry>
+    </collision>
+    <collision name="sphere_1">
+      <origin xyz="-0.003952790203855044 0.018916455649763658 0.013642646639238244" rpy="0 0 0" />
+      <geometry>
+        <sphere radius="0.007027209796144955" />
+      </geometry>
+    </collision>
+    <collision name="sphere_2">
+      <origin xyz="0.003700461804851552 0.0185182123687924 0.013179640086048813" rpy="0 0 0" />
+      <geometry>
+        <sphere radius="0.007279538195148447" />
+      </geometry>
+    </collision>
+    <collision name="sphere_3">
+      <origin xyz="-0.003984266242129125 0.018635901123529926 0.008290477460824794" rpy="0 0 0" />
+      <geometry>
+        <sphere radius="0.006995733757870874" />
+      </geometry>
+    </collision>
+    <collision name="sphere_4">
+      <origin xyz="0.004245472090809109 0.01888868582369672 0.00783766335308992" rpy="0 0 0" />
+      <geometry>
+        <sphere radius="0.006734527909190891" />
+      </geometry>
+    </collision>
+    <collision name="sphere_5">
+      <origin xyz="0.007955760227426167 0.022983368406396705 0.01762982186157465" rpy="0 0 0" />
+      <geometry>
+        <sphere radius="0.0029966315936032937" />
+      </geometry>
+    </collision>
+    <collision name="sphere_6">
+      <origin xyz="-0.007493072105403328 0.0146148813429039 0.01734241197229021" rpy="0 0 0" />
+      <geometry>
+        <sphere radius="0.003486927894596671" />
+      </geometry>
+    </collision>
+    <collision name="sphere_7">
+      <origin xyz="0.0070519211152860715 0.014925457526100125 0.017128574838032665" rpy="0 0 0" />
+      <geometry>
+        <sphere radius="0.003851425161967333" />
+      </geometry>
+    </collision>
+    <collision name="sphere_8">
+      <origin xyz="-0.00901970802620246 0.006066469369974617 0.0021990849363190553" rpy="0 0 0" />
+      <geometry>
+        <sphere radius="0.001879084936319055" />
+      </geometry>
+    </collision>
+    <collision name="sphere_9">
+      <origin xyz="0.005103719739163438 0.006427242739540142 0.002142187198880266" rpy="0 0 0" />
+      <geometry>
+        <sphere radius="0.0018221871988802656" />
+      </geometry>
+    </collision>
+    <collision name="sphere_10">
+      <origin xyz="-0.0025297725625239922 0.007972449922958754 0.002211486438118952" rpy="0 0 0" />
+      <geometry>
+        <sphere radius="0.0018685135618810482" />
+      </geometry>
+    </collision>
+    <collision name="sphere_11">
+      <origin xyz="0.008394462762327332 0.008220199494276475 0.00221202989081399" rpy="0 0 0" />
+      <geometry>
+        <sphere radius="0.00186797010918601" />
+      </geometry>
+    </collision>
+    <collision name="sphere_12">
+      <origin xyz="-0.0016237813329435212 0.004226830702244895 0.002269265525931234" rpy="0 0 0" />
+      <geometry>
+        <sphere radius="0.0018068307022448956" />
+      </geometry>
+    </collision>
+    <collision name="sphere_13">
+      <origin xyz="0.009048106522274793 0.004423875845268635 0.002213982038135988" rpy="0 0 0" />
+      <geometry>
+        <sphere radius="0.0018660179618640122" />
+      </geometry>
+    </collision>
+    <collision name="sphere_14">
+      <origin xyz="-0.009075370842154451 0.009356519150591215 0.0021901989615033188" rpy="0 0 0" />
+      <geometry>
+        <sphere radius="0.0018234808494087843" />
+      </geometry>
+    </collision>
+    <collision name="sphere_15">
+      <origin xyz="0.0020229868497046565 0.009309952259543139 0.002170379645034002" rpy="0 0 0" />
+      <geometry>
+        <sphere radius="0.0018503796450340018" />
+      </geometry>
+    </collision>
+    <collision name="sphere_16">
+      <origin xyz="-0.0013079149300416412 0.011795500285967448 0.03546314824793781" rpy="0 0 0" />
+      <geometry>
+        <sphere radius="0.003478026898209249" />
+      </geometry>
+    </collision>
+    <collision name="sphere_17">
+      <origin xyz="0.0012553006445621007 0.019359492346275584 0.022684936595413513" rpy="0 0 0" />
+      <geometry>
+        <sphere radius="0.0033165234462207587" />
+      </geometry>
+    </collision>
+    <collision name="sphere_18">
+      <origin xyz="0.0052879913612285286 0.01374337827411734 0.03222507554545838" rpy="0 0 0" />
+      <geometry>
+        <sphere radius="0.0034101514282386357" />
+      </geometry>
+    </collision>
+    <collision name="sphere_19">
+      <origin xyz="-0.005362461138868636 0.018541975533821156 0.023545418504517607" rpy="0 0 0" />
+      <geometry>
+        <sphere radius="0.00336572718072488" />
+      </geometry>
+    </collision>
+    <collision name="sphere_20">
+      <origin xyz="-0.004935658801087903 0.013893547715185695 0.03201914761591451" rpy="0 0 0" />
+      <geometry>
+        <sphere radius="0.0033830648421732637" />
+      </geometry>
+    </collision>
+    <collision name="sphere_21">
+      <origin xyz="0.005073156263389219 0.019338058400980886 0.022508653226756246" rpy="0 0 0" />
+      <geometry>
+        <sphere radius="0.0034232274716779238" />
+      </geometry>
+    </collision>
+    <collision name="sphere_22">
+      <origin xyz="0.004909073047422217 0.011382495450778185 0.035689557193325824" rpy="0 0 0" />
+      <geometry>
+        <sphere radius="0.003115004743440111" />
+      </geometry>
+    </collision>
+    <collision name="sphere_23">
+      <origin xyz="-0.005345478859866473 0.0201969014015254 0.02131777596050591" rpy="0 0 0" />
+      <geometry>
+        <sphere radius="0.0032748862484690915" />
+      </geometry>
+    </collision>
+    <collision name="sphere_24">
+      <origin xyz="0.00016722006608374876 0.007592495221883809 0.04648492201828651" rpy="0 0 0" />
+      <geometry>
+        <sphere radius="0.00756750477811619" />
+      </geometry>
+    </collision>
+    <collision name="sphere_25">
+      <origin xyz="-0.0014869154644116802 0.007869519364726355 0.043169475777174435" rpy="0 0 0" />
+      <geometry>
+        <sphere radius="0.007149475777174437" />
+      </geometry>
+    </collision>
+    <collision name="sphere_26">
+      <origin xyz="0.0017733593241156427 0.008349402945994653 0.04283391265007732" rpy="0 0 0" />
+      <geometry>
+        <sphere radius="0.006810597054005346" />
+      </geometry>
+    </collision>
+    <collision name="sphere_27">
+      <origin xyz="-0.004234292026605475 0.010495218263939246 0.049527931379547474" rpy="0 0 0" />
+      <geometry>
+        <sphere radius="0.004495707973394525" />
+      </geometry>
+    </collision>
+    <collision name="sphere_28">
+      <origin xyz="0.0054281415999716965 0.01167325592243312 0.05095257177024944" rpy="0 0 0" />
+      <geometry>
+        <sphere radius="0.0033018584000283043" />
+      </geometry>
+    </collision>
+    <collision name="sphere_29">
+      <origin xyz="0.005443087655124468 0.003491583930624802 0.05094411686708686" rpy="0 0 0" />
+      <geometry>
+        <sphere radius="0.003286912344875533" />
+      </geometry>
+    </collision>
+    <collision name="sphere_30">
+      <origin xyz="0.005071189018131264 0.0037246441585159725 0.039698278118050774" rpy="0 0 0" />
+      <geometry>
+        <sphere radius="0.0036588109818687367" />
+      </geometry>
+    </collision>
+    <collision name="sphere_31">
+      <origin xyz="-0.005275463000779454 0.004006072209068811 0.05077510530445302" rpy="0 0 0" />
+      <geometry>
+        <sphere radius="0.003454536999220547" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="fr3v2_1_rightfinger">
+    <visual name="fr3v2_1_rightfinger_visual">
+      <origin rpy="0 0 0" xyz="0 0 0" />
+      <geometry>
+        <mesh filename="./assets/franka_description/meshes/robot_ee/franka_hand_white/visual/finger.dae" />
+      </geometry>
+    </visual>
+    <inertial>
+      <origin rpy="0 0 0" xyz="0 0.0152850 0.0219675" />
+      <mass value="0.0291" />
+      <inertia ixx="8.49e-06" ixy="0.0" ixz="0.0" iyy="8.53e-06" iyz="-1.06e-06" izz="1.77e-06" />
+    </inertial>
+    <collision name="sphere_0">
+      <origin xyz="0.0008946607886650901 0.018496553433167286 0.010575494383221598" rpy="0 0 0" />
+      <geometry>
+        <sphere radius="0.007476553433167286" />
+      </geometry>
+    </collision>
+    <collision name="sphere_1">
+      <origin xyz="-0.003952790203855044 0.018916455649763658 0.013642646639238244" rpy="0 0 0" />
+      <geometry>
+        <sphere radius="0.007027209796144955" />
+      </geometry>
+    </collision>
+    <collision name="sphere_2">
+      <origin xyz="0.003700461804851552 0.0185182123687924 0.013179640086048813" rpy="0 0 0" />
+      <geometry>
+        <sphere radius="0.007279538195148447" />
+      </geometry>
+    </collision>
+    <collision name="sphere_3">
+      <origin xyz="-0.003984266242129125 0.018635901123529926 0.008290477460824794" rpy="0 0 0" />
+      <geometry>
+        <sphere radius="0.006995733757870874" />
+      </geometry>
+    </collision>
+    <collision name="sphere_4">
+      <origin xyz="0.004245472090809109 0.01888868582369672 0.00783766335308992" rpy="0 0 0" />
+      <geometry>
+        <sphere radius="0.006734527909190891" />
+      </geometry>
+    </collision>
+    <collision name="sphere_5">
+      <origin xyz="0.007955760227426167 0.022983368406396705 0.01762982186157465" rpy="0 0 0" />
+      <geometry>
+        <sphere radius="0.0029966315936032937" />
+      </geometry>
+    </collision>
+    <collision name="sphere_6">
+      <origin xyz="-0.007493072105403328 0.0146148813429039 0.01734241197229021" rpy="0 0 0" />
+      <geometry>
+        <sphere radius="0.003486927894596671" />
+      </geometry>
+    </collision>
+    <collision name="sphere_7">
+      <origin xyz="0.0070519211152860715 0.014925457526100125 0.017128574838032665" rpy="0 0 0" />
+      <geometry>
+        <sphere radius="0.003851425161967333" />
+      </geometry>
+    </collision>
+    <collision name="sphere_8">
+      <origin xyz="-0.00901970802620246 0.006066469369974617 0.0021990849363190553" rpy="0 0 0" />
+      <geometry>
+        <sphere radius="0.001879084936319055" />
+      </geometry>
+    </collision>
+    <collision name="sphere_9">
+      <origin xyz="0.005103719739163438 0.006427242739540142 0.002142187198880266" rpy="0 0 0" />
+      <geometry>
+        <sphere radius="0.0018221871988802656" />
+      </geometry>
+    </collision>
+    <collision name="sphere_10">
+      <origin xyz="-0.0025297725625239922 0.007972449922958754 0.002211486438118952" rpy="0 0 0" />
+      <geometry>
+        <sphere radius="0.0018685135618810482" />
+      </geometry>
+    </collision>
+    <collision name="sphere_11">
+      <origin xyz="0.008394462762327332 0.008220199494276475 0.00221202989081399" rpy="0 0 0" />
+      <geometry>
+        <sphere radius="0.00186797010918601" />
+      </geometry>
+    </collision>
+    <collision name="sphere_12">
+      <origin xyz="-0.0016237813329435212 0.004226830702244895 0.002269265525931234" rpy="0 0 0" />
+      <geometry>
+        <sphere radius="0.0018068307022448956" />
+      </geometry>
+    </collision>
+    <collision name="sphere_13">
+      <origin xyz="0.009048106522274793 0.004423875845268635 0.002213982038135988" rpy="0 0 0" />
+      <geometry>
+        <sphere radius="0.0018660179618640122" />
+      </geometry>
+    </collision>
+    <collision name="sphere_14">
+      <origin xyz="-0.009075370842154451 0.009356519150591215 0.0021901989615033188" rpy="0 0 0" />
+      <geometry>
+        <sphere radius="0.0018234808494087843" />
+      </geometry>
+    </collision>
+    <collision name="sphere_15">
+      <origin xyz="0.0020229868497046565 0.009309952259543139 0.002170379645034002" rpy="0 0 0" />
+      <geometry>
+        <sphere radius="0.0018503796450340018" />
+      </geometry>
+    </collision>
+    <collision name="sphere_16">
+      <origin xyz="-0.0013079149300416412 0.011795500285967448 0.03546314824793781" rpy="0 0 0" />
+      <geometry>
+        <sphere radius="0.003478026898209252" />
+      </geometry>
+    </collision>
+    <collision name="sphere_17">
+      <origin xyz="-0.0012151119886190179 0.019255680660747693 0.02277651378574179" rpy="0 0 0" />
+      <geometry>
+        <sphere radius="0.003360638407933457" />
+      </geometry>
+    </collision>
+    <collision name="sphere_18">
+      <origin xyz="0.005116412942859413 0.014109000537537438 0.031440620991706636" rpy="0 0 0" />
+      <geometry>
+        <sphere radius="0.0034742594631964664" />
+      </geometry>
+    </collision>
+    <collision name="sphere_19">
+      <origin xyz="0.005073156263389219 0.019338058400980893 0.022508653226756246" rpy="0 0 0" />
+      <geometry>
+        <sphere radius="0.0034232274716779194" />
+      </geometry>
+    </collision>
+    <collision name="sphere_20">
+      <origin xyz="-0.004869036243575117 0.015044962161340616 0.02987115565804985" rpy="0 0 0" />
+      <geometry>
+        <sphere radius="0.0034599066604510485" />
+      </geometry>
+    </collision>
+    <collision name="sphere_21">
+      <origin xyz="-0.005345478859866473 0.020196901401525403 0.02131777596050591" rpy="0 0 0" />
+      <geometry>
+        <sphere radius="0.0032748862484690915" />
+      </geometry>
+    </collision>
+    <collision name="sphere_22">
+      <origin xyz="0.004909073047422217 0.011382495450778185 0.035689557193325824" rpy="0 0 0" />
+      <geometry>
+        <sphere radius="0.003115004743440117" />
+      </geometry>
+    </collision>
+    <collision name="sphere_23">
+      <origin xyz="-0.005870877695596213 0.010930031800602594 0.03556199408052593" rpy="0 0 0" />
+      <geometry>
+        <sphere radius="0.002781878323584006" />
+      </geometry>
+    </collision>
+    <collision name="sphere_24">
+      <origin xyz="0.00016722006608374876 0.007592495221883809 0.04648492201828651" rpy="0 0 0" />
+      <geometry>
+        <sphere radius="0.00756750477811619" />
+      </geometry>
+    </collision>
+    <collision name="sphere_25">
+      <origin xyz="-0.0014869154644116802 0.007869519364726355 0.043169475777174435" rpy="0 0 0" />
+      <geometry>
+        <sphere radius="0.007149475777174437" />
+      </geometry>
+    </collision>
+    <collision name="sphere_26">
+      <origin xyz="0.0017733593241156427 0.008349402945994653 0.04283391265007732" rpy="0 0 0" />
+      <geometry>
+        <sphere radius="0.006810597054005346" />
+      </geometry>
+    </collision>
+    <collision name="sphere_27">
+      <origin xyz="-0.004234292026605475 0.010495218263939246 0.049527931379547474" rpy="0 0 0" />
+      <geometry>
+        <sphere radius="0.004495707973394525" />
+      </geometry>
+    </collision>
+    <collision name="sphere_28">
+      <origin xyz="0.0054281415999716965 0.01167325592243312 0.05095257177024944" rpy="0 0 0" />
+      <geometry>
+        <sphere radius="0.0033018584000283043" />
+      </geometry>
+    </collision>
+    <collision name="sphere_29">
+      <origin xyz="0.005443087655124468 0.003491583930624802 0.05094411686708686" rpy="0 0 0" />
+      <geometry>
+        <sphere radius="0.003286912344875533" />
+      </geometry>
+    </collision>
+    <collision name="sphere_30">
+      <origin xyz="0.005071189018131264 0.0037246441585159725 0.039698278118050774" rpy="0 0 0" />
+      <geometry>
+        <sphere radius="0.0036588109818687367" />
+      </geometry>
+    </collision>
+    <collision name="sphere_31">
+      <origin xyz="-0.005275463000779454 0.004006072209068811 0.05077510530445302" rpy="0 0 0" />
+      <geometry>
+        <sphere radius="0.003454536999220547" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="fr3v2_1_finger_joint1" type="prismatic">
+    <parent link="fr3v2_1_hand" />
+    <child link="fr3v2_1_leftfinger" />
+    <origin rpy="0 0 0" xyz="0 0 0.0584" />
+    <axis xyz="0 1 0" />
+    <limit effort="100" lower="0.0" upper="0.04" velocity="0.2" />
+    <dynamics damping="0.3" />
+  </joint>
+  <joint name="fr3v2_1_finger_joint2" type="prismatic">
+    <parent link="fr3v2_1_hand" />
+    <child link="fr3v2_1_rightfinger" />
+    <origin rpy="0 0 3.141592653589793" xyz="0 0 0.0584" />
+    <axis xyz="0 1 0" />
+    <limit effort="100" lower="0.0" upper="0.04" velocity="0.2" />
+    <dynamics damping="0.3" />
+  </joint>
+</robot>

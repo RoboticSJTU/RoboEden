@@ -1,0 +1,7 @@
+{
+  "source": "depth_diagnosis_01, first native RGB-D frame for each physical serial",
+  "xyz_unit": "metres",
+  "role": "Offline adapter regression fixtures; historical frames, not live camera images",
+  "original_native_fps_note": "Capture-time native depth profile and factory intrinsics retained; do not assume exposure synchronization",
+  "calibration_flags": "Original source/evaluation evidence preserved unchanged"
+}

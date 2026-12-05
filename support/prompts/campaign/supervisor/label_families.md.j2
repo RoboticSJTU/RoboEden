@@ -1,0 +1,5 @@
+Classify each unlabelled manipulation step in one scene using the initial image, task routes and ordered object references. Keep existing labels intact and reuse them for matching implementations.
+
+A method identifies a transferable control strategy across geometries. A family identifies an implementation likely reusable with parameter changes. Group by implementation and distinguish contact strategy, geometry, and destination constraints when they require different skills.
+
+Return only JSON in this format: {"families":{"0":"rim_lift/lift_bowl","1":"slide/pull_tray"}}. The keys must be exactly the IDs of the unlabelled steps. Each value must have two lowercase snake_case parts separated by one literal slash, with the method before the slash and the family after it.

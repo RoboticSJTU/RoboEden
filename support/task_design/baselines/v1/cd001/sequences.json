@@ -1,0 +1,1921 @@
+{
+  "scene_id": "cd001",
+  "objects": [
+    {
+      "simulator_id": "analog_watch",
+      "pddl_name": "analog-watch"
+    },
+    {
+      "simulator_id": "blue_tape",
+      "pddl_name": "blue-tape"
+    },
+    {
+      "simulator_id": "bottle",
+      "pddl_name": "bottle"
+    },
+    {
+      "simulator_id": "bus",
+      "pddl_name": "bus"
+    },
+    {
+      "simulator_id": "cabinet",
+      "pddl_name": "cabinet"
+    },
+    {
+      "simulator_id": "cabinet__door_slide",
+      "pddl_name": "cabinet--door-slide"
+    },
+    {
+      "simulator_id": "drawers",
+      "pddl_name": "drawers"
+    },
+    {
+      "simulator_id": "drawers__lower_slide",
+      "pddl_name": "drawers--lower-slide"
+    },
+    {
+      "simulator_id": "drawers__upper_slide",
+      "pddl_name": "drawers--upper-slide"
+    },
+    {
+      "simulator_id": "eraser",
+      "pddl_name": "eraser"
+    },
+    {
+      "simulator_id": "gray_tape",
+      "pddl_name": "gray-tape"
+    },
+    {
+      "simulator_id": "jar",
+      "pddl_name": "jar"
+    },
+    {
+      "simulator_id": "observed_table",
+      "pddl_name": "observed-table"
+    },
+    {
+      "simulator_id": "orange_tape",
+      "pddl_name": "orange-tape"
+    },
+    {
+      "simulator_id": "rabbit",
+      "pddl_name": "rabbit"
+    },
+    {
+      "simulator_id": "smartwatch",
+      "pddl_name": "smartwatch"
+    },
+    {
+      "simulator_id": "stand",
+      "pddl_name": "stand"
+    }
+  ],
+  "predicates": [
+    "(held ?x)",
+    "(on ?x ?s)",
+    "(upper ?x ?c)",
+    "(lower ?x ?c)",
+    "(inside ?x ?c)",
+    "(right ?j)",
+    "(open ?j)",
+    "(beside ?x ?y)",
+    "(hung ?x ?s)"
+  ],
+  "initial_state": "(and (not (open drawers--lower-slide)) (not (open drawers--upper-slide)) (not (right cabinet--door-slide)) (on analog-watch cabinet) (on blue-tape cabinet) (on bottle observed-table) (on bus observed-table) (on eraser observed-table) (on gray-tape observed-table) (on orange-tape observed-table) (on rabbit cabinet) (on smartwatch observed-table) (on stand drawers) (upper jar cabinet))",
+  "tasks": [
+    {
+      "task_name": "expose_cubby",
+      "required_initial_facts": "(and (not (right cabinet--door-slide)))",
+      "feasible": true,
+      "paths": [
+        {
+          "path_id": "path-1",
+          "atomic_steps": [
+            {
+              "index": 1,
+              "instruction": "Grip the cabinet handle.",
+              "object_ids": [
+                "cabinet__door_slide"
+              ],
+              "precondition": "(and)",
+              "effect": "(and (held cabinet--door-slide))",
+              "state_after": "(and (not (open drawers--lower-slide)) (not (open drawers--upper-slide)) (not (right cabinet--door-slide)) (held cabinet--door-slide) (on analog-watch cabinet) (on blue-tape cabinet) (on bottle observed-table) (on bus observed-table) (on eraser observed-table) (on gray-tape observed-table) (on orange-tape observed-table) (on rabbit cabinet) (on smartwatch observed-table) (on stand drawers) (upper jar cabinet))"
+            },
+            {
+              "index": 2,
+              "instruction": "Slide the panel right.",
+              "object_ids": [
+                "cabinet__door_slide"
+              ],
+              "precondition": "(and (not (right cabinet--door-slide)) (held cabinet--door-slide))",
+              "effect": "(and (right cabinet--door-slide))",
+              "state_after": "(and (not (open drawers--lower-slide)) (not (open drawers--upper-slide)) (held cabinet--door-slide) (on analog-watch cabinet) (on blue-tape cabinet) (on bottle observed-table) (on bus observed-table) (on eraser observed-table) (on gray-tape observed-table) (on orange-tape observed-table) (on rabbit cabinet) (on smartwatch observed-table) (on stand drawers) (right cabinet--door-slide) (upper jar cabinet))"
+            },
+            {
+              "index": 3,
+              "instruction": "Release the handle.",
+              "object_ids": [
+                "cabinet__door_slide"
+              ],
+              "precondition": "(and (held cabinet--door-slide))",
+              "effect": "(and (not (held cabinet--door-slide)))",
+              "state_after": "(and (not (held cabinet--door-slide)) (not (open drawers--lower-slide)) (not (open drawers--upper-slide)) (on analog-watch cabinet) (on blue-tape cabinet) (on bottle observed-table) (on bus observed-table) (on eraser observed-table) (on gray-tape observed-table) (on orange-tape observed-table) (on rabbit cabinet) (on smartwatch observed-table) (on stand drawers) (right cabinet--door-slide) (upper jar cabinet))"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "task_name": "open_upper",
+      "required_initial_facts": "(and (not (open drawers--upper-slide)))",
+      "feasible": true,
+      "paths": [
+        {
+          "path_id": "path-1",
+          "atomic_steps": [
+            {
+              "index": 1,
+              "instruction": "Grip the pink knob.",
+              "object_ids": [
+                "drawers__upper_slide"
+              ],
+              "precondition": "(and)",
+              "effect": "(and (held drawers--upper-slide))",
+              "state_after": "(and (not (open drawers--lower-slide)) (not (open drawers--upper-slide)) (not (right cabinet--door-slide)) (held drawers--upper-slide) (on analog-watch cabinet) (on blue-tape cabinet) (on bottle observed-table) (on bus observed-table) (on eraser observed-table) (on gray-tape observed-table) (on orange-tape observed-table) (on rabbit cabinet) (on smartwatch observed-table) (on stand drawers) (upper jar cabinet))"
+            },
+            {
+              "index": 2,
+              "instruction": "Pull the purple drawer open.",
+              "object_ids": [
+                "drawers__upper_slide"
+              ],
+              "precondition": "(and (not (open drawers--upper-slide)) (held drawers--upper-slide))",
+              "effect": "(and (open drawers--upper-slide))",
+              "state_after": "(and (not (open drawers--lower-slide)) (not (right cabinet--door-slide)) (held drawers--upper-slide) (on analog-watch cabinet) (on blue-tape cabinet) (on bottle observed-table) (on bus observed-table) (on eraser observed-table) (on gray-tape observed-table) (on orange-tape observed-table) (on rabbit cabinet) (on smartwatch observed-table) (on stand drawers) (open drawers--upper-slide) (upper jar cabinet))"
+            },
+            {
+              "index": 3,
+              "instruction": "Release the knob.",
+              "object_ids": [
+                "drawers__upper_slide"
+              ],
+              "precondition": "(and (held drawers--upper-slide))",
+              "effect": "(and (not (held drawers--upper-slide)))",
+              "state_after": "(and (not (held drawers--upper-slide)) (not (open drawers--lower-slide)) (not (right cabinet--door-slide)) (on analog-watch cabinet) (on blue-tape cabinet) (on bottle observed-table) (on bus observed-table) (on eraser observed-table) (on gray-tape observed-table) (on orange-tape observed-table) (on rabbit cabinet) (on smartwatch observed-table) (on stand drawers) (open drawers--upper-slide) (upper jar cabinet))"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "task_name": "open_lower",
+      "required_initial_facts": "(and (not (open drawers--lower-slide)))",
+      "feasible": true,
+      "paths": [
+        {
+          "path_id": "path-1",
+          "atomic_steps": [
+            {
+              "index": 1,
+              "instruction": "Grip the cyan knob.",
+              "object_ids": [
+                "drawers__lower_slide"
+              ],
+              "precondition": "(and)",
+              "effect": "(and (held drawers--lower-slide))",
+              "state_after": "(and (not (open drawers--lower-slide)) (not (open drawers--upper-slide)) (not (right cabinet--door-slide)) (held drawers--lower-slide) (on analog-watch cabinet) (on blue-tape cabinet) (on bottle observed-table) (on bus observed-table) (on eraser observed-table) (on gray-tape observed-table) (on orange-tape observed-table) (on rabbit cabinet) (on smartwatch observed-table) (on stand drawers) (upper jar cabinet))"
+            },
+            {
+              "index": 2,
+              "instruction": "Pull the pink drawer open.",
+              "object_ids": [
+                "drawers__lower_slide"
+              ],
+              "precondition": "(and (not (open drawers--lower-slide)) (held drawers--lower-slide))",
+              "effect": "(and (open drawers--lower-slide))",
+              "state_after": "(and (not (open drawers--upper-slide)) (not (right cabinet--door-slide)) (held drawers--lower-slide) (on analog-watch cabinet) (on blue-tape cabinet) (on bottle observed-table) (on bus observed-table) (on eraser observed-table) (on gray-tape observed-table) (on orange-tape observed-table) (on rabbit cabinet) (on smartwatch observed-table) (on stand drawers) (open drawers--lower-slide) (upper jar cabinet))"
+            },
+            {
+              "index": 3,
+              "instruction": "Release the knob.",
+              "object_ids": [
+                "drawers__lower_slide"
+              ],
+              "precondition": "(and (held drawers--lower-slide))",
+              "effect": "(and (not (held drawers--lower-slide)))",
+              "state_after": "(and (not (held drawers--lower-slide)) (not (open drawers--upper-slide)) (not (right cabinet--door-slide)) (on analog-watch cabinet) (on blue-tape cabinet) (on bottle observed-table) (on bus observed-table) (on eraser observed-table) (on gray-tape observed-table) (on orange-tape observed-table) (on rabbit cabinet) (on smartwatch observed-table) (on stand drawers) (open drawers--lower-slide) (upper jar cabinet))"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "task_name": "store_bottle",
+      "required_initial_facts": "(and (not (right cabinet--door-slide)) (on bottle observed-table))",
+      "feasible": true,
+      "paths": [
+        {
+          "path_id": "path-1",
+          "atomic_steps": [
+            {
+              "index": 1,
+              "instruction": "Grip the door handle.",
+              "object_ids": [
+                "cabinet__door_slide"
+              ],
+              "precondition": "(and)",
+              "effect": "(and (held cabinet--door-slide))",
+              "state_after": "(and (not (open drawers--lower-slide)) (not (open drawers--upper-slide)) (not (right cabinet--door-slide)) (held cabinet--door-slide) (on analog-watch cabinet) (on blue-tape cabinet) (on bottle observed-table) (on bus observed-table) (on eraser observed-table) (on gray-tape observed-table) (on orange-tape observed-table) (on rabbit cabinet) (on smartwatch observed-table) (on stand drawers) (upper jar cabinet))"
+            },
+            {
+              "index": 2,
+              "instruction": "Slide right.",
+              "object_ids": [
+                "cabinet__door_slide"
+              ],
+              "precondition": "(and (not (right cabinet--door-slide)) (held cabinet--door-slide))",
+              "effect": "(and (right cabinet--door-slide))",
+              "state_after": "(and (not (open drawers--lower-slide)) (not (open drawers--upper-slide)) (held cabinet--door-slide) (on analog-watch cabinet) (on blue-tape cabinet) (on bottle observed-table) (on bus observed-table) (on eraser observed-table) (on gray-tape observed-table) (on orange-tape observed-table) (on rabbit cabinet) (on smartwatch observed-table) (on stand drawers) (right cabinet--door-slide) (upper jar cabinet))"
+            },
+            {
+              "index": 3,
+              "instruction": "Release the handle.",
+              "object_ids": [
+                "cabinet__door_slide"
+              ],
+              "precondition": "(and (held cabinet--door-slide))",
+              "effect": "(and (not (held cabinet--door-slide)))",
+              "state_after": "(and (not (held cabinet--door-slide)) (not (open drawers--lower-slide)) (not (open drawers--upper-slide)) (on analog-watch cabinet) (on blue-tape cabinet) (on bottle observed-table) (on bus observed-table) (on eraser observed-table) (on gray-tape observed-table) (on orange-tape observed-table) (on rabbit cabinet) (on smartwatch observed-table) (on stand drawers) (right cabinet--door-slide) (upper jar cabinet))"
+            },
+            {
+              "index": 4,
+              "instruction": "Lift the bottle by its neck.",
+              "object_ids": [
+                "bottle"
+              ],
+              "precondition": "(and (on bottle observed-table))",
+              "effect": "(and (not (on bottle observed-table)) (held bottle))",
+              "state_after": "(and (not (held cabinet--door-slide)) (not (on bottle observed-table)) (not (open drawers--lower-slide)) (not (open drawers--upper-slide)) (held bottle) (on analog-watch cabinet) (on blue-tape cabinet) (on bus observed-table) (on eraser observed-table) (on gray-tape observed-table) (on orange-tape observed-table) (on rabbit cabinet) (on smartwatch observed-table) (on stand drawers) (right cabinet--door-slide) (upper jar cabinet))"
+            },
+            {
+              "index": 5,
+              "instruction": "Set the bottle upright inside the tall compartment behind the door track.",
+              "object_ids": [
+                "bottle",
+                "cabinet"
+              ],
+              "precondition": "(and (held bottle) (right cabinet--door-slide))",
+              "effect": "(and (not (held bottle)) (inside bottle cabinet))",
+              "state_after": "(and (not (held bottle)) (not (held cabinet--door-slide)) (not (on bottle observed-table)) (not (open drawers--lower-slide)) (not (open drawers--upper-slide)) (inside bottle cabinet) (on analog-watch cabinet) (on blue-tape cabinet) (on bus observed-table) (on eraser observed-table) (on gray-tape observed-table) (on orange-tape observed-table) (on rabbit cabinet) (on smartwatch observed-table) (on stand drawers) (right cabinet--door-slide) (upper jar cabinet))"
+            },
+            {
+              "index": 6,
+              "instruction": "Grip the handle.",
+              "object_ids": [
+                "cabinet__door_slide"
+              ],
+              "precondition": "(and)",
+              "effect": "(and (held cabinet--door-slide))",
+              "state_after": "(and (not (held bottle)) (not (on bottle observed-table)) (not (open drawers--lower-slide)) (not (open drawers--upper-slide)) (held cabinet--door-slide) (inside bottle cabinet) (on analog-watch cabinet) (on blue-tape cabinet) (on bus observed-table) (on eraser observed-table) (on gray-tape observed-table) (on orange-tape observed-table) (on rabbit cabinet) (on smartwatch observed-table) (on stand drawers) (right cabinet--door-slide) (upper jar cabinet))"
+            },
+            {
+              "index": 7,
+              "instruction": "Slide left.",
+              "object_ids": [
+                "cabinet__door_slide"
+              ],
+              "precondition": "(and (held cabinet--door-slide) (right cabinet--door-slide))",
+              "effect": "(and (not (right cabinet--door-slide)))",
+              "state_after": "(and (not (held bottle)) (not (on bottle observed-table)) (not (open drawers--lower-slide)) (not (open drawers--upper-slide)) (not (right cabinet--door-slide)) (held cabinet--door-slide) (inside bottle cabinet) (on analog-watch cabinet) (on blue-tape cabinet) (on bus observed-table) (on eraser observed-table) (on gray-tape observed-table) (on orange-tape observed-table) (on rabbit cabinet) (on smartwatch observed-table) (on stand drawers) (upper jar cabinet))"
+            },
+            {
+              "index": 8,
+              "instruction": "Release.",
+              "object_ids": [
+                "cabinet__door_slide"
+              ],
+              "precondition": "(and (held cabinet--door-slide))",
+              "effect": "(and (not (held cabinet--door-slide)))",
+              "state_after": "(and (not (held bottle)) (not (held cabinet--door-slide)) (not (on bottle observed-table)) (not (open drawers--lower-slide)) (not (open drawers--upper-slide)) (not (right cabinet--door-slide)) (inside bottle cabinet) (on analog-watch cabinet) (on blue-tape cabinet) (on bus observed-table) (on eraser observed-table) (on gray-tape observed-table) (on orange-tape observed-table) (on rabbit cabinet) (on smartwatch observed-table) (on stand drawers) (upper jar cabinet))"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "task_name": "store_pantry",
+      "required_initial_facts": "(and (not (right cabinet--door-slide)) (on bottle observed-table) (upper jar cabinet))",
+      "feasible": true,
+      "paths": [
+        {
+          "path_id": "path-1",
+          "atomic_steps": [
+            {
+              "index": 1,
+              "instruction": "Grasp and extract the jar.",
+              "object_ids": [
+                "jar"
+              ],
+              "precondition": "(and (not (right cabinet--door-slide)) (upper jar cabinet))",
+              "effect": "(and (not (upper jar cabinet)) (held jar))",
+              "state_after": "(and (not (open drawers--lower-slide)) (not (open drawers--upper-slide)) (not (right cabinet--door-slide)) (not (upper jar cabinet)) (held jar) (on analog-watch cabinet) (on blue-tape cabinet) (on bottle observed-table) (on bus observed-table) (on eraser observed-table) (on gray-tape observed-table) (on orange-tape observed-table) (on rabbit cabinet) (on smartwatch observed-table) (on stand drawers))"
+            },
+            {
+              "index": 2,
+              "instruction": "Set the jar on clear table space.",
+              "object_ids": [
+                "jar",
+                "observed_table"
+              ],
+              "precondition": "(and (held jar))",
+              "effect": "(and (not (held jar)) (on jar observed-table))",
+              "state_after": "(and (not (held jar)) (not (open drawers--lower-slide)) (not (open drawers--upper-slide)) (not (right cabinet--door-slide)) (not (upper jar cabinet)) (on analog-watch cabinet) (on blue-tape cabinet) (on bottle observed-table) (on bus observed-table) (on eraser observed-table) (on gray-tape observed-table) (on jar observed-table) (on orange-tape observed-table) (on rabbit cabinet) (on smartwatch observed-table) (on stand drawers))"
+            },
+            {
+              "index": 3,
+              "instruction": "Grip the handle.",
+              "object_ids": [
+                "cabinet__door_slide"
+              ],
+              "precondition": "(and)",
+              "effect": "(and (held cabinet--door-slide))",
+              "state_after": "(and (not (held jar)) (not (open drawers--lower-slide)) (not (open drawers--upper-slide)) (not (right cabinet--door-slide)) (not (upper jar cabinet)) (held cabinet--door-slide) (on analog-watch cabinet) (on blue-tape cabinet) (on bottle observed-table) (on bus observed-table) (on eraser observed-table) (on gray-tape observed-table) (on jar observed-table) (on orange-tape observed-table) (on rabbit cabinet) (on smartwatch observed-table) (on stand drawers))"
+            },
+            {
+              "index": 4,
+              "instruction": "Slide right.",
+              "object_ids": [
+                "cabinet__door_slide"
+              ],
+              "precondition": "(and (not (right cabinet--door-slide)) (held cabinet--door-slide))",
+              "effect": "(and (right cabinet--door-slide))",
+              "state_after": "(and (not (held jar)) (not (open drawers--lower-slide)) (not (open drawers--upper-slide)) (not (upper jar cabinet)) (held cabinet--door-slide) (on analog-watch cabinet) (on blue-tape cabinet) (on bottle observed-table) (on bus observed-table) (on eraser observed-table) (on gray-tape observed-table) (on jar observed-table) (on orange-tape observed-table) (on rabbit cabinet) (on smartwatch observed-table) (on stand drawers) (right cabinet--door-slide))"
+            },
+            {
+              "index": 5,
+              "instruction": "Release.",
+              "object_ids": [
+                "cabinet__door_slide"
+              ],
+              "precondition": "(and (held cabinet--door-slide))",
+              "effect": "(and (not (held cabinet--door-slide)))",
+              "state_after": "(and (not (held cabinet--door-slide)) (not (held jar)) (not (open drawers--lower-slide)) (not (open drawers--upper-slide)) (not (upper jar cabinet)) (on analog-watch cabinet) (on blue-tape cabinet) (on bottle observed-table) (on bus observed-table) (on eraser observed-table) (on gray-tape observed-table) (on jar observed-table) (on orange-tape observed-table) (on rabbit cabinet) (on smartwatch observed-table) (on stand drawers) (right cabinet--door-slide))"
+            },
+            {
+              "index": 6,
+              "instruction": "Lift the jar.",
+              "object_ids": [
+                "jar"
+              ],
+              "precondition": "(and (on jar observed-table))",
+              "effect": "(and (not (on jar observed-table)) (held jar))",
+              "state_after": "(and (not (held cabinet--door-slide)) (not (on jar observed-table)) (not (open drawers--lower-slide)) (not (open drawers--upper-slide)) (not (upper jar cabinet)) (held jar) (on analog-watch cabinet) (on blue-tape cabinet) (on bottle observed-table) (on bus observed-table) (on eraser observed-table) (on gray-tape observed-table) (on orange-tape observed-table) (on rabbit cabinet) (on smartwatch observed-table) (on stand drawers) (right cabinet--door-slide))"
+            },
+            {
+              "index": 7,
+              "instruction": "Set the jar to one side inside the tall compartment.",
+              "object_ids": [
+                "jar",
+                "cabinet"
+              ],
+              "precondition": "(and (held jar) (right cabinet--door-slide))",
+              "effect": "(and (not (held jar)) (inside jar cabinet))",
+              "state_after": "(and (not (held cabinet--door-slide)) (not (held jar)) (not (on jar observed-table)) (not (open drawers--lower-slide)) (not (open drawers--upper-slide)) (not (upper jar cabinet)) (inside jar cabinet) (on analog-watch cabinet) (on blue-tape cabinet) (on bottle observed-table) (on bus observed-table) (on eraser observed-table) (on gray-tape observed-table) (on orange-tape observed-table) (on rabbit cabinet) (on smartwatch observed-table) (on stand drawers) (right cabinet--door-slide))"
+            },
+            {
+              "index": 8,
+              "instruction": "Lift the bottle by the neck.",
+              "object_ids": [
+                "bottle"
+              ],
+              "precondition": "(and (on bottle observed-table))",
+              "effect": "(and (not (on bottle observed-table)) (held bottle))",
+              "state_after": "(and (not (held cabinet--door-slide)) (not (held jar)) (not (on bottle observed-table)) (not (on jar observed-table)) (not (open drawers--lower-slide)) (not (open drawers--upper-slide)) (not (upper jar cabinet)) (held bottle) (inside jar cabinet) (on analog-watch cabinet) (on blue-tape cabinet) (on bus observed-table) (on eraser observed-table) (on gray-tape observed-table) (on orange-tape observed-table) (on rabbit cabinet) (on smartwatch observed-table) (on stand drawers) (right cabinet--door-slide))"
+            },
+            {
+              "index": 9,
+              "instruction": "Set the bottle upright in the remaining cubby space.",
+              "object_ids": [
+                "bottle",
+                "cabinet"
+              ],
+              "precondition": "(and (held bottle) (right cabinet--door-slide))",
+              "effect": "(and (not (held bottle)) (inside bottle cabinet))",
+              "state_after": "(and (not (held bottle)) (not (held cabinet--door-slide)) (not (held jar)) (not (on bottle observed-table)) (not (on jar observed-table)) (not (open drawers--lower-slide)) (not (open drawers--upper-slide)) (not (upper jar cabinet)) (inside bottle cabinet) (inside jar cabinet) (on analog-watch cabinet) (on blue-tape cabinet) (on bus observed-table) (on eraser observed-table) (on gray-tape observed-table) (on orange-tape observed-table) (on rabbit cabinet) (on smartwatch observed-table) (on stand drawers) (right cabinet--door-slide))"
+            },
+            {
+              "index": 10,
+              "instruction": "Grip the handle.",
+              "object_ids": [
+                "cabinet__door_slide"
+              ],
+              "precondition": "(and)",
+              "effect": "(and (held cabinet--door-slide))",
+              "state_after": "(and (not (held bottle)) (not (held jar)) (not (on bottle observed-table)) (not (on jar observed-table)) (not (open drawers--lower-slide)) (not (open drawers--upper-slide)) (not (upper jar cabinet)) (held cabinet--door-slide) (inside bottle cabinet) (inside jar cabinet) (on analog-watch cabinet) (on blue-tape cabinet) (on bus observed-table) (on eraser observed-table) (on gray-tape observed-table) (on orange-tape observed-table) (on rabbit cabinet) (on smartwatch observed-table) (on stand drawers) (right cabinet--door-slide))"
+            },
+            {
+              "index": 11,
+              "instruction": "Slide left.",
+              "object_ids": [
+                "cabinet__door_slide"
+              ],
+              "precondition": "(and (held cabinet--door-slide) (right cabinet--door-slide))",
+              "effect": "(and (not (right cabinet--door-slide)))",
+              "state_after": "(and (not (held bottle)) (not (held jar)) (not (on bottle observed-table)) (not (on jar observed-table)) (not (open drawers--lower-slide)) (not (open drawers--upper-slide)) (not (right cabinet--door-slide)) (not (upper jar cabinet)) (held cabinet--door-slide) (inside bottle cabinet) (inside jar cabinet) (on analog-watch cabinet) (on blue-tape cabinet) (on bus observed-table) (on eraser observed-table) (on gray-tape observed-table) (on orange-tape observed-table) (on rabbit cabinet) (on smartwatch observed-table) (on stand drawers))"
+            },
+            {
+              "index": 12,
+              "instruction": "Release.",
+              "object_ids": [
+                "cabinet__door_slide"
+              ],
+              "precondition": "(and (held cabinet--door-slide))",
+              "effect": "(and (not (held cabinet--door-slide)))",
+              "state_after": "(and (not (held bottle)) (not (held cabinet--door-slide)) (not (held jar)) (not (on bottle observed-table)) (not (on jar observed-table)) (not (open drawers--lower-slide)) (not (open drawers--upper-slide)) (not (right cabinet--door-slide)) (not (upper jar cabinet)) (inside bottle cabinet) (inside jar cabinet) (on analog-watch cabinet) (on blue-tape cabinet) (on bus observed-table) (on eraser observed-table) (on gray-tape observed-table) (on orange-tape observed-table) (on rabbit cabinet) (on smartwatch observed-table) (on stand drawers))"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "task_name": "set_out_jar",
+      "required_initial_facts": "(and (not (right cabinet--door-slide)) (upper jar cabinet))",
+      "feasible": true,
+      "paths": [
+        {
+          "path_id": "path-1",
+          "atomic_steps": [
+            {
+              "index": 1,
+              "instruction": "Grasp the jar and withdraw it from the shelf.",
+              "object_ids": [
+                "jar"
+              ],
+              "precondition": "(and (not (right cabinet--door-slide)) (upper jar cabinet))",
+              "effect": "(and (not (upper jar cabinet)) (held jar))",
+              "state_after": "(and (not (open drawers--lower-slide)) (not (open drawers--upper-slide)) (not (right cabinet--door-slide)) (not (upper jar cabinet)) (held jar) (on analog-watch cabinet) (on blue-tape cabinet) (on bottle observed-table) (on bus observed-table) (on eraser observed-table) (on gray-tape observed-table) (on orange-tape observed-table) (on rabbit cabinet) (on smartwatch observed-table) (on stand drawers))"
+            },
+            {
+              "index": 2,
+              "instruction": "Set the jar upright on the table.",
+              "object_ids": [
+                "jar",
+                "observed_table"
+              ],
+              "precondition": "(and (held jar))",
+              "effect": "(and (not (held jar)) (on jar observed-table))",
+              "state_after": "(and (not (held jar)) (not (open drawers--lower-slide)) (not (open drawers--upper-slide)) (not (right cabinet--door-slide)) (not (upper jar cabinet)) (on analog-watch cabinet) (on blue-tape cabinet) (on bottle observed-table) (on bus observed-table) (on eraser observed-table) (on gray-tape observed-table) (on jar observed-table) (on orange-tape observed-table) (on rabbit cabinet) (on smartwatch observed-table) (on stand drawers))"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "task_name": "group_containers",
+      "required_initial_facts": "(and (not (right cabinet--door-slide)) (on bottle observed-table) (upper jar cabinet))",
+      "feasible": true,
+      "paths": [
+        {
+          "path_id": "path-1",
+          "atomic_steps": [
+            {
+              "index": 1,
+              "instruction": "Grasp and withdraw the jar.",
+              "object_ids": [
+                "jar"
+              ],
+              "precondition": "(and (not (right cabinet--door-slide)) (upper jar cabinet))",
+              "effect": "(and (not (upper jar cabinet)) (held jar))",
+              "state_after": "(and (not (open drawers--lower-slide)) (not (open drawers--upper-slide)) (not (right cabinet--door-slide)) (not (upper jar cabinet)) (held jar) (on analog-watch cabinet) (on blue-tape cabinet) (on bottle observed-table) (on bus observed-table) (on eraser observed-table) (on gray-tape observed-table) (on orange-tape observed-table) (on rabbit cabinet) (on smartwatch observed-table) (on stand drawers))"
+            },
+            {
+              "index": 2,
+              "instruction": "Set the jar beside the bottle on the table.",
+              "object_ids": [
+                "jar",
+                "bottle",
+                "observed_table"
+              ],
+              "precondition": "(and (held jar) (on bottle observed-table))",
+              "effect": "(and (not (held jar)) (beside jar bottle) (on jar observed-table))",
+              "state_after": "(and (not (held jar)) (not (open drawers--lower-slide)) (not (open drawers--upper-slide)) (not (right cabinet--door-slide)) (not (upper jar cabinet)) (beside jar bottle) (on analog-watch cabinet) (on blue-tape cabinet) (on bottle observed-table) (on bus observed-table) (on eraser observed-table) (on gray-tape observed-table) (on jar observed-table) (on orange-tape observed-table) (on rabbit cabinet) (on smartwatch observed-table) (on stand drawers))"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "task_name": "store_stationery",
+      "required_initial_facts": "(and (not (open drawers--upper-slide)) (on blue-tape cabinet) (on eraser observed-table) (on gray-tape observed-table) (on orange-tape observed-table))",
+      "feasible": true,
+      "paths": [
+        {
+          "path_id": "path-1",
+          "atomic_steps": [
+            {
+              "index": 1,
+              "instruction": "Grip the upper knob.",
+              "object_ids": [
+                "drawers__upper_slide"
+              ],
+              "precondition": "(and)",
+              "effect": "(and (held drawers--upper-slide))",
+              "state_after": "(and (not (open drawers--lower-slide)) (not (open drawers--upper-slide)) (not (right cabinet--door-slide)) (held drawers--upper-slide) (on analog-watch cabinet) (on blue-tape cabinet) (on bottle observed-table) (on bus observed-table) (on eraser observed-table) (on gray-tape observed-table) (on orange-tape observed-table) (on rabbit cabinet) (on smartwatch observed-table) (on stand drawers) (upper jar cabinet))"
+            },
+            {
+              "index": 2,
+              "instruction": "Pull open.",
+              "object_ids": [
+                "drawers__upper_slide"
+              ],
+              "precondition": "(and (not (open drawers--upper-slide)) (held drawers--upper-slide))",
+              "effect": "(and (open drawers--upper-slide))",
+              "state_after": "(and (not (open drawers--lower-slide)) (not (right cabinet--door-slide)) (held drawers--upper-slide) (on analog-watch cabinet) (on blue-tape cabinet) (on bottle observed-table) (on bus observed-table) (on eraser observed-table) (on gray-tape observed-table) (on orange-tape observed-table) (on rabbit cabinet) (on smartwatch observed-table) (on stand drawers) (open drawers--upper-slide) (upper jar cabinet))"
+            },
+            {
+              "index": 3,
+              "instruction": "Release.",
+              "object_ids": [
+                "drawers__upper_slide"
+              ],
+              "precondition": "(and (held drawers--upper-slide))",
+              "effect": "(and (not (held drawers--upper-slide)))",
+              "state_after": "(and (not (held drawers--upper-slide)) (not (open drawers--lower-slide)) (not (right cabinet--door-slide)) (on analog-watch cabinet) (on blue-tape cabinet) (on bottle observed-table) (on bus observed-table) (on eraser observed-table) (on gray-tape observed-table) (on orange-tape observed-table) (on rabbit cabinet) (on smartwatch observed-table) (on stand drawers) (open drawers--upper-slide) (upper jar cabinet))"
+            },
+            {
+              "index": 4,
+              "instruction": "Lift the blue roll.",
+              "object_ids": [
+                "blue_tape"
+              ],
+              "precondition": "(and (on blue-tape cabinet))",
+              "effect": "(and (not (on blue-tape cabinet)) (held blue-tape))",
+              "state_after": "(and (not (held drawers--upper-slide)) (not (on blue-tape cabinet)) (not (open drawers--lower-slide)) (not (right cabinet--door-slide)) (held blue-tape) (on analog-watch cabinet) (on bottle observed-table) (on bus observed-table) (on eraser observed-table) (on gray-tape observed-table) (on orange-tape observed-table) (on rabbit cabinet) (on smartwatch observed-table) (on stand drawers) (open drawers--upper-slide) (upper jar cabinet))"
+            },
+            {
+              "index": 5,
+              "instruction": "Place inside the upper drawer.",
+              "object_ids": [
+                "blue_tape",
+                "drawers__upper_slide"
+              ],
+              "precondition": "(and (held blue-tape) (open drawers--upper-slide))",
+              "effect": "(and (not (held blue-tape)) (inside blue-tape drawers--upper-slide))",
+              "state_after": "(and (not (held blue-tape)) (not (held drawers--upper-slide)) (not (on blue-tape cabinet)) (not (open drawers--lower-slide)) (not (right cabinet--door-slide)) (inside blue-tape drawers--upper-slide) (on analog-watch cabinet) (on bottle observed-table) (on bus observed-table) (on eraser observed-table) (on gray-tape observed-table) (on orange-tape observed-table) (on rabbit cabinet) (on smartwatch observed-table) (on stand drawers) (open drawers--upper-slide) (upper jar cabinet))"
+            },
+            {
+              "index": 6,
+              "instruction": "Lift the gray roll.",
+              "object_ids": [
+                "gray_tape"
+              ],
+              "precondition": "(and (on gray-tape observed-table))",
+              "effect": "(and (not (on gray-tape observed-table)) (held gray-tape))",
+              "state_after": "(and (not (held blue-tape)) (not (held drawers--upper-slide)) (not (on blue-tape cabinet)) (not (on gray-tape observed-table)) (not (open drawers--lower-slide)) (not (right cabinet--door-slide)) (held gray-tape) (inside blue-tape drawers--upper-slide) (on analog-watch cabinet) (on bottle observed-table) (on bus observed-table) (on eraser observed-table) (on orange-tape observed-table) (on rabbit cabinet) (on smartwatch observed-table) (on stand drawers) (open drawers--upper-slide) (upper jar cabinet))"
+            },
+            {
+              "index": 7,
+              "instruction": "Place inside the upper drawer.",
+              "object_ids": [
+                "gray_tape",
+                "drawers__upper_slide"
+              ],
+              "precondition": "(and (held gray-tape) (open drawers--upper-slide))",
+              "effect": "(and (not (held gray-tape)) (inside gray-tape drawers--upper-slide))",
+              "state_after": "(and (not (held blue-tape)) (not (held drawers--upper-slide)) (not (held gray-tape)) (not (on blue-tape cabinet)) (not (on gray-tape observed-table)) (not (open drawers--lower-slide)) (not (right cabinet--door-slide)) (inside blue-tape drawers--upper-slide) (inside gray-tape drawers--upper-slide) (on analog-watch cabinet) (on bottle observed-table) (on bus observed-table) (on eraser observed-table) (on orange-tape observed-table) (on rabbit cabinet) (on smartwatch observed-table) (on stand drawers) (open drawers--upper-slide) (upper jar cabinet))"
+            },
+            {
+              "index": 8,
+              "instruction": "Lift the orange roll.",
+              "object_ids": [
+                "orange_tape"
+              ],
+              "precondition": "(and (on orange-tape observed-table))",
+              "effect": "(and (not (on orange-tape observed-table)) (held orange-tape))",
+              "state_after": "(and (not (held blue-tape)) (not (held drawers--upper-slide)) (not (held gray-tape)) (not (on blue-tape cabinet)) (not (on gray-tape observed-table)) (not (on orange-tape observed-table)) (not (open drawers--lower-slide)) (not (right cabinet--door-slide)) (held orange-tape) (inside blue-tape drawers--upper-slide) (inside gray-tape drawers--upper-slide) (on analog-watch cabinet) (on bottle observed-table) (on bus observed-table) (on eraser observed-table) (on rabbit cabinet) (on smartwatch observed-table) (on stand drawers) (open drawers--upper-slide) (upper jar cabinet))"
+            },
+            {
+              "index": 9,
+              "instruction": "Place inside the upper drawer.",
+              "object_ids": [
+                "orange_tape",
+                "drawers__upper_slide"
+              ],
+              "precondition": "(and (held orange-tape) (open drawers--upper-slide))",
+              "effect": "(and (not (held orange-tape)) (inside orange-tape drawers--upper-slide))",
+              "state_after": "(and (not (held blue-tape)) (not (held drawers--upper-slide)) (not (held gray-tape)) (not (held orange-tape)) (not (on blue-tape cabinet)) (not (on gray-tape observed-table)) (not (on orange-tape observed-table)) (not (open drawers--lower-slide)) (not (right cabinet--door-slide)) (inside blue-tape drawers--upper-slide) (inside gray-tape drawers--upper-slide) (inside orange-tape drawers--upper-slide) (on analog-watch cabinet) (on bottle observed-table) (on bus observed-table) (on eraser observed-table) (on rabbit cabinet) (on smartwatch observed-table) (on stand drawers) (open drawers--upper-slide) (upper jar cabinet))"
+            },
+            {
+              "index": 10,
+              "instruction": "Lift the eraser.",
+              "object_ids": [
+                "eraser"
+              ],
+              "precondition": "(and (on eraser observed-table))",
+              "effect": "(and (not (on eraser observed-table)) (held eraser))",
+              "state_after": "(and (not (held blue-tape)) (not (held drawers--upper-slide)) (not (held gray-tape)) (not (held orange-tape)) (not (on blue-tape cabinet)) (not (on eraser observed-table)) (not (on gray-tape observed-table)) (not (on orange-tape observed-table)) (not (open drawers--lower-slide)) (not (right cabinet--door-slide)) (held eraser) (inside blue-tape drawers--upper-slide) (inside gray-tape drawers--upper-slide) (inside orange-tape drawers--upper-slide) (on analog-watch cabinet) (on bottle observed-table) (on bus observed-table) (on rabbit cabinet) (on smartwatch observed-table) (on stand drawers) (open drawers--upper-slide) (upper jar cabinet))"
+            },
+            {
+              "index": 11,
+              "instruction": "Place inside the upper drawer.",
+              "object_ids": [
+                "eraser",
+                "drawers__upper_slide"
+              ],
+              "precondition": "(and (held eraser) (open drawers--upper-slide))",
+              "effect": "(and (not (held eraser)) (inside eraser drawers--upper-slide))",
+              "state_after": "(and (not (held blue-tape)) (not (held drawers--upper-slide)) (not (held eraser)) (not (held gray-tape)) (not (held orange-tape)) (not (on blue-tape cabinet)) (not (on eraser observed-table)) (not (on gray-tape observed-table)) (not (on orange-tape observed-table)) (not (open drawers--lower-slide)) (not (right cabinet--door-slide)) (inside blue-tape drawers--upper-slide) (inside eraser drawers--upper-slide) (inside gray-tape drawers--upper-slide) (inside orange-tape drawers--upper-slide) (on analog-watch cabinet) (on bottle observed-table) (on bus observed-table) (on rabbit cabinet) (on smartwatch observed-table) (on stand drawers) (open drawers--upper-slide) (upper jar cabinet))"
+            },
+            {
+              "index": 12,
+              "instruction": "Push the drawer front flush.",
+              "object_ids": [
+                "drawers__upper_slide"
+              ],
+              "precondition": "(and (open drawers--upper-slide))",
+              "effect": "(and (not (open drawers--upper-slide)))",
+              "state_after": "(and (not (held blue-tape)) (not (held drawers--upper-slide)) (not (held eraser)) (not (held gray-tape)) (not (held orange-tape)) (not (on blue-tape cabinet)) (not (on eraser observed-table)) (not (on gray-tape observed-table)) (not (on orange-tape observed-table)) (not (open drawers--lower-slide)) (not (open drawers--upper-slide)) (not (right cabinet--door-slide)) (inside blue-tape drawers--upper-slide) (inside eraser drawers--upper-slide) (inside gray-tape drawers--upper-slide) (inside orange-tape drawers--upper-slide) (on analog-watch cabinet) (on bottle observed-table) (on bus observed-table) (on rabbit cabinet) (on smartwatch observed-table) (on stand drawers) (upper jar cabinet))"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "task_name": "store_eraser",
+      "required_initial_facts": "(and (not (open drawers--upper-slide)) (on eraser observed-table))",
+      "feasible": true,
+      "paths": [
+        {
+          "path_id": "path-1",
+          "atomic_steps": [
+            {
+              "index": 1,
+              "instruction": "Grip the upper knob.",
+              "object_ids": [
+                "drawers__upper_slide"
+              ],
+              "precondition": "(and)",
+              "effect": "(and (held drawers--upper-slide))",
+              "state_after": "(and (not (open drawers--lower-slide)) (not (open drawers--upper-slide)) (not (right cabinet--door-slide)) (held drawers--upper-slide) (on analog-watch cabinet) (on blue-tape cabinet) (on bottle observed-table) (on bus observed-table) (on eraser observed-table) (on gray-tape observed-table) (on orange-tape observed-table) (on rabbit cabinet) (on smartwatch observed-table) (on stand drawers) (upper jar cabinet))"
+            },
+            {
+              "index": 2,
+              "instruction": "Pull open.",
+              "object_ids": [
+                "drawers__upper_slide"
+              ],
+              "precondition": "(and (not (open drawers--upper-slide)) (held drawers--upper-slide))",
+              "effect": "(and (open drawers--upper-slide))",
+              "state_after": "(and (not (open drawers--lower-slide)) (not (right cabinet--door-slide)) (held drawers--upper-slide) (on analog-watch cabinet) (on blue-tape cabinet) (on bottle observed-table) (on bus observed-table) (on eraser observed-table) (on gray-tape observed-table) (on orange-tape observed-table) (on rabbit cabinet) (on smartwatch observed-table) (on stand drawers) (open drawers--upper-slide) (upper jar cabinet))"
+            },
+            {
+              "index": 3,
+              "instruction": "Release.",
+              "object_ids": [
+                "drawers__upper_slide"
+              ],
+              "precondition": "(and (held drawers--upper-slide))",
+              "effect": "(and (not (held drawers--upper-slide)))",
+              "state_after": "(and (not (held drawers--upper-slide)) (not (open drawers--lower-slide)) (not (right cabinet--door-slide)) (on analog-watch cabinet) (on blue-tape cabinet) (on bottle observed-table) (on bus observed-table) (on eraser observed-table) (on gray-tape observed-table) (on orange-tape observed-table) (on rabbit cabinet) (on smartwatch observed-table) (on stand drawers) (open drawers--upper-slide) (upper jar cabinet))"
+            },
+            {
+              "index": 4,
+              "instruction": "Lift the eraser.",
+              "object_ids": [
+                "eraser"
+              ],
+              "precondition": "(and (on eraser observed-table))",
+              "effect": "(and (not (on eraser observed-table)) (held eraser))",
+              "state_after": "(and (not (held drawers--upper-slide)) (not (on eraser observed-table)) (not (open drawers--lower-slide)) (not (right cabinet--door-slide)) (held eraser) (on analog-watch cabinet) (on blue-tape cabinet) (on bottle observed-table) (on bus observed-table) (on gray-tape observed-table) (on orange-tape observed-table) (on rabbit cabinet) (on smartwatch observed-table) (on stand drawers) (open drawers--upper-slide) (upper jar cabinet))"
+            },
+            {
+              "index": 5,
+              "instruction": "Place inside the upper drawer.",
+              "object_ids": [
+                "eraser",
+                "drawers__upper_slide"
+              ],
+              "precondition": "(and (held eraser) (open drawers--upper-slide))",
+              "effect": "(and (not (held eraser)) (inside eraser drawers--upper-slide))",
+              "state_after": "(and (not (held drawers--upper-slide)) (not (held eraser)) (not (on eraser observed-table)) (not (open drawers--lower-slide)) (not (right cabinet--door-slide)) (inside eraser drawers--upper-slide) (on analog-watch cabinet) (on blue-tape cabinet) (on bottle observed-table) (on bus observed-table) (on gray-tape observed-table) (on orange-tape observed-table) (on rabbit cabinet) (on smartwatch observed-table) (on stand drawers) (open drawers--upper-slide) (upper jar cabinet))"
+            },
+            {
+              "index": 6,
+              "instruction": "Push the drawer shut.",
+              "object_ids": [
+                "drawers__upper_slide"
+              ],
+              "precondition": "(and (open drawers--upper-slide))",
+              "effect": "(and (not (open drawers--upper-slide)))",
+              "state_after": "(and (not (held drawers--upper-slide)) (not (held eraser)) (not (on eraser observed-table)) (not (open drawers--lower-slide)) (not (open drawers--upper-slide)) (not (right cabinet--door-slide)) (inside eraser drawers--upper-slide) (on analog-watch cabinet) (on blue-tape cabinet) (on bottle observed-table) (on bus observed-table) (on gray-tape observed-table) (on orange-tape observed-table) (on rabbit cabinet) (on smartwatch observed-table) (on stand drawers) (upper jar cabinet))"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "task_name": "store_toys",
+      "required_initial_facts": "(and (not (open drawers--lower-slide)) (on bus observed-table) (on rabbit cabinet))",
+      "feasible": true,
+      "paths": [
+        {
+          "path_id": "path-1",
+          "atomic_steps": [
+            {
+              "index": 1,
+              "instruction": "Grip the lower knob.",
+              "object_ids": [
+                "drawers__lower_slide"
+              ],
+              "precondition": "(and)",
+              "effect": "(and (held drawers--lower-slide))",
+              "state_after": "(and (not (open drawers--lower-slide)) (not (open drawers--upper-slide)) (not (right cabinet--door-slide)) (held drawers--lower-slide) (on analog-watch cabinet) (on blue-tape cabinet) (on bottle observed-table) (on bus observed-table) (on eraser observed-table) (on gray-tape observed-table) (on orange-tape observed-table) (on rabbit cabinet) (on smartwatch observed-table) (on stand drawers) (upper jar cabinet))"
+            },
+            {
+              "index": 2,
+              "instruction": "Pull open.",
+              "object_ids": [
+                "drawers__lower_slide"
+              ],
+              "precondition": "(and (not (open drawers--lower-slide)) (held drawers--lower-slide))",
+              "effect": "(and (open drawers--lower-slide))",
+              "state_after": "(and (not (open drawers--upper-slide)) (not (right cabinet--door-slide)) (held drawers--lower-slide) (on analog-watch cabinet) (on blue-tape cabinet) (on bottle observed-table) (on bus observed-table) (on eraser observed-table) (on gray-tape observed-table) (on orange-tape observed-table) (on rabbit cabinet) (on smartwatch observed-table) (on stand drawers) (open drawers--lower-slide) (upper jar cabinet))"
+            },
+            {
+              "index": 3,
+              "instruction": "Release.",
+              "object_ids": [
+                "drawers__lower_slide"
+              ],
+              "precondition": "(and (held drawers--lower-slide))",
+              "effect": "(and (not (held drawers--lower-slide)))",
+              "state_after": "(and (not (held drawers--lower-slide)) (not (open drawers--upper-slide)) (not (right cabinet--door-slide)) (on analog-watch cabinet) (on blue-tape cabinet) (on bottle observed-table) (on bus observed-table) (on eraser observed-table) (on gray-tape observed-table) (on orange-tape observed-table) (on rabbit cabinet) (on smartwatch observed-table) (on stand drawers) (open drawers--lower-slide) (upper jar cabinet))"
+            },
+            {
+              "index": 4,
+              "instruction": "Lift the bus.",
+              "object_ids": [
+                "bus"
+              ],
+              "precondition": "(and (on bus observed-table))",
+              "effect": "(and (not (on bus observed-table)) (held bus))",
+              "state_after": "(and (not (held drawers--lower-slide)) (not (on bus observed-table)) (not (open drawers--upper-slide)) (not (right cabinet--door-slide)) (held bus) (on analog-watch cabinet) (on blue-tape cabinet) (on bottle observed-table) (on eraser observed-table) (on gray-tape observed-table) (on orange-tape observed-table) (on rabbit cabinet) (on smartwatch observed-table) (on stand drawers) (open drawers--lower-slide) (upper jar cabinet))"
+            },
+            {
+              "index": 5,
+              "instruction": "Place the bus in the lower drawer.",
+              "object_ids": [
+                "bus",
+                "drawers__lower_slide"
+              ],
+              "precondition": "(and (held bus) (open drawers--lower-slide))",
+              "effect": "(and (not (held bus)) (inside bus drawers--lower-slide))",
+              "state_after": "(and (not (held bus)) (not (held drawers--lower-slide)) (not (on bus observed-table)) (not (open drawers--upper-slide)) (not (right cabinet--door-slide)) (inside bus drawers--lower-slide) (on analog-watch cabinet) (on blue-tape cabinet) (on bottle observed-table) (on eraser observed-table) (on gray-tape observed-table) (on orange-tape observed-table) (on rabbit cabinet) (on smartwatch observed-table) (on stand drawers) (open drawers--lower-slide) (upper jar cabinet))"
+            },
+            {
+              "index": 6,
+              "instruction": "Lift the rabbit.",
+              "object_ids": [
+                "rabbit"
+              ],
+              "precondition": "(and (on rabbit cabinet))",
+              "effect": "(and (not (on rabbit cabinet)) (held rabbit))",
+              "state_after": "(and (not (held bus)) (not (held drawers--lower-slide)) (not (on bus observed-table)) (not (on rabbit cabinet)) (not (open drawers--upper-slide)) (not (right cabinet--door-slide)) (held rabbit) (inside bus drawers--lower-slide) (on analog-watch cabinet) (on blue-tape cabinet) (on bottle observed-table) (on eraser observed-table) (on gray-tape observed-table) (on orange-tape observed-table) (on smartwatch observed-table) (on stand drawers) (open drawers--lower-slide) (upper jar cabinet))"
+            },
+            {
+              "index": 7,
+              "instruction": "Place the rabbit inside the lower drawer.",
+              "object_ids": [
+                "rabbit",
+                "drawers__lower_slide"
+              ],
+              "precondition": "(and (held rabbit) (open drawers--lower-slide))",
+              "effect": "(and (not (held rabbit)) (inside rabbit drawers--lower-slide))",
+              "state_after": "(and (not (held bus)) (not (held drawers--lower-slide)) (not (held rabbit)) (not (on bus observed-table)) (not (on rabbit cabinet)) (not (open drawers--upper-slide)) (not (right cabinet--door-slide)) (inside bus drawers--lower-slide) (inside rabbit drawers--lower-slide) (on analog-watch cabinet) (on blue-tape cabinet) (on bottle observed-table) (on eraser observed-table) (on gray-tape observed-table) (on orange-tape observed-table) (on smartwatch observed-table) (on stand drawers) (open drawers--lower-slide) (upper jar cabinet))"
+            },
+            {
+              "index": 8,
+              "instruction": "Push the lower drawer shut.",
+              "object_ids": [
+                "drawers__lower_slide"
+              ],
+              "precondition": "(and (open drawers--lower-slide))",
+              "effect": "(and (not (open drawers--lower-slide)))",
+              "state_after": "(and (not (held bus)) (not (held drawers--lower-slide)) (not (held rabbit)) (not (on bus observed-table)) (not (on rabbit cabinet)) (not (open drawers--lower-slide)) (not (open drawers--upper-slide)) (not (right cabinet--door-slide)) (inside bus drawers--lower-slide) (inside rabbit drawers--lower-slide) (on analog-watch cabinet) (on blue-tape cabinet) (on bottle observed-table) (on eraser observed-table) (on gray-tape observed-table) (on orange-tape observed-table) (on smartwatch observed-table) (on stand drawers) (upper jar cabinet))"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "task_name": "shelve_toys",
+      "required_initial_facts": "(and (not (right cabinet--door-slide)) (on bus observed-table) (on rabbit cabinet))",
+      "feasible": true,
+      "paths": [
+        {
+          "path_id": "path-1",
+          "atomic_steps": [
+            {
+              "index": 1,
+              "instruction": "Lift the bus.",
+              "object_ids": [
+                "bus"
+              ],
+              "precondition": "(and (on bus observed-table))",
+              "effect": "(and (not (on bus observed-table)) (held bus))",
+              "state_after": "(and (not (on bus observed-table)) (not (open drawers--lower-slide)) (not (open drawers--upper-slide)) (not (right cabinet--door-slide)) (held bus) (on analog-watch cabinet) (on blue-tape cabinet) (on bottle observed-table) (on eraser observed-table) (on gray-tape observed-table) (on orange-tape observed-table) (on rabbit cabinet) (on smartwatch observed-table) (on stand drawers) (upper jar cabinet))"
+            },
+            {
+              "index": 2,
+              "instruction": "Set the bus on the lower shelf.",
+              "object_ids": [
+                "bus",
+                "cabinet"
+              ],
+              "precondition": "(and (not (right cabinet--door-slide)) (held bus))",
+              "effect": "(and (not (held bus)) (lower bus cabinet))",
+              "state_after": "(and (not (held bus)) (not (on bus observed-table)) (not (open drawers--lower-slide)) (not (open drawers--upper-slide)) (not (right cabinet--door-slide)) (lower bus cabinet) (on analog-watch cabinet) (on blue-tape cabinet) (on bottle observed-table) (on eraser observed-table) (on gray-tape observed-table) (on orange-tape observed-table) (on rabbit cabinet) (on smartwatch observed-table) (on stand drawers) (upper jar cabinet))"
+            },
+            {
+              "index": 3,
+              "instruction": "Lift the rabbit.",
+              "object_ids": [
+                "rabbit"
+              ],
+              "precondition": "(and (on rabbit cabinet))",
+              "effect": "(and (not (on rabbit cabinet)) (held rabbit))",
+              "state_after": "(and (not (held bus)) (not (on bus observed-table)) (not (on rabbit cabinet)) (not (open drawers--lower-slide)) (not (open drawers--upper-slide)) (not (right cabinet--door-slide)) (held rabbit) (lower bus cabinet) (on analog-watch cabinet) (on blue-tape cabinet) (on bottle observed-table) (on eraser observed-table) (on gray-tape observed-table) (on orange-tape observed-table) (on smartwatch observed-table) (on stand drawers) (upper jar cabinet))"
+            },
+            {
+              "index": 4,
+              "instruction": "Set the rabbit on the same shelf.",
+              "object_ids": [
+                "rabbit",
+                "cabinet"
+              ],
+              "precondition": "(and (not (right cabinet--door-slide)) (held rabbit))",
+              "effect": "(and (not (held rabbit)) (lower rabbit cabinet))",
+              "state_after": "(and (not (held bus)) (not (held rabbit)) (not (on bus observed-table)) (not (on rabbit cabinet)) (not (open drawers--lower-slide)) (not (open drawers--upper-slide)) (not (right cabinet--door-slide)) (lower bus cabinet) (lower rabbit cabinet) (on analog-watch cabinet) (on blue-tape cabinet) (on bottle observed-table) (on eraser observed-table) (on gray-tape observed-table) (on orange-tape observed-table) (on smartwatch observed-table) (on stand drawers) (upper jar cabinet))"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "task_name": "store_watches",
+      "required_initial_facts": "(and (not (open drawers--upper-slide)) (on analog-watch cabinet) (on smartwatch observed-table))",
+      "feasible": true,
+      "paths": [
+        {
+          "path_id": "path-1",
+          "atomic_steps": [
+            {
+              "index": 1,
+              "instruction": "Grip the upper knob.",
+              "object_ids": [
+                "drawers__upper_slide"
+              ],
+              "precondition": "(and)",
+              "effect": "(and (held drawers--upper-slide))",
+              "state_after": "(and (not (open drawers--lower-slide)) (not (open drawers--upper-slide)) (not (right cabinet--door-slide)) (held drawers--upper-slide) (on analog-watch cabinet) (on blue-tape cabinet) (on bottle observed-table) (on bus observed-table) (on eraser observed-table) (on gray-tape observed-table) (on orange-tape observed-table) (on rabbit cabinet) (on smartwatch observed-table) (on stand drawers) (upper jar cabinet))"
+            },
+            {
+              "index": 2,
+              "instruction": "Pull open.",
+              "object_ids": [
+                "drawers__upper_slide"
+              ],
+              "precondition": "(and (not (open drawers--upper-slide)) (held drawers--upper-slide))",
+              "effect": "(and (open drawers--upper-slide))",
+              "state_after": "(and (not (open drawers--lower-slide)) (not (right cabinet--door-slide)) (held drawers--upper-slide) (on analog-watch cabinet) (on blue-tape cabinet) (on bottle observed-table) (on bus observed-table) (on eraser observed-table) (on gray-tape observed-table) (on orange-tape observed-table) (on rabbit cabinet) (on smartwatch observed-table) (on stand drawers) (open drawers--upper-slide) (upper jar cabinet))"
+            },
+            {
+              "index": 3,
+              "instruction": "Release.",
+              "object_ids": [
+                "drawers__upper_slide"
+              ],
+              "precondition": "(and (held drawers--upper-slide))",
+              "effect": "(and (not (held drawers--upper-slide)))",
+              "state_after": "(and (not (held drawers--upper-slide)) (not (open drawers--lower-slide)) (not (right cabinet--door-slide)) (on analog-watch cabinet) (on blue-tape cabinet) (on bottle observed-table) (on bus observed-table) (on eraser observed-table) (on gray-tape observed-table) (on orange-tape observed-table) (on rabbit cabinet) (on smartwatch observed-table) (on stand drawers) (open drawers--upper-slide) (upper jar cabinet))"
+            },
+            {
+              "index": 4,
+              "instruction": "Lift the silver watch by its band.",
+              "object_ids": [
+                "analog_watch"
+              ],
+              "precondition": "(and (on analog-watch cabinet))",
+              "effect": "(and (not (on analog-watch cabinet)) (held analog-watch))",
+              "state_after": "(and (not (held drawers--upper-slide)) (not (on analog-watch cabinet)) (not (open drawers--lower-slide)) (not (right cabinet--door-slide)) (held analog-watch) (on blue-tape cabinet) (on bottle observed-table) (on bus observed-table) (on eraser observed-table) (on gray-tape observed-table) (on orange-tape observed-table) (on rabbit cabinet) (on smartwatch observed-table) (on stand drawers) (open drawers--upper-slide) (upper jar cabinet))"
+            },
+            {
+              "index": 5,
+              "instruction": "Set the watch low in one side of the drawer.",
+              "object_ids": [
+                "analog_watch",
+                "drawers__upper_slide"
+              ],
+              "precondition": "(and (held analog-watch) (open drawers--upper-slide))",
+              "effect": "(and (not (held analog-watch)) (inside analog-watch drawers--upper-slide))",
+              "state_after": "(and (not (held analog-watch)) (not (held drawers--upper-slide)) (not (on analog-watch cabinet)) (not (open drawers--lower-slide)) (not (right cabinet--door-slide)) (inside analog-watch drawers--upper-slide) (on blue-tape cabinet) (on bottle observed-table) (on bus observed-table) (on eraser observed-table) (on gray-tape observed-table) (on orange-tape observed-table) (on rabbit cabinet) (on smartwatch observed-table) (on stand drawers) (open drawers--upper-slide) (upper jar cabinet))"
+            },
+            {
+              "index": 6,
+              "instruction": "Lift the smartwatch by its band.",
+              "object_ids": [
+                "smartwatch"
+              ],
+              "precondition": "(and (on smartwatch observed-table))",
+              "effect": "(and (not (on smartwatch observed-table)) (held smartwatch))",
+              "state_after": "(and (not (held analog-watch)) (not (held drawers--upper-slide)) (not (on analog-watch cabinet)) (not (on smartwatch observed-table)) (not (open drawers--lower-slide)) (not (right cabinet--door-slide)) (held smartwatch) (inside analog-watch drawers--upper-slide) (on blue-tape cabinet) (on bottle observed-table) (on bus observed-table) (on eraser observed-table) (on gray-tape observed-table) (on orange-tape observed-table) (on rabbit cabinet) (on stand drawers) (open drawers--upper-slide) (upper jar cabinet))"
+            },
+            {
+              "index": 7,
+              "instruction": "Set the smartwatch in the remaining drawer space.",
+              "object_ids": [
+                "smartwatch",
+                "drawers__upper_slide"
+              ],
+              "precondition": "(and (held smartwatch) (open drawers--upper-slide))",
+              "effect": "(and (not (held smartwatch)) (inside smartwatch drawers--upper-slide))",
+              "state_after": "(and (not (held analog-watch)) (not (held drawers--upper-slide)) (not (held smartwatch)) (not (on analog-watch cabinet)) (not (on smartwatch observed-table)) (not (open drawers--lower-slide)) (not (right cabinet--door-slide)) (inside analog-watch drawers--upper-slide) (inside smartwatch drawers--upper-slide) (on blue-tape cabinet) (on bottle observed-table) (on bus observed-table) (on eraser observed-table) (on gray-tape observed-table) (on orange-tape observed-table) (on rabbit cabinet) (on stand drawers) (open drawers--upper-slide) (upper jar cabinet))"
+            },
+            {
+              "index": 8,
+              "instruction": "Push the drawer closed.",
+              "object_ids": [
+                "drawers__upper_slide"
+              ],
+              "precondition": "(and (open drawers--upper-slide))",
+              "effect": "(and (not (open drawers--upper-slide)))",
+              "state_after": "(and (not (held analog-watch)) (not (held drawers--upper-slide)) (not (held smartwatch)) (not (on analog-watch cabinet)) (not (on smartwatch observed-table)) (not (open drawers--lower-slide)) (not (open drawers--upper-slide)) (not (right cabinet--door-slide)) (inside analog-watch drawers--upper-slide) (inside smartwatch drawers--upper-slide) (on blue-tape cabinet) (on bottle observed-table) (on bus observed-table) (on eraser observed-table) (on gray-tape observed-table) (on orange-tape observed-table) (on rabbit cabinet) (on stand drawers) (upper jar cabinet))"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "task_name": "hang_watches",
+      "required_initial_facts": "(and (on analog-watch cabinet) (on smartwatch observed-table))",
+      "feasible": true,
+      "paths": [
+        {
+          "path_id": "path-1",
+          "atomic_steps": [
+            {
+              "index": 1,
+              "instruction": "Lift the analog watch by one side of its band.",
+              "object_ids": [
+                "analog_watch"
+              ],
+              "precondition": "(and (on analog-watch cabinet))",
+              "effect": "(and (not (on analog-watch cabinet)) (held analog-watch))",
+              "state_after": "(and (not (on analog-watch cabinet)) (not (open drawers--lower-slide)) (not (open drawers--upper-slide)) (not (right cabinet--door-slide)) (held analog-watch) (on blue-tape cabinet) (on bottle observed-table) (on bus observed-table) (on eraser observed-table) (on gray-tape observed-table) (on orange-tape observed-table) (on rabbit cabinet) (on smartwatch observed-table) (on stand drawers) (upper jar cabinet))"
+            },
+            {
+              "index": 2,
+              "instruction": "Lower its loop over a free hook and release.",
+              "object_ids": [
+                "analog_watch",
+                "stand"
+              ],
+              "precondition": "(and (held analog-watch))",
+              "effect": "(and (not (held analog-watch)) (hung analog-watch stand))",
+              "state_after": "(and (not (held analog-watch)) (not (on analog-watch cabinet)) (not (open drawers--lower-slide)) (not (open drawers--upper-slide)) (not (right cabinet--door-slide)) (hung analog-watch stand) (on blue-tape cabinet) (on bottle observed-table) (on bus observed-table) (on eraser observed-table) (on gray-tape observed-table) (on orange-tape observed-table) (on rabbit cabinet) (on smartwatch observed-table) (on stand drawers) (upper jar cabinet))"
+            },
+            {
+              "index": 3,
+              "instruction": "Lift the smartwatch by one side of its band.",
+              "object_ids": [
+                "smartwatch"
+              ],
+              "precondition": "(and (on smartwatch observed-table))",
+              "effect": "(and (not (on smartwatch observed-table)) (held smartwatch))",
+              "state_after": "(and (not (held analog-watch)) (not (on analog-watch cabinet)) (not (on smartwatch observed-table)) (not (open drawers--lower-slide)) (not (open drawers--upper-slide)) (not (right cabinet--door-slide)) (held smartwatch) (hung analog-watch stand) (on blue-tape cabinet) (on bottle observed-table) (on bus observed-table) (on eraser observed-table) (on gray-tape observed-table) (on orange-tape observed-table) (on rabbit cabinet) (on stand drawers) (upper jar cabinet))"
+            },
+            {
+              "index": 4,
+              "instruction": "Lower its loop over a separate hook and release.",
+              "object_ids": [
+                "smartwatch",
+                "stand"
+              ],
+              "precondition": "(and (held smartwatch))",
+              "effect": "(and (not (held smartwatch)) (hung smartwatch stand))",
+              "state_after": "(and (not (held analog-watch)) (not (held smartwatch)) (not (on analog-watch cabinet)) (not (on smartwatch observed-table)) (not (open drawers--lower-slide)) (not (open drawers--upper-slide)) (not (right cabinet--door-slide)) (hung analog-watch stand) (hung smartwatch stand) (on blue-tape cabinet) (on bottle observed-table) (on bus observed-table) (on eraser observed-table) (on gray-tape observed-table) (on orange-tape observed-table) (on rabbit cabinet) (on stand drawers) (upper jar cabinet))"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "task_name": "hang_smartwatch",
+      "required_initial_facts": "(and (on smartwatch observed-table))",
+      "feasible": true,
+      "paths": [
+        {
+          "path_id": "path-1",
+          "atomic_steps": [
+            {
+              "index": 1,
+              "instruction": "Lift the smartwatch by its band.",
+              "object_ids": [
+                "smartwatch"
+              ],
+              "precondition": "(and (on smartwatch observed-table))",
+              "effect": "(and (not (on smartwatch observed-table)) (held smartwatch))",
+              "state_after": "(and (not (on smartwatch observed-table)) (not (open drawers--lower-slide)) (not (open drawers--upper-slide)) (not (right cabinet--door-slide)) (held smartwatch) (on analog-watch cabinet) (on blue-tape cabinet) (on bottle observed-table) (on bus observed-table) (on eraser observed-table) (on gray-tape observed-table) (on orange-tape observed-table) (on rabbit cabinet) (on stand drawers) (upper jar cabinet))"
+            },
+            {
+              "index": 2,
+              "instruction": "Lower the loop over a hook and release.",
+              "object_ids": [
+                "smartwatch",
+                "stand"
+              ],
+              "precondition": "(and (held smartwatch))",
+              "effect": "(and (not (held smartwatch)) (hung smartwatch stand))",
+              "state_after": "(and (not (held smartwatch)) (not (on smartwatch observed-table)) (not (open drawers--lower-slide)) (not (open drawers--upper-slide)) (not (right cabinet--door-slide)) (hung smartwatch stand) (on analog-watch cabinet) (on blue-tape cabinet) (on bottle observed-table) (on bus observed-table) (on eraser observed-table) (on gray-tape observed-table) (on orange-tape observed-table) (on rabbit cabinet) (on stand drawers) (upper jar cabinet))"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "task_name": "hang_analog",
+      "required_initial_facts": "(and (on analog-watch cabinet))",
+      "feasible": true,
+      "paths": [
+        {
+          "path_id": "path-1",
+          "atomic_steps": [
+            {
+              "index": 1,
+              "instruction": "Lift the silver watch by its band.",
+              "object_ids": [
+                "analog_watch"
+              ],
+              "precondition": "(and (on analog-watch cabinet))",
+              "effect": "(and (not (on analog-watch cabinet)) (held analog-watch))",
+              "state_after": "(and (not (on analog-watch cabinet)) (not (open drawers--lower-slide)) (not (open drawers--upper-slide)) (not (right cabinet--door-slide)) (held analog-watch) (on blue-tape cabinet) (on bottle observed-table) (on bus observed-table) (on eraser observed-table) (on gray-tape observed-table) (on orange-tape observed-table) (on rabbit cabinet) (on smartwatch observed-table) (on stand drawers) (upper jar cabinet))"
+            },
+            {
+              "index": 2,
+              "instruction": "Lower its loop over a hook and release.",
+              "object_ids": [
+                "analog_watch",
+                "stand"
+              ],
+              "precondition": "(and (held analog-watch))",
+              "effect": "(and (not (held analog-watch)) (hung analog-watch stand))",
+              "state_after": "(and (not (held analog-watch)) (not (on analog-watch cabinet)) (not (open drawers--lower-slide)) (not (open drawers--upper-slide)) (not (right cabinet--door-slide)) (hung analog-watch stand) (on blue-tape cabinet) (on bottle observed-table) (on bus observed-table) (on eraser observed-table) (on gray-tape observed-table) (on orange-tape observed-table) (on rabbit cabinet) (on smartwatch observed-table) (on stand drawers) (upper jar cabinet))"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "task_name": "hang_tapes",
+      "required_initial_facts": "(and (on blue-tape cabinet) (on gray-tape observed-table) (on orange-tape observed-table))",
+      "feasible": true,
+      "paths": [
+        {
+          "path_id": "path-1",
+          "atomic_steps": [
+            {
+              "index": 1,
+              "instruction": "Pinch the rim and lift the blue roll.",
+              "object_ids": [
+                "blue_tape"
+              ],
+              "precondition": "(and (on blue-tape cabinet))",
+              "effect": "(and (not (on blue-tape cabinet)) (held blue-tape))",
+              "state_after": "(and (not (on blue-tape cabinet)) (not (open drawers--lower-slide)) (not (open drawers--upper-slide)) (not (right cabinet--door-slide)) (held blue-tape) (on analog-watch cabinet) (on bottle observed-table) (on bus observed-table) (on eraser observed-table) (on gray-tape observed-table) (on orange-tape observed-table) (on rabbit cabinet) (on smartwatch observed-table) (on stand drawers) (upper jar cabinet))"
+            },
+            {
+              "index": 2,
+              "instruction": "Thread a hook tip through the hole and release.",
+              "object_ids": [
+                "blue_tape",
+                "stand"
+              ],
+              "precondition": "(and (held blue-tape))",
+              "effect": "(and (not (held blue-tape)) (hung blue-tape stand))",
+              "state_after": "(and (not (held blue-tape)) (not (on blue-tape cabinet)) (not (open drawers--lower-slide)) (not (open drawers--upper-slide)) (not (right cabinet--door-slide)) (hung blue-tape stand) (on analog-watch cabinet) (on bottle observed-table) (on bus observed-table) (on eraser observed-table) (on gray-tape observed-table) (on orange-tape observed-table) (on rabbit cabinet) (on smartwatch observed-table) (on stand drawers) (upper jar cabinet))"
+            },
+            {
+              "index": 3,
+              "instruction": "Lift the gray roll by the rim.",
+              "object_ids": [
+                "gray_tape"
+              ],
+              "precondition": "(and (on gray-tape observed-table))",
+              "effect": "(and (not (on gray-tape observed-table)) (held gray-tape))",
+              "state_after": "(and (not (held blue-tape)) (not (on blue-tape cabinet)) (not (on gray-tape observed-table)) (not (open drawers--lower-slide)) (not (open drawers--upper-slide)) (not (right cabinet--door-slide)) (held gray-tape) (hung blue-tape stand) (on analog-watch cabinet) (on bottle observed-table) (on bus observed-table) (on eraser observed-table) (on orange-tape observed-table) (on rabbit cabinet) (on smartwatch observed-table) (on stand drawers) (upper jar cabinet))"
+            },
+            {
+              "index": 4,
+              "instruction": "Thread the gray roll onto a separate hook and release.",
+              "object_ids": [
+                "gray_tape",
+                "stand"
+              ],
+              "precondition": "(and (held gray-tape))",
+              "effect": "(and (not (held gray-tape)) (hung gray-tape stand))",
+              "state_after": "(and (not (held blue-tape)) (not (held gray-tape)) (not (on blue-tape cabinet)) (not (on gray-tape observed-table)) (not (open drawers--lower-slide)) (not (open drawers--upper-slide)) (not (right cabinet--door-slide)) (hung blue-tape stand) (hung gray-tape stand) (on analog-watch cabinet) (on bottle observed-table) (on bus observed-table) (on eraser observed-table) (on orange-tape observed-table) (on rabbit cabinet) (on smartwatch observed-table) (on stand drawers) (upper jar cabinet))"
+            },
+            {
+              "index": 5,
+              "instruction": "Lift the orange roll by the rim.",
+              "object_ids": [
+                "orange_tape"
+              ],
+              "precondition": "(and (on orange-tape observed-table))",
+              "effect": "(and (not (on orange-tape observed-table)) (held orange-tape))",
+              "state_after": "(and (not (held blue-tape)) (not (held gray-tape)) (not (on blue-tape cabinet)) (not (on gray-tape observed-table)) (not (on orange-tape observed-table)) (not (open drawers--lower-slide)) (not (open drawers--upper-slide)) (not (right cabinet--door-slide)) (held orange-tape) (hung blue-tape stand) (hung gray-tape stand) (on analog-watch cabinet) (on bottle observed-table) (on bus observed-table) (on eraser observed-table) (on rabbit cabinet) (on smartwatch observed-table) (on stand drawers) (upper jar cabinet))"
+            },
+            {
+              "index": 6,
+              "instruction": "Thread the orange roll onto another hook and release.",
+              "object_ids": [
+                "orange_tape",
+                "stand"
+              ],
+              "precondition": "(and (held orange-tape))",
+              "effect": "(and (not (held orange-tape)) (hung orange-tape stand))",
+              "state_after": "(and (not (held blue-tape)) (not (held gray-tape)) (not (held orange-tape)) (not (on blue-tape cabinet)) (not (on gray-tape observed-table)) (not (on orange-tape observed-table)) (not (open drawers--lower-slide)) (not (open drawers--upper-slide)) (not (right cabinet--door-slide)) (hung blue-tape stand) (hung gray-tape stand) (hung orange-tape stand) (on analog-watch cabinet) (on bottle observed-table) (on bus observed-table) (on eraser observed-table) (on rabbit cabinet) (on smartwatch observed-table) (on stand drawers) (upper jar cabinet))"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "task_name": "stack_tapes",
+      "required_initial_facts": "(and (on blue-tape cabinet) (on gray-tape observed-table) (on orange-tape observed-table))",
+      "feasible": true,
+      "paths": [
+        {
+          "path_id": "path-1",
+          "atomic_steps": [
+            {
+              "index": 1,
+              "instruction": "Lift the gray roll.",
+              "object_ids": [
+                "gray_tape"
+              ],
+              "precondition": "(and (on gray-tape observed-table))",
+              "effect": "(and (not (on gray-tape observed-table)) (held gray-tape))",
+              "state_after": "(and (not (on gray-tape observed-table)) (not (open drawers--lower-slide)) (not (open drawers--upper-slide)) (not (right cabinet--door-slide)) (held gray-tape) (on analog-watch cabinet) (on blue-tape cabinet) (on bottle observed-table) (on bus observed-table) (on eraser observed-table) (on orange-tape observed-table) (on rabbit cabinet) (on smartwatch observed-table) (on stand drawers) (upper jar cabinet))"
+            },
+            {
+              "index": 2,
+              "instruction": "Place it concentrically on the blue roll.",
+              "object_ids": [
+                "gray_tape",
+                "blue_tape"
+              ],
+              "precondition": "(and (held gray-tape))",
+              "effect": "(and (not (held gray-tape)) (on gray-tape blue-tape))",
+              "state_after": "(and (not (held gray-tape)) (not (on gray-tape observed-table)) (not (open drawers--lower-slide)) (not (open drawers--upper-slide)) (not (right cabinet--door-slide)) (on analog-watch cabinet) (on blue-tape cabinet) (on bottle observed-table) (on bus observed-table) (on eraser observed-table) (on gray-tape blue-tape) (on orange-tape observed-table) (on rabbit cabinet) (on smartwatch observed-table) (on stand drawers) (upper jar cabinet))"
+            },
+            {
+              "index": 3,
+              "instruction": "Lift the orange roll.",
+              "object_ids": [
+                "orange_tape"
+              ],
+              "precondition": "(and (on orange-tape observed-table))",
+              "effect": "(and (not (on orange-tape observed-table)) (held orange-tape))",
+              "state_after": "(and (not (held gray-tape)) (not (on gray-tape observed-table)) (not (on orange-tape observed-table)) (not (open drawers--lower-slide)) (not (open drawers--upper-slide)) (not (right cabinet--door-slide)) (held orange-tape) (on analog-watch cabinet) (on blue-tape cabinet) (on bottle observed-table) (on bus observed-table) (on eraser observed-table) (on gray-tape blue-tape) (on rabbit cabinet) (on smartwatch observed-table) (on stand drawers) (upper jar cabinet))"
+            },
+            {
+              "index": 4,
+              "instruction": "Place it concentrically on the gray roll.",
+              "object_ids": [
+                "orange_tape",
+                "gray_tape"
+              ],
+              "precondition": "(and (held orange-tape))",
+              "effect": "(and (not (held orange-tape)) (on orange-tape gray-tape))",
+              "state_after": "(and (not (held gray-tape)) (not (held orange-tape)) (not (on gray-tape observed-table)) (not (on orange-tape observed-table)) (not (open drawers--lower-slide)) (not (open drawers--upper-slide)) (not (right cabinet--door-slide)) (on analog-watch cabinet) (on blue-tape cabinet) (on bottle observed-table) (on bus observed-table) (on eraser observed-table) (on gray-tape blue-tape) (on orange-tape gray-tape) (on rabbit cabinet) (on smartwatch observed-table) (on stand drawers) (upper jar cabinet))"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "task_name": "display_watches",
+      "required_initial_facts": "(and (on analog-watch cabinet) (on smartwatch observed-table))",
+      "feasible": true,
+      "paths": [
+        {
+          "path_id": "path-1",
+          "atomic_steps": [
+            {
+              "index": 1,
+              "instruction": "Lift the smartwatch.",
+              "object_ids": [
+                "smartwatch"
+              ],
+              "precondition": "(and (on smartwatch observed-table))",
+              "effect": "(and (not (on smartwatch observed-table)) (held smartwatch))",
+              "state_after": "(and (not (on smartwatch observed-table)) (not (open drawers--lower-slide)) (not (open drawers--upper-slide)) (not (right cabinet--door-slide)) (held smartwatch) (on analog-watch cabinet) (on blue-tape cabinet) (on bottle observed-table) (on bus observed-table) (on eraser observed-table) (on gray-tape observed-table) (on orange-tape observed-table) (on rabbit cabinet) (on stand drawers) (upper jar cabinet))"
+            },
+            {
+              "index": 2,
+              "instruction": "Set it on the cabinet top beside the analog watch.",
+              "object_ids": [
+                "smartwatch",
+                "analog_watch",
+                "cabinet"
+              ],
+              "precondition": "(and (held smartwatch) (on analog-watch cabinet))",
+              "effect": "(and (not (held smartwatch)) (beside smartwatch analog-watch) (on smartwatch cabinet))",
+              "state_after": "(and (not (held smartwatch)) (not (on smartwatch observed-table)) (not (open drawers--lower-slide)) (not (open drawers--upper-slide)) (not (right cabinet--door-slide)) (beside smartwatch analog-watch) (on analog-watch cabinet) (on blue-tape cabinet) (on bottle observed-table) (on bus observed-table) (on eraser observed-table) (on gray-tape observed-table) (on orange-tape observed-table) (on rabbit cabinet) (on smartwatch cabinet) (on stand drawers) (upper jar cabinet))"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "task_name": "shelve_supplies",
+      "required_initial_facts": "(and (not (right cabinet--door-slide)) (on blue-tape cabinet) (on eraser observed-table) (on gray-tape observed-table) (on orange-tape observed-table))",
+      "feasible": true,
+      "paths": [
+        {
+          "path_id": "path-1",
+          "atomic_steps": [
+            {
+              "index": 1,
+              "instruction": "Lift the eraser.",
+              "object_ids": [
+                "eraser"
+              ],
+              "precondition": "(and (on eraser observed-table))",
+              "effect": "(and (not (on eraser observed-table)) (held eraser))",
+              "state_after": "(and (not (on eraser observed-table)) (not (open drawers--lower-slide)) (not (open drawers--upper-slide)) (not (right cabinet--door-slide)) (held eraser) (on analog-watch cabinet) (on blue-tape cabinet) (on bottle observed-table) (on bus observed-table) (on gray-tape observed-table) (on orange-tape observed-table) (on rabbit cabinet) (on smartwatch observed-table) (on stand drawers) (upper jar cabinet))"
+            },
+            {
+              "index": 2,
+              "instruction": "Set it toward one side of the lower shelf front.",
+              "object_ids": [
+                "eraser",
+                "cabinet"
+              ],
+              "precondition": "(and (not (right cabinet--door-slide)) (held eraser))",
+              "effect": "(and (not (held eraser)) (lower eraser cabinet))",
+              "state_after": "(and (not (held eraser)) (not (on eraser observed-table)) (not (open drawers--lower-slide)) (not (open drawers--upper-slide)) (not (right cabinet--door-slide)) (lower eraser cabinet) (on analog-watch cabinet) (on blue-tape cabinet) (on bottle observed-table) (on bus observed-table) (on gray-tape observed-table) (on orange-tape observed-table) (on rabbit cabinet) (on smartwatch observed-table) (on stand drawers) (upper jar cabinet))"
+            },
+            {
+              "index": 3,
+              "instruction": "Lift the blue roll.",
+              "object_ids": [
+                "blue_tape"
+              ],
+              "precondition": "(and (on blue-tape cabinet))",
+              "effect": "(and (not (on blue-tape cabinet)) (held blue-tape))",
+              "state_after": "(and (not (held eraser)) (not (on blue-tape cabinet)) (not (on eraser observed-table)) (not (open drawers--lower-slide)) (not (open drawers--upper-slide)) (not (right cabinet--door-slide)) (held blue-tape) (lower eraser cabinet) (on analog-watch cabinet) (on bottle observed-table) (on bus observed-table) (on gray-tape observed-table) (on orange-tape observed-table) (on rabbit cabinet) (on smartwatch observed-table) (on stand drawers) (upper jar cabinet))"
+            },
+            {
+              "index": 4,
+              "instruction": "Set it within reach on the lower shelf.",
+              "object_ids": [
+                "blue_tape",
+                "cabinet"
+              ],
+              "precondition": "(and (not (right cabinet--door-slide)) (held blue-tape))",
+              "effect": "(and (not (held blue-tape)) (lower blue-tape cabinet))",
+              "state_after": "(and (not (held blue-tape)) (not (held eraser)) (not (on blue-tape cabinet)) (not (on eraser observed-table)) (not (open drawers--lower-slide)) (not (open drawers--upper-slide)) (not (right cabinet--door-slide)) (lower blue-tape cabinet) (lower eraser cabinet) (on analog-watch cabinet) (on bottle observed-table) (on bus observed-table) (on gray-tape observed-table) (on orange-tape observed-table) (on rabbit cabinet) (on smartwatch observed-table) (on stand drawers) (upper jar cabinet))"
+            },
+            {
+              "index": 5,
+              "instruction": "Lift the gray roll.",
+              "object_ids": [
+                "gray_tape"
+              ],
+              "precondition": "(and (on gray-tape observed-table))",
+              "effect": "(and (not (on gray-tape observed-table)) (held gray-tape))",
+              "state_after": "(and (not (held blue-tape)) (not (held eraser)) (not (on blue-tape cabinet)) (not (on eraser observed-table)) (not (on gray-tape observed-table)) (not (open drawers--lower-slide)) (not (open drawers--upper-slide)) (not (right cabinet--door-slide)) (held gray-tape) (lower blue-tape cabinet) (lower eraser cabinet) (on analog-watch cabinet) (on bottle observed-table) (on bus observed-table) (on orange-tape observed-table) (on rabbit cabinet) (on smartwatch observed-table) (on stand drawers) (upper jar cabinet))"
+            },
+            {
+              "index": 6,
+              "instruction": "Set it within reach on the lower shelf.",
+              "object_ids": [
+                "gray_tape",
+                "cabinet"
+              ],
+              "precondition": "(and (not (right cabinet--door-slide)) (held gray-tape))",
+              "effect": "(and (not (held gray-tape)) (lower gray-tape cabinet))",
+              "state_after": "(and (not (held blue-tape)) (not (held eraser)) (not (held gray-tape)) (not (on blue-tape cabinet)) (not (on eraser observed-table)) (not (on gray-tape observed-table)) (not (open drawers--lower-slide)) (not (open drawers--upper-slide)) (not (right cabinet--door-slide)) (lower blue-tape cabinet) (lower eraser cabinet) (lower gray-tape cabinet) (on analog-watch cabinet) (on bottle observed-table) (on bus observed-table) (on orange-tape observed-table) (on rabbit cabinet) (on smartwatch observed-table) (on stand drawers) (upper jar cabinet))"
+            },
+            {
+              "index": 7,
+              "instruction": "Lift the orange roll.",
+              "object_ids": [
+                "orange_tape"
+              ],
+              "precondition": "(and (on orange-tape observed-table))",
+              "effect": "(and (not (on orange-tape observed-table)) (held orange-tape))",
+              "state_after": "(and (not (held blue-tape)) (not (held eraser)) (not (held gray-tape)) (not (on blue-tape cabinet)) (not (on eraser observed-table)) (not (on gray-tape observed-table)) (not (on orange-tape observed-table)) (not (open drawers--lower-slide)) (not (open drawers--upper-slide)) (not (right cabinet--door-slide)) (held orange-tape) (lower blue-tape cabinet) (lower eraser cabinet) (lower gray-tape cabinet) (on analog-watch cabinet) (on bottle observed-table) (on bus observed-table) (on rabbit cabinet) (on smartwatch observed-table) (on stand drawers) (upper jar cabinet))"
+            },
+            {
+              "index": 8,
+              "instruction": "Set it within reach on the lower shelf.",
+              "object_ids": [
+                "orange_tape",
+                "cabinet"
+              ],
+              "precondition": "(and (not (right cabinet--door-slide)) (held orange-tape))",
+              "effect": "(and (not (held orange-tape)) (lower orange-tape cabinet))",
+              "state_after": "(and (not (held blue-tape)) (not (held eraser)) (not (held gray-tape)) (not (held orange-tape)) (not (on blue-tape cabinet)) (not (on eraser observed-table)) (not (on gray-tape observed-table)) (not (on orange-tape observed-table)) (not (open drawers--lower-slide)) (not (open drawers--upper-slide)) (not (right cabinet--door-slide)) (lower blue-tape cabinet) (lower eraser cabinet) (lower gray-tape cabinet) (lower orange-tape cabinet) (on analog-watch cabinet) (on bottle observed-table) (on bus observed-table) (on rabbit cabinet) (on smartwatch observed-table) (on stand drawers) (upper jar cabinet))"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "task_name": "sort_drawers",
+      "required_initial_facts": "(and (not (open drawers--lower-slide)) (not (open drawers--upper-slide)) (on blue-tape cabinet) (on bus observed-table) (on eraser observed-table) (on gray-tape observed-table) (on orange-tape observed-table) (on rabbit cabinet))",
+      "feasible": true,
+      "paths": [
+        {
+          "path_id": "path-1",
+          "atomic_steps": [
+            {
+              "index": 1,
+              "instruction": "Grip the upper knob.",
+              "object_ids": [
+                "drawers__upper_slide"
+              ],
+              "precondition": "(and)",
+              "effect": "(and (held drawers--upper-slide))",
+              "state_after": "(and (not (open drawers--lower-slide)) (not (open drawers--upper-slide)) (not (right cabinet--door-slide)) (held drawers--upper-slide) (on analog-watch cabinet) (on blue-tape cabinet) (on bottle observed-table) (on bus observed-table) (on eraser observed-table) (on gray-tape observed-table) (on orange-tape observed-table) (on rabbit cabinet) (on smartwatch observed-table) (on stand drawers) (upper jar cabinet))"
+            },
+            {
+              "index": 2,
+              "instruction": "Pull open.",
+              "object_ids": [
+                "drawers__upper_slide"
+              ],
+              "precondition": "(and (not (open drawers--upper-slide)) (held drawers--upper-slide))",
+              "effect": "(and (open drawers--upper-slide))",
+              "state_after": "(and (not (open drawers--lower-slide)) (not (right cabinet--door-slide)) (held drawers--upper-slide) (on analog-watch cabinet) (on blue-tape cabinet) (on bottle observed-table) (on bus observed-table) (on eraser observed-table) (on gray-tape observed-table) (on orange-tape observed-table) (on rabbit cabinet) (on smartwatch observed-table) (on stand drawers) (open drawers--upper-slide) (upper jar cabinet))"
+            },
+            {
+              "index": 3,
+              "instruction": "Release.",
+              "object_ids": [
+                "drawers__upper_slide"
+              ],
+              "precondition": "(and (held drawers--upper-slide))",
+              "effect": "(and (not (held drawers--upper-slide)))",
+              "state_after": "(and (not (held drawers--upper-slide)) (not (open drawers--lower-slide)) (not (right cabinet--door-slide)) (on analog-watch cabinet) (on blue-tape cabinet) (on bottle observed-table) (on bus observed-table) (on eraser observed-table) (on gray-tape observed-table) (on orange-tape observed-table) (on rabbit cabinet) (on smartwatch observed-table) (on stand drawers) (open drawers--upper-slide) (upper jar cabinet))"
+            },
+            {
+              "index": 4,
+              "instruction": "Lift the blue roll.",
+              "object_ids": [
+                "blue_tape"
+              ],
+              "precondition": "(and (on blue-tape cabinet))",
+              "effect": "(and (not (on blue-tape cabinet)) (held blue-tape))",
+              "state_after": "(and (not (held drawers--upper-slide)) (not (on blue-tape cabinet)) (not (open drawers--lower-slide)) (not (right cabinet--door-slide)) (held blue-tape) (on analog-watch cabinet) (on bottle observed-table) (on bus observed-table) (on eraser observed-table) (on gray-tape observed-table) (on orange-tape observed-table) (on rabbit cabinet) (on smartwatch observed-table) (on stand drawers) (open drawers--upper-slide) (upper jar cabinet))"
+            },
+            {
+              "index": 5,
+              "instruction": "Place inside the upper drawer.",
+              "object_ids": [
+                "blue_tape",
+                "drawers__upper_slide"
+              ],
+              "precondition": "(and (held blue-tape) (open drawers--upper-slide))",
+              "effect": "(and (not (held blue-tape)) (inside blue-tape drawers--upper-slide))",
+              "state_after": "(and (not (held blue-tape)) (not (held drawers--upper-slide)) (not (on blue-tape cabinet)) (not (open drawers--lower-slide)) (not (right cabinet--door-slide)) (inside blue-tape drawers--upper-slide) (on analog-watch cabinet) (on bottle observed-table) (on bus observed-table) (on eraser observed-table) (on gray-tape observed-table) (on orange-tape observed-table) (on rabbit cabinet) (on smartwatch observed-table) (on stand drawers) (open drawers--upper-slide) (upper jar cabinet))"
+            },
+            {
+              "index": 6,
+              "instruction": "Lift the gray roll.",
+              "object_ids": [
+                "gray_tape"
+              ],
+              "precondition": "(and (on gray-tape observed-table))",
+              "effect": "(and (not (on gray-tape observed-table)) (held gray-tape))",
+              "state_after": "(and (not (held blue-tape)) (not (held drawers--upper-slide)) (not (on blue-tape cabinet)) (not (on gray-tape observed-table)) (not (open drawers--lower-slide)) (not (right cabinet--door-slide)) (held gray-tape) (inside blue-tape drawers--upper-slide) (on analog-watch cabinet) (on bottle observed-table) (on bus observed-table) (on eraser observed-table) (on orange-tape observed-table) (on rabbit cabinet) (on smartwatch observed-table) (on stand drawers) (open drawers--upper-slide) (upper jar cabinet))"
+            },
+            {
+              "index": 7,
+              "instruction": "Place inside the upper drawer.",
+              "object_ids": [
+                "gray_tape",
+                "drawers__upper_slide"
+              ],
+              "precondition": "(and (held gray-tape) (open drawers--upper-slide))",
+              "effect": "(and (not (held gray-tape)) (inside gray-tape drawers--upper-slide))",
+              "state_after": "(and (not (held blue-tape)) (not (held drawers--upper-slide)) (not (held gray-tape)) (not (on blue-tape cabinet)) (not (on gray-tape observed-table)) (not (open drawers--lower-slide)) (not (right cabinet--door-slide)) (inside blue-tape drawers--upper-slide) (inside gray-tape drawers--upper-slide) (on analog-watch cabinet) (on bottle observed-table) (on bus observed-table) (on eraser observed-table) (on orange-tape observed-table) (on rabbit cabinet) (on smartwatch observed-table) (on stand drawers) (open drawers--upper-slide) (upper jar cabinet))"
+            },
+            {
+              "index": 8,
+              "instruction": "Lift the orange roll.",
+              "object_ids": [
+                "orange_tape"
+              ],
+              "precondition": "(and (on orange-tape observed-table))",
+              "effect": "(and (not (on orange-tape observed-table)) (held orange-tape))",
+              "state_after": "(and (not (held blue-tape)) (not (held drawers--upper-slide)) (not (held gray-tape)) (not (on blue-tape cabinet)) (not (on gray-tape observed-table)) (not (on orange-tape observed-table)) (not (open drawers--lower-slide)) (not (right cabinet--door-slide)) (held orange-tape) (inside blue-tape drawers--upper-slide) (inside gray-tape drawers--upper-slide) (on analog-watch cabinet) (on bottle observed-table) (on bus observed-table) (on eraser observed-table) (on rabbit cabinet) (on smartwatch observed-table) (on stand drawers) (open drawers--upper-slide) (upper jar cabinet))"
+            },
+            {
+              "index": 9,
+              "instruction": "Place inside the upper drawer.",
+              "object_ids": [
+                "orange_tape",
+                "drawers__upper_slide"
+              ],
+              "precondition": "(and (held orange-tape) (open drawers--upper-slide))",
+              "effect": "(and (not (held orange-tape)) (inside orange-tape drawers--upper-slide))",
+              "state_after": "(and (not (held blue-tape)) (not (held drawers--upper-slide)) (not (held gray-tape)) (not (held orange-tape)) (not (on blue-tape cabinet)) (not (on gray-tape observed-table)) (not (on orange-tape observed-table)) (not (open drawers--lower-slide)) (not (right cabinet--door-slide)) (inside blue-tape drawers--upper-slide) (inside gray-tape drawers--upper-slide) (inside orange-tape drawers--upper-slide) (on analog-watch cabinet) (on bottle observed-table) (on bus observed-table) (on eraser observed-table) (on rabbit cabinet) (on smartwatch observed-table) (on stand drawers) (open drawers--upper-slide) (upper jar cabinet))"
+            },
+            {
+              "index": 10,
+              "instruction": "Lift the eraser.",
+              "object_ids": [
+                "eraser"
+              ],
+              "precondition": "(and (on eraser observed-table))",
+              "effect": "(and (not (on eraser observed-table)) (held eraser))",
+              "state_after": "(and (not (held blue-tape)) (not (held drawers--upper-slide)) (not (held gray-tape)) (not (held orange-tape)) (not (on blue-tape cabinet)) (not (on eraser observed-table)) (not (on gray-tape observed-table)) (not (on orange-tape observed-table)) (not (open drawers--lower-slide)) (not (right cabinet--door-slide)) (held eraser) (inside blue-tape drawers--upper-slide) (inside gray-tape drawers--upper-slide) (inside orange-tape drawers--upper-slide) (on analog-watch cabinet) (on bottle observed-table) (on bus observed-table) (on rabbit cabinet) (on smartwatch observed-table) (on stand drawers) (open drawers--upper-slide) (upper jar cabinet))"
+            },
+            {
+              "index": 11,
+              "instruction": "Place inside the upper drawer.",
+              "object_ids": [
+                "eraser",
+                "drawers__upper_slide"
+              ],
+              "precondition": "(and (held eraser) (open drawers--upper-slide))",
+              "effect": "(and (not (held eraser)) (inside eraser drawers--upper-slide))",
+              "state_after": "(and (not (held blue-tape)) (not (held drawers--upper-slide)) (not (held eraser)) (not (held gray-tape)) (not (held orange-tape)) (not (on blue-tape cabinet)) (not (on eraser observed-table)) (not (on gray-tape observed-table)) (not (on orange-tape observed-table)) (not (open drawers--lower-slide)) (not (right cabinet--door-slide)) (inside blue-tape drawers--upper-slide) (inside eraser drawers--upper-slide) (inside gray-tape drawers--upper-slide) (inside orange-tape drawers--upper-slide) (on analog-watch cabinet) (on bottle observed-table) (on bus observed-table) (on rabbit cabinet) (on smartwatch observed-table) (on stand drawers) (open drawers--upper-slide) (upper jar cabinet))"
+            },
+            {
+              "index": 12,
+              "instruction": "Push the upper drawer shut.",
+              "object_ids": [
+                "drawers__upper_slide"
+              ],
+              "precondition": "(and (open drawers--upper-slide))",
+              "effect": "(and (not (open drawers--upper-slide)))",
+              "state_after": "(and (not (held blue-tape)) (not (held drawers--upper-slide)) (not (held eraser)) (not (held gray-tape)) (not (held orange-tape)) (not (on blue-tape cabinet)) (not (on eraser observed-table)) (not (on gray-tape observed-table)) (not (on orange-tape observed-table)) (not (open drawers--lower-slide)) (not (open drawers--upper-slide)) (not (right cabinet--door-slide)) (inside blue-tape drawers--upper-slide) (inside eraser drawers--upper-slide) (inside gray-tape drawers--upper-slide) (inside orange-tape drawers--upper-slide) (on analog-watch cabinet) (on bottle observed-table) (on bus observed-table) (on rabbit cabinet) (on smartwatch observed-table) (on stand drawers) (upper jar cabinet))"
+            },
+            {
+              "index": 13,
+              "instruction": "Grip the lower knob.",
+              "object_ids": [
+                "drawers__lower_slide"
+              ],
+              "precondition": "(and)",
+              "effect": "(and (held drawers--lower-slide))",
+              "state_after": "(and (not (held blue-tape)) (not (held drawers--upper-slide)) (not (held eraser)) (not (held gray-tape)) (not (held orange-tape)) (not (on blue-tape cabinet)) (not (on eraser observed-table)) (not (on gray-tape observed-table)) (not (on orange-tape observed-table)) (not (open drawers--lower-slide)) (not (open drawers--upper-slide)) (not (right cabinet--door-slide)) (held drawers--lower-slide) (inside blue-tape drawers--upper-slide) (inside eraser drawers--upper-slide) (inside gray-tape drawers--upper-slide) (inside orange-tape drawers--upper-slide) (on analog-watch cabinet) (on bottle observed-table) (on bus observed-table) (on rabbit cabinet) (on smartwatch observed-table) (on stand drawers) (upper jar cabinet))"
+            },
+            {
+              "index": 14,
+              "instruction": "Pull open.",
+              "object_ids": [
+                "drawers__lower_slide"
+              ],
+              "precondition": "(and (not (open drawers--lower-slide)) (held drawers--lower-slide))",
+              "effect": "(and (open drawers--lower-slide))",
+              "state_after": "(and (not (held blue-tape)) (not (held drawers--upper-slide)) (not (held eraser)) (not (held gray-tape)) (not (held orange-tape)) (not (on blue-tape cabinet)) (not (on eraser observed-table)) (not (on gray-tape observed-table)) (not (on orange-tape observed-table)) (not (open drawers--upper-slide)) (not (right cabinet--door-slide)) (held drawers--lower-slide) (inside blue-tape drawers--upper-slide) (inside eraser drawers--upper-slide) (inside gray-tape drawers--upper-slide) (inside orange-tape drawers--upper-slide) (on analog-watch cabinet) (on bottle observed-table) (on bus observed-table) (on rabbit cabinet) (on smartwatch observed-table) (on stand drawers) (open drawers--lower-slide) (upper jar cabinet))"
+            },
+            {
+              "index": 15,
+              "instruction": "Release.",
+              "object_ids": [
+                "drawers__lower_slide"
+              ],
+              "precondition": "(and (held drawers--lower-slide))",
+              "effect": "(and (not (held drawers--lower-slide)))",
+              "state_after": "(and (not (held blue-tape)) (not (held drawers--lower-slide)) (not (held drawers--upper-slide)) (not (held eraser)) (not (held gray-tape)) (not (held orange-tape)) (not (on blue-tape cabinet)) (not (on eraser observed-table)) (not (on gray-tape observed-table)) (not (on orange-tape observed-table)) (not (open drawers--upper-slide)) (not (right cabinet--door-slide)) (inside blue-tape drawers--upper-slide) (inside eraser drawers--upper-slide) (inside gray-tape drawers--upper-slide) (inside orange-tape drawers--upper-slide) (on analog-watch cabinet) (on bottle observed-table) (on bus observed-table) (on rabbit cabinet) (on smartwatch observed-table) (on stand drawers) (open drawers--lower-slide) (upper jar cabinet))"
+            },
+            {
+              "index": 16,
+              "instruction": "Lift the bus.",
+              "object_ids": [
+                "bus"
+              ],
+              "precondition": "(and (on bus observed-table))",
+              "effect": "(and (not (on bus observed-table)) (held bus))",
+              "state_after": "(and (not (held blue-tape)) (not (held drawers--lower-slide)) (not (held drawers--upper-slide)) (not (held eraser)) (not (held gray-tape)) (not (held orange-tape)) (not (on blue-tape cabinet)) (not (on bus observed-table)) (not (on eraser observed-table)) (not (on gray-tape observed-table)) (not (on orange-tape observed-table)) (not (open drawers--upper-slide)) (not (right cabinet--door-slide)) (held bus) (inside blue-tape drawers--upper-slide) (inside eraser drawers--upper-slide) (inside gray-tape drawers--upper-slide) (inside orange-tape drawers--upper-slide) (on analog-watch cabinet) (on bottle observed-table) (on rabbit cabinet) (on smartwatch observed-table) (on stand drawers) (open drawers--lower-slide) (upper jar cabinet))"
+            },
+            {
+              "index": 17,
+              "instruction": "Place inside the lower drawer.",
+              "object_ids": [
+                "bus",
+                "drawers__lower_slide"
+              ],
+              "precondition": "(and (held bus) (open drawers--lower-slide))",
+              "effect": "(and (not (held bus)) (inside bus drawers--lower-slide))",
+              "state_after": "(and (not (held blue-tape)) (not (held bus)) (not (held drawers--lower-slide)) (not (held drawers--upper-slide)) (not (held eraser)) (not (held gray-tape)) (not (held orange-tape)) (not (on blue-tape cabinet)) (not (on bus observed-table)) (not (on eraser observed-table)) (not (on gray-tape observed-table)) (not (on orange-tape observed-table)) (not (open drawers--upper-slide)) (not (right cabinet--door-slide)) (inside blue-tape drawers--upper-slide) (inside bus drawers--lower-slide) (inside eraser drawers--upper-slide) (inside gray-tape drawers--upper-slide) (inside orange-tape drawers--upper-slide) (on analog-watch cabinet) (on bottle observed-table) (on rabbit cabinet) (on smartwatch observed-table) (on stand drawers) (open drawers--lower-slide) (upper jar cabinet))"
+            },
+            {
+              "index": 18,
+              "instruction": "Lift the rabbit.",
+              "object_ids": [
+                "rabbit"
+              ],
+              "precondition": "(and (on rabbit cabinet))",
+              "effect": "(and (not (on rabbit cabinet)) (held rabbit))",
+              "state_after": "(and (not (held blue-tape)) (not (held bus)) (not (held drawers--lower-slide)) (not (held drawers--upper-slide)) (not (held eraser)) (not (held gray-tape)) (not (held orange-tape)) (not (on blue-tape cabinet)) (not (on bus observed-table)) (not (on eraser observed-table)) (not (on gray-tape observed-table)) (not (on orange-tape observed-table)) (not (on rabbit cabinet)) (not (open drawers--upper-slide)) (not (right cabinet--door-slide)) (held rabbit) (inside blue-tape drawers--upper-slide) (inside bus drawers--lower-slide) (inside eraser drawers--upper-slide) (inside gray-tape drawers--upper-slide) (inside orange-tape drawers--upper-slide) (on analog-watch cabinet) (on bottle observed-table) (on smartwatch observed-table) (on stand drawers) (open drawers--lower-slide) (upper jar cabinet))"
+            },
+            {
+              "index": 19,
+              "instruction": "Place inside the lower drawer.",
+              "object_ids": [
+                "rabbit",
+                "drawers__lower_slide"
+              ],
+              "precondition": "(and (held rabbit) (open drawers--lower-slide))",
+              "effect": "(and (not (held rabbit)) (inside rabbit drawers--lower-slide))",
+              "state_after": "(and (not (held blue-tape)) (not (held bus)) (not (held drawers--lower-slide)) (not (held drawers--upper-slide)) (not (held eraser)) (not (held gray-tape)) (not (held orange-tape)) (not (held rabbit)) (not (on blue-tape cabinet)) (not (on bus observed-table)) (not (on eraser observed-table)) (not (on gray-tape observed-table)) (not (on orange-tape observed-table)) (not (on rabbit cabinet)) (not (open drawers--upper-slide)) (not (right cabinet--door-slide)) (inside blue-tape drawers--upper-slide) (inside bus drawers--lower-slide) (inside eraser drawers--upper-slide) (inside gray-tape drawers--upper-slide) (inside orange-tape drawers--upper-slide) (inside rabbit drawers--lower-slide) (on analog-watch cabinet) (on bottle observed-table) (on smartwatch observed-table) (on stand drawers) (open drawers--lower-slide) (upper jar cabinet))"
+            },
+            {
+              "index": 20,
+              "instruction": "Push the lower drawer shut.",
+              "object_ids": [
+                "drawers__lower_slide"
+              ],
+              "precondition": "(and (open drawers--lower-slide))",
+              "effect": "(and (not (open drawers--lower-slide)))",
+              "state_after": "(and (not (held blue-tape)) (not (held bus)) (not (held drawers--lower-slide)) (not (held drawers--upper-slide)) (not (held eraser)) (not (held gray-tape)) (not (held orange-tape)) (not (held rabbit)) (not (on blue-tape cabinet)) (not (on bus observed-table)) (not (on eraser observed-table)) (not (on gray-tape observed-table)) (not (on orange-tape observed-table)) (not (on rabbit cabinet)) (not (open drawers--lower-slide)) (not (open drawers--upper-slide)) (not (right cabinet--door-slide)) (inside blue-tape drawers--upper-slide) (inside bus drawers--lower-slide) (inside eraser drawers--upper-slide) (inside gray-tape drawers--upper-slide) (inside orange-tape drawers--upper-slide) (inside rabbit drawers--lower-slide) (on analog-watch cabinet) (on bottle observed-table) (on smartwatch observed-table) (on stand drawers) (upper jar cabinet))"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "task_name": "clear_cabinet_top",
+      "required_initial_facts": "(and (not (right cabinet--door-slide)) (on analog-watch cabinet) (on blue-tape cabinet) (on rabbit cabinet))",
+      "feasible": true,
+      "paths": [
+        {
+          "path_id": "path-1",
+          "atomic_steps": [
+            {
+              "index": 1,
+              "instruction": "Lift the analog watch by its band.",
+              "object_ids": [
+                "analog_watch"
+              ],
+              "precondition": "(and (on analog-watch cabinet))",
+              "effect": "(and (not (on analog-watch cabinet)) (held analog-watch))",
+              "state_after": "(and (not (on analog-watch cabinet)) (not (open drawers--lower-slide)) (not (open drawers--upper-slide)) (not (right cabinet--door-slide)) (held analog-watch) (on blue-tape cabinet) (on bottle observed-table) (on bus observed-table) (on eraser observed-table) (on gray-tape observed-table) (on orange-tape observed-table) (on rabbit cabinet) (on smartwatch observed-table) (on stand drawers) (upper jar cabinet))"
+            },
+            {
+              "index": 2,
+              "instruction": "Lower the band over a hook and release.",
+              "object_ids": [
+                "analog_watch",
+                "stand"
+              ],
+              "precondition": "(and (held analog-watch))",
+              "effect": "(and (not (held analog-watch)) (hung analog-watch stand))",
+              "state_after": "(and (not (held analog-watch)) (not (on analog-watch cabinet)) (not (open drawers--lower-slide)) (not (open drawers--upper-slide)) (not (right cabinet--door-slide)) (hung analog-watch stand) (on blue-tape cabinet) (on bottle observed-table) (on bus observed-table) (on eraser observed-table) (on gray-tape observed-table) (on orange-tape observed-table) (on rabbit cabinet) (on smartwatch observed-table) (on stand drawers) (upper jar cabinet))"
+            },
+            {
+              "index": 3,
+              "instruction": "Lift the rabbit.",
+              "object_ids": [
+                "rabbit"
+              ],
+              "precondition": "(and (on rabbit cabinet))",
+              "effect": "(and (not (on rabbit cabinet)) (held rabbit))",
+              "state_after": "(and (not (held analog-watch)) (not (on analog-watch cabinet)) (not (on rabbit cabinet)) (not (open drawers--lower-slide)) (not (open drawers--upper-slide)) (not (right cabinet--door-slide)) (held rabbit) (hung analog-watch stand) (on blue-tape cabinet) (on bottle observed-table) (on bus observed-table) (on eraser observed-table) (on gray-tape observed-table) (on orange-tape observed-table) (on smartwatch observed-table) (on stand drawers) (upper jar cabinet))"
+            },
+            {
+              "index": 4,
+              "instruction": "Place on the lower shelf.",
+              "object_ids": [
+                "rabbit",
+                "cabinet"
+              ],
+              "precondition": "(and (not (right cabinet--door-slide)) (held rabbit))",
+              "effect": "(and (not (held rabbit)) (lower rabbit cabinet))",
+              "state_after": "(and (not (held analog-watch)) (not (held rabbit)) (not (on analog-watch cabinet)) (not (on rabbit cabinet)) (not (open drawers--lower-slide)) (not (open drawers--upper-slide)) (not (right cabinet--door-slide)) (hung analog-watch stand) (lower rabbit cabinet) (on blue-tape cabinet) (on bottle observed-table) (on bus observed-table) (on eraser observed-table) (on gray-tape observed-table) (on orange-tape observed-table) (on smartwatch observed-table) (on stand drawers) (upper jar cabinet))"
+            },
+            {
+              "index": 5,
+              "instruction": "Lift the blue roll.",
+              "object_ids": [
+                "blue_tape"
+              ],
+              "precondition": "(and (on blue-tape cabinet))",
+              "effect": "(and (not (on blue-tape cabinet)) (held blue-tape))",
+              "state_after": "(and (not (held analog-watch)) (not (held rabbit)) (not (on analog-watch cabinet)) (not (on blue-tape cabinet)) (not (on rabbit cabinet)) (not (open drawers--lower-slide)) (not (open drawers--upper-slide)) (not (right cabinet--door-slide)) (held blue-tape) (hung analog-watch stand) (lower rabbit cabinet) (on bottle observed-table) (on bus observed-table) (on eraser observed-table) (on gray-tape observed-table) (on orange-tape observed-table) (on smartwatch observed-table) (on stand drawers) (upper jar cabinet))"
+            },
+            {
+              "index": 6,
+              "instruction": "Place on the lower shelf.",
+              "object_ids": [
+                "blue_tape",
+                "cabinet"
+              ],
+              "precondition": "(and (not (right cabinet--door-slide)) (held blue-tape))",
+              "effect": "(and (not (held blue-tape)) (lower blue-tape cabinet))",
+              "state_after": "(and (not (held analog-watch)) (not (held blue-tape)) (not (held rabbit)) (not (on analog-watch cabinet)) (not (on blue-tape cabinet)) (not (on rabbit cabinet)) (not (open drawers--lower-slide)) (not (open drawers--upper-slide)) (not (right cabinet--door-slide)) (hung analog-watch stand) (lower blue-tape cabinet) (lower rabbit cabinet) (on bottle observed-table) (on bus observed-table) (on eraser observed-table) (on gray-tape observed-table) (on orange-tape observed-table) (on smartwatch observed-table) (on stand drawers) (upper jar cabinet))"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "task_name": "move_stand",
+      "required_initial_facts": "(and (on stand drawers))",
+      "feasible": true,
+      "paths": [
+        {
+          "path_id": "path-1",
+          "atomic_steps": [
+            {
+              "index": 1,
+              "instruction": "Grasp the exposed lower trunk and lift the stand clear.",
+              "object_ids": [
+                "stand"
+              ],
+              "precondition": "(and (on stand drawers))",
+              "effect": "(and (not (on stand drawers)) (held stand))",
+              "state_after": "(and (not (on stand drawers)) (not (open drawers--lower-slide)) (not (open drawers--upper-slide)) (not (right cabinet--door-slide)) (held stand) (on analog-watch cabinet) (on blue-tape cabinet) (on bottle observed-table) (on bus observed-table) (on eraser observed-table) (on gray-tape observed-table) (on orange-tape observed-table) (on rabbit cabinet) (on smartwatch observed-table) (upper jar cabinet))"
+            },
+            {
+              "index": 2,
+              "instruction": "Set its base flat on a clear part of the table.",
+              "object_ids": [
+                "stand",
+                "observed_table"
+              ],
+              "precondition": "(and (held stand))",
+              "effect": "(and (not (held stand)) (on stand observed-table))",
+              "state_after": "(and (not (held stand)) (not (on stand drawers)) (not (open drawers--lower-slide)) (not (open drawers--upper-slide)) (not (right cabinet--door-slide)) (on analog-watch cabinet) (on blue-tape cabinet) (on bottle observed-table) (on bus observed-table) (on eraser observed-table) (on gray-tape observed-table) (on orange-tape observed-table) (on rabbit cabinet) (on smartwatch observed-table) (on stand observed-table) (upper jar cabinet))"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "task_name": "set_out_eraser",
+      "required_initial_facts": "(and (on eraser observed-table))",
+      "feasible": true,
+      "paths": [
+        {
+          "path_id": "path-1",
+          "atomic_steps": [
+            {
+              "index": 1,
+              "instruction": "Lift the eraser.",
+              "object_ids": [
+                "eraser"
+              ],
+              "precondition": "(and (on eraser observed-table))",
+              "effect": "(and (not (on eraser observed-table)) (held eraser))",
+              "state_after": "(and (not (on eraser observed-table)) (not (open drawers--lower-slide)) (not (open drawers--upper-slide)) (not (right cabinet--door-slide)) (held eraser) (on analog-watch cabinet) (on blue-tape cabinet) (on bottle observed-table) (on bus observed-table) (on gray-tape observed-table) (on orange-tape observed-table) (on rabbit cabinet) (on smartwatch observed-table) (on stand drawers) (upper jar cabinet))"
+            },
+            {
+              "index": 2,
+              "instruction": "Set it on clear cabinet top space.",
+              "object_ids": [
+                "eraser",
+                "cabinet"
+              ],
+              "precondition": "(and (held eraser))",
+              "effect": "(and (not (held eraser)) (on eraser cabinet))",
+              "state_after": "(and (not (held eraser)) (not (on eraser observed-table)) (not (open drawers--lower-slide)) (not (open drawers--upper-slide)) (not (right cabinet--door-slide)) (on analog-watch cabinet) (on blue-tape cabinet) (on bottle observed-table) (on bus observed-table) (on eraser cabinet) (on gray-tape observed-table) (on orange-tape observed-table) (on rabbit cabinet) (on smartwatch observed-table) (on stand drawers) (upper jar cabinet))"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "task_name": "separate_shelves",
+      "required_initial_facts": "(and (not (right cabinet--door-slide)) (on bus observed-table) (on rabbit cabinet) (upper jar cabinet))",
+      "feasible": true,
+      "paths": [
+        {
+          "path_id": "path-1",
+          "atomic_steps": [
+            {
+              "index": 1,
+              "instruction": "Grasp and extract the jar.",
+              "object_ids": [
+                "jar"
+              ],
+              "precondition": "(and (not (right cabinet--door-slide)) (upper jar cabinet))",
+              "effect": "(and (not (upper jar cabinet)) (held jar))",
+              "state_after": "(and (not (open drawers--lower-slide)) (not (open drawers--upper-slide)) (not (right cabinet--door-slide)) (not (upper jar cabinet)) (held jar) (on analog-watch cabinet) (on blue-tape cabinet) (on bottle observed-table) (on bus observed-table) (on eraser observed-table) (on gray-tape observed-table) (on orange-tape observed-table) (on rabbit cabinet) (on smartwatch observed-table) (on stand drawers))"
+            },
+            {
+              "index": 2,
+              "instruction": "Set it upright on the lower shelf.",
+              "object_ids": [
+                "jar",
+                "cabinet"
+              ],
+              "precondition": "(and (not (right cabinet--door-slide)) (held jar))",
+              "effect": "(and (not (held jar)) (lower jar cabinet))",
+              "state_after": "(and (not (held jar)) (not (open drawers--lower-slide)) (not (open drawers--upper-slide)) (not (right cabinet--door-slide)) (not (upper jar cabinet)) (lower jar cabinet) (on analog-watch cabinet) (on blue-tape cabinet) (on bottle observed-table) (on bus observed-table) (on eraser observed-table) (on gray-tape observed-table) (on orange-tape observed-table) (on rabbit cabinet) (on smartwatch observed-table) (on stand drawers))"
+            },
+            {
+              "index": 3,
+              "instruction": "Lift the bus.",
+              "object_ids": [
+                "bus"
+              ],
+              "precondition": "(and (on bus observed-table))",
+              "effect": "(and (not (on bus observed-table)) (held bus))",
+              "state_after": "(and (not (held jar)) (not (on bus observed-table)) (not (open drawers--lower-slide)) (not (open drawers--upper-slide)) (not (right cabinet--door-slide)) (not (upper jar cabinet)) (held bus) (lower jar cabinet) (on analog-watch cabinet) (on blue-tape cabinet) (on bottle observed-table) (on eraser observed-table) (on gray-tape observed-table) (on orange-tape observed-table) (on rabbit cabinet) (on smartwatch observed-table) (on stand drawers))"
+            },
+            {
+              "index": 4,
+              "instruction": "Set the bus on the upper shelf.",
+              "object_ids": [
+                "bus",
+                "cabinet"
+              ],
+              "precondition": "(and (not (right cabinet--door-slide)) (held bus))",
+              "effect": "(and (not (held bus)) (upper bus cabinet))",
+              "state_after": "(and (not (held bus)) (not (held jar)) (not (on bus observed-table)) (not (open drawers--lower-slide)) (not (open drawers--upper-slide)) (not (right cabinet--door-slide)) (not (upper jar cabinet)) (lower jar cabinet) (on analog-watch cabinet) (on blue-tape cabinet) (on bottle observed-table) (on eraser observed-table) (on gray-tape observed-table) (on orange-tape observed-table) (on rabbit cabinet) (on smartwatch observed-table) (on stand drawers) (upper bus cabinet))"
+            },
+            {
+              "index": 5,
+              "instruction": "Lift the rabbit.",
+              "object_ids": [
+                "rabbit"
+              ],
+              "precondition": "(and (on rabbit cabinet))",
+              "effect": "(and (not (on rabbit cabinet)) (held rabbit))",
+              "state_after": "(and (not (held bus)) (not (held jar)) (not (on bus observed-table)) (not (on rabbit cabinet)) (not (open drawers--lower-slide)) (not (open drawers--upper-slide)) (not (right cabinet--door-slide)) (not (upper jar cabinet)) (held rabbit) (lower jar cabinet) (on analog-watch cabinet) (on blue-tape cabinet) (on bottle observed-table) (on eraser observed-table) (on gray-tape observed-table) (on orange-tape observed-table) (on smartwatch observed-table) (on stand drawers) (upper bus cabinet))"
+            },
+            {
+              "index": 6,
+              "instruction": "Set it on the upper shelf alongside the bus.",
+              "object_ids": [
+                "rabbit",
+                "cabinet"
+              ],
+              "precondition": "(and (not (right cabinet--door-slide)) (held rabbit))",
+              "effect": "(and (not (held rabbit)) (upper rabbit cabinet))",
+              "state_after": "(and (not (held bus)) (not (held jar)) (not (held rabbit)) (not (on bus observed-table)) (not (on rabbit cabinet)) (not (open drawers--lower-slide)) (not (open drawers--upper-slide)) (not (right cabinet--door-slide)) (not (upper jar cabinet)) (lower jar cabinet) (on analog-watch cabinet) (on blue-tape cabinet) (on bottle observed-table) (on eraser observed-table) (on gray-tape observed-table) (on orange-tape observed-table) (on smartwatch observed-table) (on stand drawers) (upper bus cabinet) (upper rabbit cabinet))"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "task_name": "store_jar",
+      "required_initial_facts": "(and (not (right cabinet--door-slide)) (upper jar cabinet))",
+      "feasible": true,
+      "paths": [
+        {
+          "path_id": "path-1",
+          "atomic_steps": [
+            {
+              "index": 1,
+              "instruction": "Grasp and withdraw the jar.",
+              "object_ids": [
+                "jar"
+              ],
+              "precondition": "(and (not (right cabinet--door-slide)) (upper jar cabinet))",
+              "effect": "(and (not (upper jar cabinet)) (held jar))",
+              "state_after": "(and (not (open drawers--lower-slide)) (not (open drawers--upper-slide)) (not (right cabinet--door-slide)) (not (upper jar cabinet)) (held jar) (on analog-watch cabinet) (on blue-tape cabinet) (on bottle observed-table) (on bus observed-table) (on eraser observed-table) (on gray-tape observed-table) (on orange-tape observed-table) (on rabbit cabinet) (on smartwatch observed-table) (on stand drawers))"
+            },
+            {
+              "index": 2,
+              "instruction": "Set it on the table.",
+              "object_ids": [
+                "jar",
+                "observed_table"
+              ],
+              "precondition": "(and (held jar))",
+              "effect": "(and (not (held jar)) (on jar observed-table))",
+              "state_after": "(and (not (held jar)) (not (open drawers--lower-slide)) (not (open drawers--upper-slide)) (not (right cabinet--door-slide)) (not (upper jar cabinet)) (on analog-watch cabinet) (on blue-tape cabinet) (on bottle observed-table) (on bus observed-table) (on eraser observed-table) (on gray-tape observed-table) (on jar observed-table) (on orange-tape observed-table) (on rabbit cabinet) (on smartwatch observed-table) (on stand drawers))"
+            },
+            {
+              "index": 3,
+              "instruction": "Grip the handle.",
+              "object_ids": [
+                "cabinet__door_slide"
+              ],
+              "precondition": "(and)",
+              "effect": "(and (held cabinet--door-slide))",
+              "state_after": "(and (not (held jar)) (not (open drawers--lower-slide)) (not (open drawers--upper-slide)) (not (right cabinet--door-slide)) (not (upper jar cabinet)) (held cabinet--door-slide) (on analog-watch cabinet) (on blue-tape cabinet) (on bottle observed-table) (on bus observed-table) (on eraser observed-table) (on gray-tape observed-table) (on jar observed-table) (on orange-tape observed-table) (on rabbit cabinet) (on smartwatch observed-table) (on stand drawers))"
+            },
+            {
+              "index": 4,
+              "instruction": "Slide right.",
+              "object_ids": [
+                "cabinet__door_slide"
+              ],
+              "precondition": "(and (not (right cabinet--door-slide)) (held cabinet--door-slide))",
+              "effect": "(and (right cabinet--door-slide))",
+              "state_after": "(and (not (held jar)) (not (open drawers--lower-slide)) (not (open drawers--upper-slide)) (not (upper jar cabinet)) (held cabinet--door-slide) (on analog-watch cabinet) (on blue-tape cabinet) (on bottle observed-table) (on bus observed-table) (on eraser observed-table) (on gray-tape observed-table) (on jar observed-table) (on orange-tape observed-table) (on rabbit cabinet) (on smartwatch observed-table) (on stand drawers) (right cabinet--door-slide))"
+            },
+            {
+              "index": 5,
+              "instruction": "Release.",
+              "object_ids": [
+                "cabinet__door_slide"
+              ],
+              "precondition": "(and (held cabinet--door-slide))",
+              "effect": "(and (not (held cabinet--door-slide)))",
+              "state_after": "(and (not (held cabinet--door-slide)) (not (held jar)) (not (open drawers--lower-slide)) (not (open drawers--upper-slide)) (not (upper jar cabinet)) (on analog-watch cabinet) (on blue-tape cabinet) (on bottle observed-table) (on bus observed-table) (on eraser observed-table) (on gray-tape observed-table) (on jar observed-table) (on orange-tape observed-table) (on rabbit cabinet) (on smartwatch observed-table) (on stand drawers) (right cabinet--door-slide))"
+            },
+            {
+              "index": 6,
+              "instruction": "Lift the jar.",
+              "object_ids": [
+                "jar"
+              ],
+              "precondition": "(and (on jar observed-table))",
+              "effect": "(and (not (on jar observed-table)) (held jar))",
+              "state_after": "(and (not (held cabinet--door-slide)) (not (on jar observed-table)) (not (open drawers--lower-slide)) (not (open drawers--upper-slide)) (not (upper jar cabinet)) (held jar) (on analog-watch cabinet) (on blue-tape cabinet) (on bottle observed-table) (on bus observed-table) (on eraser observed-table) (on gray-tape observed-table) (on orange-tape observed-table) (on rabbit cabinet) (on smartwatch observed-table) (on stand drawers) (right cabinet--door-slide))"
+            },
+            {
+              "index": 7,
+              "instruction": "Set the jar inside the tall compartment.",
+              "object_ids": [
+                "jar",
+                "cabinet"
+              ],
+              "precondition": "(and (held jar) (right cabinet--door-slide))",
+              "effect": "(and (not (held jar)) (inside jar cabinet))",
+              "state_after": "(and (not (held cabinet--door-slide)) (not (held jar)) (not (on jar observed-table)) (not (open drawers--lower-slide)) (not (open drawers--upper-slide)) (not (upper jar cabinet)) (inside jar cabinet) (on analog-watch cabinet) (on blue-tape cabinet) (on bottle observed-table) (on bus observed-table) (on eraser observed-table) (on gray-tape observed-table) (on orange-tape observed-table) (on rabbit cabinet) (on smartwatch observed-table) (on stand drawers) (right cabinet--door-slide))"
+            },
+            {
+              "index": 8,
+              "instruction": "Grip the handle.",
+              "object_ids": [
+                "cabinet__door_slide"
+              ],
+              "precondition": "(and)",
+              "effect": "(and (held cabinet--door-slide))",
+              "state_after": "(and (not (held jar)) (not (on jar observed-table)) (not (open drawers--lower-slide)) (not (open drawers--upper-slide)) (not (upper jar cabinet)) (held cabinet--door-slide) (inside jar cabinet) (on analog-watch cabinet) (on blue-tape cabinet) (on bottle observed-table) (on bus observed-table) (on eraser observed-table) (on gray-tape observed-table) (on orange-tape observed-table) (on rabbit cabinet) (on smartwatch observed-table) (on stand drawers) (right cabinet--door-slide))"
+            },
+            {
+              "index": 9,
+              "instruction": "Slide left over the compartment.",
+              "object_ids": [
+                "cabinet__door_slide"
+              ],
+              "precondition": "(and (held cabinet--door-slide) (right cabinet--door-slide))",
+              "effect": "(and (not (right cabinet--door-slide)))",
+              "state_after": "(and (not (held jar)) (not (on jar observed-table)) (not (open drawers--lower-slide)) (not (open drawers--upper-slide)) (not (right cabinet--door-slide)) (not (upper jar cabinet)) (held cabinet--door-slide) (inside jar cabinet) (on analog-watch cabinet) (on blue-tape cabinet) (on bottle observed-table) (on bus observed-table) (on eraser observed-table) (on gray-tape observed-table) (on orange-tape observed-table) (on rabbit cabinet) (on smartwatch observed-table) (on stand drawers))"
+            },
+            {
+              "index": 10,
+              "instruction": "Release.",
+              "object_ids": [
+                "cabinet__door_slide"
+              ],
+              "precondition": "(and (held cabinet--door-slide))",
+              "effect": "(and (not (held cabinet--door-slide)))",
+              "state_after": "(and (not (held cabinet--door-slide)) (not (held jar)) (not (on jar observed-table)) (not (open drawers--lower-slide)) (not (open drawers--upper-slide)) (not (right cabinet--door-slide)) (not (upper jar cabinet)) (inside jar cabinet) (on analog-watch cabinet) (on blue-tape cabinet) (on bottle observed-table) (on bus observed-table) (on eraser observed-table) (on gray-tape observed-table) (on orange-tape observed-table) (on rabbit cabinet) (on smartwatch observed-table) (on stand drawers))"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "task_name": "display_bus",
+      "required_initial_facts": "(and (on bus observed-table) (on rabbit cabinet))",
+      "feasible": true,
+      "paths": [
+        {
+          "path_id": "path-1",
+          "atomic_steps": [
+            {
+              "index": 1,
+              "instruction": "Lift the bus.",
+              "object_ids": [
+                "bus"
+              ],
+              "precondition": "(and (on bus observed-table))",
+              "effect": "(and (not (on bus observed-table)) (held bus))",
+              "state_after": "(and (not (on bus observed-table)) (not (open drawers--lower-slide)) (not (open drawers--upper-slide)) (not (right cabinet--door-slide)) (held bus) (on analog-watch cabinet) (on blue-tape cabinet) (on bottle observed-table) (on eraser observed-table) (on gray-tape observed-table) (on orange-tape observed-table) (on rabbit cabinet) (on smartwatch observed-table) (on stand drawers) (upper jar cabinet))"
+            },
+            {
+              "index": 2,
+              "instruction": "Set the bus beside the rabbit on the cabinet top.",
+              "object_ids": [
+                "bus",
+                "rabbit",
+                "cabinet"
+              ],
+              "precondition": "(and (held bus) (on rabbit cabinet))",
+              "effect": "(and (not (held bus)) (beside bus rabbit) (on bus cabinet))",
+              "state_after": "(and (not (held bus)) (not (on bus observed-table)) (not (open drawers--lower-slide)) (not (open drawers--upper-slide)) (not (right cabinet--door-slide)) (beside bus rabbit) (on analog-watch cabinet) (on blue-tape cabinet) (on bottle observed-table) (on bus cabinet) (on eraser observed-table) (on gray-tape observed-table) (on orange-tape observed-table) (on rabbit cabinet) (on smartwatch observed-table) (on stand drawers) (upper jar cabinet))"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "equivalent_task_groups": []
+}

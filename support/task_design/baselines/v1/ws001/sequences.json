@@ -1,0 +1,1136 @@
+{
+  "scene_id": "ws001",
+  "objects": [
+    {
+      "simulator_id": "black_tape",
+      "pddl_name": "black-tape"
+    },
+    {
+      "simulator_id": "blue_tape",
+      "pddl_name": "blue-tape"
+    },
+    {
+      "simulator_id": "drawer_box",
+      "pddl_name": "drawer-box"
+    },
+    {
+      "simulator_id": "drawer_box__slide",
+      "pddl_name": "drawer-box--slide"
+    },
+    {
+      "simulator_id": "eraser",
+      "pddl_name": "eraser"
+    },
+    {
+      "simulator_id": "headphone_stand",
+      "pddl_name": "headphone-stand"
+    },
+    {
+      "simulator_id": "headphones",
+      "pddl_name": "headphones"
+    },
+    {
+      "simulator_id": "keyboard",
+      "pddl_name": "keyboard"
+    },
+    {
+      "simulator_id": "monitor",
+      "pddl_name": "monitor"
+    },
+    {
+      "simulator_id": "mouse",
+      "pddl_name": "mouse"
+    },
+    {
+      "simulator_id": "mug",
+      "pddl_name": "mug"
+    },
+    {
+      "simulator_id": "observed_table",
+      "pddl_name": "observed-table"
+    },
+    {
+      "simulator_id": "orange_tape",
+      "pddl_name": "orange-tape"
+    }
+  ],
+  "predicates": [
+    "(held ?x)",
+    "(on ?x ?y)",
+    "(in ?x ?y)",
+    "(open ?x)",
+    "(aligned ?x ?y)",
+    "(right ?x ?y)",
+    "(hung ?x ?y)",
+    "(upright ?x)",
+    "(aside ?x)",
+    "(near ?x ?y)"
+  ],
+  "initial_state": "(and (not (open drawer-box--slide)) (on black-tape observed-table) (on blue-tape observed-table) (on eraser observed-table) (on headphones observed-table) (on keyboard observed-table) (on mouse drawer-box) (on mug observed-table) (on orange-tape observed-table) (upright mug))",
+  "tasks": [
+    {
+      "task_name": "open_drawer",
+      "required_initial_facts": "(and (not (open drawer-box--slide)))",
+      "feasible": true,
+      "paths": [
+        {
+          "path_id": "path-1",
+          "atomic_steps": [
+            {
+              "index": 1,
+              "instruction": "Grasp knob.",
+              "object_ids": [
+                "drawer_box__slide"
+              ],
+              "precondition": "(and)",
+              "effect": "(and (held drawer-box--slide))",
+              "state_after": "(and (not (open drawer-box--slide)) (held drawer-box--slide) (on black-tape observed-table) (on blue-tape observed-table) (on eraser observed-table) (on headphones observed-table) (on keyboard observed-table) (on mouse drawer-box) (on mug observed-table) (on orange-tape observed-table) (upright mug))"
+            },
+            {
+              "index": 2,
+              "instruction": "Pull open.",
+              "object_ids": [
+                "drawer_box__slide"
+              ],
+              "precondition": "(and (not (open drawer-box--slide)) (held drawer-box--slide))",
+              "effect": "(and (open drawer-box--slide))",
+              "state_after": "(and (held drawer-box--slide) (on black-tape observed-table) (on blue-tape observed-table) (on eraser observed-table) (on headphones observed-table) (on keyboard observed-table) (on mouse drawer-box) (on mug observed-table) (on orange-tape observed-table) (open drawer-box--slide) (upright mug))"
+            },
+            {
+              "index": 3,
+              "instruction": "Release knob.",
+              "object_ids": [
+                "drawer_box__slide"
+              ],
+              "precondition": "(and (held drawer-box--slide))",
+              "effect": "(and (not (held drawer-box--slide)))",
+              "state_after": "(and (not (held drawer-box--slide)) (on black-tape observed-table) (on blue-tape observed-table) (on eraser observed-table) (on headphones observed-table) (on keyboard observed-table) (on mouse drawer-box) (on mug observed-table) (on orange-tape observed-table) (open drawer-box--slide) (upright mug))"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "task_name": "hang_headphones",
+      "required_initial_facts": "(and (on headphones observed-table))",
+      "feasible": true,
+      "paths": [
+        {
+          "path_id": "path-1",
+          "atomic_steps": [
+            {
+              "index": 1,
+              "instruction": "Lift by the side of the headband.",
+              "object_ids": [
+                "headphones"
+              ],
+              "precondition": "(and (on headphones observed-table))",
+              "effect": "(and (not (on headphones observed-table)) (held headphones))",
+              "state_after": "(and (not (on headphones observed-table)) (not (open drawer-box--slide)) (held headphones) (on black-tape observed-table) (on blue-tape observed-table) (on eraser observed-table) (on keyboard observed-table) (on mouse drawer-box) (on mug observed-table) (on orange-tape observed-table) (upright mug))"
+            },
+            {
+              "index": 2,
+              "instruction": "Set the headband over the crossbar and release.",
+              "object_ids": [
+                "headphones",
+                "headphone_stand"
+              ],
+              "precondition": "(and (held headphones))",
+              "effect": "(and (not (held headphones)) (hung headphones headphone-stand))",
+              "state_after": "(and (not (held headphones)) (not (on headphones observed-table)) (not (open drawer-box--slide)) (hung headphones headphone-stand) (on black-tape observed-table) (on blue-tape observed-table) (on eraser observed-table) (on keyboard observed-table) (on mouse drawer-box) (on mug observed-table) (on orange-tape observed-table) (upright mug))"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "task_name": "straighten_keyboard",
+      "required_initial_facts": "(and (on keyboard observed-table))",
+      "feasible": true,
+      "paths": [
+        {
+          "path_id": "path-1",
+          "atomic_steps": [
+            {
+              "index": 1,
+              "instruction": "Slide and pivot the keyboard by its front corner until centered in front of and parallel to the screen.",
+              "object_ids": [
+                "keyboard",
+                "monitor"
+              ],
+              "precondition": "(and (on keyboard observed-table))",
+              "effect": "(and (aligned keyboard monitor))",
+              "state_after": "(and (not (open drawer-box--slide)) (aligned keyboard monitor) (on black-tape observed-table) (on blue-tape observed-table) (on eraser observed-table) (on headphones observed-table) (on keyboard observed-table) (on mouse drawer-box) (on mug observed-table) (on orange-tape observed-table) (upright mug))"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "task_name": "set_out_mouse",
+      "required_initial_facts": "(and (on mouse drawer-box))",
+      "feasible": true,
+      "paths": [
+        {
+          "path_id": "path-1",
+          "atomic_steps": [
+            {
+              "index": 1,
+              "instruction": "Lift the mouse by its sides.",
+              "object_ids": [
+                "mouse"
+              ],
+              "precondition": "(and (on mouse drawer-box))",
+              "effect": "(and (not (on mouse drawer-box)) (held mouse))",
+              "state_after": "(and (not (on mouse drawer-box)) (not (open drawer-box--slide)) (held mouse) (on black-tape observed-table) (on blue-tape observed-table) (on eraser observed-table) (on headphones observed-table) (on keyboard observed-table) (on mug observed-table) (on orange-tape observed-table) (upright mug))"
+            },
+            {
+              "index": 2,
+              "instruction": "Set it in unobstructed desk space to the keyboard's right.",
+              "object_ids": [
+                "mouse",
+                "keyboard",
+                "observed_table"
+              ],
+              "precondition": "(and (held mouse))",
+              "effect": "(and (not (held mouse)) (on mouse observed-table) (right mouse keyboard))",
+              "state_after": "(and (not (held mouse)) (not (on mouse drawer-box)) (not (open drawer-box--slide)) (on black-tape observed-table) (on blue-tape observed-table) (on eraser observed-table) (on headphones observed-table) (on keyboard observed-table) (on mouse observed-table) (on mug observed-table) (on orange-tape observed-table) (right mouse keyboard) (upright mug))"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "task_name": "prepare_workstation",
+      "required_initial_facts": "(and (on headphones observed-table) (on keyboard observed-table) (on mouse drawer-box))",
+      "feasible": true,
+      "paths": [
+        {
+          "path_id": "path-1",
+          "atomic_steps": [
+            {
+              "index": 1,
+              "instruction": "Slide and pivot the keyboard by its front corner until centered before and parallel to the screen.",
+              "object_ids": [
+                "keyboard",
+                "monitor"
+              ],
+              "precondition": "(and (on keyboard observed-table))",
+              "effect": "(and (aligned keyboard monitor))",
+              "state_after": "(and (not (open drawer-box--slide)) (aligned keyboard monitor) (on black-tape observed-table) (on blue-tape observed-table) (on eraser observed-table) (on headphones observed-table) (on keyboard observed-table) (on mouse drawer-box) (on mug observed-table) (on orange-tape observed-table) (upright mug))"
+            },
+            {
+              "index": 2,
+              "instruction": "Lift the mouse by its sides.",
+              "object_ids": [
+                "mouse"
+              ],
+              "precondition": "(and (on mouse drawer-box))",
+              "effect": "(and (not (on mouse drawer-box)) (held mouse))",
+              "state_after": "(and (not (on mouse drawer-box)) (not (open drawer-box--slide)) (aligned keyboard monitor) (held mouse) (on black-tape observed-table) (on blue-tape observed-table) (on eraser observed-table) (on headphones observed-table) (on keyboard observed-table) (on mug observed-table) (on orange-tape observed-table) (upright mug))"
+            },
+            {
+              "index": 3,
+              "instruction": "Set it in clear desk space beside the keyboard on the right.",
+              "object_ids": [
+                "mouse",
+                "keyboard",
+                "observed_table"
+              ],
+              "precondition": "(and (held mouse))",
+              "effect": "(and (not (held mouse)) (on mouse observed-table) (right mouse keyboard))",
+              "state_after": "(and (not (held mouse)) (not (on mouse drawer-box)) (not (open drawer-box--slide)) (aligned keyboard monitor) (on black-tape observed-table) (on blue-tape observed-table) (on eraser observed-table) (on headphones observed-table) (on keyboard observed-table) (on mouse observed-table) (on mug observed-table) (on orange-tape observed-table) (right mouse keyboard) (upright mug))"
+            },
+            {
+              "index": 4,
+              "instruction": "Lift headphones by the side of the headband.",
+              "object_ids": [
+                "headphones"
+              ],
+              "precondition": "(and (on headphones observed-table))",
+              "effect": "(and (not (on headphones observed-table)) (held headphones))",
+              "state_after": "(and (not (held mouse)) (not (on headphones observed-table)) (not (on mouse drawer-box)) (not (open drawer-box--slide)) (aligned keyboard monitor) (held headphones) (on black-tape observed-table) (on blue-tape observed-table) (on eraser observed-table) (on keyboard observed-table) (on mouse observed-table) (on mug observed-table) (on orange-tape observed-table) (right mouse keyboard) (upright mug))"
+            },
+            {
+              "index": 5,
+              "instruction": "Set the headband over the crossbar and release.",
+              "object_ids": [
+                "headphones",
+                "headphone_stand"
+              ],
+              "precondition": "(and (held headphones))",
+              "effect": "(and (not (held headphones)) (hung headphones headphone-stand))",
+              "state_after": "(and (not (held headphones)) (not (held mouse)) (not (on headphones observed-table)) (not (on mouse drawer-box)) (not (open drawer-box--slide)) (aligned keyboard monitor) (hung headphones headphone-stand) (on black-tape observed-table) (on blue-tape observed-table) (on eraser observed-table) (on keyboard observed-table) (on mouse observed-table) (on mug observed-table) (on orange-tape observed-table) (right mouse keyboard) (upright mug))"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "task_name": "move_mug_aside",
+      "required_initial_facts": "(and (on mug observed-table) (upright mug))",
+      "feasible": true,
+      "paths": [
+        {
+          "path_id": "path-1",
+          "atomic_steps": [
+            {
+              "index": 1,
+              "instruction": "Lift the mug upright by its handle.",
+              "object_ids": [
+                "mug"
+              ],
+              "precondition": "(and (on mug observed-table))",
+              "effect": "(and (not (on mug observed-table)) (held mug))",
+              "state_after": "(and (not (on mug observed-table)) (not (open drawer-box--slide)) (held mug) (on black-tape observed-table) (on blue-tape observed-table) (on eraser observed-table) (on headphones observed-table) (on keyboard observed-table) (on mouse drawer-box) (on orange-tape observed-table) (upright mug))"
+            },
+            {
+              "index": 2,
+              "instruction": "Set it upright on clear back-left desk space away from the keyboard.",
+              "object_ids": [
+                "mug",
+                "observed_table",
+                "keyboard"
+              ],
+              "precondition": "(and (held mug))",
+              "effect": "(and (not (held mug)) (aside mug) (on mug observed-table))",
+              "state_after": "(and (not (held mug)) (not (open drawer-box--slide)) (aside mug) (on black-tape observed-table) (on blue-tape observed-table) (on eraser observed-table) (on headphones observed-table) (on keyboard observed-table) (on mouse drawer-box) (on mug observed-table) (on orange-tape observed-table) (upright mug))"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "task_name": "group_tapes",
+      "required_initial_facts": "(and (on black-tape observed-table) (on blue-tape observed-table) (on orange-tape observed-table))",
+      "feasible": true,
+      "paths": [
+        {
+          "path_id": "path-1",
+          "atomic_steps": [
+            {
+              "index": 1,
+              "instruction": "Lift orange roll.",
+              "object_ids": [
+                "orange_tape"
+              ],
+              "precondition": "(and (on orange-tape observed-table))",
+              "effect": "(and (not (on orange-tape observed-table)) (held orange-tape))",
+              "state_after": "(and (not (on orange-tape observed-table)) (not (open drawer-box--slide)) (held orange-tape) (on black-tape observed-table) (on blue-tape observed-table) (on eraser observed-table) (on headphones observed-table) (on keyboard observed-table) (on mouse drawer-box) (on mug observed-table) (upright mug))"
+            },
+            {
+              "index": 2,
+              "instruction": "Center orange on blue and release.",
+              "object_ids": [
+                "orange_tape",
+                "blue_tape"
+              ],
+              "precondition": "(and (held orange-tape))",
+              "effect": "(and (not (held orange-tape)) (on orange-tape blue-tape))",
+              "state_after": "(and (not (held orange-tape)) (not (on orange-tape observed-table)) (not (open drawer-box--slide)) (on black-tape observed-table) (on blue-tape observed-table) (on eraser observed-table) (on headphones observed-table) (on keyboard observed-table) (on mouse drawer-box) (on mug observed-table) (on orange-tape blue-tape) (upright mug))"
+            },
+            {
+              "index": 3,
+              "instruction": "Lift black roll.",
+              "object_ids": [
+                "black_tape"
+              ],
+              "precondition": "(and (on black-tape observed-table))",
+              "effect": "(and (not (on black-tape observed-table)) (held black-tape))",
+              "state_after": "(and (not (held orange-tape)) (not (on black-tape observed-table)) (not (on orange-tape observed-table)) (not (open drawer-box--slide)) (held black-tape) (on blue-tape observed-table) (on eraser observed-table) (on headphones observed-table) (on keyboard observed-table) (on mouse drawer-box) (on mug observed-table) (on orange-tape blue-tape) (upright mug))"
+            },
+            {
+              "index": 4,
+              "instruction": "Center black on orange and release.",
+              "object_ids": [
+                "black_tape",
+                "orange_tape"
+              ],
+              "precondition": "(and (held black-tape))",
+              "effect": "(and (not (held black-tape)) (on black-tape orange-tape))",
+              "state_after": "(and (not (held black-tape)) (not (held orange-tape)) (not (on black-tape observed-table)) (not (on orange-tape observed-table)) (not (open drawer-box--slide)) (on black-tape orange-tape) (on blue-tape observed-table) (on eraser observed-table) (on headphones observed-table) (on keyboard observed-table) (on mouse drawer-box) (on mug observed-table) (on orange-tape blue-tape) (upright mug))"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "task_name": "store_tapes",
+      "required_initial_facts": "(and (not (open drawer-box--slide)) (on black-tape observed-table) (on blue-tape observed-table) (on orange-tape observed-table))",
+      "feasible": true,
+      "paths": [
+        {
+          "path_id": "path-1",
+          "atomic_steps": [
+            {
+              "index": 1,
+              "instruction": "Grasp knob.",
+              "object_ids": [
+                "drawer_box__slide"
+              ],
+              "precondition": "(and)",
+              "effect": "(and (held drawer-box--slide))",
+              "state_after": "(and (not (open drawer-box--slide)) (held drawer-box--slide) (on black-tape observed-table) (on blue-tape observed-table) (on eraser observed-table) (on headphones observed-table) (on keyboard observed-table) (on mouse drawer-box) (on mug observed-table) (on orange-tape observed-table) (upright mug))"
+            },
+            {
+              "index": 2,
+              "instruction": "Pull open.",
+              "object_ids": [
+                "drawer_box__slide"
+              ],
+              "precondition": "(and (not (open drawer-box--slide)) (held drawer-box--slide))",
+              "effect": "(and (open drawer-box--slide))",
+              "state_after": "(and (held drawer-box--slide) (on black-tape observed-table) (on blue-tape observed-table) (on eraser observed-table) (on headphones observed-table) (on keyboard observed-table) (on mouse drawer-box) (on mug observed-table) (on orange-tape observed-table) (open drawer-box--slide) (upright mug))"
+            },
+            {
+              "index": 3,
+              "instruction": "Release knob.",
+              "object_ids": [
+                "drawer_box__slide"
+              ],
+              "precondition": "(and (held drawer-box--slide))",
+              "effect": "(and (not (held drawer-box--slide)))",
+              "state_after": "(and (not (held drawer-box--slide)) (on black-tape observed-table) (on blue-tape observed-table) (on eraser observed-table) (on headphones observed-table) (on keyboard observed-table) (on mouse drawer-box) (on mug observed-table) (on orange-tape observed-table) (open drawer-box--slide) (upright mug))"
+            },
+            {
+              "index": 4,
+              "instruction": "Lift blue roll.",
+              "object_ids": [
+                "blue_tape"
+              ],
+              "precondition": "(and (on blue-tape observed-table))",
+              "effect": "(and (not (on blue-tape observed-table)) (held blue-tape))",
+              "state_after": "(and (not (held drawer-box--slide)) (not (on blue-tape observed-table)) (held blue-tape) (on black-tape observed-table) (on eraser observed-table) (on headphones observed-table) (on keyboard observed-table) (on mouse drawer-box) (on mug observed-table) (on orange-tape observed-table) (open drawer-box--slide) (upright mug))"
+            },
+            {
+              "index": 5,
+              "instruction": "Set blue flat inside.",
+              "object_ids": [
+                "blue_tape",
+                "drawer_box__slide"
+              ],
+              "precondition": "(and (held blue-tape) (open drawer-box--slide))",
+              "effect": "(and (not (held blue-tape)) (in blue-tape drawer-box--slide))",
+              "state_after": "(and (not (held blue-tape)) (not (held drawer-box--slide)) (not (on blue-tape observed-table)) (in blue-tape drawer-box--slide) (on black-tape observed-table) (on eraser observed-table) (on headphones observed-table) (on keyboard observed-table) (on mouse drawer-box) (on mug observed-table) (on orange-tape observed-table) (open drawer-box--slide) (upright mug))"
+            },
+            {
+              "index": 6,
+              "instruction": "Lift orange roll.",
+              "object_ids": [
+                "orange_tape"
+              ],
+              "precondition": "(and (on orange-tape observed-table))",
+              "effect": "(and (not (on orange-tape observed-table)) (held orange-tape))",
+              "state_after": "(and (not (held blue-tape)) (not (held drawer-box--slide)) (not (on blue-tape observed-table)) (not (on orange-tape observed-table)) (held orange-tape) (in blue-tape drawer-box--slide) (on black-tape observed-table) (on eraser observed-table) (on headphones observed-table) (on keyboard observed-table) (on mouse drawer-box) (on mug observed-table) (open drawer-box--slide) (upright mug))"
+            },
+            {
+              "index": 7,
+              "instruction": "Set orange flat inside.",
+              "object_ids": [
+                "orange_tape",
+                "drawer_box__slide"
+              ],
+              "precondition": "(and (held orange-tape) (open drawer-box--slide))",
+              "effect": "(and (not (held orange-tape)) (in orange-tape drawer-box--slide))",
+              "state_after": "(and (not (held blue-tape)) (not (held drawer-box--slide)) (not (held orange-tape)) (not (on blue-tape observed-table)) (not (on orange-tape observed-table)) (in blue-tape drawer-box--slide) (in orange-tape drawer-box--slide) (on black-tape observed-table) (on eraser observed-table) (on headphones observed-table) (on keyboard observed-table) (on mouse drawer-box) (on mug observed-table) (open drawer-box--slide) (upright mug))"
+            },
+            {
+              "index": 8,
+              "instruction": "Lift black roll.",
+              "object_ids": [
+                "black_tape"
+              ],
+              "precondition": "(and (on black-tape observed-table))",
+              "effect": "(and (not (on black-tape observed-table)) (held black-tape))",
+              "state_after": "(and (not (held blue-tape)) (not (held drawer-box--slide)) (not (held orange-tape)) (not (on black-tape observed-table)) (not (on blue-tape observed-table)) (not (on orange-tape observed-table)) (held black-tape) (in blue-tape drawer-box--slide) (in orange-tape drawer-box--slide) (on eraser observed-table) (on headphones observed-table) (on keyboard observed-table) (on mouse drawer-box) (on mug observed-table) (open drawer-box--slide) (upright mug))"
+            },
+            {
+              "index": 9,
+              "instruction": "Set black flat inside.",
+              "object_ids": [
+                "black_tape",
+                "drawer_box__slide"
+              ],
+              "precondition": "(and (held black-tape) (open drawer-box--slide))",
+              "effect": "(and (not (held black-tape)) (in black-tape drawer-box--slide))",
+              "state_after": "(and (not (held black-tape)) (not (held blue-tape)) (not (held drawer-box--slide)) (not (held orange-tape)) (not (on black-tape observed-table)) (not (on blue-tape observed-table)) (not (on orange-tape observed-table)) (in black-tape drawer-box--slide) (in blue-tape drawer-box--slide) (in orange-tape drawer-box--slide) (on eraser observed-table) (on headphones observed-table) (on keyboard observed-table) (on mouse drawer-box) (on mug observed-table) (open drawer-box--slide) (upright mug))"
+            },
+            {
+              "index": 10,
+              "instruction": "Press drawer shut.",
+              "object_ids": [
+                "drawer_box__slide"
+              ],
+              "precondition": "(and (open drawer-box--slide))",
+              "effect": "(and (not (open drawer-box--slide)))",
+              "state_after": "(and (not (held black-tape)) (not (held blue-tape)) (not (held drawer-box--slide)) (not (held orange-tape)) (not (on black-tape observed-table)) (not (on blue-tape observed-table)) (not (on orange-tape observed-table)) (not (open drawer-box--slide)) (in black-tape drawer-box--slide) (in blue-tape drawer-box--slide) (in orange-tape drawer-box--slide) (on eraser observed-table) (on headphones observed-table) (on keyboard observed-table) (on mouse drawer-box) (on mug observed-table) (upright mug))"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "task_name": "store_blue",
+      "required_initial_facts": "(and (not (open drawer-box--slide)) (on blue-tape observed-table))",
+      "feasible": true,
+      "paths": [
+        {
+          "path_id": "path-1",
+          "atomic_steps": [
+            {
+              "index": 1,
+              "instruction": "Grasp knob.",
+              "object_ids": [
+                "drawer_box__slide"
+              ],
+              "precondition": "(and)",
+              "effect": "(and (held drawer-box--slide))",
+              "state_after": "(and (not (open drawer-box--slide)) (held drawer-box--slide) (on black-tape observed-table) (on blue-tape observed-table) (on eraser observed-table) (on headphones observed-table) (on keyboard observed-table) (on mouse drawer-box) (on mug observed-table) (on orange-tape observed-table) (upright mug))"
+            },
+            {
+              "index": 2,
+              "instruction": "Pull open.",
+              "object_ids": [
+                "drawer_box__slide"
+              ],
+              "precondition": "(and (not (open drawer-box--slide)) (held drawer-box--slide))",
+              "effect": "(and (open drawer-box--slide))",
+              "state_after": "(and (held drawer-box--slide) (on black-tape observed-table) (on blue-tape observed-table) (on eraser observed-table) (on headphones observed-table) (on keyboard observed-table) (on mouse drawer-box) (on mug observed-table) (on orange-tape observed-table) (open drawer-box--slide) (upright mug))"
+            },
+            {
+              "index": 3,
+              "instruction": "Release knob.",
+              "object_ids": [
+                "drawer_box__slide"
+              ],
+              "precondition": "(and (held drawer-box--slide))",
+              "effect": "(and (not (held drawer-box--slide)))",
+              "state_after": "(and (not (held drawer-box--slide)) (on black-tape observed-table) (on blue-tape observed-table) (on eraser observed-table) (on headphones observed-table) (on keyboard observed-table) (on mouse drawer-box) (on mug observed-table) (on orange-tape observed-table) (open drawer-box--slide) (upright mug))"
+            },
+            {
+              "index": 4,
+              "instruction": "Lift blue roll.",
+              "object_ids": [
+                "blue_tape"
+              ],
+              "precondition": "(and (on blue-tape observed-table))",
+              "effect": "(and (not (on blue-tape observed-table)) (held blue-tape))",
+              "state_after": "(and (not (held drawer-box--slide)) (not (on blue-tape observed-table)) (held blue-tape) (on black-tape observed-table) (on eraser observed-table) (on headphones observed-table) (on keyboard observed-table) (on mouse drawer-box) (on mug observed-table) (on orange-tape observed-table) (open drawer-box--slide) (upright mug))"
+            },
+            {
+              "index": 5,
+              "instruction": "Set blue inside.",
+              "object_ids": [
+                "blue_tape",
+                "drawer_box__slide"
+              ],
+              "precondition": "(and (held blue-tape) (open drawer-box--slide))",
+              "effect": "(and (not (held blue-tape)) (in blue-tape drawer-box--slide))",
+              "state_after": "(and (not (held blue-tape)) (not (held drawer-box--slide)) (not (on blue-tape observed-table)) (in blue-tape drawer-box--slide) (on black-tape observed-table) (on eraser observed-table) (on headphones observed-table) (on keyboard observed-table) (on mouse drawer-box) (on mug observed-table) (on orange-tape observed-table) (open drawer-box--slide) (upright mug))"
+            },
+            {
+              "index": 6,
+              "instruction": "Press drawer shut.",
+              "object_ids": [
+                "drawer_box__slide"
+              ],
+              "precondition": "(and (open drawer-box--slide))",
+              "effect": "(and (not (open drawer-box--slide)))",
+              "state_after": "(and (not (held blue-tape)) (not (held drawer-box--slide)) (not (on blue-tape observed-table)) (not (open drawer-box--slide)) (in blue-tape drawer-box--slide) (on black-tape observed-table) (on eraser observed-table) (on headphones observed-table) (on keyboard observed-table) (on mouse drawer-box) (on mug observed-table) (on orange-tape observed-table) (upright mug))"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "task_name": "store_orange",
+      "required_initial_facts": "(and (not (open drawer-box--slide)) (on orange-tape observed-table))",
+      "feasible": true,
+      "paths": [
+        {
+          "path_id": "path-1",
+          "atomic_steps": [
+            {
+              "index": 1,
+              "instruction": "Grasp knob.",
+              "object_ids": [
+                "drawer_box__slide"
+              ],
+              "precondition": "(and)",
+              "effect": "(and (held drawer-box--slide))",
+              "state_after": "(and (not (open drawer-box--slide)) (held drawer-box--slide) (on black-tape observed-table) (on blue-tape observed-table) (on eraser observed-table) (on headphones observed-table) (on keyboard observed-table) (on mouse drawer-box) (on mug observed-table) (on orange-tape observed-table) (upright mug))"
+            },
+            {
+              "index": 2,
+              "instruction": "Pull open.",
+              "object_ids": [
+                "drawer_box__slide"
+              ],
+              "precondition": "(and (not (open drawer-box--slide)) (held drawer-box--slide))",
+              "effect": "(and (open drawer-box--slide))",
+              "state_after": "(and (held drawer-box--slide) (on black-tape observed-table) (on blue-tape observed-table) (on eraser observed-table) (on headphones observed-table) (on keyboard observed-table) (on mouse drawer-box) (on mug observed-table) (on orange-tape observed-table) (open drawer-box--slide) (upright mug))"
+            },
+            {
+              "index": 3,
+              "instruction": "Release knob.",
+              "object_ids": [
+                "drawer_box__slide"
+              ],
+              "precondition": "(and (held drawer-box--slide))",
+              "effect": "(and (not (held drawer-box--slide)))",
+              "state_after": "(and (not (held drawer-box--slide)) (on black-tape observed-table) (on blue-tape observed-table) (on eraser observed-table) (on headphones observed-table) (on keyboard observed-table) (on mouse drawer-box) (on mug observed-table) (on orange-tape observed-table) (open drawer-box--slide) (upright mug))"
+            },
+            {
+              "index": 4,
+              "instruction": "Lift orange roll.",
+              "object_ids": [
+                "orange_tape"
+              ],
+              "precondition": "(and (on orange-tape observed-table))",
+              "effect": "(and (not (on orange-tape observed-table)) (held orange-tape))",
+              "state_after": "(and (not (held drawer-box--slide)) (not (on orange-tape observed-table)) (held orange-tape) (on black-tape observed-table) (on blue-tape observed-table) (on eraser observed-table) (on headphones observed-table) (on keyboard observed-table) (on mouse drawer-box) (on mug observed-table) (open drawer-box--slide) (upright mug))"
+            },
+            {
+              "index": 5,
+              "instruction": "Set orange inside.",
+              "object_ids": [
+                "orange_tape",
+                "drawer_box__slide"
+              ],
+              "precondition": "(and (held orange-tape) (open drawer-box--slide))",
+              "effect": "(and (not (held orange-tape)) (in orange-tape drawer-box--slide))",
+              "state_after": "(and (not (held drawer-box--slide)) (not (held orange-tape)) (not (on orange-tape observed-table)) (in orange-tape drawer-box--slide) (on black-tape observed-table) (on blue-tape observed-table) (on eraser observed-table) (on headphones observed-table) (on keyboard observed-table) (on mouse drawer-box) (on mug observed-table) (open drawer-box--slide) (upright mug))"
+            },
+            {
+              "index": 6,
+              "instruction": "Press drawer shut.",
+              "object_ids": [
+                "drawer_box__slide"
+              ],
+              "precondition": "(and (open drawer-box--slide))",
+              "effect": "(and (not (open drawer-box--slide)))",
+              "state_after": "(and (not (held drawer-box--slide)) (not (held orange-tape)) (not (on orange-tape observed-table)) (not (open drawer-box--slide)) (in orange-tape drawer-box--slide) (on black-tape observed-table) (on blue-tape observed-table) (on eraser observed-table) (on headphones observed-table) (on keyboard observed-table) (on mouse drawer-box) (on mug observed-table) (upright mug))"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "task_name": "store_black",
+      "required_initial_facts": "(and (not (open drawer-box--slide)) (on black-tape observed-table))",
+      "feasible": true,
+      "paths": [
+        {
+          "path_id": "path-1",
+          "atomic_steps": [
+            {
+              "index": 1,
+              "instruction": "Grasp knob.",
+              "object_ids": [
+                "drawer_box__slide"
+              ],
+              "precondition": "(and)",
+              "effect": "(and (held drawer-box--slide))",
+              "state_after": "(and (not (open drawer-box--slide)) (held drawer-box--slide) (on black-tape observed-table) (on blue-tape observed-table) (on eraser observed-table) (on headphones observed-table) (on keyboard observed-table) (on mouse drawer-box) (on mug observed-table) (on orange-tape observed-table) (upright mug))"
+            },
+            {
+              "index": 2,
+              "instruction": "Pull open.",
+              "object_ids": [
+                "drawer_box__slide"
+              ],
+              "precondition": "(and (not (open drawer-box--slide)) (held drawer-box--slide))",
+              "effect": "(and (open drawer-box--slide))",
+              "state_after": "(and (held drawer-box--slide) (on black-tape observed-table) (on blue-tape observed-table) (on eraser observed-table) (on headphones observed-table) (on keyboard observed-table) (on mouse drawer-box) (on mug observed-table) (on orange-tape observed-table) (open drawer-box--slide) (upright mug))"
+            },
+            {
+              "index": 3,
+              "instruction": "Release knob.",
+              "object_ids": [
+                "drawer_box__slide"
+              ],
+              "precondition": "(and (held drawer-box--slide))",
+              "effect": "(and (not (held drawer-box--slide)))",
+              "state_after": "(and (not (held drawer-box--slide)) (on black-tape observed-table) (on blue-tape observed-table) (on eraser observed-table) (on headphones observed-table) (on keyboard observed-table) (on mouse drawer-box) (on mug observed-table) (on orange-tape observed-table) (open drawer-box--slide) (upright mug))"
+            },
+            {
+              "index": 4,
+              "instruction": "Lift black roll.",
+              "object_ids": [
+                "black_tape"
+              ],
+              "precondition": "(and (on black-tape observed-table))",
+              "effect": "(and (not (on black-tape observed-table)) (held black-tape))",
+              "state_after": "(and (not (held drawer-box--slide)) (not (on black-tape observed-table)) (held black-tape) (on blue-tape observed-table) (on eraser observed-table) (on headphones observed-table) (on keyboard observed-table) (on mouse drawer-box) (on mug observed-table) (on orange-tape observed-table) (open drawer-box--slide) (upright mug))"
+            },
+            {
+              "index": 5,
+              "instruction": "Set black inside.",
+              "object_ids": [
+                "black_tape",
+                "drawer_box__slide"
+              ],
+              "precondition": "(and (held black-tape) (open drawer-box--slide))",
+              "effect": "(and (not (held black-tape)) (in black-tape drawer-box--slide))",
+              "state_after": "(and (not (held black-tape)) (not (held drawer-box--slide)) (not (on black-tape observed-table)) (in black-tape drawer-box--slide) (on blue-tape observed-table) (on eraser observed-table) (on headphones observed-table) (on keyboard observed-table) (on mouse drawer-box) (on mug observed-table) (on orange-tape observed-table) (open drawer-box--slide) (upright mug))"
+            },
+            {
+              "index": 6,
+              "instruction": "Press drawer shut.",
+              "object_ids": [
+                "drawer_box__slide"
+              ],
+              "precondition": "(and (open drawer-box--slide))",
+              "effect": "(and (not (open drawer-box--slide)))",
+              "state_after": "(and (not (held black-tape)) (not (held drawer-box--slide)) (not (on black-tape observed-table)) (not (open drawer-box--slide)) (in black-tape drawer-box--slide) (on blue-tape observed-table) (on eraser observed-table) (on headphones observed-table) (on keyboard observed-table) (on mouse drawer-box) (on mug observed-table) (on orange-tape observed-table) (upright mug))"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "task_name": "store_eraser",
+      "required_initial_facts": "(and (not (open drawer-box--slide)) (on eraser observed-table))",
+      "feasible": true,
+      "paths": [
+        {
+          "path_id": "path-1",
+          "atomic_steps": [
+            {
+              "index": 1,
+              "instruction": "Grasp knob.",
+              "object_ids": [
+                "drawer_box__slide"
+              ],
+              "precondition": "(and)",
+              "effect": "(and (held drawer-box--slide))",
+              "state_after": "(and (not (open drawer-box--slide)) (held drawer-box--slide) (on black-tape observed-table) (on blue-tape observed-table) (on eraser observed-table) (on headphones observed-table) (on keyboard observed-table) (on mouse drawer-box) (on mug observed-table) (on orange-tape observed-table) (upright mug))"
+            },
+            {
+              "index": 2,
+              "instruction": "Pull open.",
+              "object_ids": [
+                "drawer_box__slide"
+              ],
+              "precondition": "(and (not (open drawer-box--slide)) (held drawer-box--slide))",
+              "effect": "(and (open drawer-box--slide))",
+              "state_after": "(and (held drawer-box--slide) (on black-tape observed-table) (on blue-tape observed-table) (on eraser observed-table) (on headphones observed-table) (on keyboard observed-table) (on mouse drawer-box) (on mug observed-table) (on orange-tape observed-table) (open drawer-box--slide) (upright mug))"
+            },
+            {
+              "index": 3,
+              "instruction": "Release knob.",
+              "object_ids": [
+                "drawer_box__slide"
+              ],
+              "precondition": "(and (held drawer-box--slide))",
+              "effect": "(and (not (held drawer-box--slide)))",
+              "state_after": "(and (not (held drawer-box--slide)) (on black-tape observed-table) (on blue-tape observed-table) (on eraser observed-table) (on headphones observed-table) (on keyboard observed-table) (on mouse drawer-box) (on mug observed-table) (on orange-tape observed-table) (open drawer-box--slide) (upright mug))"
+            },
+            {
+              "index": 4,
+              "instruction": "Lift eraser.",
+              "object_ids": [
+                "eraser"
+              ],
+              "precondition": "(and (on eraser observed-table))",
+              "effect": "(and (not (on eraser observed-table)) (held eraser))",
+              "state_after": "(and (not (held drawer-box--slide)) (not (on eraser observed-table)) (held eraser) (on black-tape observed-table) (on blue-tape observed-table) (on headphones observed-table) (on keyboard observed-table) (on mouse drawer-box) (on mug observed-table) (on orange-tape observed-table) (open drawer-box--slide) (upright mug))"
+            },
+            {
+              "index": 5,
+              "instruction": "Set eraser inside.",
+              "object_ids": [
+                "eraser",
+                "drawer_box__slide"
+              ],
+              "precondition": "(and (held eraser) (open drawer-box--slide))",
+              "effect": "(and (not (held eraser)) (in eraser drawer-box--slide))",
+              "state_after": "(and (not (held drawer-box--slide)) (not (held eraser)) (not (on eraser observed-table)) (in eraser drawer-box--slide) (on black-tape observed-table) (on blue-tape observed-table) (on headphones observed-table) (on keyboard observed-table) (on mouse drawer-box) (on mug observed-table) (on orange-tape observed-table) (open drawer-box--slide) (upright mug))"
+            },
+            {
+              "index": 6,
+              "instruction": "Press drawer shut.",
+              "object_ids": [
+                "drawer_box__slide"
+              ],
+              "precondition": "(and (open drawer-box--slide))",
+              "effect": "(and (not (open drawer-box--slide)))",
+              "state_after": "(and (not (held drawer-box--slide)) (not (held eraser)) (not (on eraser observed-table)) (not (open drawer-box--slide)) (in eraser drawer-box--slide) (on black-tape observed-table) (on blue-tape observed-table) (on headphones observed-table) (on keyboard observed-table) (on mouse drawer-box) (on mug observed-table) (on orange-tape observed-table) (upright mug))"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "task_name": "store_mouse",
+      "required_initial_facts": "(and (not (open drawer-box--slide)) (on mouse drawer-box))",
+      "feasible": true,
+      "paths": [
+        {
+          "path_id": "path-1",
+          "atomic_steps": [
+            {
+              "index": 1,
+              "instruction": "Grasp knob.",
+              "object_ids": [
+                "drawer_box__slide"
+              ],
+              "precondition": "(and)",
+              "effect": "(and (held drawer-box--slide))",
+              "state_after": "(and (not (open drawer-box--slide)) (held drawer-box--slide) (on black-tape observed-table) (on blue-tape observed-table) (on eraser observed-table) (on headphones observed-table) (on keyboard observed-table) (on mouse drawer-box) (on mug observed-table) (on orange-tape observed-table) (upright mug))"
+            },
+            {
+              "index": 2,
+              "instruction": "Pull open.",
+              "object_ids": [
+                "drawer_box__slide"
+              ],
+              "precondition": "(and (not (open drawer-box--slide)) (held drawer-box--slide))",
+              "effect": "(and (open drawer-box--slide))",
+              "state_after": "(and (held drawer-box--slide) (on black-tape observed-table) (on blue-tape observed-table) (on eraser observed-table) (on headphones observed-table) (on keyboard observed-table) (on mouse drawer-box) (on mug observed-table) (on orange-tape observed-table) (open drawer-box--slide) (upright mug))"
+            },
+            {
+              "index": 3,
+              "instruction": "Release knob.",
+              "object_ids": [
+                "drawer_box__slide"
+              ],
+              "precondition": "(and (held drawer-box--slide))",
+              "effect": "(and (not (held drawer-box--slide)))",
+              "state_after": "(and (not (held drawer-box--slide)) (on black-tape observed-table) (on blue-tape observed-table) (on eraser observed-table) (on headphones observed-table) (on keyboard observed-table) (on mouse drawer-box) (on mug observed-table) (on orange-tape observed-table) (open drawer-box--slide) (upright mug))"
+            },
+            {
+              "index": 4,
+              "instruction": "Lift mouse by its sides.",
+              "object_ids": [
+                "mouse"
+              ],
+              "precondition": "(and (on mouse drawer-box))",
+              "effect": "(and (not (on mouse drawer-box)) (held mouse))",
+              "state_after": "(and (not (held drawer-box--slide)) (not (on mouse drawer-box)) (held mouse) (on black-tape observed-table) (on blue-tape observed-table) (on eraser observed-table) (on headphones observed-table) (on keyboard observed-table) (on mug observed-table) (on orange-tape observed-table) (open drawer-box--slide) (upright mug))"
+            },
+            {
+              "index": 5,
+              "instruction": "Set mouse flat inside across the drawer width.",
+              "object_ids": [
+                "mouse",
+                "drawer_box__slide"
+              ],
+              "precondition": "(and (held mouse) (open drawer-box--slide))",
+              "effect": "(and (not (held mouse)) (in mouse drawer-box--slide))",
+              "state_after": "(and (not (held drawer-box--slide)) (not (held mouse)) (not (on mouse drawer-box)) (in mouse drawer-box--slide) (on black-tape observed-table) (on blue-tape observed-table) (on eraser observed-table) (on headphones observed-table) (on keyboard observed-table) (on mug observed-table) (on orange-tape observed-table) (open drawer-box--slide) (upright mug))"
+            },
+            {
+              "index": 6,
+              "instruction": "Press drawer shut.",
+              "object_ids": [
+                "drawer_box__slide"
+              ],
+              "precondition": "(and (open drawer-box--slide))",
+              "effect": "(and (not (open drawer-box--slide)))",
+              "state_after": "(and (not (held drawer-box--slide)) (not (held mouse)) (not (on mouse drawer-box)) (not (open drawer-box--slide)) (in mouse drawer-box--slide) (on black-tape observed-table) (on blue-tape observed-table) (on eraser observed-table) (on headphones observed-table) (on keyboard observed-table) (on mug observed-table) (on orange-tape observed-table) (upright mug))"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "task_name": "collect_tapes_in_mug",
+      "required_initial_facts": "(and (on black-tape observed-table) (on blue-tape observed-table) (on orange-tape observed-table) (upright mug))",
+      "feasible": true,
+      "paths": [
+        {
+          "path_id": "path-1",
+          "atomic_steps": [
+            {
+              "index": 1,
+              "instruction": "Lift blue roll.",
+              "object_ids": [
+                "blue_tape"
+              ],
+              "precondition": "(and (on blue-tape observed-table))",
+              "effect": "(and (not (on blue-tape observed-table)) (held blue-tape))",
+              "state_after": "(and (not (on blue-tape observed-table)) (not (open drawer-box--slide)) (held blue-tape) (on black-tape observed-table) (on eraser observed-table) (on headphones observed-table) (on keyboard observed-table) (on mouse drawer-box) (on mug observed-table) (on orange-tape observed-table) (upright mug))"
+            },
+            {
+              "index": 2,
+              "instruction": "Release blue roll flat through mug opening.",
+              "object_ids": [
+                "blue_tape",
+                "mug"
+              ],
+              "precondition": "(and (held blue-tape) (upright mug))",
+              "effect": "(and (not (held blue-tape)) (in blue-tape mug))",
+              "state_after": "(and (not (held blue-tape)) (not (on blue-tape observed-table)) (not (open drawer-box--slide)) (in blue-tape mug) (on black-tape observed-table) (on eraser observed-table) (on headphones observed-table) (on keyboard observed-table) (on mouse drawer-box) (on mug observed-table) (on orange-tape observed-table) (upright mug))"
+            },
+            {
+              "index": 3,
+              "instruction": "Lift orange roll.",
+              "object_ids": [
+                "orange_tape"
+              ],
+              "precondition": "(and (on orange-tape observed-table))",
+              "effect": "(and (not (on orange-tape observed-table)) (held orange-tape))",
+              "state_after": "(and (not (held blue-tape)) (not (on blue-tape observed-table)) (not (on orange-tape observed-table)) (not (open drawer-box--slide)) (held orange-tape) (in blue-tape mug) (on black-tape observed-table) (on eraser observed-table) (on headphones observed-table) (on keyboard observed-table) (on mouse drawer-box) (on mug observed-table) (upright mug))"
+            },
+            {
+              "index": 4,
+              "instruction": "Release orange roll flat through mug opening.",
+              "object_ids": [
+                "orange_tape",
+                "mug"
+              ],
+              "precondition": "(and (held orange-tape) (upright mug))",
+              "effect": "(and (not (held orange-tape)) (in orange-tape mug))",
+              "state_after": "(and (not (held blue-tape)) (not (held orange-tape)) (not (on blue-tape observed-table)) (not (on orange-tape observed-table)) (not (open drawer-box--slide)) (in blue-tape mug) (in orange-tape mug) (on black-tape observed-table) (on eraser observed-table) (on headphones observed-table) (on keyboard observed-table) (on mouse drawer-box) (on mug observed-table) (upright mug))"
+            },
+            {
+              "index": 5,
+              "instruction": "Lift black roll.",
+              "object_ids": [
+                "black_tape"
+              ],
+              "precondition": "(and (on black-tape observed-table))",
+              "effect": "(and (not (on black-tape observed-table)) (held black-tape))",
+              "state_after": "(and (not (held blue-tape)) (not (held orange-tape)) (not (on black-tape observed-table)) (not (on blue-tape observed-table)) (not (on orange-tape observed-table)) (not (open drawer-box--slide)) (held black-tape) (in blue-tape mug) (in orange-tape mug) (on eraser observed-table) (on headphones observed-table) (on keyboard observed-table) (on mouse drawer-box) (on mug observed-table) (upright mug))"
+            },
+            {
+              "index": 6,
+              "instruction": "Release black roll flat through mug opening.",
+              "object_ids": [
+                "black_tape",
+                "mug"
+              ],
+              "precondition": "(and (held black-tape) (upright mug))",
+              "effect": "(and (not (held black-tape)) (in black-tape mug))",
+              "state_after": "(and (not (held black-tape)) (not (held blue-tape)) (not (held orange-tape)) (not (on black-tape observed-table)) (not (on blue-tape observed-table)) (not (on orange-tape observed-table)) (not (open drawer-box--slide)) (in black-tape mug) (in blue-tape mug) (in orange-tape mug) (on eraser observed-table) (on headphones observed-table) (on keyboard observed-table) (on mouse drawer-box) (on mug observed-table) (upright mug))"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "task_name": "keep_eraser_in_mug",
+      "required_initial_facts": "(and (on eraser observed-table) (upright mug))",
+      "feasible": true,
+      "paths": [
+        {
+          "path_id": "path-1",
+          "atomic_steps": [
+            {
+              "index": 1,
+              "instruction": "Lift eraser near one end.",
+              "object_ids": [
+                "eraser"
+              ],
+              "precondition": "(and (on eraser observed-table))",
+              "effect": "(and (not (on eraser observed-table)) (held eraser))",
+              "state_after": "(and (not (on eraser observed-table)) (not (open drawer-box--slide)) (held eraser) (on black-tape observed-table) (on blue-tape observed-table) (on headphones observed-table) (on keyboard observed-table) (on mouse drawer-box) (on mug observed-table) (on orange-tape observed-table) (upright mug))"
+            },
+            {
+              "index": 2,
+              "instruction": "Insert the free end through the mug opening and release inside.",
+              "object_ids": [
+                "eraser",
+                "mug"
+              ],
+              "precondition": "(and (held eraser) (upright mug))",
+              "effect": "(and (not (held eraser)) (in eraser mug))",
+              "state_after": "(and (not (held eraser)) (not (on eraser observed-table)) (not (open drawer-box--slide)) (in eraser mug) (on black-tape observed-table) (on blue-tape observed-table) (on headphones observed-table) (on keyboard observed-table) (on mouse drawer-box) (on mug observed-table) (on orange-tape observed-table) (upright mug))"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "task_name": "clear_work_surface",
+      "required_initial_facts": "(and (not (open drawer-box--slide)) (on black-tape observed-table) (on blue-tape observed-table) (on eraser observed-table) (on headphones observed-table) (on keyboard observed-table) (on mouse drawer-box) (on orange-tape observed-table))",
+      "feasible": true,
+      "paths": [
+        {
+          "path_id": "path-1",
+          "atomic_steps": [
+            {
+              "index": 1,
+              "instruction": "Grasp knob.",
+              "object_ids": [
+                "drawer_box__slide"
+              ],
+              "precondition": "(and)",
+              "effect": "(and (held drawer-box--slide))",
+              "state_after": "(and (not (open drawer-box--slide)) (held drawer-box--slide) (on black-tape observed-table) (on blue-tape observed-table) (on eraser observed-table) (on headphones observed-table) (on keyboard observed-table) (on mouse drawer-box) (on mug observed-table) (on orange-tape observed-table) (upright mug))"
+            },
+            {
+              "index": 2,
+              "instruction": "Pull open.",
+              "object_ids": [
+                "drawer_box__slide"
+              ],
+              "precondition": "(and (not (open drawer-box--slide)) (held drawer-box--slide))",
+              "effect": "(and (open drawer-box--slide))",
+              "state_after": "(and (held drawer-box--slide) (on black-tape observed-table) (on blue-tape observed-table) (on eraser observed-table) (on headphones observed-table) (on keyboard observed-table) (on mouse drawer-box) (on mug observed-table) (on orange-tape observed-table) (open drawer-box--slide) (upright mug))"
+            },
+            {
+              "index": 3,
+              "instruction": "Release knob.",
+              "object_ids": [
+                "drawer_box__slide"
+              ],
+              "precondition": "(and (held drawer-box--slide))",
+              "effect": "(and (not (held drawer-box--slide)))",
+              "state_after": "(and (not (held drawer-box--slide)) (on black-tape observed-table) (on blue-tape observed-table) (on eraser observed-table) (on headphones observed-table) (on keyboard observed-table) (on mouse drawer-box) (on mug observed-table) (on orange-tape observed-table) (open drawer-box--slide) (upright mug))"
+            },
+            {
+              "index": 4,
+              "instruction": "Lift mouse by its sides.",
+              "object_ids": [
+                "mouse"
+              ],
+              "precondition": "(and (on mouse drawer-box))",
+              "effect": "(and (not (on mouse drawer-box)) (held mouse))",
+              "state_after": "(and (not (held drawer-box--slide)) (not (on mouse drawer-box)) (held mouse) (on black-tape observed-table) (on blue-tape observed-table) (on eraser observed-table) (on headphones observed-table) (on keyboard observed-table) (on mug observed-table) (on orange-tape observed-table) (open drawer-box--slide) (upright mug))"
+            },
+            {
+              "index": 5,
+              "instruction": "Set mouse on its base along one side inside the drawer.",
+              "object_ids": [
+                "mouse",
+                "drawer_box__slide"
+              ],
+              "precondition": "(and (held mouse) (open drawer-box--slide))",
+              "effect": "(and (not (held mouse)) (in mouse drawer-box--slide))",
+              "state_after": "(and (not (held drawer-box--slide)) (not (held mouse)) (not (on mouse drawer-box)) (in mouse drawer-box--slide) (on black-tape observed-table) (on blue-tape observed-table) (on eraser observed-table) (on headphones observed-table) (on keyboard observed-table) (on mug observed-table) (on orange-tape observed-table) (open drawer-box--slide) (upright mug))"
+            },
+            {
+              "index": 6,
+              "instruction": "Lift blue roll.",
+              "object_ids": [
+                "blue_tape"
+              ],
+              "precondition": "(and (on blue-tape observed-table))",
+              "effect": "(and (not (on blue-tape observed-table)) (held blue-tape))",
+              "state_after": "(and (not (held drawer-box--slide)) (not (held mouse)) (not (on blue-tape observed-table)) (not (on mouse drawer-box)) (held blue-tape) (in mouse drawer-box--slide) (on black-tape observed-table) (on eraser observed-table) (on headphones observed-table) (on keyboard observed-table) (on mug observed-table) (on orange-tape observed-table) (open drawer-box--slide) (upright mug))"
+            },
+            {
+              "index": 7,
+              "instruction": "Set blue flat inside.",
+              "object_ids": [
+                "blue_tape",
+                "drawer_box__slide"
+              ],
+              "precondition": "(and (held blue-tape) (open drawer-box--slide))",
+              "effect": "(and (not (held blue-tape)) (in blue-tape drawer-box--slide))",
+              "state_after": "(and (not (held blue-tape)) (not (held drawer-box--slide)) (not (held mouse)) (not (on blue-tape observed-table)) (not (on mouse drawer-box)) (in blue-tape drawer-box--slide) (in mouse drawer-box--slide) (on black-tape observed-table) (on eraser observed-table) (on headphones observed-table) (on keyboard observed-table) (on mug observed-table) (on orange-tape observed-table) (open drawer-box--slide) (upright mug))"
+            },
+            {
+              "index": 8,
+              "instruction": "Lift orange roll.",
+              "object_ids": [
+                "orange_tape"
+              ],
+              "precondition": "(and (on orange-tape observed-table))",
+              "effect": "(and (not (on orange-tape observed-table)) (held orange-tape))",
+              "state_after": "(and (not (held blue-tape)) (not (held drawer-box--slide)) (not (held mouse)) (not (on blue-tape observed-table)) (not (on mouse drawer-box)) (not (on orange-tape observed-table)) (held orange-tape) (in blue-tape drawer-box--slide) (in mouse drawer-box--slide) (on black-tape observed-table) (on eraser observed-table) (on headphones observed-table) (on keyboard observed-table) (on mug observed-table) (open drawer-box--slide) (upright mug))"
+            },
+            {
+              "index": 9,
+              "instruction": "Set orange flat inside.",
+              "object_ids": [
+                "orange_tape",
+                "drawer_box__slide"
+              ],
+              "precondition": "(and (held orange-tape) (open drawer-box--slide))",
+              "effect": "(and (not (held orange-tape)) (in orange-tape drawer-box--slide))",
+              "state_after": "(and (not (held blue-tape)) (not (held drawer-box--slide)) (not (held mouse)) (not (held orange-tape)) (not (on blue-tape observed-table)) (not (on mouse drawer-box)) (not (on orange-tape observed-table)) (in blue-tape drawer-box--slide) (in mouse drawer-box--slide) (in orange-tape drawer-box--slide) (on black-tape observed-table) (on eraser observed-table) (on headphones observed-table) (on keyboard observed-table) (on mug observed-table) (open drawer-box--slide) (upright mug))"
+            },
+            {
+              "index": 10,
+              "instruction": "Lift black roll.",
+              "object_ids": [
+                "black_tape"
+              ],
+              "precondition": "(and (on black-tape observed-table))",
+              "effect": "(and (not (on black-tape observed-table)) (held black-tape))",
+              "state_after": "(and (not (held blue-tape)) (not (held drawer-box--slide)) (not (held mouse)) (not (held orange-tape)) (not (on black-tape observed-table)) (not (on blue-tape observed-table)) (not (on mouse drawer-box)) (not (on orange-tape observed-table)) (held black-tape) (in blue-tape drawer-box--slide) (in mouse drawer-box--slide) (in orange-tape drawer-box--slide) (on eraser observed-table) (on headphones observed-table) (on keyboard observed-table) (on mug observed-table) (open drawer-box--slide) (upright mug))"
+            },
+            {
+              "index": 11,
+              "instruction": "Set black flat inside.",
+              "object_ids": [
+                "black_tape",
+                "drawer_box__slide"
+              ],
+              "precondition": "(and (held black-tape) (open drawer-box--slide))",
+              "effect": "(and (not (held black-tape)) (in black-tape drawer-box--slide))",
+              "state_after": "(and (not (held black-tape)) (not (held blue-tape)) (not (held drawer-box--slide)) (not (held mouse)) (not (held orange-tape)) (not (on black-tape observed-table)) (not (on blue-tape observed-table)) (not (on mouse drawer-box)) (not (on orange-tape observed-table)) (in black-tape drawer-box--slide) (in blue-tape drawer-box--slide) (in mouse drawer-box--slide) (in orange-tape drawer-box--slide) (on eraser observed-table) (on headphones observed-table) (on keyboard observed-table) (on mug observed-table) (open drawer-box--slide) (upright mug))"
+            },
+            {
+              "index": 12,
+              "instruction": "Lift eraser.",
+              "object_ids": [
+                "eraser"
+              ],
+              "precondition": "(and (on eraser observed-table))",
+              "effect": "(and (not (on eraser observed-table)) (held eraser))",
+              "state_after": "(and (not (held black-tape)) (not (held blue-tape)) (not (held drawer-box--slide)) (not (held mouse)) (not (held orange-tape)) (not (on black-tape observed-table)) (not (on blue-tape observed-table)) (not (on eraser observed-table)) (not (on mouse drawer-box)) (not (on orange-tape observed-table)) (held eraser) (in black-tape drawer-box--slide) (in blue-tape drawer-box--slide) (in mouse drawer-box--slide) (in orange-tape drawer-box--slide) (on headphones observed-table) (on keyboard observed-table) (on mug observed-table) (open drawer-box--slide) (upright mug))"
+            },
+            {
+              "index": 13,
+              "instruction": "Set eraser flat in remaining drawer space.",
+              "object_ids": [
+                "eraser",
+                "drawer_box__slide"
+              ],
+              "precondition": "(and (held eraser) (open drawer-box--slide))",
+              "effect": "(and (not (held eraser)) (in eraser drawer-box--slide))",
+              "state_after": "(and (not (held black-tape)) (not (held blue-tape)) (not (held drawer-box--slide)) (not (held eraser)) (not (held mouse)) (not (held orange-tape)) (not (on black-tape observed-table)) (not (on blue-tape observed-table)) (not (on eraser observed-table)) (not (on mouse drawer-box)) (not (on orange-tape observed-table)) (in black-tape drawer-box--slide) (in blue-tape drawer-box--slide) (in eraser drawer-box--slide) (in mouse drawer-box--slide) (in orange-tape drawer-box--slide) (on headphones observed-table) (on keyboard observed-table) (on mug observed-table) (open drawer-box--slide) (upright mug))"
+            },
+            {
+              "index": 14,
+              "instruction": "Press drawer shut.",
+              "object_ids": [
+                "drawer_box__slide"
+              ],
+              "precondition": "(and (open drawer-box--slide))",
+              "effect": "(and (not (open drawer-box--slide)))",
+              "state_after": "(and (not (held black-tape)) (not (held blue-tape)) (not (held drawer-box--slide)) (not (held eraser)) (not (held mouse)) (not (held orange-tape)) (not (on black-tape observed-table)) (not (on blue-tape observed-table)) (not (on eraser observed-table)) (not (on mouse drawer-box)) (not (on orange-tape observed-table)) (not (open drawer-box--slide)) (in black-tape drawer-box--slide) (in blue-tape drawer-box--slide) (in eraser drawer-box--slide) (in mouse drawer-box--slide) (in orange-tape drawer-box--slide) (on headphones observed-table) (on keyboard observed-table) (on mug observed-table) (upright mug))"
+            },
+            {
+              "index": 15,
+              "instruction": "Lift headphones by the side of the headband.",
+              "object_ids": [
+                "headphones"
+              ],
+              "precondition": "(and (on headphones observed-table))",
+              "effect": "(and (not (on headphones observed-table)) (held headphones))",
+              "state_after": "(and (not (held black-tape)) (not (held blue-tape)) (not (held drawer-box--slide)) (not (held eraser)) (not (held mouse)) (not (held orange-tape)) (not (on black-tape observed-table)) (not (on blue-tape observed-table)) (not (on eraser observed-table)) (not (on headphones observed-table)) (not (on mouse drawer-box)) (not (on orange-tape observed-table)) (not (open drawer-box--slide)) (held headphones) (in black-tape drawer-box--slide) (in blue-tape drawer-box--slide) (in eraser drawer-box--slide) (in mouse drawer-box--slide) (in orange-tape drawer-box--slide) (on keyboard observed-table) (on mug observed-table) (upright mug))"
+            },
+            {
+              "index": 16,
+              "instruction": "Set headband over the stand crossbar and release.",
+              "object_ids": [
+                "headphones",
+                "headphone_stand"
+              ],
+              "precondition": "(and (held headphones))",
+              "effect": "(and (not (held headphones)) (hung headphones headphone-stand))",
+              "state_after": "(and (not (held black-tape)) (not (held blue-tape)) (not (held drawer-box--slide)) (not (held eraser)) (not (held headphones)) (not (held mouse)) (not (held orange-tape)) (not (on black-tape observed-table)) (not (on blue-tape observed-table)) (not (on eraser observed-table)) (not (on headphones observed-table)) (not (on mouse drawer-box)) (not (on orange-tape observed-table)) (not (open drawer-box--slide)) (hung headphones headphone-stand) (in black-tape drawer-box--slide) (in blue-tape drawer-box--slide) (in eraser drawer-box--slide) (in mouse drawer-box--slide) (in orange-tape drawer-box--slide) (on keyboard observed-table) (on mug observed-table) (upright mug))"
+            },
+            {
+              "index": 17,
+              "instruction": "Push the keyboard back into clear desk space near the monitor base.",
+              "object_ids": [
+                "keyboard",
+                "monitor"
+              ],
+              "precondition": "(and (on keyboard observed-table))",
+              "effect": "(and (near keyboard monitor))",
+              "state_after": "(and (not (held black-tape)) (not (held blue-tape)) (not (held drawer-box--slide)) (not (held eraser)) (not (held headphones)) (not (held mouse)) (not (held orange-tape)) (not (on black-tape observed-table)) (not (on blue-tape observed-table)) (not (on eraser observed-table)) (not (on headphones observed-table)) (not (on mouse drawer-box)) (not (on orange-tape observed-table)) (not (open drawer-box--slide)) (hung headphones headphone-stand) (in black-tape drawer-box--slide) (in blue-tape drawer-box--slide) (in eraser drawer-box--slide) (in mouse drawer-box--slide) (in orange-tape drawer-box--slide) (near keyboard monitor) (on keyboard observed-table) (on mug observed-table) (upright mug))"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "equivalent_task_groups": []
+}

@@ -1,0 +1,30 @@
+{
+  "id": "white_wireless_mouse_scan_derived",
+  "label": "wireless mouse (scan-derived modification)",
+  "model": "./model.glb",
+  "collision_meshes": [
+    "collision.obj"
+  ],
+  "fit_collision": "./fit_envelope.obj",
+  "source_scale": 1.0,
+  "extents_m": [
+    0.031366365030407906,
+    0.06056839473843574,
+    0.019203748553991318
+  ],
+  "bounds_m": [
+    [
+      -0.015683182515203953,
+      -0.03028419736921787,
+      0.0
+    ],
+    [
+      0.015683182515203953,
+      0.03028419736921787,
+      0.019203748553991318
+    ]
+  ],
+  "mass_kg": 0.018,
+  "mass_note": "simulation estimate",
+  "notes": "Removed all cable/coil past source y=16.8 mm; authored dark outlet cap; recentered XY and grounded Z. No scaling or product claim. This is a scan-derived cable-free visual asset, not a scan of a real wireless product."
+}

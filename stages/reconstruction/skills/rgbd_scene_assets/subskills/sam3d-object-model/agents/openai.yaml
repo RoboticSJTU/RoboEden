@@ -1,0 +1,4 @@
+interface:
+  display_name: "SAM 3D Single-Object Modeling"
+  short_description: "Generate a textured object mesh from one recorded view"
+  default_prompt: "Use $rgbd-sam3d-object-model. Select and segment a clear recorded frame, generate the mesh, and compare the exported preview with the reference. Repair or retry only for a concrete defect within the run budget."

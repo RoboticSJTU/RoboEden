@@ -1,0 +1,102 @@
+schema_version = 1
+agent_models = "agent_models.toml"
+
+[team]
+# Count active agents at ALL nesting levels, including the Lead and Auditor.
+max_concurrent_agents = 6
+# Per campaign, not machine-wide. Independent runs may execute concurrently.
+max_concurrent_simulation_sessions = 1
+max_concurrent_gpu_jobs = 1
+design_contract = "design.md"
+guidance = "guidance/common.md"
+
+[action_skill_team]
+guidance = "guidance/action_skill_team/common.md"
+leader = "manipulation_engineer"
+members = ["manipulation_worker", "active_perception_engineer", "stability_engineer", "performance_optimizer"]
+# Lead allocates slots/files; team lead delegates within that budget, never beyond it.
+active_perception_activation = "on_evidence_gap"
+online_owner = "one_action_caller_at_a_time"
+# Declarative requirements, not an action cancellation timeout. See protocols/experiments.md.
+performance_optimization_activation = "required_after_task_success_when_skill_non_execution_exceeds_limit"
+skill_non_execution_limit_seconds = 30.0
+# Preserve useful context; fresh instances are optional for focus/independence/capacity.
+instance_policy = "task_appropriate_continuity_or_fresh_reasoning"
+staffing = "activate_or_combine_compatible_roles_as_needed"
+
+[agents.lead]
+prompt = "../prompts/lead.md"
+guidance = "../guidance/lead.md"
+methods = ["protocols/experiments.md"]
+can_delegate = ["manipulation_engineer", "platform_engineer", "planner_engineer", "auditor"]
+
+[agents.manipulation_engineer]
+# Manipulation team lead: task decomposition, delegation and skill decisions.
+prompt = "roles/action_skill_team/lead.md"
+guidance = "guidance/action_skill_team/lead.md"
+methods = ["protocols/product.md", "protocols/action_skills.md", "protocols/experiments.md"]
+reports_to = "lead"
+can_delegate = ["manipulation_worker", "active_perception_engineer", "stability_engineer", "performance_optimizer"]
+team = "action_skill_team"
+
+[agents.manipulation_worker]
+prompt = "roles/action_skill_team/manipulation_worker.md"
+guidance = "guidance/action_skill_team/manipulation_worker.md"
+methods = ["protocols/product.md", "protocols/action_skills.md", "protocols/experiments.md"]
+reports_to = "manipulation_engineer"
+team = "action_skill_team"
+
+[agents.active_perception_engineer]
+prompt = "roles/action_skill_team/active_perception_engineer.md"
+guidance = "guidance/action_skill_team/active_perception_engineer.md"
+methods = ["protocols/product.md", "protocols/action_skills.md", "protocols/experiments.md"]
+reports_to = "manipulation_engineer"
+team = "action_skill_team"
+
+[agents.stability_engineer]
+prompt = "roles/action_skill_team/stability_engineer.md"
+guidance = "guidance/action_skill_team/stability_engineer.md"
+methods = ["protocols/product.md", "protocols/action_skills.md", "protocols/experiments.md"]
+reports_to = "manipulation_engineer"
+team = "action_skill_team"
+
+[agents.performance_optimizer]
+prompt = "roles/action_skill_team/performance_optimizer.md"
+guidance = "guidance/action_skill_team/performance_optimizer.md"
+methods = ["protocols/product.md", "protocols/action_skills.md", "protocols/experiments.md"]
+reports_to = "manipulation_engineer"
+team = "action_skill_team"
+
+[agents.platform_engineer]
+prompt = "roles/platform_engineer.md"
+guidance = "guidance/platform_engineer.md"
+methods = ["protocols/product.md", "protocols/action_skills.md", "protocols/experiments.md"]
+reports_to = "lead"
+
+[agents.planner_engineer]
+prompt = "roles/planner_engineer.md"
+guidance = "guidance/planner_engineer.md"
+methods = ["protocols/product.md", "protocols/action_skills.md", "protocols/experiments.md"]
+reports_to = "lead"
+
+[agents.auditor]
+prompt = "roles/auditor.md"
+guidance = "guidance/auditor.md"
+methods = ["protocols/product.md", "protocols/action_skills.md", "protocols/experiments.md"]
+reports_to = "lead"
+
+[experiments]
+levels = ["perception", "planning", "recorded_input_planning", "single_skill", "autonomous_task"]
+level_semantics = "ordered_applicable_evidence_per_step_then_independent_task"
+task_progression = "earliest_unverified_step_reuse_or_develop_then_verify_successor"
+# Policy only: checkpoint/restore implementation must be verified before use.
+initialization_boundaries = ["task_development_start", "autonomous_task_start"]
+retry_origin = "previous_action_end_state"
+scene_policy = "reconstructed_scene_chain_changes"
+# Retest after addressing failures; no fixed one-run completion rule.
+autonomous_failure_policy = "diagnose_fix_retest_current_task"
+close_task = "after_independent_l5_and_supervisor_acceptance"
+stability_design_trigger = "consequential_uncertainty_transfer_risk_or_repeated_instability"
+
+[task_planner]
+defaults = "{run_dir}/agent_generated/task_planner/config.toml"

@@ -1,0 +1,2 @@
+{% if config is not none %}{% include 'design/observation.md.j2' %}{% else %}Robot capabilities: {{ status | json }}{% endif %}
+{{ payload | json }}

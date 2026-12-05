@@ -1,0 +1,22 @@
+{
+  "collision/capt.hh": {
+    "before": "ec37c0fbc7290a291b300058ccf07bf141a31b90b721cb5d84ea4bc0797f5b3e",
+    "after": "125ce43f1fcb67f10a430cbd3c1b4f6484a337d091599833b79683bb27e6ee58",
+    "patch": "collision_capt.hh.patch"
+  },
+  "collision/validity.hh": {
+    "before": "168f82942152c04ec2ff54fc797f9ea2d4098907eb190a52ca18e75c886b455d",
+    "after": "309c3746020019511b8db922d76865b13a6dab14d43d105177164967ef6dfc0e",
+    "patch": "collision_validity.hh.patch"
+  },
+  "bindings/python/robot_helper.hh": {
+    "before": "94fc1ad70699987dbce277c47c0eea4db0dddba6e57f12bc17e1544d11c29feb",
+    "after": "93bfd17c7fd084b29ce7485f742c834e745cb12907bc4897ee2fb9434bef289b",
+    "patch": "bindings_python_robot_helper.hh.patch"
+  },
+  "bindings/python/environment.cc": {
+    "before": "6506ef3e02488e9732698c78290ff5f857e6cbb3191f1c810276f6bc90686f66",
+    "after": "491879f572b4a9ccfdb9abd1cd032e62aeb8676fecd50581a2e5f07159c12ca2",
+    "patch": "bindings_python_environment.cc.patch"
+  }
+}

@@ -1,0 +1,34 @@
+--- a/bindings/python/environment.cc
++++ b/bindings/python/environment.cc
+@@ -203,6 +203,14 @@
+         .def_ro("min_distance", &vc::ConvexPolytope<float>::min_distance)
+         .def_rw("name", &vc::ConvexPolytope<float>::name);
+ 
++    nb::class_<vc::CAPT::UpdateResult>(pymodule, "PointcloudUpdateResult")
++        .def_ro("added_ids", &vc::CAPT::UpdateResult::added_ids)
++        .def_ro("removed_count", &vc::CAPT::UpdateResult::removed_count)
++        .def_ro("affected_leaves", &vc::CAPT::UpdateResult::affected_leaves)
++        .def_ro("recovered_leaves", &vc::CAPT::UpdateResult::recovered_leaves)
++        .def_ro("active_points", &vc::CAPT::UpdateResult::active_points)
++        .def_ro("nanoseconds", &vc::CAPT::UpdateResult::nanoseconds);
++
+     nb::class_<vc::Environment<float>>(pymodule, "Environment")
+         .def(nb::init<>())
+         .def(
+@@ -257,12 +265,13 @@
+                const std::vector<collision::Point> &pc,
+                float r_min,
+                float r_max,
+-               float r_point)
++               float r_point,
++               bool updatable)
+             {
+                 auto start_time = std::chrono::steady_clock::now();
+-                e.pointclouds.emplace_back(pc, r_min, r_max, r_point);
++                e.pointclouds.emplace_back(pc, r_min, r_max, r_point, updatable);
+                 return vamp::utils::get_elapsed_nanoseconds(start_time);
+-            })
++            }, "points"_a, "r_min"_a, "r_max"_a, "r_point"_a, "updatable"_a = false)
+         .def(
+             "attach",
+             [](vc::Environment<float> &e, const vc::Attachment<float> &a) { e.attachments.emplace(a); })

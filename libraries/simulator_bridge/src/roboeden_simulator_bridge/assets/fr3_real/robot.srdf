@@ -1,0 +1,43 @@
+<?xml version='1.0' encoding='utf-8'?>
+<robot name="fr3v2_1">
+  <disable_collisions link1="base" link2="fr3v2_1_link0" reason="Explicit policy or input SRDF" />
+  <disable_collisions link1="base" link2="fr3v2_1_link0_accelerometer_bottom" reason="Explicit policy or input SRDF" />
+  <disable_collisions link1="base" link2="fr3v2_1_link0_accelerometer_top" reason="Explicit policy or input SRDF" />
+  <disable_collisions link1="fr3v2_1_grasp" link2="fr3v2_1_hand" reason="Explicit policy or input SRDF" />
+  <disable_collisions link1="fr3v2_1_grasp" link2="fr3v2_1_hand_tcp" reason="Explicit policy or input SRDF" />
+  <disable_collisions link1="fr3v2_1_grasp" link2="fr3v2_1_link7" reason="Explicit policy or input SRDF" />
+  <disable_collisions link1="fr3v2_1_grasp" link2="fr3v2_1_link8" reason="Explicit policy or input SRDF" />
+  <disable_collisions link1="fr3v2_1_hand" link2="fr3v2_1_hand_tcp" reason="Explicit policy or input SRDF" />
+  <disable_collisions link1="fr3v2_1_hand" link2="fr3v2_1_leftfinger" reason="Explicit policy or input SRDF" />
+  <disable_collisions link1="fr3v2_1_hand" link2="fr3v2_1_link7" reason="Explicit policy or input SRDF" />
+  <disable_collisions link1="fr3v2_1_hand" link2="fr3v2_1_link8" reason="Explicit policy or input SRDF" />
+  <disable_collisions link1="fr3v2_1_hand" link2="fr3v2_1_rightfinger" reason="Explicit policy or input SRDF" />
+  <disable_collisions link1="fr3v2_1_hand_tcp" link2="fr3v2_1_link7" reason="Explicit policy or input SRDF" />
+  <disable_collisions link1="fr3v2_1_hand_tcp" link2="fr3v2_1_link8" reason="Explicit policy or input SRDF" />
+  <disable_collisions link1="fr3v2_1_link0" link2="fr3v2_1_link0_accelerometer_bottom" reason="Explicit policy or input SRDF" />
+  <disable_collisions link1="fr3v2_1_link0" link2="fr3v2_1_link0_accelerometer_top" reason="Explicit policy or input SRDF" />
+  <disable_collisions link1="fr3v2_1_link0" link2="fr3v2_1_link1" reason="Explicit policy or input SRDF" />
+  <disable_collisions link1="fr3v2_1_link0_accelerometer_bottom" link2="fr3v2_1_link0_accelerometer_top" reason="Explicit policy or input SRDF" />
+  <disable_collisions link1="fr3v2_1_link1" link2="fr3v2_1_link1_accelerometer_bottom" reason="Explicit policy or input SRDF" />
+  <disable_collisions link1="fr3v2_1_link1" link2="fr3v2_1_link1_accelerometer_top" reason="Explicit policy or input SRDF" />
+  <disable_collisions link1="fr3v2_1_link1" link2="fr3v2_1_link2" reason="Explicit policy or input SRDF" />
+  <disable_collisions link1="fr3v2_1_link1_accelerometer_bottom" link2="fr3v2_1_link1_accelerometer_top" reason="Explicit policy or input SRDF" />
+  <disable_collisions link1="fr3v2_1_link2" link2="fr3v2_1_link2_accelerometer_bottom" reason="Explicit policy or input SRDF" />
+  <disable_collisions link1="fr3v2_1_link2" link2="fr3v2_1_link2_accelerometer_top" reason="Explicit policy or input SRDF" />
+  <disable_collisions link1="fr3v2_1_link2" link2="fr3v2_1_link3" reason="Explicit policy or input SRDF" />
+  <disable_collisions link1="fr3v2_1_link2_accelerometer_bottom" link2="fr3v2_1_link2_accelerometer_top" reason="Explicit policy or input SRDF" />
+  <disable_collisions link1="fr3v2_1_link3" link2="fr3v2_1_link3_accelerometer_bottom" reason="Explicit policy or input SRDF" />
+  <disable_collisions link1="fr3v2_1_link3" link2="fr3v2_1_link3_accelerometer_top" reason="Explicit policy or input SRDF" />
+  <disable_collisions link1="fr3v2_1_link3" link2="fr3v2_1_link4" reason="Explicit policy or input SRDF" />
+  <disable_collisions link1="fr3v2_1_link3_accelerometer_bottom" link2="fr3v2_1_link3_accelerometer_top" reason="Explicit policy or input SRDF" />
+  <disable_collisions link1="fr3v2_1_link4" link2="fr3v2_1_link4_accelerometer_bottom" reason="Explicit policy or input SRDF" />
+  <disable_collisions link1="fr3v2_1_link4" link2="fr3v2_1_link4_accelerometer_top" reason="Explicit policy or input SRDF" />
+  <disable_collisions link1="fr3v2_1_link4" link2="fr3v2_1_link5" reason="Explicit policy or input SRDF" />
+  <disable_collisions link1="fr3v2_1_link4_accelerometer_bottom" link2="fr3v2_1_link4_accelerometer_top" reason="Explicit policy or input SRDF" />
+  <disable_collisions link1="fr3v2_1_link5" link2="fr3v2_1_link5_accelerometer_bottom" reason="Explicit policy or input SRDF" />
+  <disable_collisions link1="fr3v2_1_link5" link2="fr3v2_1_link5_accelerometer_top" reason="Explicit policy or input SRDF" />
+  <disable_collisions link1="fr3v2_1_link5" link2="fr3v2_1_link6" reason="Explicit policy or input SRDF" />
+  <disable_collisions link1="fr3v2_1_link5_accelerometer_bottom" link2="fr3v2_1_link5_accelerometer_top" reason="Explicit policy or input SRDF" />
+  <disable_collisions link1="fr3v2_1_link6" link2="fr3v2_1_link7" reason="Explicit policy or input SRDF" />
+  <disable_collisions link1="fr3v2_1_link7" link2="fr3v2_1_link8" reason="Explicit policy or input SRDF" />
+</robot>

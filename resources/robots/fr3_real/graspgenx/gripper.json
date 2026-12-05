@@ -1,0 +1,59 @@
+{
+  "schema_version": 1,
+  "robot_id": "fr3_real",
+  "source_urdf": "gripper_source.urdf",
+  "root_link": "fr3v2_1_grasp",
+  "open": {
+    "fr3v2_1_finger_joint1": 0.04,
+    "fr3v2_1_finger_joint2": 0.04
+  },
+  "close": {
+    "fr3v2_1_finger_joint1": 0.0,
+    "fr3v2_1_finger_joint2": 0.0
+  },
+  "finger_subtrees": [
+    [
+      "fr3v2_1_leftfinger"
+    ],
+    [
+      "fr3v2_1_rightfinger"
+    ]
+  ],
+  "sweep": {
+    "extents_open": [
+      0.07996,
+      0.02200000000000002,
+      0.0542
+    ],
+    "offset_open": [
+      0.0,
+      4.336808689942018e-18,
+      0.0858
+    ],
+    "extents_mid": [
+      0.039959999999999996,
+      0.022000000000000013,
+      0.0542
+    ],
+    "offset_mid": [
+      0.0,
+      3.469446951953614e-18,
+      0.0858
+    ],
+    "gripper_type": 0,
+    "fingertip_depth": 0.1129
+  },
+  "method": "Independent physical finger coordinates requested by user. Original collision geometry union envelope and nominal URDF endpoints; geometry and camera mounts unchanged.",
+  "conventions": {
+    "length": "meter",
+    "pose": "T_world_gripper_root",
+    "approach_axis": "+Z",
+    "closing_axis": "X",
+    "extents": "full box side lengths, not half-extents",
+    "geometry_source": "original collision geometry, not spheres"
+  },
+  "source_sha256": {
+    "assets/franka_description/meshes/robot_ee/franka_hand_white/collision/hand.stl": "94493e94f30fe940f2c8ca2f155c3bbe67bbff406d3edf5e261670d2f0f6e2ed",
+    "gripper_source.urdf": "dd0832fa1f37c64ee29e53782e2d4198f48e17198f1dbe79b4b2ebfc9316b20b"
+  }
+}

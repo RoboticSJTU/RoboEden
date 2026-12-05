@@ -1,0 +1,97 @@
+# Shared materials matching the bundled robot.urdf visual colors.
+
+newmtl Face636_001
+Kd 0.901961 0.921569 0.929412
+Ka 0 0 0
+Ks 0.1 0.1 0.1
+Ns 2.8828125
+d 1
+illum 2
+
+newmtl Part__Feature017_001
+Kd 0.250980 0.250980 0.250980
+Ka 0 0 0
+Ks 0.1 0.1 0.1
+Ns 2.8828125
+d 1
+illum 2
+
+newmtl Part__Feature018_001
+Kd 0.901961 0.921569 0.929412
+Ka 0 0 0
+Ks 0.1 0.1 0.1
+Ns 2.8828125
+d 1
+illum 2
+
+newmtl Part__Feature019_001
+Kd 0.250980 0.250980 0.250980
+Ka 0 0 0
+Ks 0.1 0.1 0.1
+Ns 2.8828125
+d 1
+illum 2
+
+newmtl Part__Feature022_001
+Kd 0.901961 0.921569 0.929412
+Ka 0 0 0
+Ks 0.1 0.1 0.1
+Ns 2.8828125
+d 1
+illum 2
+
+newmtl Part__Feature023_001
+Kd 0.250980 0.250980 0.250980
+Ka 0 0 0
+Ks 0.1 0.1 0.1
+Ns 2.8828125
+d 1
+illum 2
+
+newmtl Shell001_001
+Kd 0.901961 0.921569 0.929412
+Ka 0 0 0
+Ks 0.1 0.1 0.1
+Ns 2.8828125
+d 1
+illum 2
+
+newmtl Shell002_001
+Kd 1.000000 1.000000 1.000000
+Ka 0 0 0
+Ks 0.1 0.1 0.1
+Ns 2.8828125
+d 1
+illum 2
+
+newmtl Shell003_001
+Kd 1.000000 1.000000 1.000000
+Ka 0 0 0
+Ks 0.1 0.1 0.1
+Ns 2.8828125
+d 1
+illum 2
+
+newmtl Shell009_001
+Kd 0.250980 0.250980 0.250980
+Ka 0 0 0
+Ks 0.1 0.1 0.1
+Ns 2.8828125
+d 1
+illum 2
+
+newmtl Shell010_001
+Kd 0.901961 0.921569 0.929412
+Ka 0 0 0
+Ks 0.1 0.1 0.1
+Ns 2.8828125
+d 1
+illum 2
+
+newmtl Shell_001
+Kd 1.000000 1.000000 1.000000
+Ka 0 0 0
+Ks 0.1 0.1 0.1
+Ns 2.8828125
+d 1
+illum 2

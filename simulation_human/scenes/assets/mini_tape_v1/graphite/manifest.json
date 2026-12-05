@@ -1,0 +1,23 @@
+{
+  "visual_mesh": "roll.glb",
+  "collision_meshes": [
+    "../hulls/sector_00.obj",
+    "../hulls/sector_01.obj",
+    "../hulls/sector_02.obj",
+    "../hulls/sector_03.obj",
+    "../hulls/sector_04.obj",
+    "../hulls/sector_05.obj",
+    "../hulls/sector_06.obj",
+    "../hulls/sector_07.obj",
+    "../hulls/sector_08.obj",
+    "../hulls/sector_09.obj",
+    "../hulls/sector_10.obj",
+    "../hulls/sector_11.obj",
+    "../hulls/sector_12.obj",
+    "../hulls/sector_13.obj",
+    "../hulls/sector_14.obj",
+    "../hulls/sector_15.obj"
+  ],
+  "density_kg_m3": 990,
+  "friction": 0.68
+}

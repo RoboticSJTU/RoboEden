@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+[project]
+name = "roboeden-scene-assets"
+version = "0.1.0"
+description = "Video to metric rigid assets, agent mesh repair and scene refinement over MCP"
+requires-python = ">=3.11"
+dependencies = ["numpy>=1.26,<2", "scipy>=1.10", "trimesh>=4", "rtree>=1", "manifold3d>=3", "Pillow>=9", "requests>=2", "jsonschema>=4", "plotly>=6,<7", "opencv-python>=4.8,<5"]
+[project.optional-dependencies]
+preparation = ["roboeden-sapien", "roboeden-robot", "roboeden-runtime"]
+simulation = ["sapien==3.0.3", "cuacd==0.1.0"]
+test = ["pytest>=8,<9", "omegaconf>=2.3,<3"]
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+scene_assets_mcp = ["bundle.toml"]

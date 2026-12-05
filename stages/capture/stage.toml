@@ -1,0 +1,7 @@
+schema_version = 1
+name = "capture"
+skill = "stages/capture/skills/robot_video_capture/SKILL.md"
+mcps = ["capture"]
+read = ["robot.toml", "stages/capture", "libraries", "resources/robots", "third_party/vamp"]
+write = []
+models = []

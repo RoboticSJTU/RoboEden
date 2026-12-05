@@ -1,0 +1,469 @@
+--- a/collision/capt.hh
++++ b/collision/capt.hh
+@@ -8,6 +8,10 @@
+ #include <vector>
+ #include <cmath>
+ #include <cassert>
++#include <map>
++#include <optional>
++#include <stdexcept>
++#include <chrono>
+ 
+ #include <pdqsort.h>
+ 
+@@ -131,6 +135,8 @@
+             assert(frame.how_many_points != 0);
+             if (frame.how_many_points == 1)
+             {
++                std::vector<uint32_t> candidate_ids;
++                uint32_t representative = std::numeric_limits<uint32_t>::max();
+                 const auto &cell_rep = points[argsort[frame.points_begin]];
+                 Volume aabb = {cell_rep, cell_rep};
+                 if (std::isfinite(cell_rep[0]))
+@@ -144,6 +150,7 @@
+                     std::array<float, FVectorT::num_scalars> zs = {cell_rep[2]};
+ 
+                     uint8_t j = 1;
++                    if (updates) candidate_ids.push_back(argsort[frame.points_begin]);
+ 
+                     if (!frame.volume.contained_by_internal_ball(cell_rep, min_affordance_l2))
+                     {
+@@ -153,6 +160,7 @@
+                             const Point &point = points[id];
+                             if (frame.volume.affords(point, max_affordance_l2))
+                             {
++                                if (updates) candidate_ids.push_back(id);
+                                 aabb.extend(point);
+ 
+                                 xs[j] = point[0];
+@@ -171,6 +179,7 @@
+                             }
+                         }
+                     }
++                    else representative = argsort[frame.points_begin];
+ 
+                     if (j > 0)
+                     {
+@@ -190,6 +199,10 @@
+ 
+                 aabbs.emplace_back(aabb);
+                 aff_starts.emplace_back(affordances[0].size());
++                if (updates) {
++                    updates->candidate_ids.push_back(std::move(candidate_ids));
++                    updates->representatives.push_back(representative);
++                }
+             }
+             else
+             {
+@@ -300,9 +313,18 @@
+             const std::vector<Point> &points,
+             const float r_min,
+             const float r_max,
+-            const float r_point) noexcept
++            const float r_point,
++            const bool updatable = false)
+           : r_min{r_min}, r_max{r_max}, r_point{r_point}
+         {
++            if (updatable) {
++                if (!std::isfinite(r_min) || !std::isfinite(r_max) || !std::isfinite(r_point)
++                    || r_min < 0 || r_max < r_min || r_point < 0 || !std::isfinite(r_max+r_point))
++                    throw std::invalid_argument("Invalid CAPT radius range");
++                for (const auto &p : points)
++                    for (const float x : p)
++                        if (!std::isfinite(x)) throw std::invalid_argument("Points must be finite");
++            }
+             const float max_affordance_l1 = r_max + r_point;
+             const float max_affordance_l2 = max_affordance_l1 * max_affordance_l1;
+             const float min_affordance_l2 = (r_min + r_point) * (r_min + r_point);
+@@ -348,6 +370,8 @@
+             std::vector<uint32_t> argsort;
+             argsort.resize(points2.size());
+             std::iota(argsort.begin(), argsort.end(), 0);
++
++            if (updatable) updates.emplace();
+ 
+             subdivide(
+                 points2,
+@@ -367,6 +391,249 @@
+                       std::numeric_limits<float>::infinity(),
+                       std::numeric_limits<float>::infinity()}},
+                     0u});
++            if (updatable) enable_updates(points);
++        }
++
++        struct UpdateResult
++        {
++            std::vector<uint32_t> added_ids;
++            std::size_t removed_count = 0, affected_leaves = 0, active_points = 0;
++            std::size_t recovered_leaves = 0;
++            uint64_t nanoseconds = 0;
++        };
++
++        // The partition is immutable. Mutable leaves use independent arena
++        // ranges rather than packed prefix offsets. IDs are never recycled.
++        struct UpdateIndex
++        {
++            std::vector<Point> points;
++            std::vector<unsigned char> active;
++            std::vector<std::vector<uint32_t>> owned;
++            std::vector<std::vector<uint32_t>> candidate_ids;
++            std::vector<uint32_t> representatives;
++            std::vector<Volume> cells;
++            std::vector<uint32_t> capacities;
++            std::multimap<uint32_t, uint32_t> free_ranges;
++            std::size_t active_count = 0;
++        };
++
++        auto leaf_for(const Point &p) const noexcept -> std::size_t
++        {
++            std::size_t i = 0;
++            for (uint8_t depth = 0; depth < nlog2; ++depth)
++                i = 2 * i + 1 + (p[depth % 3] >= tests[i]);
++            return i - tests.size();
++        }
++
++        auto enable_updates(const std::vector<Point> &points) -> void
++        {
++            if (!updates || updates->candidate_ids.size() != aabbs.size() || !updates->owned.empty())
++                throw std::logic_error("CAPT update metadata must be captured during construction");
++            if (points.size() >= std::numeric_limits<uint32_t>::max())
++                throw std::invalid_argument("Too many point IDs");
++            for (const auto &p : points)
++                for (const float x : p)
++                    if (!std::isfinite(x)) throw std::invalid_argument("Points must be finite");
++            auto &u = *updates;
++            u.points = points;
++            u.active.assign(points.size(), 1);
++            u.active_count = points.size();
++            u.owned.resize(aabbs.size());
++            u.cells.resize(aabbs.size());
++            u.capacities.resize(aabbs.size());
++            aff_ends.assign(aff_starts.begin() + 1, aff_starts.end());
++            for (std::size_t i = 0; i < aabbs.size(); ++i)
++                u.capacities[i] = aff_ends[i] - aff_starts[i];
++            const auto inf = std::numeric_limits<float>::infinity();
++            auto visit = [&](auto &&self, std::size_t i, uint8_t depth, Volume cell) -> void {
++                if (depth == nlog2) { u.cells[i - tests.size()] = cell; return; }
++                auto lo = cell, hi = cell;
++                lo.upper[depth % 3] = tests[i];
++                hi.lower[depth % 3] = tests[i];
++                self(self, 2 * i + 1, depth + 1, lo);
++                self(self, 2 * i + 2, depth + 1, hi);
++            };
++            visit(visit, 0, 0, {{-inf, -inf, -inf}, {inf, inf, inf}});
++            for (std::size_t id = 0; id < points.size(); ++id)
++                u.owned[leaf_for(points[id])].push_back(uint32_t(id));
++        }
++
++        auto update_points(const std::vector<uint32_t> &remove_ids,
++                           const std::vector<Point> &add_points) -> UpdateResult
++        {
++            const auto began = std::chrono::steady_clock::now();
++            if (!updates) throw std::invalid_argument("CAPT is not updatable");
++            auto &u = *updates;
++            // Validate the entire batch before changing any geometry or IDs.
++            auto removed = remove_ids;
++            std::sort(removed.begin(), removed.end());
++            if (std::adjacent_find(removed.begin(), removed.end()) != removed.end())
++                throw std::invalid_argument("Duplicate removal ID");
++            for (const auto id : removed)
++                if (id >= u.points.size() || !u.active[id])
++                    throw std::invalid_argument("Removal ID is unknown or already deleted");
++            if (add_points.size() >= std::numeric_limits<uint32_t>::max() - u.points.size())
++                throw std::invalid_argument("Point ID space exhausted");
++            for (const auto &p : add_points)
++                for (const float x : p)
++                    if (!std::isfinite(x)) throw std::invalid_argument("Points must be finite");
++            UpdateResult result;
++            result.removed_count = removed.size();
++            if (removed.empty() && add_points.empty()) {
++                result.active_points = u.active_count;
++                return result;
++            }
++            // A conservative cube covers the ball of influence. Double bounds
++            // and outward padding avoid excluding cells through float roundoff.
++            const double radius = std::nextafter(r_max + r_point, std::numeric_limits<float>::infinity());
++            std::vector<unsigned char> dirty(aabbs.size(), 0);
++            std::vector<unsigned char> appended(aabbs.size(), 0);
++            std::vector<unsigned char> delete_done(2 * aabbs.size() - 1, 0);
++            std::vector<std::size_t> touched;
++            const auto no_rep = std::numeric_limits<uint32_t>::max();
++            auto touch = [&](std::size_t leaf, unsigned char kind) {
++                if (!dirty[leaf]) touched.push_back(leaf);
++                dirty[leaf] = std::max(dirty[leaf], kind);
++            };
++            // All deletion flags are visible before visiting any leaf. An
++            // already visited subtree can then be skipped for the whole batch.
++            std::vector<std::size_t> owned_dirty;
++            for (const auto id : removed) {
++                u.active[id] = 0;
++                owned_dirty.push_back(leaf_for(u.points[id]));
++            }
++            std::sort(owned_dirty.begin(), owned_dirty.end());
++            owned_dirty.erase(std::unique(owned_dirty.begin(), owned_dirty.end()), owned_dirty.end());
++            for (const auto leaf : owned_dirty) {
++                auto &bucket = u.owned[leaf];
++                bucket.erase(std::remove_if(bucket.begin(), bucket.end(), [&](uint32_t id) {
++                    return !u.active[id];
++                }), bucket.end());
++            }
++            auto mark_removed = [&](const Point &p) {
++                auto visit = [&](auto &&self, std::size_t i, uint8_t depth) -> void {
++                    if (delete_done[i]) return;
++                    if (depth == nlog2) {
++                        const auto leaf = i - tests.size();
++                        const auto rep = u.representatives[leaf];
++                        if (rep == no_rep) touch(leaf, 1);
++                        else if (!u.active[rep]) touch(leaf, 2);
++                        delete_done[i] = 1;
++                        return;
++                    }
++                    const auto k = depth % 3;
++                    if (double(p[k]) - radius <= tests[i]) self(self, 2*i+1, depth+1);
++                    if (double(p[k]) + radius >= tests[i]) self(self, 2*i+2, depth+1);
++                    delete_done[i] = delete_done[2*i+1] && delete_done[2*i+2];
++                };
++                visit(visit, 0, 0);
++            };
++            for (const auto id : removed) mark_removed(u.points[id]);
++            for (const auto &p : add_points) {
++                const auto id = uint32_t(u.points.size());
++                u.points.push_back(p); u.active.push_back(1);
++                u.owned[leaf_for(p)].push_back(id);
++                aabb_top.extend(p);
++                result.added_ids.push_back(id);
++                auto visit = [&](auto &&self, std::size_t i, uint8_t depth) -> void {
++                    if (depth == nlog2) {
++                        const auto leaf = i - tests.size();
++                        const auto rep = u.representatives[leaf];
++                        if (rep != no_rep) {
++                            if (!u.active[rep]) touch(leaf, 2);
++                            return; // A valid certificate already guarantees collision.
++                        }
++                        if (!u.cells[leaf].affords(p, float(radius*radius))) return;
++                        u.candidate_ids[leaf].push_back(id);
++                        appended[leaf] = 1;
++                        touch(leaf, 1);
++                        return;
++                    }
++                    const auto k = depth % 3;
++                    if (double(p[k]) - radius <= tests[i]) self(self, 2*i+1, depth+1);
++                    if (double(p[k]) + radius >= tests[i]) self(self, 2*i+2, depth+1);
++                };
++                visit(visit, 0, 0);
++            }
++            u.active_count += add_points.size();
++            u.active_count -= removed.size();
++            for (const auto leaf : touched) {
++                auto &candidates = u.candidate_ids[leaf];
++                const auto &cell = u.cells[leaf];
++                if (dirty[leaf] == 2) {
++                    // Only a lost representative needs a neighborhood search
++                    // to recover points omitted by the original shortcut.
++                    candidates.clear();
++                    u.representatives[leaf] = no_rep;
++                    auto visit = [&](auto &&self, std::size_t i, uint8_t depth) -> void {
++                    if (depth == nlog2) {
++                        for (const auto id : u.owned[i - tests.size()]) {
++                            const auto &p = u.points[id];
++                            if (cell.affords(p, float(radius*radius))) candidates.push_back(id);
++                        }
++                        return;
++                    }
++                    const auto k = depth % 3;
++                    if (double(cell.lower[k]) - radius <= tests[i]) self(self, 2*i+1, depth+1);
++                    if (double(cell.upper[k]) + radius >= tests[i]) self(self, 2*i+2, depth+1);
++                    };
++                    visit(visit, 0, 0);
++                    for (const auto id : u.owned[leaf])
++                        if (cell.contained_by_internal_ball(u.points[id], (r_min+r_point)*(r_min+r_point))) {
++                            candidates.assign(1, id); u.representatives[leaf] = id; break;
++                        }
++                    ++result.recovered_leaves;
++                } else {
++                    const auto end = std::remove_if(candidates.begin(), candidates.end(), [&](uint32_t id) {
++                        return !u.active[id];
++                    });
++                    const bool changed = appended[leaf] || end != candidates.end();
++                    candidates.erase(end, candidates.end());
++                    if (!changed) continue;
++                }
++                ++result.affected_leaves;
++                const auto blocks = uint32_t((candidates.size() + FVectorT::num_scalars - 1) / FVectorT::num_scalars);
++                if (blocks > u.capacities[leaf]) {
++                    auto available = u.free_ranges.lower_bound(blocks);
++                    uint32_t start, capacity;
++                    if (available != u.free_ranges.end()) {
++                        capacity = available->first; start = available->second;
++                        u.free_ranges.erase(available);
++                    } else {
++                        capacity = blocks;
++                        const auto start64 = affordances[0].size();
++                        if (start64 + capacity > std::size_t(std::numeric_limits<int32_t>::max()) / FVectorT::num_scalars)
++                            throw std::length_error("CAPT SIMD arena exhausted");
++                        start = uint32_t(start64);
++                        for (auto &axis : affordances) axis.resize(start64 + capacity);
++                    }
++                    if (u.capacities[leaf]) u.free_ranges.emplace(u.capacities[leaf], aff_starts[leaf]);
++                    aff_starts[leaf] = start;
++                    u.capacities[leaf] = capacity;
++                }
++                const auto inf = std::numeric_limits<float>::infinity();
++                Volume aabb{{inf, inf, inf}, {inf, inf, inf}};
++                if (!candidates.empty()) aabb = {u.points[candidates[0]], u.points[candidates[0]]};
++                for (uint32_t block = 0; block < blocks; ++block) {
++                    std::array<std::array<float, FVectorT::num_scalars>, 3> xyz;
++                    for (auto &axis : xyz) axis.fill(inf);
++                    for (std::size_t lane = 0; lane < FVectorT::num_scalars; ++lane) {
++                        const auto j = block * FVectorT::num_scalars + lane;
++                        if (j >= candidates.size()) break;
++                        const auto &p = u.points[candidates[j]];
++                        aabb.extend(p);
++                        for (uint8_t k = 0; k < 3; ++k) xyz[k][lane] = p[k];
++                    }
++                    for (uint8_t k = 0; k < 3; ++k)
++                        affordances[k][aff_starts[leaf] + block] = FVectorT(xyz[k]);
++                }
++                aabbs[leaf] = aabb;
++                aff_ends[leaf] = aff_starts[leaf] + blocks;
++            }
++            result.active_points = u.active_count;
++            result.nanoseconds = std::chrono::duration_cast<std::chrono::nanoseconds>(
++                std::chrono::steady_clock::now() - began).count();
++            return result;
+         }
+ 
+         //  Test whether a sphere centered at `center` with radius-squared `radius_sq` collides with any
+@@ -397,7 +664,7 @@
+             }
+ 
+             const uint32_t start = aff_starts[z];
+-            const uint32_t end = aff_starts[z + 1];
++            const uint32_t end = updates ? aff_ends[z] : aff_starts[z + 1];
+ 
+             const auto xc = FVectorT::fill(center[0]);
+             const auto yc = FVectorT::fill(center[1]);
+@@ -493,7 +760,8 @@
+             // Convert the terminal test indices to reference indices for the affordance buffer
+             const auto *affdata = reinterpret_cast<const int32_t *>(aff_starts.data());
+             const IVectorT starts_v = IVectorT::gather(affdata, zs);
+-            IVectorT ends_v = inbounds.template as<IVectorT>() & IVectorT::gather(affdata, zs + 1);
++            const auto *ends_data = updates ? reinterpret_cast<const int32_t *>(aff_ends.data()) : affdata + 1;
++            IVectorT ends_v = inbounds.template as<IVectorT>() & IVectorT::gather(ends_data, zs);
+ 
+             const auto starts = starts_v.to_array();
+             const auto ends = ends_v.to_array();
+@@ -518,8 +786,104 @@
+             return false;
+         }
+ 
++        auto collides_simd_mask(const std::array<FVectorT, 3> &centers, FVectorT radii) const noexcept -> FVectorT
++        {
++            // Pad radii by radius of points.
++            radii = radii + r_point;
++            // Test against top AABB
++            FVectorT inbounds =
++                (centers[0] + radii >= aabb_top.lower[0]) & (centers[0] - radii <= aabb_top.upper[0]);
++
++            for (uint8_t k = 1; k < 3; k++)
++            {
++                inbounds = inbounds & (centers[k] + radii >= aabb_top.lower[k]) &
++                           (centers[k] - radii <= aabb_top.upper[k]);
++            }
++
++            if (inbounds.none())
++            {
++                return FVectorT(0.F);
++            }
++
++            IVectorT zs;
++            if (nlog2 == 0)
++            {
++                zs = IVectorT::fill(0);
++            }
++            else
++            {
++                FVectorT these_tests = FVectorT::fill(tests[0]);
++                FVectorT cmp_results = centers[0].greater_equal(these_tests);
++                auto idxs = (cmp_results >> 31U).template as<IVectorT>() + 1;
++
++                // Search downward through the tree, parallel across each point
++                for (uint8_t i = 1, k = 1; i < nlog2; i++)
++                {
++                    these_tests = FVectorT::gather(tests.data(), idxs);
++                    cmp_results = centers[k].greater_equal(these_tests);
++                    idxs = (idxs << 1U) + (cmp_results >> 31U).template as<IVectorT>() + 1;
++                    k = (k + 1) % 3;
++                }
++
++                zs = idxs - tests.size();
++            }
++
++            IVectorT zs6 = zs * 6;
++            const float *const aabb_ptr = &aabbs.front().lower.front();
++
++            const auto rc_sq = radii * radii;
++
++            auto d0 = centers[0] -
++                      centers[0].clamp(FVectorT::gather(aabb_ptr, zs6), FVectorT::gather(aabb_ptr, zs6 + 3));
++            auto d1 =
++                centers[1] -
++                centers[1].clamp(FVectorT::gather(aabb_ptr, zs6 + 1), FVectorT::gather(aabb_ptr, zs6 + 4));
++            auto d2 =
++                centers[2] -
++                centers[2].clamp(FVectorT::gather(aabb_ptr, zs6 + 2), FVectorT::gather(aabb_ptr, zs6 + 5));
++
++            auto distsq_to = d0 * d0 + d1 * d1 + d2 * d2;
++            inbounds = inbounds & (distsq_to <= rc_sq);
++            if (inbounds.none())
++            {
++                return FVectorT(0.F);
++            }
++
++            // Convert the terminal test indices to reference indices for the affordance buffer
++            const auto *affdata = reinterpret_cast<const int32_t *>(aff_starts.data());
++            const IVectorT starts_v = IVectorT::gather(affdata, zs);
++            const auto *ends_data = updates ? reinterpret_cast<const int32_t *>(aff_ends.data()) : affdata + 1;
++            IVectorT ends_v = inbounds.template as<IVectorT>() & IVectorT::gather(ends_data, zs);
++
++            // Each SIMD lane is a different query configuration. Gather one
++            // affordance point per lane; completed lanes use a safe zero index.
++            static_assert(sizeof(FVectorT) == sizeof(float) * FVectorT::num_scalars);
++            auto cursor = starts_v * int(FVectorT::num_scalars);
++            const auto ends = ends_v * int(FVectorT::num_scalars);
++            auto hit = FVectorT(0.F);
++            while (true)
++            {
++                auto active = inbounds & ~(cursor == ends).template as<FVectorT>() & ~hit;
++                if (active.none()) break;
++                auto indices = cursor & active.template as<IVectorT>();
++                const auto px = FVectorT::gather(reinterpret_cast<const float *>(affordances[0].data()), indices);
++                const auto py = FVectorT::gather(reinterpret_cast<const float *>(affordances[1].data()), indices);
++                const auto pz = FVectorT::gather(reinterpret_cast<const float *>(affordances[2].data()), indices);
++                hit = hit | (active & (sql2_3(px, py, pz, centers[0], centers[1], centers[2]) <= rc_sq));
++                inbounds = active;
++                cursor = cursor + 1;
++            }
++            return hit;
++        }
++
+         auto is_valid() const noexcept -> bool
+         {
++            if (updates) {
++                if (aff_ends.size() != aabbs.size()) return false;
++                for (std::size_t i = 0; i < aff_ends.size(); ++i)
++                    if (aff_starts[i] > aff_ends[i] || aff_ends[i] > affordances[0].size()) return false;
++                return true;
++            }
+             /// check relative sizing of tests / aff_starts
+             if (tests.size() + 2 != aff_starts.size())
+             {
+@@ -604,6 +968,8 @@
+         //  We use `int32_t` instead of `std::size_t` so that we can use the same registers for integer
+         //  operations as we do for floats.
+         std::vector<uint32_t, AlignedAllocator<uint32_t>> aff_starts;
++        std::vector<uint32_t, AlignedAllocator<uint32_t>> aff_ends;
++        std::optional<UpdateIndex> updates;
+ 
+         // The combined affordance buffers for the entire tree.
+         // At the start of each affordance buffer, we store 6 floats for the corner point of an axis-aligned

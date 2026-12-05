@@ -1,0 +1,55 @@
+Generate one shared physical state model and ordered, grounded atomic skill paths for all original tasks in this scene. Use the supplied {{ arms }}-arm embodiment. Return consistent final sequences directly, not separate task models followed by renamings. A task is a goal, not a prescribed plan.
+
+Shared vocabulary and identity
+- Include every input task exactly once, in input order, preserving task_name verbatim, goals, and explicit constraints. Do not merge duplicates. Never encode a task name, path ID, action history, or intention in a state predicate.
+- Compare goals, manipulated entities, destinations, orientation, position, ordering constraints and methods across tasks. Identify equivalent goals, composites, subtasks, shared stages and reverse operations. Use the same meaning, argument order and signs for the same physical condition. Preserve genuine extra conditions.
+- Declare predicates only once, at the top level. Define holding, support, position, containment, orientation, and mechanism states consistently across initial_state, precondition, effect and state_after. Allow common observable outcomes (e.g. still on an old support, or a different final orientation) to use the same vocabulary. Declaring a concept does not establish a fact. Meanings cannot depend on the task. Merge synonyms, not distinct relations that merely co-occur.
+- Support by a particular surface differs from stable support by any surface. Lifting removes old support. Placement establishes new support, restoring generic support if used; it must not leave its grasp-time negation. Non-table support can remain true inside a basket. Avoid redundant overlapping representations.
+- For equivalent goals with the same method and action order, choose common relevant initial facts. The initial and all corresponding full propagated states must match, as should equivalent preconditions and projections. Do not change background, support definitions or delete effects to reflect wording differences. Do not force distinct methods or composites with extra objects to match.
+- Different goals need not carry identical background. Their common facts must have identical meaning. Extra physical conditions may imply a subset; do not guess graph merges or use counts of shared nodes as proof.
+
+Grounding and notation
+- {% if config is not none %}Use the listed object name or object_name__joint_name for a listed joint in objects.simulator_id and object_ids.{% else %}Use entity_aliases to resolve joint/body references to canonical IDs.{% endif %} Different drawers and their interiors remain distinct; a joint setting is mechanism evidence, not another held object.
+- Register objects once at scene level, not per task. Cover canonical available entities and genuinely needed parts, regions and supports. Map simulator_id to pddl_name one-to-one. Align across tasks by simulator_id. PDDL symbols begin with a letter and use only lowercase letters, digits and hyphens. Never invent slots, regions, tools or robot entities. Registration does not establish dynamic facts.
+- Each predicate gives declaration with untyped ?variables, and a clear Chinese meaning including argument roles. Encode a physical relation, binding objects as arguments; do not invent a zero-argument milk-in-basket predicate. Use consistent arity and argument order.
+- initial_state, precondition, effect and state_after are grounded (and ...) PDDL strings; negative literals are (not (...)), empty conjunctions are (and). No ellipses, domain/problem, unbound variables, when, forall, probabilities or numeric capacities.
+- Express physical object/part states only. No handempty, robot posture, joint-control state, trajectory, success, visible, visible-supported, supported-visible, occluded, revealed, or other visibility/discovery predicates. Constrain single-arm occupancy by action order.
+- Use the same predicate for the same mechanism endpoint in either direction. Use supported open/closed ranges, distinguishing truly partial from full opening. Do not reinvent configured static attachments/types as dynamic facts.
+
+Evidence and paths
+- Use supported entities and states; keep original names or natural_language_name, without unsupported appearance adjectives. Do not move fixed workbenches or roots. Operate only supported movable parts.
+- initial_state contains only supported facts needed by a retained path. Unknown is not false. Do not invent facts about capacity, stability, friction, hidden functionality, or spatial clearance to enable a route.
+- Consider independent grasping, stable supports, edges, obstacles and relative size. One arm holds at most one object or part. Set it down stably or release before grasping another. A hold may persist across steps.
+- Prefer the natural direct method. Pushing is not a universal way to cross lips or gaps, control orientation, or overcome unknown friction. Omit unsupported alternatives.
+- Each path starts independently from that task's initial_state; paths are alternative methods, not consecutive phases. Prefer the first. Retain another only for a supported, materially different method or necessary dependency, not a reordering of independent actions, wording, or incidental detail. There is no path quota.
+- Avoid gratuitous motion, reversal or placement. Include necessary rearrangements, but never add steps to improve visibility, reveal hidden information or remove visual occlusion.
+{% if development %}- Provide complete candidate paths under reasonable execution assumptions. Set feasible=false and cite concrete evidence in known_conflicts only for established incompatibility (e.g. insufficient fit, a loaded container that cannot close when closure is required, or exceeded payload). Unverified grasp, reach, gripper clearance, or motion stability alone is not an incompatibility.
+{% else %}- If at least one complete method is supported, set feasible=true and retain only complete=true paths. Otherwise set feasible=false and give at most one meaningful feasible prefix with complete=false, or paths=[]. Explain the missing evidence in assessment/unsupported_parts. Do not fabricate completion.
+{% endif %}
+Skill boundaries
+- One step is one skill call. Separate grasp, transport while held, and placement; do not expose joint angles, speeds, gripper widths, waypoints or control cycles.
+- Grasp includes local approach, closing and disengagement from the old support. End stably held; remove changed support/location facts.
+- Held transport ends still held above the destination or before its opening. Define only meaningful positions; separate an orientation change when necessary.
+- Place from the already reached destination/entrance, release after stable support. It does not include long-range transport. Require holding and arrival; they may already be supported initially.
+- Pushing under continuous support to a named position can include local approach/contact. Do not invent grasp/release. Separate genuinely necessary recontacts.
+- For a movable part that needs holding, separate grasp, pull/push/turn, and release. Direct pressing may be one step. Follow the mechanism rather than blindly applying transport rules.
+
+Transitions and projected states
+- Propagate each path forward from initial_state. A positive effect establishes a fact and cancels its opposite. A negative effect removes the positive and records explicit negation. Unchanged facts persist. All preconditions must already hold on this path, never established by another path or a future step.
+- Include relevant prior occupancy of the same destination/support. For example, milk already in a basket matters when moving or placing juice there, not necessarily when grasping distant juice.
+- Effects contain only actual changes. Milk staying in the basket persists without repeating it in juice placement effects. Remove changed old position, holding and above facts. Do not negate facts never established just for symmetry.
+- instruction is one skill action; completion explains the effect in Chinese, not another state model or a claim of an unachieved goal. Do not output precondition_sources or source_step. The verifier derives provenance, including explicit prior evidence for negative conditions.
+- Give state_after for each step as a concise projection of established, noninvalidated facts. It establishes no new facts or undeclared implications. Verification uses the full state propagated from initial_state and effects.
+- Retain this step's result, needed later facts and relevant shared occupancy. Omit stale historical negations, irrelevant background and redundant terms. Retain the goal in the terminal projection; do not copy the full state into each projection.
+- For storage goals, use containment and any explicitly required container state in terminal criteria and final_completion. Do not add orientation, exact placement, arrangement, accessibility, or future retrieval as new requirements. Keep necessary insertion poses in the execution path. Preserve explicit task constraints.
+- For milk and juice stably in a basket, contained-supported for both may suffice in the projection without not held, not above or redundant stable-supported. This does not prove capacity or remove independent container stability or orientation requirements.
+- Omitting a fact from state_after is not deletion. Check the next step against the full propagated state. Deduplicate literals without dropping relevant independent conditions.
+
+Cross-task alignment
+- equivalent_task_groups records tasks with the same goal and true constraints, every original task_name, common goal and reason. A composite and its subtask are not equivalent goals.
+- Classify every cross-task path pairing within each group. Use aligned_paths for matching method and operation order, different_method_paths for real differences. Give left_task/left_path/right_task/right_path/reason. Do not omit pairs to bypass validation. Explain uncomparable tasks without paths in notes.
+- In aligned_paths, initial and all corresponding full propagated states must match; projections cannot conceal a difference. Wording and incidental background alone do not justify different_method_paths.
+- Give a concise checkable record, not reasoning traces. Output expected sequences only, not additional_outcomes, repair updates or predicate mappings. No outcome expansion or graph completion runs here.
+
+{% include 'design/revision/legacy-schema.md.j2' %}
+{% include 'design/revision/legacy-grounding.md.j2' %}

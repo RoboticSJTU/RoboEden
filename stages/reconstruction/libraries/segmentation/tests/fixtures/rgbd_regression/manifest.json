@@ -1,0 +1,38 @@
+{
+  "campaign": "campaign_20261020T072141Z",
+  "meaning": "Saved production RGB-D and predicted masks, not oracle labels. No new simulation. Noise injection in tests is synthetic.",
+  "samples": [
+    {
+      "name": "native_v2_black_bowl",
+      "category": "same_asset_baseline",
+      "source_observation": "fixtures/development/native_v2/observation.json",
+      "source_observation_sha256": "0b2575b089c47f9ef3bd946747ed7c7170ef3946703efe2cdcefa87c1548c064",
+      "source_masks": "outputs/development/skills/depth_deviation_v1/native_v2_black_bowl_0.1.npz",
+      "source_masks_sha256": "b32082e6039a1495df55d093d4995b39973471701a18065b12c7b61f8716f23e"
+    },
+    {
+      "name": "pose_v2_black_bowl",
+      "category": "same_asset_different_pose",
+      "source_observation": "fixtures/development/pose_v2/observation.json",
+      "source_observation_sha256": "40af82ec7432315e6959be3ceb0a223493b6dbe3756ac08219eb703abbe58a5b",
+      "source_masks": "outputs/development/skills/depth_deviation_v1/pose_v2_black_bowl_0.1.npz",
+      "source_masks_sha256": "5a2ffc50ddd6ffdb3712f0f42f698e315ea348bc00576b933f1ba719496f819d"
+    },
+    {
+      "name": "distinct_models_v2_turquoise_bowl",
+      "category": "same_name_different_model",
+      "source_observation": "fixtures/development/distinct_models_v2/observation.json",
+      "source_observation_sha256": "e1ac79b7e710321867ece257becfe99135aa3a3a1f5bf8688da62af3f8c9a05c",
+      "source_masks": "outputs/development/skills/depth_deviation_v1/distinct_models_v2_turquoise_bowl_0.1.npz",
+      "source_masks_sha256": "25750d8e6d016bb466903e51f6cbbab56a99458020136805d6fdb0af20e47f63"
+    },
+    {
+      "name": "native_v2_red_mug",
+      "category": "different_asset",
+      "source_observation": "fixtures/development/native_v2/observation.json",
+      "source_observation_sha256": "0b2575b089c47f9ef3bd946747ed7c7170ef3946703efe2cdcefa87c1548c064",
+      "source_masks": "outputs/development/skills/depth_deviation_v1/native_v2_red_mug_0.1.npz",
+      "source_masks_sha256": "cb012239a6027ca56ab94f4d6526ad3e9edb638f7d92d159208b61181532df6b"
+    }
+  ]
+}

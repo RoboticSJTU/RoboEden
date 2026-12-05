@@ -1,0 +1,24 @@
+{
+  "opening_s": 2.5,
+  "hold_s": 0.8,
+  "closing_s": 2.5,
+  "drive_stiffness": 400.0,
+  "drive_damping": 40.0,
+  "spoken_aliases": {
+    "desk_drawer": {
+      "names": [
+        "desk",
+        "drawer",
+        "desk drawer unit",
+        "desk drawer"
+      ],
+      "parts": {
+        "drawer_slide": [
+          "drawer",
+          "desk drawer",
+          "pull-out drawer"
+        ]
+      }
+    }
+  }
+}

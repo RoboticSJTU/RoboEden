@@ -1,0 +1,17 @@
+{
+  "mcpServers": {
+    "robot-spheres": {
+      "command": "python",
+      "args": [
+        "-I",
+        "-m",
+        "robot_spheres_mcp.server"
+      ],
+      "env": {
+        "OPENBLAS_NUM_THREADS": "1",
+        "OMP_NUM_THREADS": "1",
+        "LD_LIBRARY_PATH": ""
+      }
+    }
+  }
+}

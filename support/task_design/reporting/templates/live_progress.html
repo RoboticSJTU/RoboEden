@@ -1,0 +1,439 @@
+<!-- roboeden:human-review-report -->
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>开发进度</title>
+  <style>
+    * {box-sizing:border-box}
+    body {background:#f1f5f3;color:#162f28;margin:0;font:1rem/1.6 system-ui,"Noto Sans CJK SC",sans-serif}
+    main {max-width:1220px;margin:auto;padding:2.5rem 1.2rem 4rem}
+    h1 {font-size:clamp(1.9rem,5vw,3.1rem);margin:0;color:#143c31;line-height:1.2}
+    h2 {font-size:1.15rem;margin:1.7rem 0 .6rem}
+    p {margin:.55rem 0}
+    a {color:#085240}
+    #meta {color:#3e5e56}
+    #summary {display:flex;flex-wrap:wrap;gap:.5rem 1.5rem;padding:.8rem 0 1.1rem;border-bottom:1px solid #a5bdb3}
+    #summary span {font-size:.94rem}
+    #summary strong {padding-left:.45rem}
+    .scroll {overflow:auto;border:1px solid #b7c9c1;border-radius:.55rem;background:white}
+    table {width:100%;border-collapse:collapse;text-align:left;min-width:640px}
+    th, td {padding:.58rem .8rem;vertical-align:top;font-size:.92rem}
+    th {background:#dceae3}
+    td:last-child {overflow-wrap:anywhere;min-width:6rem}
+    td:first-child {white-space:nowrap}
+    tr + tr {border-top:1px solid #dde7e2}
+    .usage-note {color:#3e5e56;font-size:.9rem}
+    .usage-plot {display:block;width:100%;height:310px;background:#fff;border:1px solid #b7c9c1;border-radius:.55rem}
+    .legend {display:flex;flex-wrap:wrap;gap:.35rem .65rem;margin-top:.6rem}
+    .legend button {background:white;color:#163a30;border:1px solid #becfc6;border-radius:.35rem;padding:.25rem .5rem;font:inherit;cursor:pointer}
+    .legend button[aria-pressed="false"] {opacity:.5}
+    .legend span {margin-right:.3rem}
+    .hint-card {background:white;border:1px solid #b7c9c1;border-radius:.55rem;margin:.8rem 0;padding:.85rem 1rem}
+    .hint-card h3 {font-size:1.03rem;margin:0 0 .45rem}
+    .hint-card a {display:inline-block;margin-right:1rem;overflow-wrap:anywhere}
+    .hint-card form {display:grid;gap:.5rem;margin-top:.8rem}
+    .hint-card textarea,.hint-card select {font:inherit;color:inherit;border:1px solid #8ba79b;border-radius:.35rem;padding:.35rem .6rem;max-width:100%}
+    .hint-card textarea {width:100%;min-height:5rem;resize:vertical}
+    .hint-card button {font:inherit;background:#0b6852;color:white;padding:.35rem .75rem;border:0;border-radius:.35rem;width:max-content;cursor:pointer}
+    .hint-card button:disabled {opacity:.6;cursor:default}
+  </style>
+</head>
+<body>
+<main>
+  <header>
+    <h1 id="title"></h1>
+    <p id="meta"></p>
+    <div id="summary"></div>
+  </header>
+  <section><h2>开发席位</h2><div class="scroll" id="slots"></div></section>
+  <section><h2>任务进度</h2><div class="scroll" id="tasks"></div></section>
+  <section id="human-feedback">
+    <h2>人类反馈</h2>
+    <p class="usage-note">反馈异步处理，其他有条件的开发任务继续派发。</p>
+    <div id="hints"></div>
+  </section>
+  <section id="token-curves">
+    <h2>各任务的累计 token 与开发边数</h2>
+    <canvas class="usage-plot" id="task-curve" role="img" aria-label="每个任务的累计 token 随开发边数变化的曲线"></canvas>
+    <div class="legend" id="task-legend" aria-label="任务图例"></div>
+    <p class="usage-note">一个任务一条线。每条已开始开发的边只数一次。token 含缓存输入、失败重试和重放。零条边处是启动开销。</p>
+  </section>
+  <section>
+    <h2>各动作类别的单边 token 与已有经验数</h2>
+    <canvas class="usage-plot" id="experience-curve" role="img" aria-label="各动作类别的单边 token 与开工时同类经验边数"></canvas>
+    <div class="legend" id="experience-legend" aria-label="动作类别图例"></div>
+    <p class="usage-note">一点代表一条已记录用量的边。横轴取该边开工时收到的同类经验边数，按边去重。线连接同一经验数下的类别均值。单边 token 按会话时间估算，缺少类别或经验包的边不绘制。</p>
+  </section>
+  <section><h2>试验回执</h2><div class="scroll" id="attempts"></div></section>
+  <section><h2>半小时快照</h2><p id="history"></p></section>
+</main>
+<script type="application/json" id="progress-data">{{progress_data}}</script>
+<script>
+  const data = JSON.parse(document.getElementById("progress-data").textContent);
+  const modes = {
+    all_seats_assigned: "调度运行中",
+    gpu_awaiting_verified_idle: "GPU 租约阻塞，等待空闲核验",
+    no_compatible_task: "暂无可派发任务",
+    waiting_for_alternate_route: "等待原任务替代路线",
+    awaiting_human_hint: "正在等待异步提示",
+    paused_by_request: "调度已暂停",
+    waiting_for_model: "等待模型编排",
+    redesign_pending: "原任务重新拆解中",
+    stale: "调度状态超过 30 秒未更新",
+    dispatch_error: "调度异常，正在核对进度",
+  };
+  const statuses = {
+    gpu_blocked: "GPU 租约阻塞", executing: "持有 GPU 租约", queued: "已加入 GPU 队列",
+    worker: "开发代理在线", host_only: "模拟器在线，无开发代理",
+    vacant: "空闲", vacant_blocked: "空闲，上一任务待处理", vacant_accepted: "空闲，上一任务已验收",
+    launch_pending: "已派发，尚未检测到进程",
+    worker_exited: "代理已退出，调度尚未结算",
+    dispatch_stale_no_process: "调度停更，未检测到进程",
+    no_process: "未检测到进程",
+    replay_pending_registration: "整任务验收回执通过，待调度登记",
+    accepted: "已验收", blocked: "待处理", assigned: "已登记", no_seat: "已登记，未找到对应席位",
+    failed: "未通过", uncertain: "待确认", acceptance_pending: "等待回执核验",
+  };
+  const make = (tag, text) => {
+    const node = document.createElement(tag);
+    if (text !== undefined) node.textContent = text;
+    return node;
+  };
+  const label = key => statuses[key] || key;
+  function showTable(id, headings, rows) {
+    const table = make("table");
+    const heading = table.createTHead().insertRow();
+    heading.append(...headings.map(text => make("th", text)));
+    const body = table.createTBody();
+    if (!rows.length) {
+      const empty = body.insertRow().insertCell();
+      empty.colSpan = headings.length;
+      empty.textContent = "暂无记录";
+    }
+    for (const row of rows) {
+      body.insertRow().append(...row.map(text => make("td", text ?? "—")));
+    }
+    document.getElementById(id).replaceChildren(table);
+  }
+
+  document.title = data.scene + (data.snapshot ? " 半小时快照" : " 实时开发进度");
+  document.getElementById("title").textContent = document.title;
+  const meta = document.getElementById("meta");
+  const timezone = data.timezone === "Asia/Shanghai" ? "北京时间" : data.timezone;
+  meta.textContent = data.checked_at + " " + timezone + " · ";
+  let sendingFeedback = 0;
+  if (data.snapshot) {
+    const live = make("a", "返回实时进度");
+    live.href = "/";
+    meta.append(live);
+  } else {
+    meta.append("每 12 秒刷新");
+    const refresh = () => {
+      const hasPhoto = [...document.querySelectorAll("#human-feedback input[type=file]")].some(input => input.files.length);
+      if (sendingFeedback || hasPhoto || document.activeElement?.closest("#human-feedback form")) {
+        setTimeout(refresh, 3000);
+      } else {
+        location.reload();
+      }
+    };
+    setTimeout(refresh, 12000);
+  }
+
+  const gpu = data.gpu_blocked ? "阻塞 · " + (data.gpu_phase ?? "等待核验") : data.gpu_phase ?? "可用";
+  const summary = document.getElementById("summary");
+  for (const [text, value] of [
+    ["调度", modes[data.mode] || data.mode || "等待读取调度状态"],
+    ["GPU", gpu], ["排队", data.queue], ["本轮经验", data.cases], ["有动作步的回执", data.actions],
+  ]) {
+    const entry = make("span", text);
+    entry.append(make("strong", value));
+    summary.append(entry);
+  }
+  const pendingHints = data.hints.filter(hint => !hint.decision && !hint.closed).length;
+  const feedbackLink = make("a", `待人类反馈 ${pendingHints}`);
+  feedbackLink.href = "#human-feedback";
+  summary.append(feedbackLink);
+  showTable("slots", ["席位", "任务", "当前状态", "模拟器"],
+    data.slots.map(slot => [slot.seat, slot.task, [label(slot.status), slot.phase].filter(Boolean).join(" · "), slot.host ? "在线" : "—"]));
+  const tokens = value => typeof value === "number" ? value.toLocaleString("zh-CN") : "—";
+  const feedbackLabels = {pending: "等待人类反馈", hint: "已收到提示", infeasible: "人类确认不可行"};
+  showTable("tasks", ["任务", "状态", "验收边数/总边数", "动作回执", "试验记录", "最近一条边"],
+    data.tasks.map(task => [task.task, [label(task.status), feedbackLabels[task.feedback]].filter(Boolean).join(" · "),
+      task.accepted + "/" + task.total, task.actions, task.attempts, task.latest_edge]));
+  showTable("attempts", ["时间", "任务", "边", "结果", "动作回执", "用时（秒）", "规划器 token", "证据摘要"],
+    data.attempts.map(item => [item.time, item.task, item.edge, label(item.status), item.action_receipt ? "有" : "—",
+      typeof item.elapsed === "number" ? item.elapsed.toFixed(1) : null, item.tokens?.toLocaleString() ?? null, item.outcome]));
+  const hints = document.getElementById("hints");
+  if (!data.hints.length) hints.textContent = "暂无待回复的人类反馈请求。";
+  const replyErrors = {
+    task_closed: "任务已验收。刷新页面可查看最新状态。",
+    conflict: "请求已变化或已有回复。刷新页面可查看最新状态。",
+    forbidden: "提交校验已失效。刷新页面后重试。",
+    invalid_reply: "请填写提示、附上有效图片，或说明任务不可行的依据。图片支持 PNG、JPEG、WebP，最大 5 MB。",
+    not_found: "请求已变化。刷新页面可查看最新状态。",
+    write_failed: "回复暂未保存，请重试。",
+  };
+  for (const hint of data.hints) {
+    const card = make("article");
+    card.className = "hint-card";
+    card.append(make("h3", hint.title), make("p", hint.question), make("p", hint.blocker));
+    const evidence = make("p");
+    for (const item of hint.evidence || []) {
+      const link = make("a", item.name);
+      link.href = item.url;
+      link.target = "_blank";
+      link.rel = "noopener";
+      evidence.append(link);
+    }
+    card.append(evidence);
+    if (hint.decision) {
+      card.append(make("p", [feedbackLabels[hint.decision], hint.feedback].filter(Boolean).join(" · ")));
+      for (const [index, url] of (hint.attachments || []).entries()) {
+        const link = make("a", `查看回复附图 ${index + 1}`);
+        link.href = url;
+        link.target = "_blank";
+        link.rel = "noopener";
+        card.append(link);
+      }
+    } else if (hint.closed) {
+      card.append(make("p", "任务已验收，请求已结束。"));
+    } else if (data.feedback_token) {
+      const form = make("form");
+      const decision = make("select");
+      decision.setAttribute("aria-label", "反馈类型");
+      for (const [value, text] of [["hint", "提供开发提示"], ["infeasible", "确认任务不可行"]]) {
+        const option = make("option", text);
+        option.value = value;
+        decision.append(option);
+      }
+      const input = make("textarea");
+      input.placeholder = "写下可尝试的做法、现场信息或任务不可行的依据";
+      input.required = true;
+      input.setAttribute("aria-label", "人类反馈内容");
+      const photoLabel = make("label", "附图（可选，PNG、JPEG、WebP，最大 5 MB）");
+      const photo = make("input");
+      photo.type = "file";
+      photo.accept = "image/png,image/jpeg,image/webp";
+      photoLabel.append(" ", photo);
+      const draftKey = data.scene + ":human-hint:" + hint.id;
+      try {
+        const draft = JSON.parse(sessionStorage.getItem(draftKey));
+        if (draft) {
+          input.value = draft.feedback;
+          decision.value = draft.decision;
+        }
+      } catch {}
+      const message = make("p");
+      message.setAttribute("role", "status");
+      const submit = make("button");
+      submit.type = "submit";
+      const updateSubmit = () => {
+        submit.textContent = decision.value === "infeasible" ? "确认不可行并停止该任务" : "提交提示";
+        input.required = decision.value === "infeasible" || !photo.files.length;
+      };
+      const saveDraft = () => {
+        try {
+          sessionStorage.setItem(draftKey, JSON.stringify({decision: decision.value, feedback: input.value}));
+        } catch {}
+      };
+      decision.addEventListener("change", () => {
+        updateSubmit();
+        saveDraft();
+      });
+      input.addEventListener("input", saveDraft);
+      photo.addEventListener("change", updateSubmit);
+      form.append(decision, input, photoLabel, submit, message);
+      updateSubmit();
+      form.addEventListener("submit", async event => {
+        event.preventDefault();
+        const feedback = input.value.trim();
+        const file = photo.files[0];
+        if ((!feedback && (decision.value === "infeasible" || !file)) || file?.size > 5 * 1024 * 1024) {
+          message.textContent = replyErrors.invalid_reply;
+          return;
+        }
+        const selected = decision.value;
+        submit.disabled = true;
+        sendingFeedback += 1;
+        try {
+          let image;
+          if (file) {
+            image = await new Promise((resolve, reject) => {
+              const reader = new FileReader();
+              reader.onload = () => resolve(reader.result.split(",", 2)[1]);
+              reader.onerror = reject;
+              reader.readAsDataURL(file);
+            });
+          }
+          const response = await fetch("/human-hints/" + hint.id + "/reply", {
+            method: "POST",
+            headers: {"Content-Type": "application/json", "X-RoboEden-Feedback": data.feedback_token},
+            body: JSON.stringify({decision: selected, feedback, image}),
+          });
+          const reply = await response.json();
+          if (!response.ok || reply.status !== "recorded") {
+            message.textContent = replyErrors[reply.status] || replyErrors.write_failed;
+            return;
+          }
+          try {sessionStorage.removeItem(draftKey);} catch {}
+          form.replaceChildren(make("p", selected === "infeasible" ? "不可行决定已记录，调度器会停止派发该任务。"
+            : "提示已记录，开发流程会异步审核并用于后续任务拆解。"));
+        } catch {
+          message.textContent = replyErrors.write_failed;
+        } finally {
+          sendingFeedback -= 1;
+          submit.disabled = false;
+        }
+      });
+      card.append(form);
+    } else {
+      card.append(make("p", "请在实时页提交反馈。"));
+    }
+    hints.append(card);
+  }
+  const history = document.getElementById("history");
+  if (!data.archives.length) history.textContent = "暂无历史快照";
+  for (const [index, name] of data.archives.entries()) {
+    if (index) history.append(" · ");
+    const link = make("a", name.slice(4, 6) + "-" + name.slice(6, 8) + " " + name.slice(9, 11) + ":" + name.slice(11, 13));
+    link.href = "/archive/" + name;
+    history.append(link);
+  }
+
+  const palette = ["#087766", "#a63f29", "#3266ac", "#7655a0", "#996400",
+    "#1274a3", "#a13973", "#4c741e", "#4b515a", "#b55b0a", "#775549"];
+  const taskSeries = data.tasks.filter(task => task.usage?.curve?.length).map(task => ({
+    name: task.task.split(" ")[0],
+    title: task.task,
+    points: task.usage.curve,
+    line: task.usage.curve,
+  }));
+  const byCategory = new Map();
+  for (const task of data.tasks) {
+    for (const edge of task.usage?.edges || []) {
+      if (!edge.category || edge.experience == null || edge.total == null) continue;
+      if (!byCategory.has(edge.category)) byCategory.set(edge.category, []);
+      byCategory.get(edge.category).push({x: edge.experience, y: edge.total, title: task.task.split(" ")[0] + " · " + edge.edge});
+    }
+  }
+  const actionSeries = [...byCategory.entries()].sort(([left], [right]) => left.localeCompare(right, "zh-CN")).map(([name, points]) => {
+    const buckets = new Map();
+    for (const point of points) {
+      const bucket = buckets.get(point.x) || {sum: 0, count: 0};
+      bucket.sum += point.y;
+      bucket.count += 1;
+      buckets.set(point.x, bucket);
+    }
+    const line = [...buckets.entries()].sort(([a], [b]) => a - b)
+      .map(([x, bucket]) => ({x, y: bucket.sum / bucket.count}));
+    return {name, title: name, points, line};
+  });
+
+  function tickLabel(value) {
+    return value >= 100000 ? (value / 10000).toLocaleString("zh-CN", {maximumFractionDigits: 1}) + "万" : tokens(value);
+  }
+
+  function plot(canvasId, legendId, series, xlabel, ylabel) {
+    const canvas = document.getElementById(canvasId);
+    const legend = document.getElementById(legendId);
+    const hidden = new Set();
+    const storageKey = data.scene + ":" + canvasId;
+    try {
+      (JSON.parse(sessionStorage.getItem(storageKey)) || []).forEach(name => hidden.add(name));
+    } catch {}
+    let plotted = [];
+    series.forEach((group, index) => {
+      group.color = palette[index % palette.length];
+      const button = make("button");
+      button.type = "button";
+      button.title = group.title;
+      button.setAttribute("aria-pressed", String(!hidden.has(group.name)));
+      const swatch = make("span", "●");
+      swatch.style.color = group.color;
+      button.append(swatch, group.name);
+      button.addEventListener("click", () => {
+        if (hidden.has(group.name)) hidden.delete(group.name);
+        else hidden.add(group.name);
+        button.setAttribute("aria-pressed", String(!hidden.has(group.name)));
+        try {
+          sessionStorage.setItem(storageKey, JSON.stringify([...hidden]));
+        } catch {}
+        draw();
+      });
+      legend.append(button);
+    });
+
+    function draw() {
+      const width = canvas.clientWidth, height = canvas.clientHeight;
+      if (!width || !height) return;
+      const scale = window.devicePixelRatio || 1;
+      canvas.width = Math.round(width * scale);
+      canvas.height = Math.round(height * scale);
+      const ctx = canvas.getContext("2d");
+      ctx.scale(scale, scale);
+      ctx.font = "13px system-ui, sans-serif";
+      const left = 76, top = 32, right = width - 24, bottom = height - 48;
+      const groups = series.filter(group => !hidden.has(group.name));
+      const dataPoints = groups.flatMap(group => group.points);
+      const xmax = Math.max(1, ...dataPoints.map(point => point.x));
+      const ymax = Math.max(1, ...dataPoints.map(point => point.y));
+      const power = 10 ** Math.floor(Math.log10(ymax / 5));
+      const step = Math.max(1, ([1, 2, 5, 10].find(unit => unit * power >= ymax / 5) || 10) * power);
+      const ceiling = Math.ceil(ymax / step) * step;
+      const px = count => left + (right - left) * count / xmax;
+      const py = total => bottom - (bottom - top) * total / ceiling;
+      ctx.fillStyle = "#3e5e56";
+      ctx.fillText(ylabel, 14, 18);
+      for (let value = 0; value <= ceiling + step / 10; value += step) {
+        const y = py(value);
+        ctx.strokeStyle = "#dce8e2";
+        ctx.beginPath();
+        ctx.moveTo(left, y);
+        ctx.lineTo(right, y);
+        ctx.stroke();
+        ctx.textAlign = "right";
+        ctx.fillText(tickLabel(value), left - 9, y + 4);
+      }
+      ctx.textAlign = "center";
+      const countStep = Math.max(1, Math.ceil(xmax / 10));
+      for (let count = 0; count <= xmax; count += countStep) ctx.fillText(count, px(count), bottom + 18);
+      ctx.fillText(xlabel, (left + right) / 2, height - 10);
+      if (!dataPoints.length) ctx.fillText("暂无匹配的数据", (left + right) / 2, height / 2);
+      plotted = [];
+      for (const group of groups) {
+        ctx.strokeStyle = group.color;
+        ctx.fillStyle = group.color;
+        ctx.lineWidth = 1.8;
+        ctx.beginPath();
+        group.line.forEach((point, index) => {
+          const x = px(point.x), y = py(point.y);
+          if (!index) ctx.moveTo(x, y);
+          else ctx.lineTo(x, y);
+        });
+        ctx.stroke();
+        for (const point of group.points) {
+          const x = px(point.x), y = py(point.y);
+          ctx.beginPath();
+          ctx.arc(x, y, 3.5, 0, Math.PI * 2);
+          ctx.fill();
+          plotted.push({x, y, info: `${point.title || group.title} · ${point.x} · ${tokens(point.y)} token`});
+        }
+      }
+    }
+    canvas.addEventListener("mousemove", event => {
+      const box = canvas.getBoundingClientRect();
+      const near = plotted.map(point => ({point, distance: Math.hypot(point.x - event.clientX + box.left,
+        point.y - event.clientY + box.top)})).sort((a, b) => a.distance - b.distance)[0];
+      canvas.title = near?.distance < 15 ? near.point.info : "";
+    });
+    draw();
+    new ResizeObserver(draw).observe(canvas);
+  }
+
+  plot("task-curve", "task-legend", taskSeries, "已开始开发的不同边数", "任务累计 token");
+  plot("experience-curve", "experience-legend", actionSeries, "开工时同类经验边数", "单边累计 token");
+</script>
+</body>
+</html>

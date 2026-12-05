@@ -1,0 +1,115 @@
+{
+  "schema_version": 1,
+  "source_urdf": "./gripper_source.urdf",
+  "sphere_urdf": "./gripper_spheres.urdf",
+  "spheres_json": "./gripper_spheres.json",
+  "header": "./gripper_vamp.hh",
+  "build_dir": "./gripper_vamp_build",
+  "vamp_source": "../../../third_party/vamp",
+  "vamp_header": null,
+  "vamp_module": "f_r3_real_gripper",
+  "class_name": "FR3RealGripper",
+  "joint_order": {
+    "kernel_joint_order": [
+      "fr3v2_1_finger_joint1",
+      "fr3v2_1_finger_joint2"
+    ],
+    "urdf_joint_order": [
+      "fr3v2_1_finger_joint1",
+      "fr3v2_1_finger_joint2"
+    ],
+    "simulator_joint_order": [
+      "fr3v2_1_finger_joint1",
+      "fr3v2_1_finger_joint2"
+    ],
+    "kernel_from_simulator_indices": [
+      0,
+      1
+    ],
+    "simulator_from_kernel_indices": [
+      0,
+      1
+    ],
+    "simulator_multipliers": [
+      1.0,
+      1.0
+    ],
+    "simulator_offsets": [
+      0.0,
+      0.0
+    ]
+  },
+  "spheres_sha256": "778f9a73eeb762b8f2047c1c742c95ff1bc93fb1f075e91374d51713c883b04c",
+  "header_sha256": "e5791d362b710fb050bf5a71bd09f0002b6f3ec8be0ffe09c5f1e9852e4392c2",
+  "sphere_urdf_sha256": "8cb8a48521233be82bc84b649053d420ee63e0013ff9d9aea6da1f573cfc65df",
+  "build_arguments": {
+    "model_dir": "./gripper_vamp_build/model",
+    "end_effector": "fr3v2_1_hand_tcp",
+    "class_name": "FR3RealGripper",
+    "srdf": "./gripper_vamp_build/robot.srdf",
+    "exclusion_policy": "rigid_only",
+    "simulator_joint_order": null,
+    "resolution": 32,
+    "optimization": "O1",
+    "validation_states": 100
+  },
+  "validation": {
+    "module_name": "f_r3_real_gripper",
+    "source_urdf_sha256": "dd0832fa1f37c64ee29e53782e2d4198f48e17198f1dbe79b4b2ebfc9316b20b",
+    "source_assets": {
+      "./assets/franka_description/meshes/robot_ee/franka_hand_white/collision/hand.stl": "94493e94f30fe940f2c8ca2f155c3bbe67bbff406d3edf5e261670d2f0f6e2ed",
+      "./assets/franka_description/meshes/robot_ee/franka_hand_white/visual/hand.dae": "1b50601d3157f810176aba6db7164d6bdb4ec8b6546a8a725baba2fa2a21c58a",
+      "./assets/franka_description/meshes/robot_ee/franka_hand_white/visual/finger.dae": "12c7bc9b55ffd0d1d0e3442d3e213ecc4fbebbced15259a20195af464f871fcd"
+    },
+    "header": "./gripper_vamp_build/robot.hh",
+    "executable": "./gripper_vamp_build/collision_check",
+    "class_name": "FR3RealGripper",
+    "joint_order": {
+      "kernel_joint_order": [
+        "fr3v2_1_finger_joint1",
+        "fr3v2_1_finger_joint2"
+      ],
+      "urdf_joint_order": [
+        "fr3v2_1_finger_joint1",
+        "fr3v2_1_finger_joint2"
+      ],
+      "simulator_joint_order": [
+        "fr3v2_1_finger_joint1",
+        "fr3v2_1_finger_joint2"
+      ],
+      "kernel_from_simulator_indices": [
+        0,
+        1
+      ],
+      "simulator_from_kernel_indices": [
+        0,
+        1
+      ],
+      "simulator_multipliers": [
+        1.0,
+        1.0
+      ],
+      "simulator_offsets": [
+        0.0,
+        0.0
+      ]
+    },
+    "spheres": 117,
+    "codegen_seconds": 0.03155508602503687,
+    "compile_seconds": 2.774153829901479,
+    "header_bytes": 1969880,
+    "validation_states": 100,
+    "max_sphere_fk_error_m": 4.212292141424877e-09,
+    "max_eef_transform_error": 9.999999994736442e-10,
+    "collision_disagreements": 0,
+    "empty_environment_valid_states": 100,
+    "source_spheres_sha256": "778f9a73eeb762b8f2047c1c742c95ff1bc93fb1f075e91374d51713c883b04c",
+    "header_sha256": "e5791d362b710fb050bf5a71bd09f0002b6f3ec8be0ffe09c5f1e9852e4392c2",
+    "srdf_sha256": "5aa4a6c80f9f792618cb24a6e02aaf3ea43e975d8704156a91ccb6c714c3ea2e",
+    "scope": "Standalone C++ FK/collision executable, no planner/Python/SAPIEN linkage. Existing installed VAMP Python modules are not modified.",
+    "warnings": [
+      "AVX2/FMA x86 target; collision harness does not enforce joint bounds on external stdin."
+    ]
+  },
+  "rebuild_command": "python -m robot_spheres_mcp.rebuild resources/robots/fr3_real/gripper_vamp.json"
+}

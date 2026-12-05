@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "absolute_accuracy_verified": false,
+  "motion_commands_sent": 0,
+  "files": {
+    "cameras.json": {
+      "before_sha256": "03a76217d2590541f7fa6afde519a44f664f40ded37e65a09e56ff646a70521f",
+      "after_sha256": "f9ae77afcc333d2f68d9dc92848a0ee9102a5073c8dd88fe567691558fca8bd0"
+    }
+  },
+  "source_sha256": "1fbbdb5dfdffdfe3749df998b1325ab3178562b530bbb4f22039c4649f8bfab0",
+  "fk_samples": 25,
+  "max_camera_matrix_error": 1.1102230246251565e-16
+}

@@ -1,0 +1,7 @@
+- For storage, say what goes inside what. Leave placement orientation and later retrieval unspecified.
+- Propose storage only when the whole item clearly fits through the opening and into the space. If fit is unclear or impossible, omit that task.
+- Do not ask the robot to move an object clearly beyond its payload. Do not invent weights or a payload rating.
+- If an object has no listed movable joints, treat it as one piece. Do not ask for a part to move relative to it (e.g., turning a fixed knob).
+- For an object with listed movable joints, use those joints without moving the whole assembly. Opening its drawer is valid; relocating the drawer unit is not.
+- Skip goals that demand precise placement of small objects, especially arranging several into a pattern or shape. Ordinary grouping or stacking for storage is fine.
+- Skip goals that require an exact joint position, such as turning a dial to a marked setting. Functional states such as an open or closed drawer are fine.

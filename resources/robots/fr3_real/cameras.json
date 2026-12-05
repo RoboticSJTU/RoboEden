@@ -1,0 +1,226 @@
+{
+  "schema_version": 2,
+  "robot": "fr3_real",
+  "urdf": "robot.urdf",
+  "base_link": "base",
+  "initial_robot_base_pose_world": [
+    [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      1.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      1.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "world_definition": "world is chosen identical to the physical robot base frame; this is a coordinate gauge, not an independently measured pose",
+  "conventions": {
+    "transform": "T_A_B maps B to A; row-major, meters/radians",
+    "camera_axes": "OpenCV optical +X right +Y down +Z forward",
+    "pixel_center_offset": 0.0,
+    "depth": "optical Z in meters; 0 is unknown; nearest-surface Z-buffer, no hole filling"
+  },
+  "arm_joint_names": [
+    "fr3v2_1_joint1",
+    "fr3v2_1_joint2",
+    "fr3v2_1_joint3",
+    "fr3v2_1_joint4",
+    "fr3v2_1_joint5",
+    "fr3v2_1_joint6",
+    "fr3v2_1_joint7"
+  ],
+  "controllable_joint_order": [
+    "fr3v2_1_joint1",
+    "fr3v2_1_joint2",
+    "fr3v2_1_joint3",
+    "fr3v2_1_joint4",
+    "fr3v2_1_joint5",
+    "fr3v2_1_joint6",
+    "fr3v2_1_joint7"
+  ],
+  "gripper_joint_names": [
+    "fr3v2_1_finger_joint1",
+    "fr3v2_1_finger_joint2"
+  ],
+  "cameras": [
+    {
+      "name": "wrist",
+      "serial_number": "CP0T963000TL",
+      "type": "eye_in_hand",
+      "parent_link": "fr3v2_1_hand",
+      "intrinsics": {
+        "width": 1920,
+        "height": 1080,
+        "K": [
+          [
+            1034.5318603515625,
+            0,
+            963.6162109375
+          ],
+          [
+            0,
+            1034.4241943359375,
+            537.140869140625
+          ],
+          [
+            0,
+            0,
+            1
+          ]
+        ],
+        "model": "pinhole",
+        "distortion_model": "none",
+        "distortion_coefficients": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "pixel_center_offset": 0.0
+      },
+      "extrinsics": {
+        "reference_frame": "fr3v2_1_hand",
+        "T_parent_camera": [
+          [
+            0.05678842738715587,
+            -0.9979430533026096,
+            0.029744526890850016,
+            0.03631449519221118
+          ],
+          [
+            0.9983861929179098,
+            0.05677188110827577,
+            -0.0014011803275687973,
+            -0.01319299140336284
+          ],
+          [
+            -0.000290354569947767,
+            0.029776095789988348,
+            0.9995565515836159,
+            0.06129531222842746
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      },
+      "input_requirement": "Rectified RGB and optical-Z depth produced by tools/rgbd_adapter.py; NOT raw RGB/native depth.",
+      "attachment": {
+        "parent_joint": "fr3v2_1_hand_joint",
+        "controlling_joint": "fr3v2_1_joint7",
+        "joint_chain": [
+          "fr3v2_1_joint1",
+          "fr3v2_1_joint2",
+          "fr3v2_1_joint3",
+          "fr3v2_1_joint4",
+          "fr3v2_1_joint5",
+          "fr3v2_1_joint6",
+          "fr3v2_1_joint7"
+        ]
+      }
+    },
+    {
+      "name": "external",
+      "serial_number": "CP0T96300127",
+      "type": "fixed",
+      "parent_link": "world",
+      "intrinsics": {
+        "width": 1920,
+        "height": 1080,
+        "K": [
+          [
+            1038.59619140625,
+            0,
+            961.1904907226562
+          ],
+          [
+            0,
+            1038.3033447265625,
+            539.9838256835938
+          ],
+          [
+            0,
+            0,
+            1
+          ]
+        ],
+        "model": "pinhole",
+        "distortion_model": "none",
+        "distortion_coefficients": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "pixel_center_offset": 0.0
+      },
+      "extrinsics": {
+        "reference_frame": "world",
+        "T_parent_camera": [
+          [
+            0.8248389032869182,
+            -0.39690127447704837,
+            0.4026290624668415,
+            0.0017749326199478777
+          ],
+          [
+            -0.561596042020162,
+            -0.49306857072133287,
+            0.6644495994084949,
+            -0.48595911735524233
+          ],
+          [
+            -0.06519715646960039,
+            -0.7741787667492023,
+            -0.6296003239381011,
+            0.758176773367841
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      },
+      "input_requirement": "Rectified RGB and optical-Z depth produced by tools/rgbd_adapter.py; NOT raw RGB/native depth.",
+      "attachment": {
+        "parent_joint": null,
+        "controlling_joint": null,
+        "joint_chain": []
+      }
+    }
+  ],
+  "reference_joint_positions": {
+    "fr3v2_1_joint1": -0.07069256901741028,
+    "fr3v2_1_joint2": -0.8434934020042419,
+    "fr3v2_1_joint3": 0.01848025619983673,
+    "fr3v2_1_joint4": -2.3780229091644287,
+    "fr3v2_1_joint5": -0.009826581925153732,
+    "fr3v2_1_joint6": 1.5386635065078735,
+    "fr3v2_1_joint7": 0.6929301619529724,
+    "fr3v2_1_finger_joint1": 0.04,
+    "fr3v2_1_finger_joint2": 0.04
+  }
+}

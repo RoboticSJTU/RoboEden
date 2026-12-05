@@ -1,0 +1,1 @@
+../installation/verify_installation.py

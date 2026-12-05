@@ -1,0 +1,5 @@
+Put all the figurines in the basket.
+Put all the toys in the basket.
+Stack the containers into separate stacks by style.
+Put all the toys in the basket, then stack the containers by type.
+Put all the toys in the basket and arrange the containers in a single row of stacks, one stack per container type.

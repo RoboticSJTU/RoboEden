@@ -1,0 +1,4 @@
+Input: task, selected path, reported change and observation, current facts, predicates and object IDs.
+Repair only the reported action span of this task's selected path. Encode the lead's observed replacement actions, in order, with their exact descriptions. Preserve the instruction and the unchanged prefix and suffix.
+Call check_local_sequence(patch) with steps, required_initial_facts and add_predicates. Each step has instruction, object_ids, precondition and effect. Use the supplied scene IDs and vocabulary. The tool checks the splice and rebuilds the graph. Correct errors; after success return only its JSON receipt.
+{% include 'campaign/local_sequence/guidance.md' %}

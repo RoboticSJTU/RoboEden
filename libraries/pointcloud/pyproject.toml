@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "roboeden-pointcloud"
+version = "0.1.2"
+description = "CUDA RGB-D fusion, colored voxels and planning point clouds"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = ["numpy>=1.24,<3", "scipy>=1.10", "torch==2.7.1", "plotly>=5.18,<7"]
+
+[project.optional-dependencies]
+test = ["pytest>=8"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+roboeden_pointcloud = ["package_config.toml"]

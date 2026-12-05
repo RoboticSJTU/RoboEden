@@ -1,0 +1,13 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+[project]
+name = "roboeden-workspace"
+version = "0.1.0"
+requires-python = ">=3.11"
+dependencies = ["httpx[socks]>=0.27,<1", "zstandard>=0.22", "scipy>=1.11"]
+description = "Self-tasked robot skill learning and online planning in simulation"
+[project.scripts]
+roboeden = "roboeden.__main__:main"
+[tool.setuptools]
+packages = ["roboeden"]

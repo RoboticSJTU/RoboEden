@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "roboeden-grasping"
+version = "0.2.2"
+description = "CUDA contact geometry and VAMP-screened parallel-jaw grasp poses"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = ["numpy>=1.24,<3", "scipy>=1.10", "torch==2.7.1", "pytorch-kinematics==0.10.0", "trimesh>=4", "plotly>=5.20", "roboeden-robot>=0.1.1,<0.2", "roboeden-pointcloud>=0.1.1,<0.2"]
+
+[project.optional-dependencies]
+test = ["pytest>=8"]
+network = ["graspgenx[serve]==1.0.0"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+roboeden_grasping = ["package_config.toml", "native/*.cpp"]

@@ -1,0 +1,38 @@
+# Developer-owned action settings, reloaded at each call; not MCP inputs.
+# camera_ids = "all" uses every configured robot camera for target geometry.
+# Omitted grasp sampling keys use the selected packages config defaults.
+# Target-acquiring skills inherit pointcloud.target_postprocess from packages config.
+# Optional per-skill overrides: target_cloud_radius_m, target_cloud_max_isolated_points.
+# These alter target membership and geometric masks, never source depth or environment obstacles.
+[grasp_with_vertical_lift]
+camera_ids = "all"
+max_candidates = 3072
+max_anchors = 192
+# Sample around each geometric closing axis at 10-degree intervals.
+roll_samples = 36
+lift_m = 0.12
+
+[place_on_horizontal_surface]
+camera_ids = "all"
+pose_sampling = { max_sites = 16, yaw_samples = 36 }
+retreat_m = 0.12
+
+[view_localized_target]
+camera_ids = "all"
+# Also include current direction/nearest roll and the distance midpoint/far bound.
+pose_sampling = { azimuth_step_deg = 45, elevation_deg = [-45, 0, 45, 90], roll_deg = [0], distance_offsets_m = [0, 0.1, 0.2], constrained_axis_samples = 3 }
+# Omit distance_range_m to use the camera's usable depth interval.
+# distance_range_m = [0.4, 0.6]
+
+[view_localized_target.angle_constraints]
+# Omitted axes are unrestricted; angles are in degrees.
+# azimuth_deg = [-90, -30]
+# elevation_deg = [40, 70]
+# roll_deg = [-20, 20]
+
+[pull_horizontal_handle]
+camera_ids = "all"
+max_candidates = 384
+max_anchors = 48
+roll_samples = 18
+lift_m = 0.20

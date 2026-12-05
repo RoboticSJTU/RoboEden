@@ -1,0 +1,162 @@
+{
+  "id": "dw001",
+  "frame": "Metres, world X forward from the robot, Y left, Z up. Unanchored placement heights are above the worktop; anchored placements use the named articulation root frame. Orientations use ZYX yaw, pitch, and roll in degrees.",
+  "world_offset_m": [
+    -0.1,
+    0,
+    0
+  ],
+  "table": {
+    "center": [
+      0.55,
+      0,
+      0.775
+    ],
+    "half_size": [
+      0.65,
+      0.63,
+      0.025
+    ],
+    "color": [
+      0.72,
+      0.67,
+      0.56
+    ]
+  },
+  "appliance": {
+    "urdf": "appliance/model.urdf",
+    "xy_m": [
+      0.783,
+      -0.18
+    ],
+    "yaw_deg": -95,
+    "initial_joints": {
+      "rack_slide": 0
+    }
+  },
+  "plate": {
+    "directory": "plates",
+    "density_kg_m3": 1650,
+    "scale": 1
+  },
+  "bowl": {
+    "directory": "bowls",
+    "density_kg_m3": 1400,
+    "scale": 0.9
+  },
+  "placements": [
+    {
+      "name": "plate_1",
+      "kind": "plate",
+      "xyz_m": [
+        0.39118618,
+        0.30988359,
+        0.0001
+      ],
+      "yaw_deg": -24.834975,
+      "finish": "lagoon",
+      "pitch_deg": 0.0,
+      "roll_deg": 0.0
+    },
+    {
+      "name": "plate_3",
+      "kind": "plate",
+      "xyz_m": [
+        0.42648316,
+        0.30236641,
+        0.01538928
+      ],
+      "yaw_deg": 59.418509,
+      "finish": "honey",
+      "pitch_deg": -4.274354,
+      "roll_deg": -12.419834
+    },
+    {
+      "name": "plate_4",
+      "kind": "plate",
+      "relative_to": "dish_stand",
+      "xyz_m": [
+        -0.17304985,
+        -0.00020255,
+        0.25708134
+      ],
+      "yaw_deg": 1.92745,
+      "pitch_deg": 77.402231,
+      "roll_deg": 1.533697,
+      "finish": "rose"
+    },
+    {
+      "name": "bowl_1",
+      "kind": "bowl",
+      "relative_to": "air_fryer",
+      "xyz_m": [
+        0.052,
+        0.021,
+        0.2763
+      ],
+      "yaw_deg": 0,
+      "finish": "lagoon"
+    },
+    {
+      "name": "bowl_2",
+      "kind": "bowl",
+      "relative_to": "air_fryer",
+      "xyz_m": [
+        -0.052,
+        -0.021,
+        0.2763
+      ],
+      "yaw_deg": 0,
+      "finish": "blue"
+    },
+    {
+      "name": "bowl_4",
+      "kind": "bowl",
+      "relative_to": "dish_stand",
+      "xyz_m": [
+        0.083,
+        -0.062,
+        0.052
+      ],
+      "yaw_deg": 0,
+      "finish": "rose"
+    },
+    {
+      "name": "tart_counter",
+      "kind": "tart",
+      "xyz_m": [
+        0.38,
+        0.127,
+        0.001
+      ],
+      "yaw_deg": 15
+    },
+    {
+      "name": "tart_second",
+      "kind": "tart",
+      "xyz_m": [
+        0.469,
+        0.121,
+        0.001
+      ],
+      "yaw_deg": -70
+    }
+  ],
+  "air_fryer": {
+    "urdf": "fryer/model.urdf",
+    "xy_m": [
+      0.905,
+      0.3
+    ],
+    "yaw_deg": -82,
+    "initial_joints": {
+      "basket_slide": 0,
+      "timer_turn": 0
+    }
+  },
+  "tart": {
+    "directory": "tarts",
+    "density_kg_m3": 760,
+    "scale": 1
+  }
+}

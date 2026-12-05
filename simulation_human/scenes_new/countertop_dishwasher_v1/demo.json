@@ -1,0 +1,48 @@
+{
+  "opening_s": 4.0,
+  "hold_s": 0.8,
+  "closing_s": 4.0,
+  "drive_stiffness": 400.0,
+  "drive_damping": 20.0,
+  "spoken_aliases": {
+    "air_fryer": {
+      "names": [
+        "white air fryer",
+        "fryer",
+        "cream air fryer",
+        "air fryer"
+      ],
+      "parts": {
+        "timer_turn": [
+          "timer dial",
+          "front dial",
+          "dial",
+          "timer knob",
+          "knob"
+        ],
+        "basket_slide": [
+          "lower basket",
+          "basket",
+          "pull-out basket",
+          "fryer basket"
+        ]
+      }
+    },
+    "dish_stand": {
+      "names": [
+        "dish rack",
+        "dish drying rack",
+        "rack",
+        "dish stand"
+      ],
+      "parts": {
+        "rack_slide": [
+          "lower handled tray",
+          "lower tray",
+          "sliding tray",
+          "tray"
+        ]
+      }
+    }
+  }
+}

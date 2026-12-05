@@ -1,0 +1,304 @@
+{
+  "arm_command_order": [
+    "fr3v2_1_joint1",
+    "fr3v2_1_joint2",
+    "fr3v2_1_joint3",
+    "fr3v2_1_joint4",
+    "fr3v2_1_joint5",
+    "fr3v2_1_joint6",
+    "fr3v2_1_joint7"
+  ],
+  "full_observation_order": [
+    "fr3v2_1_joint1",
+    "fr3v2_1_joint2",
+    "fr3v2_1_joint3",
+    "fr3v2_1_joint4",
+    "fr3v2_1_joint5",
+    "fr3v2_1_joint6",
+    "fr3v2_1_joint7",
+    "fr3v2_1_finger_joint1",
+    "fr3v2_1_finger_joint2"
+  ],
+  "joints": {
+    "fr3v2_1_base_joint": {
+      "type": "fixed",
+      "parent": "base",
+      "child": "fr3v2_1_link0",
+      "axis": null,
+      "limit": null,
+      "mimic": null
+    },
+    "fr3v2_1_link0_accelerometer_top_joint": {
+      "type": "fixed",
+      "parent": "fr3v2_1_link0",
+      "child": "fr3v2_1_link0_accelerometer_top",
+      "axis": null,
+      "limit": null,
+      "mimic": null
+    },
+    "fr3v2_1_link0_accelerometer_bottom_joint": {
+      "type": "fixed",
+      "parent": "fr3v2_1_link0",
+      "child": "fr3v2_1_link0_accelerometer_bottom",
+      "axis": null,
+      "limit": null,
+      "mimic": null
+    },
+    "fr3v2_1_link1_accelerometer_top_joint": {
+      "type": "fixed",
+      "parent": "fr3v2_1_link1",
+      "child": "fr3v2_1_link1_accelerometer_top",
+      "axis": null,
+      "limit": null,
+      "mimic": null
+    },
+    "fr3v2_1_link1_accelerometer_bottom_joint": {
+      "type": "fixed",
+      "parent": "fr3v2_1_link1",
+      "child": "fr3v2_1_link1_accelerometer_bottom",
+      "axis": null,
+      "limit": null,
+      "mimic": null
+    },
+    "fr3v2_1_joint1": {
+      "type": "revolute",
+      "parent": "fr3v2_1_link0",
+      "child": "fr3v2_1_link1",
+      "axis": {
+        "xyz": "0 0 1"
+      },
+      "limit": {
+        "effort": "87.0",
+        "lower": "-2.9007400166666666",
+        "upper": "2.9007400166666666",
+        "velocity": "2.62"
+      },
+      "mimic": null
+    },
+    "fr3v2_1_link2_accelerometer_top_joint": {
+      "type": "fixed",
+      "parent": "fr3v2_1_link2",
+      "child": "fr3v2_1_link2_accelerometer_top",
+      "axis": null,
+      "limit": null,
+      "mimic": null
+    },
+    "fr3v2_1_link2_accelerometer_bottom_joint": {
+      "type": "fixed",
+      "parent": "fr3v2_1_link2",
+      "child": "fr3v2_1_link2_accelerometer_bottom",
+      "axis": null,
+      "limit": null,
+      "mimic": null
+    },
+    "fr3v2_1_joint2": {
+      "type": "revolute",
+      "parent": "fr3v2_1_link1",
+      "child": "fr3v2_1_link2",
+      "axis": {
+        "xyz": "0 0 1"
+      },
+      "limit": {
+        "effort": "87.0",
+        "lower": "-1.8360900166666667",
+        "upper": "1.8360900166666667",
+        "velocity": "2.62"
+      },
+      "mimic": null
+    },
+    "fr3v2_1_link3_accelerometer_top_joint": {
+      "type": "fixed",
+      "parent": "fr3v2_1_link3",
+      "child": "fr3v2_1_link3_accelerometer_top",
+      "axis": null,
+      "limit": null,
+      "mimic": null
+    },
+    "fr3v2_1_link3_accelerometer_bottom_joint": {
+      "type": "fixed",
+      "parent": "fr3v2_1_link3",
+      "child": "fr3v2_1_link3_accelerometer_bottom",
+      "axis": null,
+      "limit": null,
+      "mimic": null
+    },
+    "fr3v2_1_joint3": {
+      "type": "revolute",
+      "parent": "fr3v2_1_link2",
+      "child": "fr3v2_1_link3",
+      "axis": {
+        "xyz": "0 0 1"
+      },
+      "limit": {
+        "effort": "87.0",
+        "lower": "-2.9007400166666666",
+        "upper": "2.9007400166666666",
+        "velocity": "2.62"
+      },
+      "mimic": null
+    },
+    "fr3v2_1_link4_accelerometer_top_joint": {
+      "type": "fixed",
+      "parent": "fr3v2_1_link4",
+      "child": "fr3v2_1_link4_accelerometer_top",
+      "axis": null,
+      "limit": null,
+      "mimic": null
+    },
+    "fr3v2_1_link4_accelerometer_bottom_joint": {
+      "type": "fixed",
+      "parent": "fr3v2_1_link4",
+      "child": "fr3v2_1_link4_accelerometer_bottom",
+      "axis": null,
+      "limit": null,
+      "mimic": null
+    },
+    "fr3v2_1_joint4": {
+      "type": "revolute",
+      "parent": "fr3v2_1_link3",
+      "child": "fr3v2_1_link4",
+      "axis": {
+        "xyz": "0 0 1"
+      },
+      "limit": {
+        "effort": "87.0",
+        "lower": "-3.077020016666667",
+        "upper": "-0.11693708333333333",
+        "velocity": "2.62"
+      },
+      "mimic": null
+    },
+    "fr3v2_1_link5_accelerometer_top_joint": {
+      "type": "fixed",
+      "parent": "fr3v2_1_link5",
+      "child": "fr3v2_1_link5_accelerometer_top",
+      "axis": null,
+      "limit": null,
+      "mimic": null
+    },
+    "fr3v2_1_link5_accelerometer_bottom_joint": {
+      "type": "fixed",
+      "parent": "fr3v2_1_link5",
+      "child": "fr3v2_1_link5_accelerometer_bottom",
+      "axis": null,
+      "limit": null,
+      "mimic": null
+    },
+    "fr3v2_1_joint5": {
+      "type": "revolute",
+      "parent": "fr3v2_1_link4",
+      "child": "fr3v2_1_link5",
+      "axis": {
+        "xyz": "0 0 1"
+      },
+      "limit": {
+        "effort": "12.0",
+        "lower": "-2.87630335",
+        "upper": "2.87630335",
+        "velocity": "5.26"
+      },
+      "mimic": null
+    },
+    "fr3v2_1_joint6": {
+      "type": "revolute",
+      "parent": "fr3v2_1_link5",
+      "child": "fr3v2_1_link6",
+      "axis": {
+        "xyz": "0 0 1"
+      },
+      "limit": {
+        "effort": "12.0",
+        "lower": "0.43982265",
+        "upper": "4.62163335",
+        "velocity": "4.18"
+      },
+      "mimic": null
+    },
+    "fr3v2_1_joint7": {
+      "type": "revolute",
+      "parent": "fr3v2_1_link6",
+      "child": "fr3v2_1_link7",
+      "axis": {
+        "xyz": "0 0 1"
+      },
+      "limit": {
+        "effort": "12.0",
+        "lower": "-3.05083335",
+        "upper": "3.05083335",
+        "velocity": "5.26"
+      },
+      "mimic": null
+    },
+    "fr3v2_1_joint8": {
+      "type": "fixed",
+      "parent": "fr3v2_1_link7",
+      "child": "fr3v2_1_link8",
+      "axis": null,
+      "limit": null,
+      "mimic": null
+    },
+    "fr3v2_1_hand_joint": {
+      "type": "fixed",
+      "parent": "fr3v2_1_link8",
+      "child": "fr3v2_1_hand",
+      "axis": null,
+      "limit": null,
+      "mimic": null
+    },
+    "fr3v2_1_hand_tcp_joint": {
+      "type": "fixed",
+      "parent": "fr3v2_1_hand",
+      "child": "fr3v2_1_hand_tcp",
+      "axis": null,
+      "limit": null,
+      "mimic": null
+    },
+    "fr3v2_1_finger_joint1": {
+      "type": "prismatic",
+      "parent": "fr3v2_1_hand",
+      "child": "fr3v2_1_leftfinger",
+      "axis": {
+        "xyz": "0 1 0"
+      },
+      "limit": {
+        "effort": "100",
+        "lower": "0.0",
+        "upper": "0.04",
+        "velocity": "0.2"
+      },
+      "mimic": null
+    },
+    "fr3v2_1_finger_joint2": {
+      "type": "prismatic",
+      "parent": "fr3v2_1_hand",
+      "child": "fr3v2_1_rightfinger",
+      "axis": {
+        "xyz": "0 1 0"
+      },
+      "limit": {
+        "effort": "100",
+        "lower": "0.0",
+        "upper": "0.04",
+        "velocity": "0.2"
+      },
+      "mimic": null
+    }
+  },
+  "gripper": {
+    "feedback": "libfranka Gripper::readOnce",
+    "width_m_to_joint_position": "finger_joint1 = finger_joint2 = width_m / 2",
+    "normalized_command_mapping": {
+      "closed": {
+        "fr3v2_1_finger_joint1": 0,
+        "fr3v2_1_finger_joint2": 0
+      },
+      "open": {
+        "fr3v2_1_finger_joint1": 0.04,
+        "fr3v2_1_finger_joint2": 0.04
+      }
+    },
+    "reason": "Nominal URDF endpoints explicitly approved by user; no physical homing or measured endpoint claim.",
+    "mimic_preserved": false,
+    "runtime_policy": "Independent observed/planning coordinates; no equality constraint. Both normalized-opening targets use their nominal URDF ranges."
+  }
+}

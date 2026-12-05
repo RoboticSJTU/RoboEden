@@ -1,0 +1,39 @@
+{
+  "visual_mesh": "model.glb",
+  "collision_meshes": [
+    "band_00.obj",
+    "band_01.obj",
+    "band_02.obj",
+    "band_03.obj",
+    "band_04.obj",
+    "band_05.obj",
+    "band_06.obj",
+    "band_07.obj",
+    "band_08.obj",
+    "band_09.obj",
+    "band_10.obj",
+    "band_11.obj",
+    "band_12.obj",
+    "band_13.obj",
+    "band_14.obj",
+    "band_15.obj",
+    "case_00.obj",
+    "case_01.obj",
+    "case_02.obj"
+  ],
+  "units": "metres",
+  "scale": 1,
+  "density_kg_m3": 1250,
+  "friction": 0.85,
+  "origin": "Bottom center; Z up, face toward -Y; aperture axis X.",
+  "strap_ellipse_mm": [
+    96,
+    76
+  ],
+  "case_pinch_width_mm": 41,
+  "pinch_center_m": [
+    0,
+    -0.047,
+    0.041600000000000005
+  ]
+}

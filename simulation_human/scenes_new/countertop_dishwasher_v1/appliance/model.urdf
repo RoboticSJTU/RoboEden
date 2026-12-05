@@ -1,0 +1,1841 @@
+<?xml version='1.0' encoding='utf-8'?>
+<robot name="two_tier_dish_stand">
+  <link name="stand_frame">
+    <collision>
+      <origin xyz="-0.185 -0.138 0.1" rpy="0 0 0" />
+      <geometry>
+        <box size="0.012 0.012 0.2" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.185 -0.138 0.005" rpy="0 0 0" />
+      <geometry>
+        <box size="0.022 0.022 0.01" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.185 0.138 0.1" rpy="0 0 0" />
+      <geometry>
+        <box size="0.012 0.012 0.2" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.185 0.138 0.005" rpy="0 0 0" />
+      <geometry>
+        <box size="0.022 0.022 0.01" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.185 0 0.19" rpy="0 0 0" />
+      <geometry>
+        <box size="0.012 0.284 0.02" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.185 -0.138 0.1" rpy="0 0 0" />
+      <geometry>
+        <box size="0.012 0.012 0.2" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.185 -0.138 0.005" rpy="0 0 0" />
+      <geometry>
+        <box size="0.022 0.022 0.01" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.185 0.138 0.1" rpy="0 0 0" />
+      <geometry>
+        <box size="0.012 0.012 0.2" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.185 0.138 0.005" rpy="0 0 0" />
+      <geometry>
+        <box size="0.022 0.022 0.01" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.185 0 0.19" rpy="0 0 0" />
+      <geometry>
+        <box size="0.012 0.284 0.02" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0 -0.138 0.191" rpy="0 0 0" />
+      <geometry>
+        <box size="0.3799 0.012 0.022" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0 0.138 0.191" rpy="0 0 0" />
+      <geometry>
+        <box size="0.3799 0.012 0.022" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.185 0 0.184" />
+      <geometry>
+        <mesh filename="upper_contact/hull_000.obj" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.185 -0.042 0.226" />
+      <geometry>
+        <mesh filename="upper_contact/hull_001.obj" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.185 -0.0405932667 0.27325" />
+      <geometry>
+        <mesh filename="upper_contact/hull_002.obj" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.185 -0.0353432667 0.282343267" />
+      <geometry>
+        <mesh filename="upper_contact/hull_003.obj" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.185 -0.02625 0.287593267" />
+      <geometry>
+        <mesh filename="upper_contact/hull_004.obj" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.185 0.0035912115 0.288366773" />
+      <geometry>
+        <mesh filename="upper_contact/hull_005.obj" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.185 0.0326346782 0.284616042" />
+      <geometry>
+        <mesh filename="upper_contact/hull_006.obj" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.185 0.0393839481 0.276572576" />
+      <geometry>
+        <mesh filename="upper_contact/hull_007.obj" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.185 0.0418404814 0.269823306" />
+      <geometry>
+        <mesh filename="upper_contact/hull_008.obj" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.185 0.042 0.226" />
+      <geometry>
+        <mesh filename="upper_contact/hull_001.obj" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.185 -0.042 0.268" />
+      <geometry>
+        <mesh filename="upper_contact/hull_009.obj" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.185 -0.0391865335 0.2785" />
+      <geometry>
+        <mesh filename="upper_contact/hull_009.obj" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.185 -0.0315 0.286186533" />
+      <geometry>
+        <mesh filename="upper_contact/hull_009.obj" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.185 -0.021 0.289" />
+      <geometry>
+        <mesh filename="upper_contact/hull_009.obj" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.185 0.028182423 0.287733545" />
+      <geometry>
+        <mesh filename="upper_contact/hull_009.obj" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.185 0.0370869333 0.28149854" />
+      <geometry>
+        <mesh filename="upper_contact/hull_009.obj" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.185 0.0416809628 0.271646612" />
+      <geometry>
+        <mesh filename="upper_contact/hull_009.obj" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.185 0.042 0.268" />
+      <geometry>
+        <mesh filename="upper_contact/hull_009.obj" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.0925 0 0.184" />
+      <geometry>
+        <mesh filename="upper_contact/hull_000.obj" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.0925 -0.042 0.226" />
+      <geometry>
+        <mesh filename="upper_contact/hull_001.obj" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.0925 -0.0405932667 0.27325" />
+      <geometry>
+        <mesh filename="upper_contact/hull_002.obj" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.0925 -0.0353432667 0.282343267" />
+      <geometry>
+        <mesh filename="upper_contact/hull_003.obj" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.0925 -0.02625 0.287593267" />
+      <geometry>
+        <mesh filename="upper_contact/hull_004.obj" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.0925 0.0035912115 0.288366773" />
+      <geometry>
+        <mesh filename="upper_contact/hull_005.obj" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.0925 0.0326346782 0.284616042" />
+      <geometry>
+        <mesh filename="upper_contact/hull_006.obj" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.0925 0.0393839481 0.276572576" />
+      <geometry>
+        <mesh filename="upper_contact/hull_007.obj" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.0925 0.0418404814 0.269823306" />
+      <geometry>
+        <mesh filename="upper_contact/hull_008.obj" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.0925 0.042 0.226" />
+      <geometry>
+        <mesh filename="upper_contact/hull_001.obj" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.0925 -0.042 0.268" />
+      <geometry>
+        <mesh filename="upper_contact/hull_009.obj" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.0925 -0.0391865335 0.2785" />
+      <geometry>
+        <mesh filename="upper_contact/hull_009.obj" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.0925 -0.0315 0.286186533" />
+      <geometry>
+        <mesh filename="upper_contact/hull_009.obj" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.0925 -0.021 0.289" />
+      <geometry>
+        <mesh filename="upper_contact/hull_009.obj" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.0925 0.028182423 0.287733545" />
+      <geometry>
+        <mesh filename="upper_contact/hull_009.obj" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.0925 0.0370869333 0.28149854" />
+      <geometry>
+        <mesh filename="upper_contact/hull_009.obj" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.0925 0.0416809628 0.271646612" />
+      <geometry>
+        <mesh filename="upper_contact/hull_009.obj" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.0925 0.042 0.268" />
+      <geometry>
+        <mesh filename="upper_contact/hull_009.obj" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0 0 0.184" />
+      <geometry>
+        <mesh filename="upper_contact/hull_000.obj" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0 -0.042 0.226" />
+      <geometry>
+        <mesh filename="upper_contact/hull_001.obj" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="4.33680869e-19 -0.0405932667 0.27325" />
+      <geometry>
+        <mesh filename="upper_contact/hull_002.obj" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0 -0.0353432667 0.282343267" />
+      <geometry>
+        <mesh filename="upper_contact/hull_003.obj" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0 -0.02625 0.287593267" />
+      <geometry>
+        <mesh filename="upper_contact/hull_004.obj" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0 0.0035912115 0.288366773" />
+      <geometry>
+        <mesh filename="upper_contact/hull_005.obj" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="-4.33680869e-19 0.0326346782 0.284616042" />
+      <geometry>
+        <mesh filename="upper_contact/hull_006.obj" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="4.33680869e-19 0.0393839481 0.276572576" />
+      <geometry>
+        <mesh filename="upper_contact/hull_007.obj" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0 0.0418404814 0.269823306" />
+      <geometry>
+        <mesh filename="upper_contact/hull_008.obj" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0 0.042 0.226" />
+      <geometry>
+        <mesh filename="upper_contact/hull_001.obj" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0 -0.042 0.268" />
+      <geometry>
+        <mesh filename="upper_contact/hull_009.obj" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0 -0.0391865335 0.2785" />
+      <geometry>
+        <mesh filename="upper_contact/hull_009.obj" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0 -0.0315 0.286186533" />
+      <geometry>
+        <mesh filename="upper_contact/hull_009.obj" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0 -0.021 0.289" />
+      <geometry>
+        <mesh filename="upper_contact/hull_009.obj" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0 0.028182423 0.287733545" />
+      <geometry>
+        <mesh filename="upper_contact/hull_009.obj" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0 0.0370869333 0.28149854" />
+      <geometry>
+        <mesh filename="upper_contact/hull_009.obj" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0 0.0416809628 0.271646612" />
+      <geometry>
+        <mesh filename="upper_contact/hull_009.obj" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0 0.042 0.268" />
+      <geometry>
+        <mesh filename="upper_contact/hull_009.obj" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.0925 0 0.184" />
+      <geometry>
+        <mesh filename="upper_contact/hull_000.obj" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.0925 -0.042 0.226" />
+      <geometry>
+        <mesh filename="upper_contact/hull_001.obj" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.0925 -0.0405932667 0.27325" />
+      <geometry>
+        <mesh filename="upper_contact/hull_002.obj" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.0925 -0.0353432667 0.282343267" />
+      <geometry>
+        <mesh filename="upper_contact/hull_003.obj" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.0925 -0.02625 0.287593267" />
+      <geometry>
+        <mesh filename="upper_contact/hull_004.obj" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.0925 0.0035912115 0.288366773" />
+      <geometry>
+        <mesh filename="upper_contact/hull_005.obj" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.0925 0.0326346782 0.284616042" />
+      <geometry>
+        <mesh filename="upper_contact/hull_006.obj" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.0925 0.0393839481 0.276572576" />
+      <geometry>
+        <mesh filename="upper_contact/hull_007.obj" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.0925 0.0418404814 0.269823306" />
+      <geometry>
+        <mesh filename="upper_contact/hull_008.obj" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.0925 0.042 0.226" />
+      <geometry>
+        <mesh filename="upper_contact/hull_001.obj" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.0925 -0.042 0.268" />
+      <geometry>
+        <mesh filename="upper_contact/hull_009.obj" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.0925 -0.0391865335 0.2785" />
+      <geometry>
+        <mesh filename="upper_contact/hull_009.obj" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.0925 -0.0315 0.286186533" />
+      <geometry>
+        <mesh filename="upper_contact/hull_009.obj" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.0925 -0.021 0.289" />
+      <geometry>
+        <mesh filename="upper_contact/hull_009.obj" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.0925 0.028182423 0.287733545" />
+      <geometry>
+        <mesh filename="upper_contact/hull_009.obj" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.0925 0.0370869333 0.28149854" />
+      <geometry>
+        <mesh filename="upper_contact/hull_009.obj" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.0925 0.0416809628 0.271646612" />
+      <geometry>
+        <mesh filename="upper_contact/hull_009.obj" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.0925 0.042 0.268" />
+      <geometry>
+        <mesh filename="upper_contact/hull_009.obj" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.185 0 0.184" />
+      <geometry>
+        <mesh filename="upper_contact/hull_000.obj" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.185 -0.042 0.226" />
+      <geometry>
+        <mesh filename="upper_contact/hull_001.obj" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.185 -0.0405932667 0.27325" />
+      <geometry>
+        <mesh filename="upper_contact/hull_002.obj" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.185 -0.0353432667 0.282343267" />
+      <geometry>
+        <mesh filename="upper_contact/hull_003.obj" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.185 -0.02625 0.287593267" />
+      <geometry>
+        <mesh filename="upper_contact/hull_004.obj" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.185 0.0035912115 0.288366773" />
+      <geometry>
+        <mesh filename="upper_contact/hull_005.obj" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.185 0.0326346782 0.284616042" />
+      <geometry>
+        <mesh filename="upper_contact/hull_006.obj" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.185 0.0393839481 0.276572576" />
+      <geometry>
+        <mesh filename="upper_contact/hull_007.obj" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.185 0.0418404814 0.269823306" />
+      <geometry>
+        <mesh filename="upper_contact/hull_008.obj" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.185 0.042 0.226" />
+      <geometry>
+        <mesh filename="upper_contact/hull_001.obj" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.185 -0.042 0.268" />
+      <geometry>
+        <mesh filename="upper_contact/hull_009.obj" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.185 -0.0391865335 0.2785" />
+      <geometry>
+        <mesh filename="upper_contact/hull_009.obj" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.185 -0.0315 0.286186533" />
+      <geometry>
+        <mesh filename="upper_contact/hull_009.obj" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.185 -0.021 0.289" />
+      <geometry>
+        <mesh filename="upper_contact/hull_009.obj" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.185 0.028182423 0.287733545" />
+      <geometry>
+        <mesh filename="upper_contact/hull_009.obj" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.185 0.0370869333 0.28149854" />
+      <geometry>
+        <mesh filename="upper_contact/hull_009.obj" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.185 0.0416809628 0.271646612" />
+      <geometry>
+        <mesh filename="upper_contact/hull_009.obj" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.185 0.042 0.268" />
+      <geometry>
+        <mesh filename="upper_contact/hull_009.obj" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0 -0.042 0.1855" />
+      <geometry>
+        <mesh filename="upper_contact/hull_010.obj" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.1896035 -0.042 0.19825" />
+      <geometry>
+        <mesh filename="upper_contact/hull_011.obj" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.188366 -0.042 0.19825" />
+      <geometry>
+        <mesh filename="upper_contact/hull_012.obj" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.1862375 -0.042 0.19825" />
+      <geometry>
+        <mesh filename="upper_contact/hull_013.obj" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.1826875 -0.042 0.19825" />
+      <geometry>
+        <mesh filename="upper_contact/hull_014.obj" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.1780625 -0.042 0.198048108" />
+      <geometry>
+        <mesh filename="upper_contact/hull_015.obj" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.1734375 -0.042 0.197462195" />
+      <geometry>
+        <mesh filename="upper_contact/hull_016.obj" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.1688125 -0.042 0.196549614" />
+      <geometry>
+        <mesh filename="upper_contact/hull_017.obj" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.1641875 -0.042 0.195399695" />
+      <geometry>
+        <mesh filename="upper_contact/hull_018.obj" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.1595625 -0.042 0.194125" />
+      <geometry>
+        <mesh filename="upper_contact/hull_019.obj" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.1549375 -0.042 0.192850305" />
+      <geometry>
+        <mesh filename="upper_contact/hull_020.obj" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.1503125 -0.042 0.191700386" />
+      <geometry>
+        <mesh filename="upper_contact/hull_021.obj" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.1456875 -0.042 0.190787805" />
+      <geometry>
+        <mesh filename="upper_contact/hull_022.obj" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.1410625 -0.042 0.190201892" />
+      <geometry>
+        <mesh filename="upper_contact/hull_023.obj" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.1364375 -0.042 0.190201892" />
+      <geometry>
+        <mesh filename="upper_contact/hull_024.obj" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.1318125 -0.042 0.190787805" />
+      <geometry>
+        <mesh filename="upper_contact/hull_025.obj" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.1271875 -0.042 0.191700386" />
+      <geometry>
+        <mesh filename="upper_contact/hull_026.obj" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.1225625 -0.042 0.192850305" />
+      <geometry>
+        <mesh filename="upper_contact/hull_027.obj" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.1179375 -0.042 0.194125" />
+      <geometry>
+        <mesh filename="upper_contact/hull_028.obj" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.1133125 -0.042 0.195399695" />
+      <geometry>
+        <mesh filename="upper_contact/hull_029.obj" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.1086875 -0.042 0.196549614" />
+      <geometry>
+        <mesh filename="upper_contact/hull_030.obj" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.1040625 -0.042 0.197462195" />
+      <geometry>
+        <mesh filename="upper_contact/hull_031.obj" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.0994375 -0.042 0.198048108" />
+      <geometry>
+        <mesh filename="upper_contact/hull_032.obj" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.0948125 -0.042 0.19825" />
+      <geometry>
+        <mesh filename="upper_contact/hull_033.obj" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.0901875 -0.042 0.19825" />
+      <geometry>
+        <mesh filename="upper_contact/hull_014.obj" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.0855625 -0.042 0.198048108" />
+      <geometry>
+        <mesh filename="upper_contact/hull_015.obj" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.0809375 -0.042 0.197462195" />
+      <geometry>
+        <mesh filename="upper_contact/hull_016.obj" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.0763125 -0.042 0.196549614" />
+      <geometry>
+        <mesh filename="upper_contact/hull_017.obj" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.0716875 -0.042 0.195399695" />
+      <geometry>
+        <mesh filename="upper_contact/hull_018.obj" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.0670625 -0.042 0.194125" />
+      <geometry>
+        <mesh filename="upper_contact/hull_019.obj" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.0624375 -0.042 0.192850305" />
+      <geometry>
+        <mesh filename="upper_contact/hull_020.obj" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.0578125 -0.042 0.191700386" />
+      <geometry>
+        <mesh filename="upper_contact/hull_021.obj" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.0531875 -0.042 0.190787805" />
+      <geometry>
+        <mesh filename="upper_contact/hull_022.obj" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.0485625 -0.042 0.190201892" />
+      <geometry>
+        <mesh filename="upper_contact/hull_023.obj" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.0439375 -0.042 0.190201892" />
+      <geometry>
+        <mesh filename="upper_contact/hull_024.obj" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.0393125 -0.042 0.190787805" />
+      <geometry>
+        <mesh filename="upper_contact/hull_025.obj" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.0346875 -0.042 0.191700386" />
+      <geometry>
+        <mesh filename="upper_contact/hull_026.obj" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.0300625 -0.042 0.192850305" />
+      <geometry>
+        <mesh filename="upper_contact/hull_027.obj" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.0254375 -0.042 0.194125" />
+      <geometry>
+        <mesh filename="upper_contact/hull_028.obj" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.0208125 -0.042 0.195399695" />
+      <geometry>
+        <mesh filename="upper_contact/hull_029.obj" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.0161875 -0.042 0.196549614" />
+      <geometry>
+        <mesh filename="upper_contact/hull_030.obj" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.0115625 -0.042 0.197462195" />
+      <geometry>
+        <mesh filename="upper_contact/hull_031.obj" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.0069375 -0.042 0.198048108" />
+      <geometry>
+        <mesh filename="upper_contact/hull_032.obj" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.0023125 -0.042 0.19825" />
+      <geometry>
+        <mesh filename="upper_contact/hull_033.obj" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.0023125 -0.042 0.19825" />
+      <geometry>
+        <mesh filename="upper_contact/hull_014.obj" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.0069375 -0.042 0.198048108" />
+      <geometry>
+        <mesh filename="upper_contact/hull_015.obj" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.0115625 -0.042 0.197462195" />
+      <geometry>
+        <mesh filename="upper_contact/hull_016.obj" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.0161875 -0.042 0.196549614" />
+      <geometry>
+        <mesh filename="upper_contact/hull_017.obj" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.0208125 -0.042 0.195399695" />
+      <geometry>
+        <mesh filename="upper_contact/hull_018.obj" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.0254375 -0.042 0.194125" />
+      <geometry>
+        <mesh filename="upper_contact/hull_019.obj" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.0300625 -0.042 0.192850305" />
+      <geometry>
+        <mesh filename="upper_contact/hull_020.obj" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.0346875 -0.042 0.191700386" />
+      <geometry>
+        <mesh filename="upper_contact/hull_021.obj" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.0393125 -0.042 0.190787805" />
+      <geometry>
+        <mesh filename="upper_contact/hull_022.obj" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.0439375 -0.042 0.190201892" />
+      <geometry>
+        <mesh filename="upper_contact/hull_023.obj" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.0485625 -0.042 0.190201892" />
+      <geometry>
+        <mesh filename="upper_contact/hull_024.obj" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.0531875 -0.042 0.190787805" />
+      <geometry>
+        <mesh filename="upper_contact/hull_025.obj" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.0578125 -0.042 0.191700386" />
+      <geometry>
+        <mesh filename="upper_contact/hull_026.obj" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.0624375 -0.042 0.192850305" />
+      <geometry>
+        <mesh filename="upper_contact/hull_027.obj" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.0670625 -0.042 0.194125" />
+      <geometry>
+        <mesh filename="upper_contact/hull_028.obj" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.0716875 -0.042 0.195399695" />
+      <geometry>
+        <mesh filename="upper_contact/hull_029.obj" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.0763125 -0.042 0.196549614" />
+      <geometry>
+        <mesh filename="upper_contact/hull_030.obj" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.0809375 -0.042 0.197462195" />
+      <geometry>
+        <mesh filename="upper_contact/hull_031.obj" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.0855625 -0.042 0.198048108" />
+      <geometry>
+        <mesh filename="upper_contact/hull_032.obj" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.0901875 -0.042 0.19825" />
+      <geometry>
+        <mesh filename="upper_contact/hull_033.obj" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.0948125 -0.042 0.19825" />
+      <geometry>
+        <mesh filename="upper_contact/hull_014.obj" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.0994375 -0.042 0.198048108" />
+      <geometry>
+        <mesh filename="upper_contact/hull_015.obj" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.1040625 -0.042 0.197462195" />
+      <geometry>
+        <mesh filename="upper_contact/hull_016.obj" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.1086875 -0.042 0.196549614" />
+      <geometry>
+        <mesh filename="upper_contact/hull_017.obj" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.1133125 -0.042 0.195399695" />
+      <geometry>
+        <mesh filename="upper_contact/hull_018.obj" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.1179375 -0.042 0.194125" />
+      <geometry>
+        <mesh filename="upper_contact/hull_019.obj" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.1225625 -0.042 0.192850305" />
+      <geometry>
+        <mesh filename="upper_contact/hull_020.obj" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.1271875 -0.042 0.191700386" />
+      <geometry>
+        <mesh filename="upper_contact/hull_021.obj" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.1318125 -0.042 0.190787805" />
+      <geometry>
+        <mesh filename="upper_contact/hull_022.obj" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.1364375 -0.042 0.190201892" />
+      <geometry>
+        <mesh filename="upper_contact/hull_023.obj" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.1410625 -0.042 0.190201892" />
+      <geometry>
+        <mesh filename="upper_contact/hull_024.obj" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.1456875 -0.042 0.190787805" />
+      <geometry>
+        <mesh filename="upper_contact/hull_025.obj" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.1503125 -0.042 0.191700386" />
+      <geometry>
+        <mesh filename="upper_contact/hull_026.obj" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.1549375 -0.042 0.192850305" />
+      <geometry>
+        <mesh filename="upper_contact/hull_027.obj" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.1595625 -0.042 0.194125" />
+      <geometry>
+        <mesh filename="upper_contact/hull_028.obj" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.1641875 -0.042 0.195399695" />
+      <geometry>
+        <mesh filename="upper_contact/hull_029.obj" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.1688125 -0.042 0.196549614" />
+      <geometry>
+        <mesh filename="upper_contact/hull_030.obj" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.1734375 -0.042 0.197462195" />
+      <geometry>
+        <mesh filename="upper_contact/hull_031.obj" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.1780625 -0.042 0.198048108" />
+      <geometry>
+        <mesh filename="upper_contact/hull_032.obj" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.1826875 -0.042 0.19825" />
+      <geometry>
+        <mesh filename="upper_contact/hull_033.obj" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.1862375 -0.042 0.19825" />
+      <geometry>
+        <mesh filename="upper_contact/hull_034.obj" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.188366 -0.042 0.19825" />
+      <geometry>
+        <mesh filename="upper_contact/hull_035.obj" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.1896035 -0.042 0.19825" />
+      <geometry>
+        <mesh filename="upper_contact/hull_036.obj" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0 0.042 0.1855" />
+      <geometry>
+        <mesh filename="upper_contact/hull_010.obj" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.1896035 0.042 0.19825" />
+      <geometry>
+        <mesh filename="upper_contact/hull_011.obj" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.188366 0.042 0.19825" />
+      <geometry>
+        <mesh filename="upper_contact/hull_012.obj" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.1862375 0.042 0.19825" />
+      <geometry>
+        <mesh filename="upper_contact/hull_013.obj" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.1826875 0.042 0.19825" />
+      <geometry>
+        <mesh filename="upper_contact/hull_014.obj" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.1780625 0.042 0.198048108" />
+      <geometry>
+        <mesh filename="upper_contact/hull_015.obj" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.1734375 0.042 0.197462195" />
+      <geometry>
+        <mesh filename="upper_contact/hull_016.obj" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.1688125 0.042 0.196549614" />
+      <geometry>
+        <mesh filename="upper_contact/hull_017.obj" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.1641875 0.042 0.195399695" />
+      <geometry>
+        <mesh filename="upper_contact/hull_018.obj" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.1595625 0.042 0.194125" />
+      <geometry>
+        <mesh filename="upper_contact/hull_019.obj" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.1549375 0.042 0.192850305" />
+      <geometry>
+        <mesh filename="upper_contact/hull_020.obj" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.1503125 0.042 0.191700386" />
+      <geometry>
+        <mesh filename="upper_contact/hull_021.obj" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.1456875 0.042 0.190787805" />
+      <geometry>
+        <mesh filename="upper_contact/hull_022.obj" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.1410625 0.042 0.190201892" />
+      <geometry>
+        <mesh filename="upper_contact/hull_023.obj" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.1364375 0.042 0.190201892" />
+      <geometry>
+        <mesh filename="upper_contact/hull_024.obj" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.1318125 0.042 0.190787805" />
+      <geometry>
+        <mesh filename="upper_contact/hull_025.obj" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.1271875 0.042 0.191700386" />
+      <geometry>
+        <mesh filename="upper_contact/hull_026.obj" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.1225625 0.042 0.192850305" />
+      <geometry>
+        <mesh filename="upper_contact/hull_027.obj" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.1179375 0.042 0.194125" />
+      <geometry>
+        <mesh filename="upper_contact/hull_028.obj" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.1133125 0.042 0.195399695" />
+      <geometry>
+        <mesh filename="upper_contact/hull_029.obj" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.1086875 0.042 0.196549614" />
+      <geometry>
+        <mesh filename="upper_contact/hull_030.obj" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.1040625 0.042 0.197462195" />
+      <geometry>
+        <mesh filename="upper_contact/hull_031.obj" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.0994375 0.042 0.198048108" />
+      <geometry>
+        <mesh filename="upper_contact/hull_032.obj" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.0948125 0.042 0.19825" />
+      <geometry>
+        <mesh filename="upper_contact/hull_033.obj" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.0901875 0.042 0.19825" />
+      <geometry>
+        <mesh filename="upper_contact/hull_014.obj" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.0855625 0.042 0.198048108" />
+      <geometry>
+        <mesh filename="upper_contact/hull_015.obj" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.0809375 0.042 0.197462195" />
+      <geometry>
+        <mesh filename="upper_contact/hull_016.obj" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.0763125 0.042 0.196549614" />
+      <geometry>
+        <mesh filename="upper_contact/hull_017.obj" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.0716875 0.042 0.195399695" />
+      <geometry>
+        <mesh filename="upper_contact/hull_018.obj" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.0670625 0.042 0.194125" />
+      <geometry>
+        <mesh filename="upper_contact/hull_019.obj" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.0624375 0.042 0.192850305" />
+      <geometry>
+        <mesh filename="upper_contact/hull_020.obj" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.0578125 0.042 0.191700386" />
+      <geometry>
+        <mesh filename="upper_contact/hull_021.obj" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.0531875 0.042 0.190787805" />
+      <geometry>
+        <mesh filename="upper_contact/hull_022.obj" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.0485625 0.042 0.190201892" />
+      <geometry>
+        <mesh filename="upper_contact/hull_023.obj" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.0439375 0.042 0.190201892" />
+      <geometry>
+        <mesh filename="upper_contact/hull_024.obj" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.0393125 0.042 0.190787805" />
+      <geometry>
+        <mesh filename="upper_contact/hull_025.obj" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.0346875 0.042 0.191700386" />
+      <geometry>
+        <mesh filename="upper_contact/hull_026.obj" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.0300625 0.042 0.192850305" />
+      <geometry>
+        <mesh filename="upper_contact/hull_027.obj" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.0254375 0.042 0.194125" />
+      <geometry>
+        <mesh filename="upper_contact/hull_028.obj" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.0208125 0.042 0.195399695" />
+      <geometry>
+        <mesh filename="upper_contact/hull_029.obj" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.0161875 0.042 0.196549614" />
+      <geometry>
+        <mesh filename="upper_contact/hull_030.obj" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.0115625 0.042 0.197462195" />
+      <geometry>
+        <mesh filename="upper_contact/hull_031.obj" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.0069375 0.042 0.198048108" />
+      <geometry>
+        <mesh filename="upper_contact/hull_032.obj" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.0023125 0.042 0.19825" />
+      <geometry>
+        <mesh filename="upper_contact/hull_033.obj" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.0023125 0.042 0.19825" />
+      <geometry>
+        <mesh filename="upper_contact/hull_014.obj" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.0069375 0.042 0.198048108" />
+      <geometry>
+        <mesh filename="upper_contact/hull_015.obj" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.0115625 0.042 0.197462195" />
+      <geometry>
+        <mesh filename="upper_contact/hull_016.obj" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.0161875 0.042 0.196549614" />
+      <geometry>
+        <mesh filename="upper_contact/hull_017.obj" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.0208125 0.042 0.195399695" />
+      <geometry>
+        <mesh filename="upper_contact/hull_018.obj" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.0254375 0.042 0.194125" />
+      <geometry>
+        <mesh filename="upper_contact/hull_019.obj" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.0300625 0.042 0.192850305" />
+      <geometry>
+        <mesh filename="upper_contact/hull_020.obj" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.0346875 0.042 0.191700386" />
+      <geometry>
+        <mesh filename="upper_contact/hull_021.obj" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.0393125 0.042 0.190787805" />
+      <geometry>
+        <mesh filename="upper_contact/hull_022.obj" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.0439375 0.042 0.190201892" />
+      <geometry>
+        <mesh filename="upper_contact/hull_023.obj" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.0485625 0.042 0.190201892" />
+      <geometry>
+        <mesh filename="upper_contact/hull_024.obj" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.0531875 0.042 0.190787805" />
+      <geometry>
+        <mesh filename="upper_contact/hull_025.obj" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.0578125 0.042 0.191700386" />
+      <geometry>
+        <mesh filename="upper_contact/hull_026.obj" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.0624375 0.042 0.192850305" />
+      <geometry>
+        <mesh filename="upper_contact/hull_027.obj" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.0670625 0.042 0.194125" />
+      <geometry>
+        <mesh filename="upper_contact/hull_028.obj" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.0716875 0.042 0.195399695" />
+      <geometry>
+        <mesh filename="upper_contact/hull_029.obj" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.0763125 0.042 0.196549614" />
+      <geometry>
+        <mesh filename="upper_contact/hull_030.obj" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.0809375 0.042 0.197462195" />
+      <geometry>
+        <mesh filename="upper_contact/hull_031.obj" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.0855625 0.042 0.198048108" />
+      <geometry>
+        <mesh filename="upper_contact/hull_032.obj" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.0901875 0.042 0.19825" />
+      <geometry>
+        <mesh filename="upper_contact/hull_033.obj" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.0948125 0.042 0.19825" />
+      <geometry>
+        <mesh filename="upper_contact/hull_014.obj" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.0994375 0.042 0.198048108" />
+      <geometry>
+        <mesh filename="upper_contact/hull_015.obj" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.1040625 0.042 0.197462195" />
+      <geometry>
+        <mesh filename="upper_contact/hull_016.obj" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.1086875 0.042 0.196549614" />
+      <geometry>
+        <mesh filename="upper_contact/hull_017.obj" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.1133125 0.042 0.195399695" />
+      <geometry>
+        <mesh filename="upper_contact/hull_018.obj" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.1179375 0.042 0.194125" />
+      <geometry>
+        <mesh filename="upper_contact/hull_019.obj" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.1225625 0.042 0.192850305" />
+      <geometry>
+        <mesh filename="upper_contact/hull_020.obj" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.1271875 0.042 0.191700386" />
+      <geometry>
+        <mesh filename="upper_contact/hull_021.obj" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.1318125 0.042 0.190787805" />
+      <geometry>
+        <mesh filename="upper_contact/hull_022.obj" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.1364375 0.042 0.190201892" />
+      <geometry>
+        <mesh filename="upper_contact/hull_023.obj" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.1410625 0.042 0.190201892" />
+      <geometry>
+        <mesh filename="upper_contact/hull_024.obj" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.1456875 0.042 0.190787805" />
+      <geometry>
+        <mesh filename="upper_contact/hull_025.obj" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.1503125 0.042 0.191700386" />
+      <geometry>
+        <mesh filename="upper_contact/hull_026.obj" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.1549375 0.042 0.192850305" />
+      <geometry>
+        <mesh filename="upper_contact/hull_027.obj" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.1595625 0.042 0.194125" />
+      <geometry>
+        <mesh filename="upper_contact/hull_028.obj" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.1641875 0.042 0.195399695" />
+      <geometry>
+        <mesh filename="upper_contact/hull_029.obj" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.1688125 0.042 0.196549614" />
+      <geometry>
+        <mesh filename="upper_contact/hull_030.obj" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.1734375 0.042 0.197462195" />
+      <geometry>
+        <mesh filename="upper_contact/hull_031.obj" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.1780625 0.042 0.198048108" />
+      <geometry>
+        <mesh filename="upper_contact/hull_032.obj" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.1826875 0.042 0.19825" />
+      <geometry>
+        <mesh filename="upper_contact/hull_033.obj" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.1862375 0.042 0.19825" />
+      <geometry>
+        <mesh filename="upper_contact/hull_034.obj" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.188366 0.042 0.19825" />
+      <geometry>
+        <mesh filename="upper_contact/hull_035.obj" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.1896035 0.042 0.19825" />
+      <geometry>
+        <mesh filename="upper_contact/hull_036.obj" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.1815 0.031 0.064" rpy="0 0 0" />
+      <geometry>
+        <box size="0.003 0.362 0.024" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.1775 0.031 0.053" rpy="0 0 0" />
+      <geometry>
+        <box size="0.011 0.362 0.002" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.1775 0.031 0.075" rpy="0 0 0" />
+      <geometry>
+        <box size="0.011 0.362 0.002" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.178 0.211 0.064" rpy="0 0 0" />
+      <geometry>
+        <box size="0.01 0.003 0.022" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.1815 0.031 0.064" rpy="0 0 0" />
+      <geometry>
+        <box size="0.003 0.362 0.024" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.1775 0.031 0.053" rpy="0 0 0" />
+      <geometry>
+        <box size="0.011 0.362 0.002" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.1775 0.031 0.075" rpy="0 0 0" />
+      <geometry>
+        <box size="0.011 0.362 0.002" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.178 0.211 0.064" rpy="0 0 0" />
+      <geometry>
+        <box size="0.01 0.003 0.022" />
+      </geometry>
+    </collision>
+    <visual>
+      <geometry>
+        <mesh filename="stand_frame.glb" />
+      </geometry>
+    </visual>
+  </link>
+  <link name="lower_tray">
+    <inertial>
+      <mass value="0.65" />
+      <inertia ixx="0.004" iyy="0.007" izz="0.011" ixy="0" ixz="0" iyz="0" />
+    </inertial>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <box size="0.348 0.254 0.008" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0 -0.095 0.006" rpy="0 1.5707963 0" />
+      <geometry>
+        <cylinder radius="0.0035" length="0.312" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0 -0.029 0.006" rpy="0 1.5707963 0" />
+      <geometry>
+        <cylinder radius="0.0035" length="0.312" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0 0.029 0.006" rpy="0 1.5707963 0" />
+      <geometry>
+        <cylinder radius="0.0035" length="0.312" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0 0.095 0.006" rpy="0 1.5707963 0" />
+      <geometry>
+        <cylinder radius="0.0035" length="0.312" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.172 0 0.014" rpy="0 0 0" />
+      <geometry>
+        <box size="0.006 0.256 0.03" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.172 0 0.014" rpy="0 0 0" />
+      <geometry>
+        <box size="0.006 0.256 0.03" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0 -0.126 0.015" rpy="0 0 0" />
+      <geometry>
+        <box size="0.348 0.007 0.032" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0 0.126 0.015" rpy="0 0 0" />
+      <geometry>
+        <box size="0.348 0.007 0.032" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.071 -0.156 0.033" rpy="0 0 0" />
+      <geometry>
+        <box size="0.016 0.067 0.018" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.071 -0.156 0.033" rpy="0 0 0" />
+      <geometry>
+        <box size="0.016 0.067 0.018" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0 -0.189 0.033" rpy="0 0 0" />
+      <geometry>
+        <box size="0.158 0.02 0.02" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.1775 0.041 0.017" rpy="0 0 0" />
+      <geometry>
+        <box size="0.004 0.326 0.014" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.175 -0.097 0.017" rpy="0 0 0" />
+      <geometry>
+        <box size="0.006 0.019 0.01" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.175 0.098 0.017" rpy="0 0 0" />
+      <geometry>
+        <box size="0.006 0.019 0.01" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.1775 0.041 0.017" rpy="0 0 0" />
+      <geometry>
+        <box size="0.004 0.326 0.014" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.175 -0.097 0.017" rpy="0 0 0" />
+      <geometry>
+        <box size="0.006 0.019 0.01" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.175 0.098 0.017" rpy="0 0 0" />
+      <geometry>
+        <box size="0.006 0.019 0.01" />
+      </geometry>
+    </collision>
+    <visual>
+      <geometry>
+        <mesh filename="lower_tray.glb" />
+      </geometry>
+    </visual>
+  </link>
+  <joint name="rack_slide" type="prismatic">
+    <parent link="stand_frame" />
+    <child link="lower_tray" />
+    <origin xyz="0 0 0.047" />
+    <axis xyz="0 -1 0" />
+    <limit lower="0" upper="0.300" effort="55" velocity="0.18" />
+    <dynamics damping="0.6" friction="0.12" />
+  </joint>
+</robot>

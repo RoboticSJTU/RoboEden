@@ -1,0 +1,105 @@
+{
+  "nigh": {
+    "repository": "https://github.com/kavrakilab/nigh",
+    "commit": "97130999440647c204e0265d05a997dbd8da4e70",
+    "commit_source": "Git archive PAX comment",
+    "archive": "nigh-dep.tar.gz",
+    "archive_sha256": "76d9b42da8d14f09d61331d786c1fda5bfd8fe2756cc7144e1c8482c44c7bd41"
+  },
+  "manifold": {
+    "repository": "https://github.com/hjwdzh/ManifoldPlus",
+    "commit": "a0cc6d9817f81efff63b704a2fed53567ea44cbd",
+    "commit_source": "Git archive PAX comment",
+    "archive": "manifold-dep.tar.gz",
+    "archive_sha256": "ff86df4e97888d131c72cfc8b79045a442a9d8340d082dcc2d20050dd696b961"
+  },
+  "SIMDxorshift": {
+    "repository": "https://github.com/lemire/SIMDxorshift",
+    "commit": "857c1a01df53cf1ee1ae8db3238f0ef42ef8e490",
+    "commit_source": "Git archive PAX comment",
+    "archive": "SIMDxorshift-dep.tar.gz",
+    "archive_sha256": "fa1578e3b89383726765807d0751606a442d62b8f2e7c8eb2aacd76d7dbef618"
+  },
+  "foam": {
+    "repository": "https://github.com/CoMMALab/foam",
+    "commit": "116928f71aaa7c40356d79c84d3c9ff1f4497d90",
+    "commit_source": "Git archive PAX comment",
+    "archive": "foam.tar.gz",
+    "archive_sha256": "2eeb9c68b388076f13c2a1868b1a58ceec382b0e0995000b4c311b0dc743c2a1"
+  },
+  "morphit": {
+    "repository": "https://github.com/HIRO-group/MorphIt-1",
+    "commit": "5f6529980eb5a06e8bdcd74389fad5fb6187b9ba",
+    "commit_source": "Git archive PAX comment",
+    "archive": "morphit.tar.gz",
+    "archive_sha256": "3c8bb7b9216f001c4e0aed73112ca261ab53deee3dd1bf3310bcea846fbdaa2a"
+  },
+  "pdqsort": {
+    "repository": "https://github.com/orlp/pdqsort",
+    "commit": "b1ef26a55cdb60d236a5cb199c4234c704f46726",
+    "commit_source": "Git archive PAX comment",
+    "archive": "pdqsort-dep.tar.gz",
+    "archive_sha256": "1df2463f94ebd926f402e7bcd92bf4a16f7a35732080a607fe4716888f1edbb5"
+  },
+  "cxxopts": {
+    "repository": "https://github.com/jarro2783/cxxopts",
+    "commit": "44380e5a44706ab7347f400698c703eb2a196202",
+    "commit_source": "Git archive PAX comment",
+    "archive": "cxxopts-dep.tar.gz",
+    "archive_sha256": "3bfc70542c521d4b55a46429d808178916a579b28d048bd8c727ee76c39e2072"
+  },
+  "cricket": {
+    "repository": "https://github.com/CoMMALab/cricket",
+    "commit": "fb2d081bbd6150b09723c0600adc41a23868a4de",
+    "commit_source": "Git archive PAX comment",
+    "archive": "cricket.tar.gz",
+    "archive_sha256": "d76705974579aa5351aecf5489383fea8537d02ae177fc50eec753f75e4d7db8"
+  },
+  "CppADCodeGen": {
+    "repository": "https://github.com/joaoleal/CppADCodeGen",
+    "commit": "656d23e3c06e0e3d573f02336eb457e1f30896f2",
+    "commit_source": "Git archive PAX comment",
+    "archive": "CppADCodeGen-dep.tar.gz",
+    "archive_sha256": "a53d3e91cfa17381f31819d549de71767b90d05e671fa848043694b0f53d6c18"
+  },
+  "libigl": {
+    "repository": "https://github.com/libigl/libigl",
+    "commit": "d402d9495995d6324085a1ec5934961f7211ba12",
+    "commit_source": "Git archive PAX comment",
+    "archive": "libigl.tar.gz",
+    "archive_sha256": "3fb3ae1051a3f32614d7bda6afcf9b20db0fa4340439012f3200d864604de299"
+  },
+  "manifold_old": {
+    "repository": "https://github.com/hjwdzh/Manifold",
+    "commit": "81fd342e578e29fc15fb75d2b4d1e3c821fe33cb",
+    "commit_source": "Git archive PAX comment",
+    "archive": "manifold_old-dep.tar.gz",
+    "archive_sha256": "6e490a753b20ce49e53a92ea1f153cc2ffb4dbc10eb09143fce88c4820bb85f0"
+  },
+  "vamp": {
+    "repository": "https://github.com/KavrakiLab/vamp",
+    "commit": "27cb9b66ebd8d101ce88d330f3b028398afc1cfa",
+    "commit_source": "Git archive PAX comment",
+    "archive": "vamp.tar.gz",
+    "archive_sha256": "5eca02c3160b0dbca8f12d10f7320c1d162e70ddf60da0ca60ecefcd50bed7a6"
+  },
+  "cddlib": {
+    "repository": "https://github.com/cddlib/cddlib",
+    "commit": "87220b4001ff88bb408bee0ab69cd19806abd9e9",
+    "commit_source": "Git archive PAX comment",
+    "archive": "cddlib-dep.tar.gz",
+    "archive_sha256": "766d8ec2135989830748e5e2fe57f307ed0706431c135541c3c081cbec0bc34f"
+  },
+  "simplify": {
+    "repository": "https://github.com/sp4cerat/Fast-Quadric-Mesh-Simplification",
+    "commit": "2927c8209be291088b939cd934f1b69844922f26",
+    "files": {
+      "Main.cpp": "9eca3643e68cd86d71882bfcea9dcfcdcfbfc02f05778255c342ff58239e0cb9",
+      "Simplify.h": "30d1fbd9567e187d147105850e716c4087b9a06efcc710b3e7e75e030a4091cf"
+    }
+  },
+  "CPM": {
+    "version": "0.42.0",
+    "sha256": "1066e1af6eef1d607bf159ef36a39b4901e2a7dde78529e7a7e34934d03dc118"
+  }
+}

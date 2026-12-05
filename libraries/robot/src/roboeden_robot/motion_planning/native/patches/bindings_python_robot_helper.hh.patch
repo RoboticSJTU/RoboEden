@@ -1,0 +1,203 @@
+--- a/bindings/python/robot_helper.hh
++++ b/bindings/python/robot_helper.hh
+@@ -2,6 +2,7 @@
+ 
+ #include <Eigen/Dense>
+ #include <Eigen/Geometry>
++#include <limits>
+ 
+ #include <vamp/planning/phs.hh>
+ #include <vamp/random/rng.hh>
+@@ -57,6 +58,14 @@
+ {
+     static constexpr const std::size_t rake = vamp::FloatVectorWidth;
+ 
++    template <typename Robot, typename = void>
++    struct HasLaneMasks : std::false_type {};
++
++    template <typename Robot>
++    struct HasLaneMasks<Robot, std::void_t<
++        decltype(&Robot::template fkcc_mask<rake>),
++        decltype(&Robot::template fkcc_attach_mask<rake>)>> : std::true_type {};
++
+     template <typename Robot>
+     struct NDArrayInput
+     {
+@@ -155,6 +164,43 @@
+             return out;
+         }
+     };
++
++    // Conservative broad phase only. Every possible hit still uses the caller's
++    // original, exact sphere/environment predicate, including its boundary rules.
++    inline auto filter_pointcloud_candidates(const std::vector<collision::Point>& points,
++                                  const std::vector<collision::Point>& centers,
++                                  float max_radius, float point_radius)
++        -> std::vector<unsigned char>
++    {
++        if (points.size() < 256 || centers.size() < 16 ||
++            !std::isfinite(max_radius) || max_radius < 0 ||
++            !std::isfinite(point_radius) || point_radius < 0) return {};
++        float scale = std::max({1.F, max_radius, point_radius});
++        for (const auto& cloud : {&points, &centers})
++            for (const auto& p : *cloud)
++                for (float x : p) {
++                    if (!std::isfinite(x)) return {};
++                    scale = std::max(scale, std::abs(x));
++                }
++        // Keep the accelerated domain away from float square overflow. Larger or
++        // nonfinite inputs retain the unaccelerated native semantics.
++        if (scale > 1.e6F) return {};
++        const float query_radius = point_radius + 32.F*std::numeric_limits<float>::epsilon()*scale;
++        collision::CAPT tree(centers, query_radius, query_radius, max_radius);
++        std::vector<unsigned char> possible(points.size());
++        for (std::size_t base=0; base<points.size(); base+=FloatVectorWidth) {
++            std::array<std::array<float,FloatVectorWidth>,3> xyz{};
++            const auto count = std::min(FloatVectorWidth, points.size()-base);
++            for (std::size_t lane=0; lane<FloatVectorWidth; ++lane)
++                for (std::size_t axis=0; axis<3; ++axis)
++                    xyz[axis][lane] = points[base+std::min(lane,count-1)][axis];
++            const auto hit = tree.collides_simd_mask(
++                {FloatVector<>(xyz[0]),FloatVector<>(xyz[1]),FloatVector<>(xyz[2])},
++                FloatVector<>(query_radius)).to_array();
++            for (std::size_t lane=0; lane<count; ++lane) possible[base+lane] = hit[lane] != 0.F;
++        }
++        return possible;
++    }
+ 
+     template <typename Robot, typename Input>
+     struct Helper
+@@ -315,28 +361,70 @@
+             const Type &c_in,
+             const EnvironmentInput &environment) -> std::vector<collision::Point>
+         {
+-            // TODO: Do this smarter with SIMD CC
++            // Preserve scalar robot-sphere arithmetic and ordered point output.
+             EnvironmentVector ev(environment);
+ 
+             typename Robot::template Spheres<1> out;
+             Robot::template sphere_fk<1>(Input::template block<1>(c_in), out);
+ 
++            // Index sphere centers with the largest radius as a conservative
++            // envelope. SIMD CAPT queries can only skip exact tests on a miss.
++            std::vector<collision::Point> centers;
++            centers.reserve(Robot::n_spheres + environment.spheres.size());
++            float max_radius = 0.F;
++            bool supported = true;
++            auto add_center = [&](float x, float y, float z, float r) {
++                centers.push_back({x, y, z});
++                supported = supported and std::isfinite(r) and r >= 0.F;
++                max_radius = std::max(max_radius, r);
++            };
++            for (auto i = 0U; i < Robot::n_spheres; ++i)
++                add_center(out.x[{i, 0}], out.y[{i, 0}], out.z[{i, 0}], out.r[{i, 0}]);
++            for (const auto &s : environment.spheres)
++                add_center(s.x, s.y, s.z, s.r);
++            const auto possible = supported ?
++                filter_pointcloud_candidates(pc, centers, max_radius, point_radius) :
++                std::vector<unsigned char>{};
++            const bool only_spheres = environment.capsules.empty() and
++                environment.z_aligned_capsules.empty() and environment.cylinders.empty() and
++                environment.cuboids.empty() and environment.z_aligned_cuboids.empty() and
++                environment.heightfields.empty() and environment.polytopes.empty() and
++                environment.pointclouds.empty();
++
+             std::vector<collision::Point> filtered;
+             filtered.reserve(pc.size());
+ 
+-            for (const auto &point : pc)
+-            {
++            for (std::size_t point_index = 0; point_index < pc.size(); ++point_index)
++            {
++                const auto &point = pc[point_index];
++                const bool sphere_candidate = possible.empty() or possible[point_index];
++                if (not sphere_candidate and only_spheres)
++                {
++                    filtered.emplace_back(point);
++                    continue;
++                }
+                 const float x = point[0], y = point[1], z = point[2], r = point_radius;
+ 
+                 bool valid = true;
+-                for (auto i = 0U; i < Robot::n_spheres; ++i)
++                for (auto i = 0U; sphere_candidate and i < Robot::n_spheres; ++i)
+                 {
+                     if (collision::sphere_sphere_sql2(
+-                            out.x[{i, 0}], out.y[{i, 0}], out.z[{i, 0}], out.r[{i, 0}], x, y, z, r) < 0 or
+-                        sphere_environment_in_collision<>(ev, x, y, z, r))
++                            out.x[{i, 0}], out.y[{i, 0}], out.z[{i, 0}], out.r[{i, 0}], x, y, z, r) < 0)
+                     {
+                         valid = false;
+                         break;
++                    }
++                }
++
++                // Environment membership is independent of the robot sphere index.
++                // Test it once per surviving point, retaining the original predicate
++                // (including primitive/CAPT boundary rules and early exits).
++                // With no robot spheres the original loop never queried the environment.
++                if constexpr (Robot::n_spheres > 0)
++                {
++                    if (valid and sphere_environment_in_collision<>(ev, x, y, z, r))
++                    {
++                        valid = false;
+                     }
+                 }
+ 
+@@ -600,6 +688,56 @@
+            "environment"_a = vamp::collision::Environment<float>(),
+            "check_bounds"_a = false);
+ 
++        // Unadapted upstream robots retain their scalar API; robot_configs builds
++        // generate both mask kernels and expose this overload automatically.
++        if constexpr (HasLaneMasks<Robot>::value) {
++        submodule.attr("batch_validate_width") = rake;
++        submodule.def("validate", [](const nb::ndarray<const float, nb::numpy,
++            nb::ndim<2>, nb::device::cpu> &input,
++            const vamp::collision::Environment<float> &environment, bool check_bounds) {
++            if (input.shape(1) != Robot::dimension)
++                throw nb::value_error("Batch configuration must have shape (B, D)");
++            if (!environment.cylinders.empty())
++                throw nb::value_error("Cylinder collision is not implemented by VAMP");
++            if (!environment.polytopes.empty())
++                throw nb::value_error("Batch polytope collision requires a SIMD GJK kernel; scalar validate remains supported");
++            const auto n = input.shape(0);
++            auto *result = new bool[n];
++            nb::capsule owner(result, [](void *p) noexcept { delete[] static_cast<bool *>(p); });
++            nb::ndarray<nb::numpy, bool> output(result, {n}, owner);
++            if (!n) return output;
++            // Exactly one scalar-to-vector environment conversion per batch.
++            const vamp::collision::Environment<vamp::FloatVector<rake>> env(environment);
++            auto values = input.view();
++            for (std::size_t offset = 0; offset < n; offset += rake) {
++                typename Robot::template ConfigurationBlock<rake> block;
++                for (std::size_t j = 0; j < Robot::dimension; ++j) {
++                    std::array<float, rake> row_values;
++                    for (std::size_t lane = 0; lane < rake; ++lane) {
++                        const auto row = std::min(offset + lane, n - 1);
++                        const auto value = values(row, j);
++                        if (!std::isfinite(value)) throw nb::value_error("Configurations must be finite");
++                        row_values[lane] = value;
++                    }
++                    block[j] = vamp::FloatVector<rake>(row_values);
++                }
++                auto valid = env.attachments ? Robot::template fkcc_attach_mask<rake>(env, block)
++                                             : Robot::template fkcc_mask<rake>(env, block);
++                if (check_bounds) {
++                    Robot::descale_configuration_block(block);
++                    for (std::size_t j = 0; j < Robot::dimension; ++j)
++                        valid = valid & (block[j] >= 0.F) & (block[j] <= 1.F);
++                }
++                const auto flags = valid.to_array();
++                for (std::size_t lane = 0; lane < std::min(rake, n-offset); ++lane)
++                    result[offset+lane] = flags[lane] != 0.F;
++            }
++            return output;
++        }, "configuration"_a, "environment"_a = vamp::collision::Environment<float>(),
++           "check_bounds"_a = false,
++           "SIMD across configurations; returns one boolean per input row.");
++        }
++
+         MF("validate_motion",
+            validate_motion,
+            "Check if a configuration is valid. Returns true if valid.",

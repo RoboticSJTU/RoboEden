@@ -1,0 +1,32 @@
+Before returning, check task coverage, entity identity, common meanings, full goal, {{ arms }}-arm skill boundaries, positive and negative effects, state propagation, projections and aligned paths. Return only this JSON object, with complete values instead of placeholders:
+{
+  "scene_id": "original scene_id",
+  "objects": [{"simulator_id": "canonical entity ID", "pddl_name": "valid object symbol"}],
+  "predicates": [{"declaration": "(predicate-name ?object ?target)", "meaning": "physical meaning and argument roles in Chinese"}],
+  "tasks": [{
+    "task_name": "original task_name",
+    "feasible": true,
+    "assessment": "whether the images and scene data support the goal and path",
+    "initial_state": "(and ...)",
+    "paths": [{
+      "path_id": "path-1",
+      "method": "method summary",
+      "complete": true,
+      "atomic_steps": [{
+        "index": 1,
+        "instruction": "one skill operation",
+        "object_ids": ["canonical ID"],
+        "precondition": "(and ...)",
+        "effect": "(and ...)",
+        "state_after": "(and ...)",
+        "completion": "completion state corresponding to effect, in Chinese"
+      }],
+      "final_completion": "final state; a prefix must not claim the entire goal"
+    }],
+    "unsupported_parts": []
+  }],
+  "equivalent_task_groups": [{"tasks": ["task A", "task B"], "goal": "common goal", "reason": "identical goal and constraints"}],
+  "aligned_paths": [{"left_task": "task A", "left_path": "path-1", "right_task": "task B", "right_path": "path-1", "reason": "same operation order"}],
+  "different_method_paths": [],
+  "notes": []
+}

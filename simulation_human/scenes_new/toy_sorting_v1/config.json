@@ -1,0 +1,253 @@
+{
+  "id": "toy_sorting_v1",
+  "catalog": "models.json",
+  "table": {
+    "center_m": [
+      0.4,
+      0,
+      0.775
+    ],
+    "half_size_m": [
+      0.5,
+      0.54,
+      0.025
+    ],
+    "color": [
+      0.6,
+      0.54,
+      0.46
+    ]
+  },
+  "objects": [
+    {
+      "name": "ivory_coupe",
+      "model": "coupe",
+      "color": "ivory",
+      "xy_m": [
+        0.769,
+        0.108
+      ],
+      "yaw_deg": 29
+    },
+    {
+      "name": "teal_tall",
+      "model": "tall",
+      "color": "teal",
+      "xy_m": [
+        0.685,
+        -0.222
+      ],
+      "yaw_deg": -102
+    },
+    {
+      "name": "sand_footed",
+      "model": "footed",
+      "color": "sand",
+      "xy_m": [
+        0.715,
+        -0.115
+      ],
+      "yaw_deg": 7
+    },
+    {
+      "name": "yellow_bus",
+      "model": "bus",
+      "color": "yellow",
+      "xy_m": [
+        0.435,
+        0.046
+      ],
+      "yaw_deg": -39
+    },
+    {
+      "name": "plum_cereal",
+      "model": "cereal",
+      "color": "plum",
+      "xy_m": [
+        0.814,
+        -0.215
+      ],
+      "yaw_deg": 12
+    },
+    {
+      "name": "ochre_hood",
+      "model": "hood",
+      "color": "ochre",
+      "xy_m": [
+        0.653,
+        -0.06
+      ],
+      "yaw_deg": -81
+    },
+    {
+      "name": "natural_basket",
+      "model": "basket",
+      "color": "natural",
+      "xy_m": [
+        0.591,
+        0.386
+      ],
+      "yaw_deg": -24
+    },
+    {
+      "name": "jade_letter",
+      "model": "letter",
+      "color": "jade",
+      "xy_m": [
+        0.485,
+        0.149
+      ],
+      "yaw_deg": 28
+    },
+    {
+      "name": "sage_fluted",
+      "model": "fluted",
+      "color": "sage",
+      "xy_m": [
+        0.642,
+        0.16
+      ],
+      "yaw_deg": 13
+    },
+    {
+      "name": "blue_elder",
+      "model": "elder",
+      "color": "blue",
+      "xy_m": [
+        0.552,
+        -0.027
+      ],
+      "yaw_deg": -108
+    },
+    {
+      "name": "slate_coupe",
+      "model": "coupe",
+      "color": "slate",
+      "xy_m": [
+        0.589,
+        -0.176
+      ],
+      "yaw_deg": -6
+    },
+    {
+      "name": "vermilion_roof",
+      "model": "roof",
+      "color": "vermilion",
+      "xy_m": [
+        0.818,
+        -0.079
+      ],
+      "yaw_deg": -29
+    },
+    {
+      "name": "blue_bus",
+      "model": "bus",
+      "color": "blue",
+      "xy_m": [
+        0.652,
+        0.062
+      ],
+      "yaw_deg": -56
+    },
+    {
+      "name": "coral_footed",
+      "model": "footed",
+      "color": "coral",
+      "xy_m": [
+        0.397,
+        0.317
+      ],
+      "yaw_deg": 13
+    },
+    {
+      "name": "lime_racer",
+      "model": "racer",
+      "color": "lime",
+      "xy_m": [
+        0.527,
+        0.075
+      ],
+      "yaw_deg": -28
+    },
+    {
+      "name": "berry_tall",
+      "model": "tall",
+      "color": "berry",
+      "xy_m": [
+        0.396,
+        -0.14
+      ],
+      "yaw_deg": -59
+    },
+    {
+      "name": "green_elder",
+      "model": "elder",
+      "color": "green",
+      "xy_m": [
+        0.714,
+        0.252
+      ],
+      "yaw_deg": -51
+    },
+    {
+      "name": "berry_hood",
+      "model": "hood",
+      "color": "berry",
+      "xy_m": [
+        0.436,
+        0.112
+      ],
+      "yaw_deg": -136
+    },
+    {
+      "name": "aqua_cereal",
+      "model": "cereal",
+      "color": "aqua",
+      "xy_m": [
+        0.744,
+        -0.344
+      ],
+      "yaw_deg": 25
+    },
+    {
+      "name": "saffron_roof",
+      "model": "roof",
+      "color": "saffron",
+      "xy_m": [
+        0.465,
+        -0.024
+      ],
+      "yaw_deg": 54
+    },
+    {
+      "name": "blue_fluted",
+      "model": "fluted",
+      "color": "blue",
+      "xy_m": [
+        0.603,
+        -0.292
+      ],
+      "yaw_deg": -9
+    },
+    {
+      "name": "pink_racer",
+      "model": "racer",
+      "color": "pink",
+      "xy_m": [
+        0.65,
+        -0.359
+      ],
+      "yaw_deg": 41
+    },
+    {
+      "name": "navy_letter",
+      "model": "letter",
+      "color": "navy",
+      "xy_m": [
+        0.8,
+        0.007
+      ],
+      "yaw_deg": 26
+    }
+  ]
+}

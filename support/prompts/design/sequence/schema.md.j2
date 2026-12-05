@@ -1,0 +1,7 @@
+Draft contract
+{"predicates":["(held ?item)"],"initial_state":"(and ...)","tasks":[{"task_name":"original_id","required_initial_facts":"(and ...)","feasible":true,"paths":[{"atomic_steps":[{"instruction":"one skill operation","object_ids":["inventory_id"],"precondition":"(and ...)","effect":"(and ...)"}]}]}],"equivalent_task_groups":[]}
+
+- Use only these fields. Include each task_name exactly once, unchanged and in input order. Each equivalence group is an array of task IDs.
+- Declare each predicate once with distinct untyped ?variables. Write grounded conjunctions as (and ...), explicit negatives as (not (...)), and an empty conjunction as (and). Use exact inventory IDs, including object_name__joint_name for listed joints. Express support and containment with existing objects; do not invent region IDs.
+- required_initial_facts contains only starting facts the paths rely on (or the goal facts witnessing a zero-step path). If feasible, include at least one complete path; otherwise use paths=[]. No partial paths or explanatory fields.
+- The host supplies scene_id, objects, symbols, path IDs, step indices and state_after. Submit the whole draft to check_sequence(draft); on error fix and resubmit. On success return only the exact receipt JSON.

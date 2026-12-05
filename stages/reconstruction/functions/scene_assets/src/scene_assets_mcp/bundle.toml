@@ -1,0 +1,3 @@
+# Copied movable scene joints only; robot control gains are unchanged.
+[physics]
+joint_damping = 0.2

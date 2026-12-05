@@ -1,0 +1,54 @@
+{
+  "source_run": "gso_wrist_front",
+  "source_version": "52c2bdb4e0f7647f42bfe55509b3c71afdef8251efc949cac2d14ae0cb06d4cb",
+  "cases": {
+    "flashlight_gso_seed0": {
+      "fixture_sha256": "8245152b7a787f0d647845ec8db369012050b8216b8fc4d1deaa99f0452e9af4",
+      "source_sha256": {
+        "rgb.png": "bbb50802e404e5e895034a1e5cfff9c7f144e5bd0cea3543a42227f9be1e0051",
+        "depth_m.npy": "0e80fcfc55400730d30a296b2a1268a2f11b7e2ce2a20552b9427315562e1ff7",
+        "mask.npy": "322c488b8cef9e630e3388a45ad4d90372c358923533e5accd3067b4e106ce18",
+        "camera.json": "41c874343d94d43ff335dcb5fc7270d310062ccb90be6395b358f5ec19572f03",
+        "observed_gripper.json": "9bc03d1aed880d903fb4a4d121895d4591101896b7bc5deaedf25e98776e0679",
+        "candidates.npz": "d0d475e3a771b2e0c1dc236fa2382928cc6a405e4c6509dfa381751748e74cdc",
+        "self_filter.npz": "6d05819278827cf382f1a836053af7abc89dff39140852f0f1cd380ecfa07fe1"
+      },
+      "expected_candidates": 44
+    },
+    "mustard_bottle_ycb_006_seed0": {
+      "fixture_sha256": "858b72b62d50d8d598db717beea74bc37034ac31c1c5fd4e1deebbef1c7b6f5c",
+      "source_sha256": {
+        "rgb.png": "200bee6980e5e60578c65d6b82e2f39d24f9c38a0bf40dc896c9bf0145c2c63e",
+        "depth_m.npy": "db21a4ed0172dd864d1be93cce968a6b1681c82d76661885fce44f5536f1d58d",
+        "mask.npy": "1fc7aa31576b6f956ed1c3b54de4882292b7380b0d8b7eff084c355855877d9a",
+        "camera.json": "a1c38ffecf333cca2f75840fa260043a35c24a129a694d7f4c185aad25b77f86",
+        "observed_gripper.json": "6410ed6f63fd47770dd171a25fec83bc88b25c9b55570e28960efe5205760def",
+        "candidates.npz": "f7e9192a55628ee7ec71fac39faf9f54cb5f2fda3e090c7b93809cfaa50b6f75",
+        "self_filter.npz": "a3103838833417a3be18734108fae3e4f665cf05f3e78a2422fc283b404d1946"
+      },
+      "expected_candidates": 248
+    },
+    "candy_box_gso_seed2": {
+      "fixture_sha256": "348838c044e173bdc7b1b3950ae5828548650bb18b22e9080d2691b9597fdb75",
+      "source_sha256": {
+        "rgb.png": "213d9537c34d519e0bb3b3ffe3b8106fb717cc7089736195b575d5b89e4264a5",
+        "depth_m.npy": "e96bb7175b9e796f43832df43d9d05caf371317276c2d99606cb9dc580112918",
+        "mask.npy": "a8dd27d66d75c8213ea9b99dc425b8d5bbac67867649bb2c093f36b793b00bf7",
+        "camera.json": "d0d4c1fbef2af1b00e50ce27914e3171d401e8d94a2b565394d329e4757362db",
+        "observed_gripper.json": "d292c121dacac6f6ec03aa7c4507bb848ff812fc29c3699480d9bc8ac97747b2",
+        "candidates.npz": "3b90fc4bc155b7bae005919b6ccca71d7a1708aafaaa874a01cc2fedd38c8e98",
+        "self_filter.npz": "7d3c9d9f65c9647c43fbc07fe6b43a35a2f0f60048a8ca60bf7f61c196f196d5"
+      },
+      "expected_candidates": 39
+    },
+    "compact_handle_drawer_seed0": {
+      "fixture_sha256": "0e8c633b7d9ed75096c556e7a3ef6f292b4a70589e2c04ad701bf18bd8687eeb",
+      "source_sha256": {
+        "capture.npz": "aeaf8fb90b5231af683dca960284f9688c6d5eeab636d694737088b58f92d7c0",
+        "protocol_compact_handle.json": "2ad698443b32a96e4237b4bee2ac1669f5e4e7b48c910bb30f438a6d9b804adc"
+      },
+      "source": "experiments/drawer_opening/protocol_compact_handle.json and captured seed 0 RGB-D observation",
+      "expected_backend": "free_space_backup"
+    }
+  }
+}

@@ -1,0 +1,8 @@
+*.obj -diff
+*.stl -diff
+*.hh -diff
+*.glb binary
+*.png binary
+*.so binary
+*.gz binary
+third_party/** -whitespace

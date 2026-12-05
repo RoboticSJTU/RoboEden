@@ -1,0 +1,3 @@
+Input: failed transition, task contract and labeled execution observations.
+
+Review this failed transition using the actual labeled observations. Preserve the task goal, initial facts, existing predicates, and path boundaries. If additive predicates can fix the issue, return the updated complete task in updated_task, plus any added_predicates definitions. Otherwise set updated_task to null and describe a plausible alternate_route, keeping the original terminal and required robot behavior. In either case include a reason. {% include 'campaign/revision/guidance.md' %} Return one JSON object.

@@ -1,0 +1,12 @@
+"""Portable capture report; links only to artifacts in this run."""
+import json,html,sys
+from pathlib import Path
+
+def main(directory):
+ out=Path(directory);result=json.loads((out/'result.json').read_text())
+ rows=''.join(f'<tr><td>{html.escape(s["name"])}</td><td>{s["kind"]}</td><td>{s["start_s"]:.2f}–{s["end_s"]:.2f}</td><td>[{s["start_frame"]}, {s["end_frame_exclusive"]})</td></tr>' for s in result['segments'])
+ auxiliary=''.join(f'<h2>{html.escape(p.stem)}</h2><video controls src="{html.escape(p.name,quote=True)}"></video>' for p in sorted(out.glob('*.mp4')) if p.name!='scene_rgb.mp4')
+ previews=''.join(f'<figure><img src="evidence/{s["name"]}_end.jpg"><figcaption>{html.escape(s["name"])}</figcaption></figure>' for s in result['segments'] if (out/'evidence'/f'{s["name"]}_end.jpg').exists())
+ page='''<!doctype html><html lang="en"><meta charset="utf-8"><title>Robot Video Capture</title><style>body{font:16px/1.7 system-ui;max-width:1200px;margin:30px auto;background:#f2f5f8;color:#203344}section{background:white;padding:24px;margin:20px 0;border-radius:12px}img,video{max-width:100%}td,th{padding:8px;border-bottom:1px solid #ddd}.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}pre{white-space:pre-wrap}</style><h1>Robot Video Capture</h1><section><pre>RESULT</pre><p>The policy uses only bridge RGB-D and robot calibration; demonstrations require explicit external completion notification. Observed clouds cannot guarantee safety in unobserved space. A status other than complete is not a complete-workflow delivery.</p></section><section><h2>Initial Object Inventory</h2><img src="initial_objects.jpg"><p><a href="initial_objects.json">Object Names and Initial-Frame Boxes</a></p></section><section><h2>Wrist Video</h2><video controls src="scene_rgb.mp4"></video>EXTRAVIDEOS</section><section><h2>Segment Ranges (Seconds / Original Video Frames)</h2><table><tr><th>Segment</th><th>Type</th><th>Seconds</th><th>Frames, Half-Open Interval</th></tr>ROWS</table><p><a href="segments.json">Segments JSON</a> · <a href="frames.json">Per-Frame Extrinsics</a> · <a href="calibration.json">Camera Calibration</a> · <a href="depth_manifest.json">Depth Index</a></p></section><section><h2>Actual Segment Final Frames</h2><div class="grid">PREVIEWS</div></section></html>'''
+ (out/'report.html').write_text(page.replace('RESULT',html.escape(json.dumps(result,ensure_ascii=False,indent=2))).replace('ROWS',rows).replace('PREVIEWS',previews).replace('EXTRAVIDEOS',auxiliary))
+if __name__=='__main__':main(sys.argv[1])

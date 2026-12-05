@@ -1,0 +1,15 @@
+Input: labeled camera views, robot summary and named scene inventory. Use the supplied data; do not request raw reconstruction files.
+
+Imagine as complete a set of physical tasks as a person could reasonably ask this robot to do in everyday life. There is no target count. Consider each object, movable part, and useful combination: what might someone want to prepare, organize, store, use, or reset here? Exclude games and pretend play; putting toys away is still a practical task. Include both simple requests and broader goals with a real purpose.
+
+Before returning, check each storage space for overlooked items that clearly fit and each object for distinct practical uses. Keep every natural, feasible request you find; omit paraphrases and arbitrary permutations.
+
+Use the initial views to establish the starting state.{% if config.objects | selectattr('joints') | list %} The second set shows the same cameras with all movable scene joints simultaneously at their opposite travel limits. Compare matching cameras to see openings and moving parts; these references are not starting states or proof of reachability.{% endif %} Identify similar objects by visible features. Write each instruction in ordinary English:
+- Specify a goal or meaningful subgoals that can each be checked at a distinct state. Do not require continuous observation to tell whether the task succeeded (e.g., following a particular trajectory).
+- Start each task independently from the scene as shown. If an obvious prerequisite is unmet, include it as a subgoal (e.g., clear a blocking object before opening a drawer). Omit the task if the robot cannot establish the prerequisite.
+- Use only this robot and the objects present. Do not assume a person, another robot, or an unlisted object is available to participate.
+
+{% include 'design/imagination/guidance.md' %}
+
+{% if clarify %}{% include 'design/imagination/questions.md.j2' %}{% else %}In relevant_objects use distinct inventory IDs: object_name for an object, object_name__joint_name for its listed movable joint (double underscore). When a specific joint is operated or required, include its scoped ID. Do not invent parts or use bare joint names.
+Before submitting, call check_relevant_objects once with the full map of task IDs to object lists ({} for no tasks). Fix reported errors and recheck until ok. Submit the checked lists without changes. Return only a JSON array of {"name": "unique_snake_case_id", "instruction": "…", "relevant_objects": ["object_id"]}, or [] if no task is supported.{% endif %}

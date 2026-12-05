@@ -1,0 +1,65 @@
+# Shared materials matching the bundled robot.urdf visual colors.
+
+newmtl Part__Mirroring001_004_002
+Kd 1.000000 1.000000 1.000000
+Ka 0 0 0
+Ks 0.1 0.1 0.1
+Ns 2.8828125
+d 1
+illum 2
+
+newmtl Part__Mirroring002_004_001
+Kd 0.250980 0.250980 0.250980
+Ka 0 0 0
+Ks 0.1 0.1 0.1
+Ns 2.8828125
+d 1
+illum 2
+
+newmtl Part__Mirroring003_004_001
+Kd 0.250980 0.250980 0.250980
+Ka 0 0 0
+Ks 0.1 0.1 0.1
+Ns 2.8828125
+d 1
+illum 2
+
+newmtl Part__Mirroring004_004_002
+Kd 0.250980 0.250980 0.250980
+Ka 0 0 0
+Ks 0.1 0.1 0.1
+Ns 2.8828125
+d 1
+illum 2
+
+newmtl Part__Mirroring005_004_001
+Kd 0.250980 0.250980 0.250980
+Ka 0 0 0
+Ks 0.1 0.1 0.1
+Ns 2.8828125
+d 1
+illum 2
+
+newmtl Part__Mirroring006_004_001
+Kd 0.250980 0.250980 0.250980
+Ka 0 0 0
+Ks 0.1 0.1 0.1
+Ns 2.8828125
+d 1
+illum 2
+
+newmtl Part__Mirroring007_004_001
+Kd 0.250980 0.250980 0.250980
+Ka 0 0 0
+Ks 0.1 0.1 0.1
+Ns 2.8828125
+d 1
+illum 2
+
+newmtl Part__Mirroring_004_001
+Kd 0.898039 0.917647 0.929412
+Ka 0 0 0
+Ks 0.1 0.1 0.1
+Ns 2.8828125
+d 1
+illum 2

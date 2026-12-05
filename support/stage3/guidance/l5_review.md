@@ -1,0 +1,3 @@
+- Placement: count a released object resting in or at the opening of its intended container, even if tilted, protruding, overflowing, or partly supported by the rim. A dropped object left on the table, an object still held, or placement at the wrong destination is a material miss.
+- State and arrangement: a nearly closed drawer or door with a small gap counts as closed; minor offsets or tilt in an otherwise recognizable arrangement count. A clearly open drawer or a missing required object does not.
+- Use the whole sequence: an earlier failed attempt followed by recovery is not a task failure. If the release and surrounding views support completion, partial occlusion is not grounds to reject. Do not infer success from an attempted command alone.

@@ -1,0 +1,34 @@
+# Model policy for host-side task design. No credentials belong here.
+# codex: uses the existing ChatGPT login; a bare model uses the SDK endpoint.
+# Choose an effort supported by the selected model; "default" asks the provider to decide.
+[defaults]
+model = "codex:gpt-6.2-astra"
+reasoning_effort = "medium"
+
+# Empty roles inherit both defaults. Uncomment either field to override it.
+[roles.imagination]       # Generate language instructions
+# model = "codex:gpt-6.2-astra"
+# reasoning_effort = "high"
+[roles.clarification]     # Optional pre-imagination questions
+[roles.joint_generation]  # Generate task sequences
+
+# Campaign reviewers
+[roles.replan]
+[roles.skill]
+[roles.blocker]
+[roles.revision]
+[roles.feasibility]
+[roles.redesign]
+
+# Trusted Codex root launched by campaign dispatch (not the isolated Stage 3 roles).
+[roles.campaign_root]
+
+[roles.supervisor]
+model = "codex:gpt-6.2-astra"
+reasoning_effort = "high"
+
+# Inherits joint_generation, including its role-specific overrides.
+[roles.local_sequence]
+
+# Independent visual assessor for a completed Stage 3 planner replay.
+[roles.l5_review]

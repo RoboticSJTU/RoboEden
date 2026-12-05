@@ -1,0 +1,2 @@
+set(CPM_USE_LOCAL_PACKAGES ON)
+include(${CMAKE_CURRENT_SOURCE_DIR}/../CPM.cmake)

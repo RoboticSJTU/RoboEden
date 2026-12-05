@@ -1,0 +1,684 @@
+<?xml version='1.0' encoding='utf-8'?>
+<robot name="drawer_lavender_short_neck">
+  <link name="case">
+    <inertial>
+      <origin xyz="3.976832721123345e-18 0.012470186321292953 0.049999999999999996" />
+      <mass value="0.6543109545805066" />
+      <inertia ixx="0.0031502795201050686" iyy="0.004410221406715236" izz="0.005503573581447893" ixy="1.9609081601173066e-20" ixz="-4.478433471234624e-20" iyz="-3.6894873391456974e-20" />
+    </inertial>
+    <collision name="shell_00">
+      <origin xyz="0 -0.003 0.05" />
+      <geometry>
+        <mesh filename="meshes/case_shell_00.obj" />
+      </geometry>
+    </collision>
+    <collision name="shell_01">
+      <origin xyz="0 -0.003 0.05" />
+      <geometry>
+        <mesh filename="meshes/case_shell_01.obj" />
+      </geometry>
+    </collision>
+    <collision name="shell_02">
+      <origin xyz="0 -0.003 0.05" />
+      <geometry>
+        <mesh filename="meshes/case_shell_02.obj" />
+      </geometry>
+    </collision>
+    <collision name="shell_03">
+      <origin xyz="0 -0.003 0.05" />
+      <geometry>
+        <mesh filename="meshes/case_shell_03.obj" />
+      </geometry>
+    </collision>
+    <collision name="shell_04">
+      <origin xyz="0 -0.003 0.05" />
+      <geometry>
+        <mesh filename="meshes/case_shell_04.obj" />
+      </geometry>
+    </collision>
+    <collision name="shell_05">
+      <origin xyz="0 -0.003 0.05" />
+      <geometry>
+        <mesh filename="meshes/case_shell_05.obj" />
+      </geometry>
+    </collision>
+    <collision name="shell_06">
+      <origin xyz="0 -0.003 0.05" />
+      <geometry>
+        <mesh filename="meshes/case_shell_06.obj" />
+      </geometry>
+    </collision>
+    <collision name="shell_07">
+      <origin xyz="0 -0.003 0.05" />
+      <geometry>
+        <mesh filename="meshes/case_shell_07.obj" />
+      </geometry>
+    </collision>
+    <collision name="shell_08">
+      <origin xyz="0 -0.003 0.05" />
+      <geometry>
+        <mesh filename="meshes/case_shell_08.obj" />
+      </geometry>
+    </collision>
+    <collision name="shell_09">
+      <origin xyz="0 -0.003 0.05" />
+      <geometry>
+        <mesh filename="meshes/case_shell_09.obj" />
+      </geometry>
+    </collision>
+    <collision name="shell_10">
+      <origin xyz="0 -0.003 0.05" />
+      <geometry>
+        <mesh filename="meshes/case_shell_10.obj" />
+      </geometry>
+    </collision>
+    <collision name="shell_11">
+      <origin xyz="0 -0.003 0.05" />
+      <geometry>
+        <mesh filename="meshes/case_shell_11.obj" />
+      </geometry>
+    </collision>
+    <collision name="shell_12">
+      <origin xyz="0 -0.003 0.05" />
+      <geometry>
+        <mesh filename="meshes/case_shell_12.obj" />
+      </geometry>
+    </collision>
+    <collision name="shell_13">
+      <origin xyz="0 -0.003 0.05" />
+      <geometry>
+        <mesh filename="meshes/case_shell_13.obj" />
+      </geometry>
+    </collision>
+    <collision name="shell_14">
+      <origin xyz="0 -0.003 0.05" />
+      <geometry>
+        <mesh filename="meshes/case_shell_14.obj" />
+      </geometry>
+    </collision>
+    <collision name="shell_15">
+      <origin xyz="0 -0.003 0.05" />
+      <geometry>
+        <mesh filename="meshes/case_shell_15.obj" />
+      </geometry>
+    </collision>
+    <collision name="shell_16">
+      <origin xyz="0 -0.003 0.05" />
+      <geometry>
+        <mesh filename="meshes/case_shell_16.obj" />
+      </geometry>
+    </collision>
+    <collision name="shell_17">
+      <origin xyz="0 -0.003 0.05" />
+      <geometry>
+        <mesh filename="meshes/case_shell_17.obj" />
+      </geometry>
+    </collision>
+    <collision name="shell_18">
+      <origin xyz="0 -0.003 0.05" />
+      <geometry>
+        <mesh filename="meshes/case_shell_18.obj" />
+      </geometry>
+    </collision>
+    <collision name="shell_19">
+      <origin xyz="0 -0.003 0.05" />
+      <geometry>
+        <mesh filename="meshes/case_shell_19.obj" />
+      </geometry>
+    </collision>
+    <collision name="shell_20">
+      <origin xyz="0 -0.003 0.05" />
+      <geometry>
+        <mesh filename="meshes/case_shell_20.obj" />
+      </geometry>
+    </collision>
+    <collision name="shell_21">
+      <origin xyz="0 -0.003 0.05" />
+      <geometry>
+        <mesh filename="meshes/case_shell_21.obj" />
+      </geometry>
+    </collision>
+    <collision name="shell_22">
+      <origin xyz="0 -0.003 0.05" />
+      <geometry>
+        <mesh filename="meshes/case_shell_22.obj" />
+      </geometry>
+    </collision>
+    <collision name="shell_23">
+      <origin xyz="0 -0.003 0.05" />
+      <geometry>
+        <mesh filename="meshes/case_shell_23.obj" />
+      </geometry>
+    </collision>
+    <collision name="shell_24">
+      <origin xyz="0 -0.003 0.05" />
+      <geometry>
+        <mesh filename="meshes/case_shell_24.obj" />
+      </geometry>
+    </collision>
+    <collision name="shell_25">
+      <origin xyz="0 -0.003 0.05" />
+      <geometry>
+        <mesh filename="meshes/case_shell_25.obj" />
+      </geometry>
+    </collision>
+    <collision name="shell_26">
+      <origin xyz="0 -0.003 0.05" />
+      <geometry>
+        <mesh filename="meshes/case_shell_26.obj" />
+      </geometry>
+    </collision>
+    <collision name="shell_27">
+      <origin xyz="0 -0.003 0.05" />
+      <geometry>
+        <mesh filename="meshes/case_shell_27.obj" />
+      </geometry>
+    </collision>
+    <collision name="shell_28">
+      <origin xyz="0 -0.003 0.05" />
+      <geometry>
+        <mesh filename="meshes/case_shell_28.obj" />
+      </geometry>
+    </collision>
+    <collision name="shell_29">
+      <origin xyz="0 -0.003 0.05" />
+      <geometry>
+        <mesh filename="meshes/case_shell_29.obj" />
+      </geometry>
+    </collision>
+    <collision name="shell_30">
+      <origin xyz="0 -0.003 0.05" />
+      <geometry>
+        <mesh filename="meshes/case_shell_30.obj" />
+      </geometry>
+    </collision>
+    <collision name="shell_31">
+      <origin xyz="0 -0.003 0.05" />
+      <geometry>
+        <mesh filename="meshes/case_shell_31.obj" />
+      </geometry>
+    </collision>
+    <collision name="shell_32">
+      <origin xyz="0 -0.003 0.05" />
+      <geometry>
+        <mesh filename="meshes/case_shell_32.obj" />
+      </geometry>
+    </collision>
+    <collision name="shell_33">
+      <origin xyz="0 -0.003 0.05" />
+      <geometry>
+        <mesh filename="meshes/case_shell_33.obj" />
+      </geometry>
+    </collision>
+    <collision name="shell_34">
+      <origin xyz="0 -0.003 0.05" />
+      <geometry>
+        <mesh filename="meshes/case_shell_34.obj" />
+      </geometry>
+    </collision>
+    <collision name="shell_35">
+      <origin xyz="0 -0.003 0.05" />
+      <geometry>
+        <mesh filename="meshes/case_shell_35.obj" />
+      </geometry>
+    </collision>
+    <collision name="back">
+      <origin xyz="0 0.087 0.05" />
+      <geometry>
+        <mesh filename="meshes/case_back.obj" />
+      </geometry>
+    </collision>
+    <visual name="shell_00">
+      <origin xyz="0 -0.003 0.05" />
+      <geometry>
+        <mesh filename="meshes/case_shell_00.obj" />
+      </geometry>
+      <material name="shell_00_material">
+        <color rgba="0.6 0.49 0.77 1" />
+      </material>
+    </visual>
+    <visual name="shell_01">
+      <origin xyz="0 -0.003 0.05" />
+      <geometry>
+        <mesh filename="meshes/case_shell_01.obj" />
+      </geometry>
+      <material name="shell_01_material">
+        <color rgba="0.6 0.49 0.77 1" />
+      </material>
+    </visual>
+    <visual name="shell_02">
+      <origin xyz="0 -0.003 0.05" />
+      <geometry>
+        <mesh filename="meshes/case_shell_02.obj" />
+      </geometry>
+      <material name="shell_02_material">
+        <color rgba="0.6 0.49 0.77 1" />
+      </material>
+    </visual>
+    <visual name="shell_03">
+      <origin xyz="0 -0.003 0.05" />
+      <geometry>
+        <mesh filename="meshes/case_shell_03.obj" />
+      </geometry>
+      <material name="shell_03_material">
+        <color rgba="0.6 0.49 0.77 1" />
+      </material>
+    </visual>
+    <visual name="shell_04">
+      <origin xyz="0 -0.003 0.05" />
+      <geometry>
+        <mesh filename="meshes/case_shell_04.obj" />
+      </geometry>
+      <material name="shell_04_material">
+        <color rgba="0.6 0.49 0.77 1" />
+      </material>
+    </visual>
+    <visual name="shell_05">
+      <origin xyz="0 -0.003 0.05" />
+      <geometry>
+        <mesh filename="meshes/case_shell_05.obj" />
+      </geometry>
+      <material name="shell_05_material">
+        <color rgba="0.6 0.49 0.77 1" />
+      </material>
+    </visual>
+    <visual name="shell_06">
+      <origin xyz="0 -0.003 0.05" />
+      <geometry>
+        <mesh filename="meshes/case_shell_06.obj" />
+      </geometry>
+      <material name="shell_06_material">
+        <color rgba="0.6 0.49 0.77 1" />
+      </material>
+    </visual>
+    <visual name="shell_07">
+      <origin xyz="0 -0.003 0.05" />
+      <geometry>
+        <mesh filename="meshes/case_shell_07.obj" />
+      </geometry>
+      <material name="shell_07_material">
+        <color rgba="0.6 0.49 0.77 1" />
+      </material>
+    </visual>
+    <visual name="shell_08">
+      <origin xyz="0 -0.003 0.05" />
+      <geometry>
+        <mesh filename="meshes/case_shell_08.obj" />
+      </geometry>
+      <material name="shell_08_material">
+        <color rgba="0.6 0.49 0.77 1" />
+      </material>
+    </visual>
+    <visual name="shell_09">
+      <origin xyz="0 -0.003 0.05" />
+      <geometry>
+        <mesh filename="meshes/case_shell_09.obj" />
+      </geometry>
+      <material name="shell_09_material">
+        <color rgba="0.6 0.49 0.77 1" />
+      </material>
+    </visual>
+    <visual name="shell_10">
+      <origin xyz="0 -0.003 0.05" />
+      <geometry>
+        <mesh filename="meshes/case_shell_10.obj" />
+      </geometry>
+      <material name="shell_10_material">
+        <color rgba="0.6 0.49 0.77 1" />
+      </material>
+    </visual>
+    <visual name="shell_11">
+      <origin xyz="0 -0.003 0.05" />
+      <geometry>
+        <mesh filename="meshes/case_shell_11.obj" />
+      </geometry>
+      <material name="shell_11_material">
+        <color rgba="0.6 0.49 0.77 1" />
+      </material>
+    </visual>
+    <visual name="shell_12">
+      <origin xyz="0 -0.003 0.05" />
+      <geometry>
+        <mesh filename="meshes/case_shell_12.obj" />
+      </geometry>
+      <material name="shell_12_material">
+        <color rgba="0.6 0.49 0.77 1" />
+      </material>
+    </visual>
+    <visual name="shell_13">
+      <origin xyz="0 -0.003 0.05" />
+      <geometry>
+        <mesh filename="meshes/case_shell_13.obj" />
+      </geometry>
+      <material name="shell_13_material">
+        <color rgba="0.6 0.49 0.77 1" />
+      </material>
+    </visual>
+    <visual name="shell_14">
+      <origin xyz="0 -0.003 0.05" />
+      <geometry>
+        <mesh filename="meshes/case_shell_14.obj" />
+      </geometry>
+      <material name="shell_14_material">
+        <color rgba="0.6 0.49 0.77 1" />
+      </material>
+    </visual>
+    <visual name="shell_15">
+      <origin xyz="0 -0.003 0.05" />
+      <geometry>
+        <mesh filename="meshes/case_shell_15.obj" />
+      </geometry>
+      <material name="shell_15_material">
+        <color rgba="0.6 0.49 0.77 1" />
+      </material>
+    </visual>
+    <visual name="shell_16">
+      <origin xyz="0 -0.003 0.05" />
+      <geometry>
+        <mesh filename="meshes/case_shell_16.obj" />
+      </geometry>
+      <material name="shell_16_material">
+        <color rgba="0.6 0.49 0.77 1" />
+      </material>
+    </visual>
+    <visual name="shell_17">
+      <origin xyz="0 -0.003 0.05" />
+      <geometry>
+        <mesh filename="meshes/case_shell_17.obj" />
+      </geometry>
+      <material name="shell_17_material">
+        <color rgba="0.6 0.49 0.77 1" />
+      </material>
+    </visual>
+    <visual name="shell_18">
+      <origin xyz="0 -0.003 0.05" />
+      <geometry>
+        <mesh filename="meshes/case_shell_18.obj" />
+      </geometry>
+      <material name="shell_18_material">
+        <color rgba="0.6 0.49 0.77 1" />
+      </material>
+    </visual>
+    <visual name="shell_19">
+      <origin xyz="0 -0.003 0.05" />
+      <geometry>
+        <mesh filename="meshes/case_shell_19.obj" />
+      </geometry>
+      <material name="shell_19_material">
+        <color rgba="0.6 0.49 0.77 1" />
+      </material>
+    </visual>
+    <visual name="shell_20">
+      <origin xyz="0 -0.003 0.05" />
+      <geometry>
+        <mesh filename="meshes/case_shell_20.obj" />
+      </geometry>
+      <material name="shell_20_material">
+        <color rgba="0.6 0.49 0.77 1" />
+      </material>
+    </visual>
+    <visual name="shell_21">
+      <origin xyz="0 -0.003 0.05" />
+      <geometry>
+        <mesh filename="meshes/case_shell_21.obj" />
+      </geometry>
+      <material name="shell_21_material">
+        <color rgba="0.6 0.49 0.77 1" />
+      </material>
+    </visual>
+    <visual name="shell_22">
+      <origin xyz="0 -0.003 0.05" />
+      <geometry>
+        <mesh filename="meshes/case_shell_22.obj" />
+      </geometry>
+      <material name="shell_22_material">
+        <color rgba="0.6 0.49 0.77 1" />
+      </material>
+    </visual>
+    <visual name="shell_23">
+      <origin xyz="0 -0.003 0.05" />
+      <geometry>
+        <mesh filename="meshes/case_shell_23.obj" />
+      </geometry>
+      <material name="shell_23_material">
+        <color rgba="0.6 0.49 0.77 1" />
+      </material>
+    </visual>
+    <visual name="shell_24">
+      <origin xyz="0 -0.003 0.05" />
+      <geometry>
+        <mesh filename="meshes/case_shell_24.obj" />
+      </geometry>
+      <material name="shell_24_material">
+        <color rgba="0.6 0.49 0.77 1" />
+      </material>
+    </visual>
+    <visual name="shell_25">
+      <origin xyz="0 -0.003 0.05" />
+      <geometry>
+        <mesh filename="meshes/case_shell_25.obj" />
+      </geometry>
+      <material name="shell_25_material">
+        <color rgba="0.6 0.49 0.77 1" />
+      </material>
+    </visual>
+    <visual name="shell_26">
+      <origin xyz="0 -0.003 0.05" />
+      <geometry>
+        <mesh filename="meshes/case_shell_26.obj" />
+      </geometry>
+      <material name="shell_26_material">
+        <color rgba="0.6 0.49 0.77 1" />
+      </material>
+    </visual>
+    <visual name="shell_27">
+      <origin xyz="0 -0.003 0.05" />
+      <geometry>
+        <mesh filename="meshes/case_shell_27.obj" />
+      </geometry>
+      <material name="shell_27_material">
+        <color rgba="0.6 0.49 0.77 1" />
+      </material>
+    </visual>
+    <visual name="shell_28">
+      <origin xyz="0 -0.003 0.05" />
+      <geometry>
+        <mesh filename="meshes/case_shell_28.obj" />
+      </geometry>
+      <material name="shell_28_material">
+        <color rgba="0.6 0.49 0.77 1" />
+      </material>
+    </visual>
+    <visual name="shell_29">
+      <origin xyz="0 -0.003 0.05" />
+      <geometry>
+        <mesh filename="meshes/case_shell_29.obj" />
+      </geometry>
+      <material name="shell_29_material">
+        <color rgba="0.6 0.49 0.77 1" />
+      </material>
+    </visual>
+    <visual name="shell_30">
+      <origin xyz="0 -0.003 0.05" />
+      <geometry>
+        <mesh filename="meshes/case_shell_30.obj" />
+      </geometry>
+      <material name="shell_30_material">
+        <color rgba="0.6 0.49 0.77 1" />
+      </material>
+    </visual>
+    <visual name="shell_31">
+      <origin xyz="0 -0.003 0.05" />
+      <geometry>
+        <mesh filename="meshes/case_shell_31.obj" />
+      </geometry>
+      <material name="shell_31_material">
+        <color rgba="0.6 0.49 0.77 1" />
+      </material>
+    </visual>
+    <visual name="shell_32">
+      <origin xyz="0 -0.003 0.05" />
+      <geometry>
+        <mesh filename="meshes/case_shell_32.obj" />
+      </geometry>
+      <material name="shell_32_material">
+        <color rgba="0.6 0.49 0.77 1" />
+      </material>
+    </visual>
+    <visual name="shell_33">
+      <origin xyz="0 -0.003 0.05" />
+      <geometry>
+        <mesh filename="meshes/case_shell_33.obj" />
+      </geometry>
+      <material name="shell_33_material">
+        <color rgba="0.6 0.49 0.77 1" />
+      </material>
+    </visual>
+    <visual name="shell_34">
+      <origin xyz="0 -0.003 0.05" />
+      <geometry>
+        <mesh filename="meshes/case_shell_34.obj" />
+      </geometry>
+      <material name="shell_34_material">
+        <color rgba="0.6 0.49 0.77 1" />
+      </material>
+    </visual>
+    <visual name="shell_35">
+      <origin xyz="0 -0.003 0.05" />
+      <geometry>
+        <mesh filename="meshes/case_shell_35.obj" />
+      </geometry>
+      <material name="shell_35_material">
+        <color rgba="0.6 0.49 0.77 1" />
+      </material>
+    </visual>
+    <visual name="back">
+      <origin xyz="0 0.087 0.05" />
+      <geometry>
+        <mesh filename="meshes/case_back.obj" />
+      </geometry>
+      <material name="back_material">
+        <color rgba="0.6 0.49 0.77 1" />
+      </material>
+    </visual>
+  </link>
+  <link name="drawer">
+    <inertial>
+      <origin xyz="-1.3287571054357255e-18 -0.02525407318113269 0.037720456877462144" />
+      <mass value="0.3251202394226285" />
+      <inertia ixx="0.001470494702022208" iyy="0.0015292338430080378" izz="0.0026296193644301884" ixy="-1.7352233602683107e-20" ixz="5.9273326773645e-21" iyz="6.62099474750851e-05" />
+    </inertial>
+    <collision name="fascia">
+      <origin xyz="0 -0.092 0.05" />
+      <geometry>
+        <mesh filename="meshes/drawer_fascia.obj" />
+      </geometry>
+    </collision>
+    <collision name="tray_bottom">
+      <origin xyz="0 -0.0095 0.014" />
+      <geometry>
+        <box size="0.188 0.159 0.004" />
+      </geometry>
+    </collision>
+    <collision name="tray_left">
+      <origin xyz="-0.092 -0.0095 0.049" />
+      <geometry>
+        <box size="0.004 0.159 0.066" />
+      </geometry>
+    </collision>
+    <collision name="tray_right">
+      <origin xyz="0.092 -0.0095 0.049" />
+      <geometry>
+        <box size="0.004 0.159 0.066" />
+      </geometry>
+    </collision>
+    <collision name="tray_back">
+      <origin xyz="0 0.068 0.049" />
+      <geometry>
+        <box size="0.18 0.004 0.066" />
+      </geometry>
+    </collision>
+    <collision name="knob_ball">
+      <origin xyz="0 -0.115 0.05" />
+      <geometry>
+        <sphere radius="0.014" />
+      </geometry>
+    </collision>
+    <collision name="knob_neck">
+      <origin xyz="0 -0.10475000000000001 0.05" />
+      <geometry>
+        <mesh filename="meshes/drawer_knob_neck.obj" />
+      </geometry>
+    </collision>
+    <visual name="fascia">
+      <origin xyz="0 -0.092 0.05" />
+      <geometry>
+        <mesh filename="meshes/drawer_fascia.obj" />
+      </geometry>
+      <material name="fascia_material">
+        <color rgba="0.6 0.49 0.77 1" />
+      </material>
+    </visual>
+    <visual name="tray_bottom">
+      <origin xyz="0 -0.0095 0.014" />
+      <geometry>
+        <box size="0.188 0.159 0.004" />
+      </geometry>
+      <material name="tray_bottom_material">
+        <color rgba="0.6 0.49 0.77 1" />
+      </material>
+    </visual>
+    <visual name="tray_left">
+      <origin xyz="-0.092 -0.0095 0.049" />
+      <geometry>
+        <box size="0.004 0.159 0.066" />
+      </geometry>
+      <material name="tray_left_material">
+        <color rgba="0.6 0.49 0.77 1" />
+      </material>
+    </visual>
+    <visual name="tray_right">
+      <origin xyz="0.092 -0.0095 0.049" />
+      <geometry>
+        <box size="0.004 0.159 0.066" />
+      </geometry>
+      <material name="tray_right_material">
+        <color rgba="0.6 0.49 0.77 1" />
+      </material>
+    </visual>
+    <visual name="tray_back">
+      <origin xyz="0 0.068 0.049" />
+      <geometry>
+        <box size="0.18 0.004 0.066" />
+      </geometry>
+      <material name="tray_back_material">
+        <color rgba="0.6 0.49 0.77 1" />
+      </material>
+    </visual>
+    <visual name="knob_ball">
+      <origin xyz="0 -0.115 0.05" />
+      <geometry>
+        <sphere radius="0.014" />
+      </geometry>
+      <material name="knob_ball_material">
+        <color rgba="0.87 0.49 0.79 1" />
+      </material>
+    </visual>
+    <visual name="knob_neck">
+      <origin xyz="0 -0.10475000000000001 0.05" />
+      <geometry>
+        <mesh filename="meshes/drawer_knob_neck.obj" />
+      </geometry>
+      <material name="knob_neck_material">
+        <color rgba="0.87 0.49 0.79 1" />
+      </material>
+    </visual>
+  </link>
+  <joint name="drawer_slide" type="prismatic">
+    <parent link="case" />
+    <child link="drawer" />
+    <axis xyz="0 -1 0" />
+    <limit lower="0" upper="0.12" effort="25" velocity=".12" />
+    <dynamics damping="1" friction=".15" />
+  </joint>
+</robot>

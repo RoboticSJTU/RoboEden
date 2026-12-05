@@ -1,0 +1,9 @@
+schema_version = 1
+name = "evaluation"
+kind = "trusted_environment_host"
+entrypoint = "stages.evaluation.host"
+planner = "roboeden_runtime.hosting.planner"
+agent_generated_source = "explicit_required"
+mcps = ["roboeden-skills"]
+# Not an unrestricted agent profile. Host reads original world privately;
+# product MCP reuses runtime.hosting.isolation and its public observation boundary.

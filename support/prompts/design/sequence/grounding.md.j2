@@ -1,0 +1,2 @@
+{% if config is not none %}Use the initial views to establish the starting state.{% if config.objects | selectattr('joints') | list %} The second set shows the same cameras with all movable scene joints at their opposite limits. Use it only to understand moving parts and openings, not as the starting state or proof of reachability.{% endif %}
+{% endif %}

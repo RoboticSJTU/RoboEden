@@ -1,0 +1,30 @@
+{
+  "sources": {
+    "GSO": {
+      "attribution": "Google Scanned Objects, Google LLC (CC BY 4.0); MuJoCo conversion by Kevin Zakka. Child: one intact connected component from the family scan.",
+      "url": "https://github.com/kevinzakka/mujoco_scanned_objects/tree/6ff8d275cebfd5b47e49685e3cfbe64b20e49a3c/models",
+      "models": [
+        "CHICKEN_RACER",
+        "GRANDMOTHER",
+        "Granimals_20_Wooden_ABC_Blocks_Wagon_85VdSftGsLi",
+        "MODERN_DOLL_FAMILY"
+      ]
+    },
+    "school_bus": {
+      "creator": "Quaternius, Public Transport Pack (CC0)",
+      "url": "https://quaternius.com/packs/publictransport.html",
+      "geometry": "https://raw.githubusercontent.com/stateloop-connected/source-disaster-simulator/7505a2b9707f7e18a68b0921e8914f77302e96af/public/models/quaternius/schoolbus.bin",
+      "layout": "https://raw.githubusercontent.com/stateloop-connected/source-disaster-simulator/7505a2b9707f7e18a68b0921e8914f77302e96af/public/models/quaternius/manifest.json",
+      "adaptation": "Y-up to Z-up, source colors retained via a palette texture."
+    }
+  },
+  "approved_input_sha256": {
+    "elder.glb": "040700d5ea577af6abd0e3cbfd0716bdd3a0f1ed0a4f310c88cc285d38d83954",
+    "bus.glb": "99f8c00f3504857ba0892cd753a9454ffad801935cc2e6e00253580dcd4301aa",
+    "letter.glb": "12b92d887d38cda54f2351173adcb42394f9a1e7399cdecd27cc27f2322f4f02",
+    "racer.glb": "0bd7342d1eb6dbf0bc33aa0882e588aefac3117dea4ea4072efa6e118051e4c8",
+    "hood.glb": "3c54279f70df84c742b9608805288ef61a68497f5ea5e4a8e01d3306590a40f7"
+  },
+  "brick": "Original procedural generic straight-sided 2-by-3 studded toy brick. The rejected slope mesh is not used.",
+  "derivatives": "The five approved visual surfaces are unwarped and shifted to a table-contact frame. Each has two finishes. Contacts are fit to the replacement geometry. Container visuals derive from the original licensed scans listed in the preset README."
+}

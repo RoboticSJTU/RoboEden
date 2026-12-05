@@ -1,0 +1,1 @@
+Use the smallest preconditions and effects needed by each action. Retain only initial dependencies. Do not invent experience or change the scene's initial state. Add a predicate declaration only if the observed change cannot use the existing vocabulary.

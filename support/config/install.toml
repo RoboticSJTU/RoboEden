@@ -1,0 +1,35 @@
+schema_version = 1
+# All maintained Python distributions. Paths are repository-relative.
+[main]
+python = "3.11"
+torch = "2.7.1"
+torchvision = "0.22.1"
+torch_index = "https://download.pytorch.org/whl/cu126"
+packages = [
+  "libraries/robot_interface[test,recording]", "libraries/sapien[test]",
+  "libraries/simulator_bridge[test,recording]", "libraries/pointcloud[test]",
+  "libraries/robot[test]", "stages/reconstruction/libraries/segmentation[test]", "libraries/grasping[test,network]",
+  "libraries/inference_runtime[test]", "libraries/runtime[simulation]",
+  "stages/capture/functions", "stages/capture/mcps/capture",
+  "stages/reconstruction/functions/scene_assets[preparation,simulation,test]", # simulation pins CuACD default in main Python.
+  "stages/reconstruction/mcps/scene_assets",
+  "stages/task_development/agent_generated/action_tools",
+  "stages/task_development/agent_generated/library_mcp",
+  "support/mcps/asset_conversion", "support/mcps/robot_spheres"
+]
+# Direct optional imports used by the retained workflows, not upstream training extras.
+extras = ["coacd>=1.0.14,<2", "manifold3d>=3", "rtree>=1", "jinja2>=3.1,<4", "imageio-ffmpeg", "build", "ninja", "pytest>=8,<9"]
+[sam3d]
+python = "3.11"
+torch = "2.5.1"
+torchvision = "0.20.1"
+torchaudio = "2.5.1"
+torch_index = "https://download.pytorch.org/whl/cu121"
+[blender]
+python = "3.11"
+packages = ["bpy==4.2.23", "mcp-for-blender==2.2.4"]
+# bpy serves format conversion only; edits use Blender MCP + binary/addon + private Xvfb.
+# install.py reuses Xvfb or installs distro packages into the Blender deployment.
+gui_version = "4.5.1"
+[native]
+environment = "third_party/robot_spheres/environment.yml"

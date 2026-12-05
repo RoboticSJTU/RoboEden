@@ -1,0 +1,228 @@
+[
+  {
+    "scene_id": "dw001",
+    "entities": [
+      {
+        "name": "observed_table",
+        "joints": []
+      },
+      {
+        "name": "blue_bowl",
+        "joints": []
+      },
+      {
+        "name": "green_bowl",
+        "joints": []
+      },
+      {
+        "name": "pink_bowl",
+        "joints": []
+      },
+      {
+        "name": "pink_plate",
+        "joints": []
+      },
+      {
+        "name": "cream_plate",
+        "joints": []
+      },
+      {
+        "name": "green_plate",
+        "joints": []
+      },
+      {
+        "name": "rear_tart",
+        "joints": []
+      },
+      {
+        "name": "front_tart",
+        "joints": []
+      },
+      {
+        "name": "air_fryer",
+        "joints": [
+          {
+            "name": "air_fryer__basket_slide"
+          },
+          {
+            "name": "air_fryer__timer_dial"
+          }
+        ]
+      },
+      {
+        "name": "dish_rack",
+        "joints": [
+          {
+            "name": "dish_rack__tray_slide"
+          }
+        ]
+      }
+    ],
+    "tasks": [
+      {
+        "name": "open_basket",
+        "instruction": "Pull open the air fryer basket so it is ready to load.",
+        "relevant_objects": [
+          "air_fryer__basket_slide"
+        ]
+      },
+      {
+        "name": "load_tarts",
+        "instruction": "Open the air fryer basket, put both tarts inside, and close it.",
+        "relevant_objects": [
+          "front_tart",
+          "rear_tart",
+          "air_fryer__basket_slide"
+        ]
+      },
+      {
+        "name": "warm_tarts",
+        "instruction": "Move the blue and green bowls from the fryer to the table. Open the basket, put both tarts inside, close it, and turn the timer dial to start warming them.",
+        "relevant_objects": [
+          "blue_bowl",
+          "green_bowl",
+          "front_tart",
+          "rear_tart",
+          "air_fryer__basket_slide",
+          "air_fryer__timer_dial"
+        ]
+      },
+      {
+        "name": "extend_tray",
+        "instruction": "Pull out the lower tray of the dish rack so its contents are accessible.",
+        "relevant_objects": [
+          "dish_rack__tray_slide"
+        ]
+      },
+      {
+        "name": "rack_plates",
+        "instruction": "Put the cream and green plates into separate empty plate slots in the dish rack.",
+        "relevant_objects": [
+          "cream_plate",
+          "green_plate",
+          "dish_rack"
+        ]
+      },
+      {
+        "name": "rack_bowls",
+        "instruction": "Pull out the dish rack’s lower tray, put the blue and green bowls inside, and slide it back in.",
+        "relevant_objects": [
+          "blue_bowl",
+          "green_bowl",
+          "dish_rack__tray_slide"
+        ]
+      },
+      {
+        "name": "stack_plates",
+        "instruction": "Make a single stack of the pink, cream, and green plates on the table.",
+        "relevant_objects": [
+          "pink_plate",
+          "cream_plate",
+          "green_plate"
+        ]
+      },
+      {
+        "name": "nest_bowls",
+        "instruction": "Pull out the lower tray to get the pink bowl, then nest all three bowls together on the table.",
+        "relevant_objects": [
+          "blue_bowl",
+          "green_bowl",
+          "pink_bowl",
+          "dish_rack__tray_slide"
+        ]
+      },
+      {
+        "name": "share_plate",
+        "instruction": "Lift the cream plate off the green one and set it on the table with both tarts on it for sharing.",
+        "relevant_objects": [
+          "cream_plate",
+          "rear_tart",
+          "front_tart"
+        ]
+      },
+      {
+        "name": "split_dessert",
+        "instruction": "Separate the cream and green plates on the table and serve one tart on each.",
+        "relevant_objects": [
+          "cream_plate",
+          "green_plate",
+          "rear_tart",
+          "front_tart"
+        ]
+      },
+      {
+        "name": "bowl_servings",
+        "instruction": "Set the blue and green bowls on the table and put one tart in each bowl.",
+        "relevant_objects": [
+          "blue_bowl",
+          "green_bowl",
+          "rear_tart",
+          "front_tart"
+        ]
+      },
+      {
+        "name": "pink_setting",
+        "instruction": "Take the pink plate out of the rack and pull out the lower tray to get the pink bowl. Set them together on the table.",
+        "relevant_objects": [
+          "pink_plate",
+          "pink_bowl",
+          "dish_rack__tray_slide"
+        ]
+      },
+      {
+        "name": "clear_fryer",
+        "instruction": "Clear the top of the air fryer by moving both bowls onto the table.",
+        "relevant_objects": [
+          "blue_bowl",
+          "green_bowl"
+        ]
+      },
+      {
+        "name": "matching_sets",
+        "instruction": "Set out three bowl-and-plate pairs on the table. Pull out the lower tray for the pink bowl, pair pink with pink and green with green, and put the blue bowl with the cream plate.",
+        "relevant_objects": [
+          "pink_plate",
+          "pink_bowl",
+          "green_plate",
+          "green_bowl",
+          "cream_plate",
+          "blue_bowl",
+          "dish_rack__tray_slide"
+        ]
+      },
+      {
+        "name": "store_lower_plates",
+        "instruction": "Pull out the lower dish-rack tray, put the cream and green plates inside, and push the tray back in.",
+        "relevant_objects": [
+          "cream_plate",
+          "green_plate",
+          "dish_rack__tray_slide"
+        ]
+      },
+      {
+        "name": "prepare_one",
+        "instruction": "Open the air fryer basket and put the front tart inside for warming. Set the cream plate on the table and serve the rear tart on it.",
+        "relevant_objects": [
+          "front_tart",
+          "air_fryer__basket_slide",
+          "rear_tart",
+          "cream_plate"
+        ]
+      }
+    ],
+    "robot_status": {
+      "camera_count": 2,
+      "camera_names": [
+        "wrist",
+        "external"
+      ],
+      "arm_count": 1,
+      "grippers": [
+        {
+          "max_opening_m": 0.07996,
+          "usable_depth_m": 0.0542
+        }
+      ]
+    }
+  }
+]

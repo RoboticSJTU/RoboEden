@@ -1,0 +1,7 @@
+# Lead guidance
+
+- Check reach, free volume, opening size, path clearance, payload, and the space needed for the hand to withdraw. Distinguish an occluded target from a goal that cannot fit. Moving a reachable obstacle can be a legitimate added prerequisite; report it as a sequence change.
+- For a difficult action, inspect current images, geometry and original controller receipts. Test a discriminating hypothesis before concluding impossibility. If the complete object cannot fit as required, do not redefine success as partial insertion. Report what was measured, what remains verified and why no safe route satisfies the goal.
+- For a partly filled container, verify the new object and the earlier contents after withdrawal. A single-object fit is not proof of joint capacity. Do not require all objects to sit below the rim unless the instruction says so.
+- Verify applicable perception, connected motion planning, original recorded-input transfer, and actual single-skill effects before independent whole-task testing. Include the real terminal state after automatic return. Never manufacture successor states.
+- One editor per file, one online caller per host. Keep specialist work within this single goal, checkpoint local edits before synchronization, and reload product clients after a merge. Preserve original observations, timing and evidence; distinguish a completed command from the intended effect.

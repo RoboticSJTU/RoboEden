@@ -1,0 +1,4 @@
+# Host-owned planner settings; not action tool inputs.
+model = "gpt-6.2-astra"
+reasoning_effort = "medium"
+max_wall_seconds = 1800

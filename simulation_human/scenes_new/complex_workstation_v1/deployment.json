@@ -1,0 +1,9 @@
+{
+  "schema_version": 1,
+  "robot_selection": "../../../robot.toml",
+  "camera_config": "cameras.json",
+  "initial_joints": "initial_joints.json",
+  "primary_camera": "wrist",
+  "T_world_robot_base": [[1,0,0,0],[0,1,0,0],[0,0,1,0.8],[0,0,0,1]],
+  "note": "Paths relative to this file. Uses the standard tabletop FR3 deployment."
+}

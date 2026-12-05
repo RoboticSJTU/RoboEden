@@ -1,0 +1,270 @@
+{
+  "id": "cd001",
+  "axes": "World +X away from robot, +Y robot-view left, +Z up; metres/degrees in this authoring config.",
+  "table": {
+    "position_m": [
+      0.55,
+      0,
+      0.775
+    ],
+    "half_size_m": [
+      0.65,
+      0.69,
+      0.025
+    ],
+    "color": [
+      0.66,
+      0.59,
+      0.49
+    ]
+  },
+  "furniture": [
+    {
+      "name": "cabinet",
+      "urdf": "../../scenes/assets/reference_storage_v1/sliding_door_cabinet/model.urdf",
+      "position_m": [
+        0.755,
+        0.39,
+        0.8
+      ],
+      "yaw_deg": -75,
+      "scale": 1
+    },
+    {
+      "name": "drawers",
+      "urdf": "../../scenes/assets/reference_storage_v1/pastel_drawer_stack_short_neck/model.urdf",
+      "position_m": [
+        0.78,
+        -0.19,
+        0.8
+      ],
+      "yaw_deg": -73,
+      "scale": 1.0,
+      "tiers": [
+        "rose",
+        "lavender"
+      ]
+    }
+  ],
+  "prop_frames": {
+    "tabletop": {
+      "parent": "world",
+      "origin_m": [
+        0,
+        0,
+        0.8
+      ]
+    },
+    "cabinet_top": {
+      "parent": "cabinet",
+      "origin_m": [
+        0,
+        0,
+        0.273
+      ]
+    },
+    "drawer_top": {
+      "parent": "drawers",
+      "origin_m": [
+        0,
+        0,
+        0.2
+      ]
+    },
+    "cabinet_right_upper": {
+      "parent": "cabinet",
+      "origin_m": [
+        0.1225,
+        0,
+        0.1395
+      ]
+    },
+    "cabinet_right_lower": {
+      "parent": "cabinet",
+      "origin_m": [
+        0.1225,
+        0,
+        0.01
+      ]
+    }
+  },
+  "props": [
+    {
+      "name": "bunny_racer",
+      "frame": "cabinet_top",
+      "xy_m": [
+        -0.113,
+        -0.041
+      ],
+      "yaw_deg": 72,
+      "catalog": "../toy_sorting_v1/models.json",
+      "model": "racer",
+      "variant": "lime"
+    },
+    {
+      "name": "blue_tape_roll",
+      "frame": "cabinet_top",
+      "xy_m": [
+        0.0762,
+        -0.086
+      ],
+      "yaw_deg": -21,
+      "manifest": "../../scenes/assets/mini_tape_v1/blue/manifest.json"
+    },
+    {
+      "name": "school_bus",
+      "frame": "tabletop",
+      "xy_m": [
+        0.522,
+        -0.276
+      ],
+      "yaw_deg": 58,
+      "catalog": "../toy_sorting_v1/models.json",
+      "model": "bus",
+      "variant": "yellow"
+    },
+    {
+      "name": "eraser",
+      "frame": "tabletop",
+      "xy_m": [
+        0.453,
+        -0.203
+      ],
+      "yaw_deg": -24,
+      "manifest": "../../scenes/assets/tabletop_props_v1/eraser_sleeved/manifest.json"
+    },
+    {
+      "name": "graphite_tape_roll",
+      "frame": "tabletop",
+      "xy_m": [
+        0.465,
+        0.346
+      ],
+      "yaw_deg": 120,
+      "manifest": "../../scenes/assets/mini_tape_v1/graphite/manifest.json"
+    },
+    {
+      "name": "amber_tape_roll",
+      "frame": "tabletop",
+      "xy_m": [
+        0.358,
+        -0.162
+      ],
+      "yaw_deg": -143,
+      "manifest": "../../scenes/assets/mini_tape_v1/amber/manifest.json"
+    },
+    {
+      "name": "herb_jar",
+      "frame": "cabinet_right_upper",
+      "xy_m": [
+        0.02,
+        -0.075
+      ],
+      "yaw_deg": 96,
+      "manifest": "../../scenes/assets/textured_spice_jars_v1/herb_jar/manifest.json"
+    },
+    {
+      "name": "wine_bottle",
+      "frame": "tabletop",
+      "xy_m": [
+        0.48,
+        0.58
+      ],
+      "yaw_deg": 24,
+      "manifest": "assets/wine_bottle/manifest.json"
+    },
+    {
+      "name": "analog_watch",
+      "manifest": "assets/watches/analog/manifest.json",
+      "frame": "cabinet_top",
+      "xy_m": [
+        0,
+        -0.032
+      ],
+      "yaw_deg": 35,
+      "T_slot_object": [
+        [
+          0,
+          0,
+          -1,
+          0.0401
+        ],
+        [
+          0.12163903,
+          0.9925744,
+          0,
+          0
+        ],
+        [
+          0.9925744,
+          -0.12163903,
+          0,
+          0.016268
+        ],
+        [
+          0,
+          0,
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "name": "smart_watch",
+      "manifest": "assets/watches/smart/manifest.json",
+      "frame": "tabletop",
+      "xy_m": [
+        0.35,
+        0.346
+      ],
+      "yaw_deg": -25,
+      "T_slot_object": [
+        [
+          0,
+          0,
+          -1,
+          0.0416
+        ],
+        [
+          0.11089518,
+          0.99383211,
+          0,
+          0
+        ],
+        [
+          0.99383211,
+          -0.11089518,
+          0,
+          0.01566051
+        ],
+        [
+          0,
+          0,
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "name": "cup_rack",
+      "manifest": "../../scenes/assets/wooden_tree_rack_v1/manifest.json",
+      "body_type": "dynamic",
+      "hook_profile": {
+        "horizontal_run_scale": 0.8,
+        "bend_radius_m": 0.016,
+        "tip_rise_after_bend_m": 0.01,
+        "diameter_m": 0.008
+      },
+      "ballast": {
+        "collision_mesh": "base_collision.obj",
+        "density_kg_m3": 7800
+      },
+      "frame": "drawer_top",
+      "xy_m": [
+        0,
+        0.018
+      ],
+      "yaw_deg": 23
+    }
+  ]
+}

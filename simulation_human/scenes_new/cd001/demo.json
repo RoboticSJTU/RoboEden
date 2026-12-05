@@ -1,0 +1,44 @@
+{
+  "opening_s": 2.5,
+  "hold_s": 0.8,
+  "closing_s": 2.5,
+  "drive_stiffness": 400.0,
+  "drive_damping": 40.0,
+  "spoken_aliases": {
+    "cabinet": {
+      "names": [
+        "sliding cabinet",
+        "shelf cabinet",
+        "cabinet"
+      ],
+      "parts": {
+        "door_slide": [
+          "sliding door",
+          "cabinet door",
+          "door"
+        ]
+      }
+    },
+    "drawers": {
+      "names": [
+        "drawer",
+        "drawer stack",
+        "two-drawer stack",
+        "drawer unit",
+        "drawers"
+      ],
+      "parts": {
+        "lavender_drawer_slide": [
+          "upper drawer",
+          "top drawer",
+          "lavender drawer"
+        ],
+        "rose_drawer_slide": [
+          "lower drawer",
+          "bottom drawer",
+          "rose drawer"
+        ]
+      }
+    }
+  }
+}

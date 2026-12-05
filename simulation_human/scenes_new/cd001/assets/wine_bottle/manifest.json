@@ -1,0 +1,23 @@
+{
+  "visual_mesh": "model.glb",
+  "collision_meshes": [
+    "collision_0.obj",
+    "collision_1.obj",
+    "collision_2.obj"
+  ],
+  "dimensions_m": [
+    0.0583,
+    0.0583,
+    0.2091
+  ],
+  "body_diameter_m": 0.058,
+  "straight_neck_z_m": [
+    0.154,
+    0.197
+  ],
+  "bare_neck_diameter_m": 0.023,
+  "neck_max_diameter_including_foil_m": 0.0236,
+  "density_kg_m3": 950,
+  "friction": 0.75,
+  "source": "Original parametric sealed wine bottle, original fictional label. No simulated liquid or removable closure."
+}

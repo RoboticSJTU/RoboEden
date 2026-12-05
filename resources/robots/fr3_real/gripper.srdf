@@ -1,0 +1,8 @@
+<?xml version='1.0' encoding='utf-8'?>
+<robot name="fr3v2_1_gripper">
+  <disable_collisions link1="fr3v2_1_grasp" link2="fr3v2_1_hand" reason="Explicit policy or input SRDF" />
+  <disable_collisions link1="fr3v2_1_grasp" link2="fr3v2_1_hand_tcp" reason="Explicit policy or input SRDF" />
+  <disable_collisions link1="fr3v2_1_hand" link2="fr3v2_1_hand_tcp" reason="Explicit policy or input SRDF" />
+  <disable_collisions link1="fr3v2_1_hand" link2="fr3v2_1_leftfinger" reason="Explicit policy or input SRDF" />
+  <disable_collisions link1="fr3v2_1_hand" link2="fr3v2_1_rightfinger" reason="Explicit policy or input SRDF" />
+</robot>

@@ -1,0 +1,1517 @@
+{
+  "scene_id": "dw001",
+  "objects": [
+    {
+      "simulator_id": "air_fryer",
+      "pddl_name": "air-fryer"
+    },
+    {
+      "simulator_id": "air_fryer__basket_slide",
+      "pddl_name": "air-fryer--basket-slide"
+    },
+    {
+      "simulator_id": "air_fryer__timer_dial",
+      "pddl_name": "air-fryer--timer-dial"
+    },
+    {
+      "simulator_id": "blue_bowl",
+      "pddl_name": "blue-bowl"
+    },
+    {
+      "simulator_id": "cream_plate",
+      "pddl_name": "cream-plate"
+    },
+    {
+      "simulator_id": "dish_rack",
+      "pddl_name": "dish-rack"
+    },
+    {
+      "simulator_id": "dish_rack__tray_slide",
+      "pddl_name": "dish-rack--tray-slide"
+    },
+    {
+      "simulator_id": "front_tart",
+      "pddl_name": "front-tart"
+    },
+    {
+      "simulator_id": "green_bowl",
+      "pddl_name": "green-bowl"
+    },
+    {
+      "simulator_id": "green_plate",
+      "pddl_name": "green-plate"
+    },
+    {
+      "simulator_id": "observed_table",
+      "pddl_name": "observed-table"
+    },
+    {
+      "simulator_id": "pink_bowl",
+      "pddl_name": "pink-bowl"
+    },
+    {
+      "simulator_id": "pink_plate",
+      "pddl_name": "pink-plate"
+    },
+    {
+      "simulator_id": "rear_tart",
+      "pddl_name": "rear-tart"
+    }
+  ],
+  "predicates": [
+    "(held ?x)",
+    "(on ?x ?y)",
+    "(in ?x ?y)",
+    "(open ?x)",
+    "(running ?x)",
+    "(upright ?x)",
+    "(slotted ?x ?y)",
+    "(near ?x ?y)"
+  ],
+  "initial_state": "(and (not (open air-fryer--basket-slide)) (not (open dish-rack--tray-slide)) (in pink-bowl dish-rack--tray-slide) (on blue-bowl air-fryer) (on cream-plate green-plate) (on front-tart observed-table) (on green-bowl air-fryer) (on green-plate observed-table) (on rear-tart observed-table) (slotted pink-plate dish-rack) (upright pink-plate))",
+  "tasks": [
+    {
+      "task_name": "open_basket",
+      "required_initial_facts": "(and (not (open air-fryer--basket-slide)))",
+      "feasible": true,
+      "paths": [
+        {
+          "path_id": "path-1",
+          "atomic_steps": [
+            {
+              "index": 1,
+              "instruction": "Grasp basket handle.",
+              "object_ids": [
+                "air_fryer__basket_slide"
+              ],
+              "precondition": "(and)",
+              "effect": "(and (held air-fryer--basket-slide))",
+              "state_after": "(and (not (open air-fryer--basket-slide)) (not (open dish-rack--tray-slide)) (held air-fryer--basket-slide) (in pink-bowl dish-rack--tray-slide) (on blue-bowl air-fryer) (on cream-plate green-plate) (on front-tart observed-table) (on green-bowl air-fryer) (on green-plate observed-table) (on rear-tart observed-table) (slotted pink-plate dish-rack) (upright pink-plate))"
+            },
+            {
+              "index": 2,
+              "instruction": "Pull basket open.",
+              "object_ids": [
+                "air_fryer__basket_slide"
+              ],
+              "precondition": "(and (not (open air-fryer--basket-slide)) (held air-fryer--basket-slide))",
+              "effect": "(and (open air-fryer--basket-slide))",
+              "state_after": "(and (not (open dish-rack--tray-slide)) (held air-fryer--basket-slide) (in pink-bowl dish-rack--tray-slide) (on blue-bowl air-fryer) (on cream-plate green-plate) (on front-tart observed-table) (on green-bowl air-fryer) (on green-plate observed-table) (on rear-tart observed-table) (open air-fryer--basket-slide) (slotted pink-plate dish-rack) (upright pink-plate))"
+            },
+            {
+              "index": 3,
+              "instruction": "Release handle.",
+              "object_ids": [
+                "air_fryer__basket_slide"
+              ],
+              "precondition": "(and (held air-fryer--basket-slide))",
+              "effect": "(and (not (held air-fryer--basket-slide)))",
+              "state_after": "(and (not (held air-fryer--basket-slide)) (not (open dish-rack--tray-slide)) (in pink-bowl dish-rack--tray-slide) (on blue-bowl air-fryer) (on cream-plate green-plate) (on front-tart observed-table) (on green-bowl air-fryer) (on green-plate observed-table) (on rear-tart observed-table) (open air-fryer--basket-slide) (slotted pink-plate dish-rack) (upright pink-plate))"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "task_name": "load_tarts",
+      "required_initial_facts": "(and (not (open air-fryer--basket-slide)) (on front-tart observed-table) (on rear-tart observed-table))",
+      "feasible": true,
+      "paths": [
+        {
+          "path_id": "path-1",
+          "atomic_steps": [
+            {
+              "index": 1,
+              "instruction": "Grasp handle.",
+              "object_ids": [
+                "air_fryer__basket_slide"
+              ],
+              "precondition": "(and)",
+              "effect": "(and (held air-fryer--basket-slide))",
+              "state_after": "(and (not (open air-fryer--basket-slide)) (not (open dish-rack--tray-slide)) (held air-fryer--basket-slide) (in pink-bowl dish-rack--tray-slide) (on blue-bowl air-fryer) (on cream-plate green-plate) (on front-tart observed-table) (on green-bowl air-fryer) (on green-plate observed-table) (on rear-tart observed-table) (slotted pink-plate dish-rack) (upright pink-plate))"
+            },
+            {
+              "index": 2,
+              "instruction": "Pull basket open.",
+              "object_ids": [
+                "air_fryer__basket_slide"
+              ],
+              "precondition": "(and (not (open air-fryer--basket-slide)) (held air-fryer--basket-slide))",
+              "effect": "(and (open air-fryer--basket-slide))",
+              "state_after": "(and (not (open dish-rack--tray-slide)) (held air-fryer--basket-slide) (in pink-bowl dish-rack--tray-slide) (on blue-bowl air-fryer) (on cream-plate green-plate) (on front-tart observed-table) (on green-bowl air-fryer) (on green-plate observed-table) (on rear-tart observed-table) (open air-fryer--basket-slide) (slotted pink-plate dish-rack) (upright pink-plate))"
+            },
+            {
+              "index": 3,
+              "instruction": "Release handle.",
+              "object_ids": [
+                "air_fryer__basket_slide"
+              ],
+              "precondition": "(and (held air-fryer--basket-slide))",
+              "effect": "(and (not (held air-fryer--basket-slide)))",
+              "state_after": "(and (not (held air-fryer--basket-slide)) (not (open dish-rack--tray-slide)) (in pink-bowl dish-rack--tray-slide) (on blue-bowl air-fryer) (on cream-plate green-plate) (on front-tart observed-table) (on green-bowl air-fryer) (on green-plate observed-table) (on rear-tart observed-table) (open air-fryer--basket-slide) (slotted pink-plate dish-rack) (upright pink-plate))"
+            },
+            {
+              "index": 4,
+              "instruction": "Lift front tart.",
+              "object_ids": [
+                "front_tart"
+              ],
+              "precondition": "(and (on front-tart observed-table))",
+              "effect": "(and (not (on front-tart observed-table)) (held front-tart))",
+              "state_after": "(and (not (held air-fryer--basket-slide)) (not (on front-tart observed-table)) (not (open dish-rack--tray-slide)) (held front-tart) (in pink-bowl dish-rack--tray-slide) (on blue-bowl air-fryer) (on cream-plate green-plate) (on green-bowl air-fryer) (on green-plate observed-table) (on rear-tart observed-table) (open air-fryer--basket-slide) (slotted pink-plate dish-rack) (upright pink-plate))"
+            },
+            {
+              "index": 5,
+              "instruction": "Place in basket.",
+              "object_ids": [
+                "front_tart",
+                "air_fryer__basket_slide"
+              ],
+              "precondition": "(and (held front-tart) (open air-fryer--basket-slide))",
+              "effect": "(and (not (held front-tart)) (in front-tart air-fryer--basket-slide))",
+              "state_after": "(and (not (held air-fryer--basket-slide)) (not (held front-tart)) (not (on front-tart observed-table)) (not (open dish-rack--tray-slide)) (in front-tart air-fryer--basket-slide) (in pink-bowl dish-rack--tray-slide) (on blue-bowl air-fryer) (on cream-plate green-plate) (on green-bowl air-fryer) (on green-plate observed-table) (on rear-tart observed-table) (open air-fryer--basket-slide) (slotted pink-plate dish-rack) (upright pink-plate))"
+            },
+            {
+              "index": 6,
+              "instruction": "Lift rear tart.",
+              "object_ids": [
+                "rear_tart"
+              ],
+              "precondition": "(and (on rear-tart observed-table))",
+              "effect": "(and (not (on rear-tart observed-table)) (held rear-tart))",
+              "state_after": "(and (not (held air-fryer--basket-slide)) (not (held front-tart)) (not (on front-tart observed-table)) (not (on rear-tart observed-table)) (not (open dish-rack--tray-slide)) (held rear-tart) (in front-tart air-fryer--basket-slide) (in pink-bowl dish-rack--tray-slide) (on blue-bowl air-fryer) (on cream-plate green-plate) (on green-bowl air-fryer) (on green-plate observed-table) (open air-fryer--basket-slide) (slotted pink-plate dish-rack) (upright pink-plate))"
+            },
+            {
+              "index": 7,
+              "instruction": "Place in basket.",
+              "object_ids": [
+                "rear_tart",
+                "air_fryer__basket_slide"
+              ],
+              "precondition": "(and (held rear-tart) (open air-fryer--basket-slide))",
+              "effect": "(and (not (held rear-tart)) (in rear-tart air-fryer--basket-slide))",
+              "state_after": "(and (not (held air-fryer--basket-slide)) (not (held front-tart)) (not (held rear-tart)) (not (on front-tart observed-table)) (not (on rear-tart observed-table)) (not (open dish-rack--tray-slide)) (in front-tart air-fryer--basket-slide) (in pink-bowl dish-rack--tray-slide) (in rear-tart air-fryer--basket-slide) (on blue-bowl air-fryer) (on cream-plate green-plate) (on green-bowl air-fryer) (on green-plate observed-table) (open air-fryer--basket-slide) (slotted pink-plate dish-rack) (upright pink-plate))"
+            },
+            {
+              "index": 8,
+              "instruction": "Push basket front shut.",
+              "object_ids": [
+                "air_fryer__basket_slide"
+              ],
+              "precondition": "(and (open air-fryer--basket-slide))",
+              "effect": "(and (not (open air-fryer--basket-slide)))",
+              "state_after": "(and (not (held air-fryer--basket-slide)) (not (held front-tart)) (not (held rear-tart)) (not (on front-tart observed-table)) (not (on rear-tart observed-table)) (not (open air-fryer--basket-slide)) (not (open dish-rack--tray-slide)) (in front-tart air-fryer--basket-slide) (in pink-bowl dish-rack--tray-slide) (in rear-tart air-fryer--basket-slide) (on blue-bowl air-fryer) (on cream-plate green-plate) (on green-bowl air-fryer) (on green-plate observed-table) (slotted pink-plate dish-rack) (upright pink-plate))"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "task_name": "warm_tarts",
+      "required_initial_facts": "(and (not (open air-fryer--basket-slide)) (on blue-bowl air-fryer) (on front-tart observed-table) (on green-bowl air-fryer) (on rear-tart observed-table))",
+      "feasible": true,
+      "paths": [
+        {
+          "path_id": "path-1",
+          "atomic_steps": [
+            {
+              "index": 1,
+              "instruction": "Lift blue bowl by rim.",
+              "object_ids": [
+                "blue_bowl"
+              ],
+              "precondition": "(and (on blue-bowl air-fryer))",
+              "effect": "(and (not (on blue-bowl air-fryer)) (held blue-bowl))",
+              "state_after": "(and (not (on blue-bowl air-fryer)) (not (open air-fryer--basket-slide)) (not (open dish-rack--tray-slide)) (held blue-bowl) (in pink-bowl dish-rack--tray-slide) (on cream-plate green-plate) (on front-tart observed-table) (on green-bowl air-fryer) (on green-plate observed-table) (on rear-tart observed-table) (slotted pink-plate dish-rack) (upright pink-plate))"
+            },
+            {
+              "index": 2,
+              "instruction": "Place on table.",
+              "object_ids": [
+                "blue_bowl",
+                "observed_table"
+              ],
+              "precondition": "(and (held blue-bowl))",
+              "effect": "(and (not (held blue-bowl)) (on blue-bowl observed-table))",
+              "state_after": "(and (not (held blue-bowl)) (not (on blue-bowl air-fryer)) (not (open air-fryer--basket-slide)) (not (open dish-rack--tray-slide)) (in pink-bowl dish-rack--tray-slide) (on blue-bowl observed-table) (on cream-plate green-plate) (on front-tart observed-table) (on green-bowl air-fryer) (on green-plate observed-table) (on rear-tart observed-table) (slotted pink-plate dish-rack) (upright pink-plate))"
+            },
+            {
+              "index": 3,
+              "instruction": "Lift green bowl by rim.",
+              "object_ids": [
+                "green_bowl"
+              ],
+              "precondition": "(and (on green-bowl air-fryer))",
+              "effect": "(and (not (on green-bowl air-fryer)) (held green-bowl))",
+              "state_after": "(and (not (held blue-bowl)) (not (on blue-bowl air-fryer)) (not (on green-bowl air-fryer)) (not (open air-fryer--basket-slide)) (not (open dish-rack--tray-slide)) (held green-bowl) (in pink-bowl dish-rack--tray-slide) (on blue-bowl observed-table) (on cream-plate green-plate) (on front-tart observed-table) (on green-plate observed-table) (on rear-tart observed-table) (slotted pink-plate dish-rack) (upright pink-plate))"
+            },
+            {
+              "index": 4,
+              "instruction": "Place on table.",
+              "object_ids": [
+                "green_bowl",
+                "observed_table"
+              ],
+              "precondition": "(and (held green-bowl))",
+              "effect": "(and (not (held green-bowl)) (on green-bowl observed-table))",
+              "state_after": "(and (not (held blue-bowl)) (not (held green-bowl)) (not (on blue-bowl air-fryer)) (not (on green-bowl air-fryer)) (not (open air-fryer--basket-slide)) (not (open dish-rack--tray-slide)) (in pink-bowl dish-rack--tray-slide) (on blue-bowl observed-table) (on cream-plate green-plate) (on front-tart observed-table) (on green-bowl observed-table) (on green-plate observed-table) (on rear-tart observed-table) (slotted pink-plate dish-rack) (upright pink-plate))"
+            },
+            {
+              "index": 5,
+              "instruction": "Grasp basket handle.",
+              "object_ids": [
+                "air_fryer__basket_slide"
+              ],
+              "precondition": "(and)",
+              "effect": "(and (held air-fryer--basket-slide))",
+              "state_after": "(and (not (held blue-bowl)) (not (held green-bowl)) (not (on blue-bowl air-fryer)) (not (on green-bowl air-fryer)) (not (open air-fryer--basket-slide)) (not (open dish-rack--tray-slide)) (held air-fryer--basket-slide) (in pink-bowl dish-rack--tray-slide) (on blue-bowl observed-table) (on cream-plate green-plate) (on front-tart observed-table) (on green-bowl observed-table) (on green-plate observed-table) (on rear-tart observed-table) (slotted pink-plate dish-rack) (upright pink-plate))"
+            },
+            {
+              "index": 6,
+              "instruction": "Pull open.",
+              "object_ids": [
+                "air_fryer__basket_slide"
+              ],
+              "precondition": "(and (not (open air-fryer--basket-slide)) (held air-fryer--basket-slide))",
+              "effect": "(and (open air-fryer--basket-slide))",
+              "state_after": "(and (not (held blue-bowl)) (not (held green-bowl)) (not (on blue-bowl air-fryer)) (not (on green-bowl air-fryer)) (not (open dish-rack--tray-slide)) (held air-fryer--basket-slide) (in pink-bowl dish-rack--tray-slide) (on blue-bowl observed-table) (on cream-plate green-plate) (on front-tart observed-table) (on green-bowl observed-table) (on green-plate observed-table) (on rear-tart observed-table) (open air-fryer--basket-slide) (slotted pink-plate dish-rack) (upright pink-plate))"
+            },
+            {
+              "index": 7,
+              "instruction": "Release handle.",
+              "object_ids": [
+                "air_fryer__basket_slide"
+              ],
+              "precondition": "(and (held air-fryer--basket-slide))",
+              "effect": "(and (not (held air-fryer--basket-slide)))",
+              "state_after": "(and (not (held air-fryer--basket-slide)) (not (held blue-bowl)) (not (held green-bowl)) (not (on blue-bowl air-fryer)) (not (on green-bowl air-fryer)) (not (open dish-rack--tray-slide)) (in pink-bowl dish-rack--tray-slide) (on blue-bowl observed-table) (on cream-plate green-plate) (on front-tart observed-table) (on green-bowl observed-table) (on green-plate observed-table) (on rear-tart observed-table) (open air-fryer--basket-slide) (slotted pink-plate dish-rack) (upright pink-plate))"
+            },
+            {
+              "index": 8,
+              "instruction": "Lift front tart.",
+              "object_ids": [
+                "front_tart"
+              ],
+              "precondition": "(and (on front-tart observed-table))",
+              "effect": "(and (not (on front-tart observed-table)) (held front-tart))",
+              "state_after": "(and (not (held air-fryer--basket-slide)) (not (held blue-bowl)) (not (held green-bowl)) (not (on blue-bowl air-fryer)) (not (on front-tart observed-table)) (not (on green-bowl air-fryer)) (not (open dish-rack--tray-slide)) (held front-tart) (in pink-bowl dish-rack--tray-slide) (on blue-bowl observed-table) (on cream-plate green-plate) (on green-bowl observed-table) (on green-plate observed-table) (on rear-tart observed-table) (open air-fryer--basket-slide) (slotted pink-plate dish-rack) (upright pink-plate))"
+            },
+            {
+              "index": 9,
+              "instruction": "Place in basket.",
+              "object_ids": [
+                "front_tart",
+                "air_fryer__basket_slide"
+              ],
+              "precondition": "(and (held front-tart) (open air-fryer--basket-slide))",
+              "effect": "(and (not (held front-tart)) (in front-tart air-fryer--basket-slide))",
+              "state_after": "(and (not (held air-fryer--basket-slide)) (not (held blue-bowl)) (not (held front-tart)) (not (held green-bowl)) (not (on blue-bowl air-fryer)) (not (on front-tart observed-table)) (not (on green-bowl air-fryer)) (not (open dish-rack--tray-slide)) (in front-tart air-fryer--basket-slide) (in pink-bowl dish-rack--tray-slide) (on blue-bowl observed-table) (on cream-plate green-plate) (on green-bowl observed-table) (on green-plate observed-table) (on rear-tart observed-table) (open air-fryer--basket-slide) (slotted pink-plate dish-rack) (upright pink-plate))"
+            },
+            {
+              "index": 10,
+              "instruction": "Lift rear tart.",
+              "object_ids": [
+                "rear_tart"
+              ],
+              "precondition": "(and (on rear-tart observed-table))",
+              "effect": "(and (not (on rear-tart observed-table)) (held rear-tart))",
+              "state_after": "(and (not (held air-fryer--basket-slide)) (not (held blue-bowl)) (not (held front-tart)) (not (held green-bowl)) (not (on blue-bowl air-fryer)) (not (on front-tart observed-table)) (not (on green-bowl air-fryer)) (not (on rear-tart observed-table)) (not (open dish-rack--tray-slide)) (held rear-tart) (in front-tart air-fryer--basket-slide) (in pink-bowl dish-rack--tray-slide) (on blue-bowl observed-table) (on cream-plate green-plate) (on green-bowl observed-table) (on green-plate observed-table) (open air-fryer--basket-slide) (slotted pink-plate dish-rack) (upright pink-plate))"
+            },
+            {
+              "index": 11,
+              "instruction": "Place in basket.",
+              "object_ids": [
+                "rear_tart",
+                "air_fryer__basket_slide"
+              ],
+              "precondition": "(and (held rear-tart) (open air-fryer--basket-slide))",
+              "effect": "(and (not (held rear-tart)) (in rear-tart air-fryer--basket-slide))",
+              "state_after": "(and (not (held air-fryer--basket-slide)) (not (held blue-bowl)) (not (held front-tart)) (not (held green-bowl)) (not (held rear-tart)) (not (on blue-bowl air-fryer)) (not (on front-tart observed-table)) (not (on green-bowl air-fryer)) (not (on rear-tart observed-table)) (not (open dish-rack--tray-slide)) (in front-tart air-fryer--basket-slide) (in pink-bowl dish-rack--tray-slide) (in rear-tart air-fryer--basket-slide) (on blue-bowl observed-table) (on cream-plate green-plate) (on green-bowl observed-table) (on green-plate observed-table) (open air-fryer--basket-slide) (slotted pink-plate dish-rack) (upright pink-plate))"
+            },
+            {
+              "index": 12,
+              "instruction": "Push basket shut.",
+              "object_ids": [
+                "air_fryer__basket_slide"
+              ],
+              "precondition": "(and (open air-fryer--basket-slide))",
+              "effect": "(and (not (open air-fryer--basket-slide)))",
+              "state_after": "(and (not (held air-fryer--basket-slide)) (not (held blue-bowl)) (not (held front-tart)) (not (held green-bowl)) (not (held rear-tart)) (not (on blue-bowl air-fryer)) (not (on front-tart observed-table)) (not (on green-bowl air-fryer)) (not (on rear-tart observed-table)) (not (open air-fryer--basket-slide)) (not (open dish-rack--tray-slide)) (in front-tart air-fryer--basket-slide) (in pink-bowl dish-rack--tray-slide) (in rear-tart air-fryer--basket-slide) (on blue-bowl observed-table) (on cream-plate green-plate) (on green-bowl observed-table) (on green-plate observed-table) (slotted pink-plate dish-rack) (upright pink-plate))"
+            },
+            {
+              "index": 13,
+              "instruction": "Grasp timer knob.",
+              "object_ids": [
+                "air_fryer__timer_dial"
+              ],
+              "precondition": "(and)",
+              "effect": "(and (held air-fryer--timer-dial))",
+              "state_after": "(and (not (held air-fryer--basket-slide)) (not (held blue-bowl)) (not (held front-tart)) (not (held green-bowl)) (not (held rear-tart)) (not (on blue-bowl air-fryer)) (not (on front-tart observed-table)) (not (on green-bowl air-fryer)) (not (on rear-tart observed-table)) (not (open air-fryer--basket-slide)) (not (open dish-rack--tray-slide)) (held air-fryer--timer-dial) (in front-tart air-fryer--basket-slide) (in pink-bowl dish-rack--tray-slide) (in rear-tart air-fryer--basket-slide) (on blue-bowl observed-table) (on cream-plate green-plate) (on green-bowl observed-table) (on green-plate observed-table) (slotted pink-plate dish-rack) (upright pink-plate))"
+            },
+            {
+              "index": 14,
+              "instruction": "Turn dial to a warming interval.",
+              "object_ids": [
+                "air_fryer__timer_dial"
+              ],
+              "precondition": "(and (held air-fryer--timer-dial))",
+              "effect": "(and (running air-fryer--timer-dial))",
+              "state_after": "(and (not (held air-fryer--basket-slide)) (not (held blue-bowl)) (not (held front-tart)) (not (held green-bowl)) (not (held rear-tart)) (not (on blue-bowl air-fryer)) (not (on front-tart observed-table)) (not (on green-bowl air-fryer)) (not (on rear-tart observed-table)) (not (open air-fryer--basket-slide)) (not (open dish-rack--tray-slide)) (held air-fryer--timer-dial) (in front-tart air-fryer--basket-slide) (in pink-bowl dish-rack--tray-slide) (in rear-tart air-fryer--basket-slide) (on blue-bowl observed-table) (on cream-plate green-plate) (on green-bowl observed-table) (on green-plate observed-table) (running air-fryer--timer-dial) (slotted pink-plate dish-rack) (upright pink-plate))"
+            },
+            {
+              "index": 15,
+              "instruction": "Release dial.",
+              "object_ids": [
+                "air_fryer__timer_dial"
+              ],
+              "precondition": "(and (held air-fryer--timer-dial))",
+              "effect": "(and (not (held air-fryer--timer-dial)))",
+              "state_after": "(and (not (held air-fryer--basket-slide)) (not (held air-fryer--timer-dial)) (not (held blue-bowl)) (not (held front-tart)) (not (held green-bowl)) (not (held rear-tart)) (not (on blue-bowl air-fryer)) (not (on front-tart observed-table)) (not (on green-bowl air-fryer)) (not (on rear-tart observed-table)) (not (open air-fryer--basket-slide)) (not (open dish-rack--tray-slide)) (in front-tart air-fryer--basket-slide) (in pink-bowl dish-rack--tray-slide) (in rear-tart air-fryer--basket-slide) (on blue-bowl observed-table) (on cream-plate green-plate) (on green-bowl observed-table) (on green-plate observed-table) (running air-fryer--timer-dial) (slotted pink-plate dish-rack) (upright pink-plate))"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "task_name": "extend_tray",
+      "required_initial_facts": "(and (not (open dish-rack--tray-slide)))",
+      "feasible": true,
+      "paths": [
+        {
+          "path_id": "path-1",
+          "atomic_steps": [
+            {
+              "index": 1,
+              "instruction": "Grasp tray handle.",
+              "object_ids": [
+                "dish_rack__tray_slide"
+              ],
+              "precondition": "(and)",
+              "effect": "(and (held dish-rack--tray-slide))",
+              "state_after": "(and (not (open air-fryer--basket-slide)) (not (open dish-rack--tray-slide)) (held dish-rack--tray-slide) (in pink-bowl dish-rack--tray-slide) (on blue-bowl air-fryer) (on cream-plate green-plate) (on front-tart observed-table) (on green-bowl air-fryer) (on green-plate observed-table) (on rear-tart observed-table) (slotted pink-plate dish-rack) (upright pink-plate))"
+            },
+            {
+              "index": 2,
+              "instruction": "Pull tray out.",
+              "object_ids": [
+                "dish_rack__tray_slide"
+              ],
+              "precondition": "(and (not (open dish-rack--tray-slide)) (held dish-rack--tray-slide))",
+              "effect": "(and (open dish-rack--tray-slide))",
+              "state_after": "(and (not (open air-fryer--basket-slide)) (held dish-rack--tray-slide) (in pink-bowl dish-rack--tray-slide) (on blue-bowl air-fryer) (on cream-plate green-plate) (on front-tart observed-table) (on green-bowl air-fryer) (on green-plate observed-table) (on rear-tart observed-table) (open dish-rack--tray-slide) (slotted pink-plate dish-rack) (upright pink-plate))"
+            },
+            {
+              "index": 3,
+              "instruction": "Release tray.",
+              "object_ids": [
+                "dish_rack__tray_slide"
+              ],
+              "precondition": "(and (held dish-rack--tray-slide))",
+              "effect": "(and (not (held dish-rack--tray-slide)))",
+              "state_after": "(and (not (held dish-rack--tray-slide)) (not (open air-fryer--basket-slide)) (in pink-bowl dish-rack--tray-slide) (on blue-bowl air-fryer) (on cream-plate green-plate) (on front-tart observed-table) (on green-bowl air-fryer) (on green-plate observed-table) (on rear-tart observed-table) (open dish-rack--tray-slide) (slotted pink-plate dish-rack) (upright pink-plate))"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "task_name": "rack_plates",
+      "required_initial_facts": "(and (on cream-plate green-plate) (on green-plate observed-table))",
+      "feasible": true,
+      "paths": [
+        {
+          "path_id": "path-1",
+          "atomic_steps": [
+            {
+              "index": 1,
+              "instruction": "Lift cream plate by rim.",
+              "object_ids": [
+                "cream_plate"
+              ],
+              "precondition": "(and (on cream-plate green-plate))",
+              "effect": "(and (not (on cream-plate green-plate)) (held cream-plate))",
+              "state_after": "(and (not (on cream-plate green-plate)) (not (open air-fryer--basket-slide)) (not (open dish-rack--tray-slide)) (held cream-plate) (in pink-bowl dish-rack--tray-slide) (on blue-bowl air-fryer) (on front-tart observed-table) (on green-bowl air-fryer) (on green-plate observed-table) (on rear-tart observed-table) (slotted pink-plate dish-rack) (upright pink-plate))"
+            },
+            {
+              "index": 2,
+              "instruction": "Rotate plate upright.",
+              "object_ids": [
+                "cream_plate"
+              ],
+              "precondition": "(and (held cream-plate))",
+              "effect": "(and (upright cream-plate))",
+              "state_after": "(and (not (on cream-plate green-plate)) (not (open air-fryer--basket-slide)) (not (open dish-rack--tray-slide)) (held cream-plate) (in pink-bowl dish-rack--tray-slide) (on blue-bowl air-fryer) (on front-tart observed-table) (on green-bowl air-fryer) (on green-plate observed-table) (on rear-tart observed-table) (slotted pink-plate dish-rack) (upright cream-plate) (upright pink-plate))"
+            },
+            {
+              "index": 3,
+              "instruction": "Seat in an empty slot and release.",
+              "object_ids": [
+                "cream_plate",
+                "dish_rack"
+              ],
+              "precondition": "(and (held cream-plate) (upright cream-plate))",
+              "effect": "(and (not (held cream-plate)) (slotted cream-plate dish-rack))",
+              "state_after": "(and (not (held cream-plate)) (not (on cream-plate green-plate)) (not (open air-fryer--basket-slide)) (not (open dish-rack--tray-slide)) (in pink-bowl dish-rack--tray-slide) (on blue-bowl air-fryer) (on front-tart observed-table) (on green-bowl air-fryer) (on green-plate observed-table) (on rear-tart observed-table) (slotted cream-plate dish-rack) (slotted pink-plate dish-rack) (upright cream-plate) (upright pink-plate))"
+            },
+            {
+              "index": 4,
+              "instruction": "Lift green plate by rim.",
+              "object_ids": [
+                "green_plate"
+              ],
+              "precondition": "(and (not (on cream-plate green-plate)) (on green-plate observed-table))",
+              "effect": "(and (not (on green-plate observed-table)) (held green-plate))",
+              "state_after": "(and (not (held cream-plate)) (not (on cream-plate green-plate)) (not (on green-plate observed-table)) (not (open air-fryer--basket-slide)) (not (open dish-rack--tray-slide)) (held green-plate) (in pink-bowl dish-rack--tray-slide) (on blue-bowl air-fryer) (on front-tart observed-table) (on green-bowl air-fryer) (on rear-tart observed-table) (slotted cream-plate dish-rack) (slotted pink-plate dish-rack) (upright cream-plate) (upright pink-plate))"
+            },
+            {
+              "index": 5,
+              "instruction": "Rotate upright.",
+              "object_ids": [
+                "green_plate"
+              ],
+              "precondition": "(and (held green-plate))",
+              "effect": "(and (upright green-plate))",
+              "state_after": "(and (not (held cream-plate)) (not (on cream-plate green-plate)) (not (on green-plate observed-table)) (not (open air-fryer--basket-slide)) (not (open dish-rack--tray-slide)) (held green-plate) (in pink-bowl dish-rack--tray-slide) (on blue-bowl air-fryer) (on front-tart observed-table) (on green-bowl air-fryer) (on rear-tart observed-table) (slotted cream-plate dish-rack) (slotted pink-plate dish-rack) (upright cream-plate) (upright green-plate) (upright pink-plate))"
+            },
+            {
+              "index": 6,
+              "instruction": "Seat in a separate empty slot and release.",
+              "object_ids": [
+                "green_plate",
+                "dish_rack"
+              ],
+              "precondition": "(and (held green-plate) (upright green-plate))",
+              "effect": "(and (not (held green-plate)) (slotted green-plate dish-rack))",
+              "state_after": "(and (not (held cream-plate)) (not (held green-plate)) (not (on cream-plate green-plate)) (not (on green-plate observed-table)) (not (open air-fryer--basket-slide)) (not (open dish-rack--tray-slide)) (in pink-bowl dish-rack--tray-slide) (on blue-bowl air-fryer) (on front-tart observed-table) (on green-bowl air-fryer) (on rear-tart observed-table) (slotted cream-plate dish-rack) (slotted green-plate dish-rack) (slotted pink-plate dish-rack) (upright cream-plate) (upright green-plate) (upright pink-plate))"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "task_name": "rack_bowls",
+      "required_initial_facts": "(and (not (open dish-rack--tray-slide)) (on blue-bowl air-fryer) (on green-bowl air-fryer))",
+      "feasible": true,
+      "paths": [
+        {
+          "path_id": "path-1",
+          "atomic_steps": [
+            {
+              "index": 1,
+              "instruction": "Grasp tray handle.",
+              "object_ids": [
+                "dish_rack__tray_slide"
+              ],
+              "precondition": "(and)",
+              "effect": "(and (held dish-rack--tray-slide))",
+              "state_after": "(and (not (open air-fryer--basket-slide)) (not (open dish-rack--tray-slide)) (held dish-rack--tray-slide) (in pink-bowl dish-rack--tray-slide) (on blue-bowl air-fryer) (on cream-plate green-plate) (on front-tart observed-table) (on green-bowl air-fryer) (on green-plate observed-table) (on rear-tart observed-table) (slotted pink-plate dish-rack) (upright pink-plate))"
+            },
+            {
+              "index": 2,
+              "instruction": "Pull tray out.",
+              "object_ids": [
+                "dish_rack__tray_slide"
+              ],
+              "precondition": "(and (not (open dish-rack--tray-slide)) (held dish-rack--tray-slide))",
+              "effect": "(and (open dish-rack--tray-slide))",
+              "state_after": "(and (not (open air-fryer--basket-slide)) (held dish-rack--tray-slide) (in pink-bowl dish-rack--tray-slide) (on blue-bowl air-fryer) (on cream-plate green-plate) (on front-tart observed-table) (on green-bowl air-fryer) (on green-plate observed-table) (on rear-tart observed-table) (open dish-rack--tray-slide) (slotted pink-plate dish-rack) (upright pink-plate))"
+            },
+            {
+              "index": 3,
+              "instruction": "Release handle.",
+              "object_ids": [
+                "dish_rack__tray_slide"
+              ],
+              "precondition": "(and (held dish-rack--tray-slide))",
+              "effect": "(and (not (held dish-rack--tray-slide)))",
+              "state_after": "(and (not (held dish-rack--tray-slide)) (not (open air-fryer--basket-slide)) (in pink-bowl dish-rack--tray-slide) (on blue-bowl air-fryer) (on cream-plate green-plate) (on front-tart observed-table) (on green-bowl air-fryer) (on green-plate observed-table) (on rear-tart observed-table) (open dish-rack--tray-slide) (slotted pink-plate dish-rack) (upright pink-plate))"
+            },
+            {
+              "index": 4,
+              "instruction": "Lift blue bowl.",
+              "object_ids": [
+                "blue_bowl"
+              ],
+              "precondition": "(and (on blue-bowl air-fryer))",
+              "effect": "(and (not (on blue-bowl air-fryer)) (held blue-bowl))",
+              "state_after": "(and (not (held dish-rack--tray-slide)) (not (on blue-bowl air-fryer)) (not (open air-fryer--basket-slide)) (held blue-bowl) (in pink-bowl dish-rack--tray-slide) (on cream-plate green-plate) (on front-tart observed-table) (on green-bowl air-fryer) (on green-plate observed-table) (on rear-tart observed-table) (open dish-rack--tray-slide) (slotted pink-plate dish-rack) (upright pink-plate))"
+            },
+            {
+              "index": 5,
+              "instruction": "Place on free tray floor.",
+              "object_ids": [
+                "blue_bowl",
+                "dish_rack__tray_slide"
+              ],
+              "precondition": "(and (held blue-bowl) (open dish-rack--tray-slide))",
+              "effect": "(and (not (held blue-bowl)) (in blue-bowl dish-rack--tray-slide))",
+              "state_after": "(and (not (held blue-bowl)) (not (held dish-rack--tray-slide)) (not (on blue-bowl air-fryer)) (not (open air-fryer--basket-slide)) (in blue-bowl dish-rack--tray-slide) (in pink-bowl dish-rack--tray-slide) (on cream-plate green-plate) (on front-tart observed-table) (on green-bowl air-fryer) (on green-plate observed-table) (on rear-tart observed-table) (open dish-rack--tray-slide) (slotted pink-plate dish-rack) (upright pink-plate))"
+            },
+            {
+              "index": 6,
+              "instruction": "Lift green bowl.",
+              "object_ids": [
+                "green_bowl"
+              ],
+              "precondition": "(and (on green-bowl air-fryer))",
+              "effect": "(and (not (on green-bowl air-fryer)) (held green-bowl))",
+              "state_after": "(and (not (held blue-bowl)) (not (held dish-rack--tray-slide)) (not (on blue-bowl air-fryer)) (not (on green-bowl air-fryer)) (not (open air-fryer--basket-slide)) (held green-bowl) (in blue-bowl dish-rack--tray-slide) (in pink-bowl dish-rack--tray-slide) (on cream-plate green-plate) (on front-tart observed-table) (on green-plate observed-table) (on rear-tart observed-table) (open dish-rack--tray-slide) (slotted pink-plate dish-rack) (upright pink-plate))"
+            },
+            {
+              "index": 7,
+              "instruction": "Place on free tray floor.",
+              "object_ids": [
+                "green_bowl",
+                "dish_rack__tray_slide"
+              ],
+              "precondition": "(and (held green-bowl) (open dish-rack--tray-slide))",
+              "effect": "(and (not (held green-bowl)) (in green-bowl dish-rack--tray-slide))",
+              "state_after": "(and (not (held blue-bowl)) (not (held dish-rack--tray-slide)) (not (held green-bowl)) (not (on blue-bowl air-fryer)) (not (on green-bowl air-fryer)) (not (open air-fryer--basket-slide)) (in blue-bowl dish-rack--tray-slide) (in green-bowl dish-rack--tray-slide) (in pink-bowl dish-rack--tray-slide) (on cream-plate green-plate) (on front-tart observed-table) (on green-plate observed-table) (on rear-tart observed-table) (open dish-rack--tray-slide) (slotted pink-plate dish-rack) (upright pink-plate))"
+            },
+            {
+              "index": 8,
+              "instruction": "Push tray back in.",
+              "object_ids": [
+                "dish_rack__tray_slide"
+              ],
+              "precondition": "(and (open dish-rack--tray-slide))",
+              "effect": "(and (not (open dish-rack--tray-slide)))",
+              "state_after": "(and (not (held blue-bowl)) (not (held dish-rack--tray-slide)) (not (held green-bowl)) (not (on blue-bowl air-fryer)) (not (on green-bowl air-fryer)) (not (open air-fryer--basket-slide)) (not (open dish-rack--tray-slide)) (in blue-bowl dish-rack--tray-slide) (in green-bowl dish-rack--tray-slide) (in pink-bowl dish-rack--tray-slide) (on cream-plate green-plate) (on front-tart observed-table) (on green-plate observed-table) (on rear-tart observed-table) (slotted pink-plate dish-rack) (upright pink-plate))"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "task_name": "stack_plates",
+      "required_initial_facts": "(and (on cream-plate green-plate) (on green-plate observed-table) (slotted pink-plate dish-rack) (upright pink-plate))",
+      "feasible": true,
+      "paths": [
+        {
+          "path_id": "path-1",
+          "atomic_steps": [
+            {
+              "index": 1,
+              "instruction": "Lift cream plate by rim.",
+              "object_ids": [
+                "cream_plate"
+              ],
+              "precondition": "(and (on cream-plate green-plate))",
+              "effect": "(and (not (on cream-plate green-plate)) (held cream-plate))",
+              "state_after": "(and (not (on cream-plate green-plate)) (not (open air-fryer--basket-slide)) (not (open dish-rack--tray-slide)) (held cream-plate) (in pink-bowl dish-rack--tray-slide) (on blue-bowl air-fryer) (on front-tart observed-table) (on green-bowl air-fryer) (on green-plate observed-table) (on rear-tart observed-table) (slotted pink-plate dish-rack) (upright pink-plate))"
+            },
+            {
+              "index": 2,
+              "instruction": "Set cream plate centrally on green plate.",
+              "object_ids": [
+                "cream_plate",
+                "green_plate"
+              ],
+              "precondition": "(and (held cream-plate))",
+              "effect": "(and (not (held cream-plate)) (on cream-plate green-plate))",
+              "state_after": "(and (not (held cream-plate)) (not (open air-fryer--basket-slide)) (not (open dish-rack--tray-slide)) (in pink-bowl dish-rack--tray-slide) (on blue-bowl air-fryer) (on cream-plate green-plate) (on front-tart observed-table) (on green-bowl air-fryer) (on green-plate observed-table) (on rear-tart observed-table) (slotted pink-plate dish-rack) (upright pink-plate))"
+            },
+            {
+              "index": 3,
+              "instruction": "Lift pink plate from slot.",
+              "object_ids": [
+                "pink_plate",
+                "dish_rack"
+              ],
+              "precondition": "(and (slotted pink-plate dish-rack))",
+              "effect": "(and (not (slotted pink-plate dish-rack)) (held pink-plate))",
+              "state_after": "(and (not (held cream-plate)) (not (open air-fryer--basket-slide)) (not (open dish-rack--tray-slide)) (not (slotted pink-plate dish-rack)) (held pink-plate) (in pink-bowl dish-rack--tray-slide) (on blue-bowl air-fryer) (on cream-plate green-plate) (on front-tart observed-table) (on green-bowl air-fryer) (on green-plate observed-table) (on rear-tart observed-table) (upright pink-plate))"
+            },
+            {
+              "index": 4,
+              "instruction": "Turn pink plate face up.",
+              "object_ids": [
+                "pink_plate"
+              ],
+              "precondition": "(and (held pink-plate) (upright pink-plate))",
+              "effect": "(and (not (upright pink-plate)))",
+              "state_after": "(and (not (held cream-plate)) (not (open air-fryer--basket-slide)) (not (open dish-rack--tray-slide)) (not (slotted pink-plate dish-rack)) (not (upright pink-plate)) (held pink-plate) (in pink-bowl dish-rack--tray-slide) (on blue-bowl air-fryer) (on cream-plate green-plate) (on front-tart observed-table) (on green-bowl air-fryer) (on green-plate observed-table) (on rear-tart observed-table))"
+            },
+            {
+              "index": 5,
+              "instruction": "Center and release pink plate on cream plate.",
+              "object_ids": [
+                "pink_plate",
+                "cream_plate"
+              ],
+              "precondition": "(and (not (upright pink-plate)) (held pink-plate))",
+              "effect": "(and (not (held pink-plate)) (on pink-plate cream-plate))",
+              "state_after": "(and (not (held cream-plate)) (not (held pink-plate)) (not (open air-fryer--basket-slide)) (not (open dish-rack--tray-slide)) (not (slotted pink-plate dish-rack)) (not (upright pink-plate)) (in pink-bowl dish-rack--tray-slide) (on blue-bowl air-fryer) (on cream-plate green-plate) (on front-tart observed-table) (on green-bowl air-fryer) (on green-plate observed-table) (on pink-plate cream-plate) (on rear-tart observed-table))"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "task_name": "nest_bowls",
+      "required_initial_facts": "(and (not (open dish-rack--tray-slide)) (in pink-bowl dish-rack--tray-slide) (on blue-bowl air-fryer) (on green-bowl air-fryer))",
+      "feasible": true,
+      "paths": [
+        {
+          "path_id": "path-1",
+          "atomic_steps": [
+            {
+              "index": 1,
+              "instruction": "Grasp tray handle.",
+              "object_ids": [
+                "dish_rack__tray_slide"
+              ],
+              "precondition": "(and)",
+              "effect": "(and (held dish-rack--tray-slide))",
+              "state_after": "(and (not (open air-fryer--basket-slide)) (not (open dish-rack--tray-slide)) (held dish-rack--tray-slide) (in pink-bowl dish-rack--tray-slide) (on blue-bowl air-fryer) (on cream-plate green-plate) (on front-tart observed-table) (on green-bowl air-fryer) (on green-plate observed-table) (on rear-tart observed-table) (slotted pink-plate dish-rack) (upright pink-plate))"
+            },
+            {
+              "index": 2,
+              "instruction": "Pull tray out.",
+              "object_ids": [
+                "dish_rack__tray_slide"
+              ],
+              "precondition": "(and (not (open dish-rack--tray-slide)) (held dish-rack--tray-slide))",
+              "effect": "(and (open dish-rack--tray-slide))",
+              "state_after": "(and (not (open air-fryer--basket-slide)) (held dish-rack--tray-slide) (in pink-bowl dish-rack--tray-slide) (on blue-bowl air-fryer) (on cream-plate green-plate) (on front-tart observed-table) (on green-bowl air-fryer) (on green-plate observed-table) (on rear-tart observed-table) (open dish-rack--tray-slide) (slotted pink-plate dish-rack) (upright pink-plate))"
+            },
+            {
+              "index": 3,
+              "instruction": "Release tray.",
+              "object_ids": [
+                "dish_rack__tray_slide"
+              ],
+              "precondition": "(and (held dish-rack--tray-slide))",
+              "effect": "(and (not (held dish-rack--tray-slide)))",
+              "state_after": "(and (not (held dish-rack--tray-slide)) (not (open air-fryer--basket-slide)) (in pink-bowl dish-rack--tray-slide) (on blue-bowl air-fryer) (on cream-plate green-plate) (on front-tart observed-table) (on green-bowl air-fryer) (on green-plate observed-table) (on rear-tart observed-table) (open dish-rack--tray-slide) (slotted pink-plate dish-rack) (upright pink-plate))"
+            },
+            {
+              "index": 4,
+              "instruction": "Lift pink bowl by rim.",
+              "object_ids": [
+                "pink_bowl",
+                "dish_rack__tray_slide"
+              ],
+              "precondition": "(and (in pink-bowl dish-rack--tray-slide) (open dish-rack--tray-slide))",
+              "effect": "(and (not (in pink-bowl dish-rack--tray-slide)) (held pink-bowl))",
+              "state_after": "(and (not (held dish-rack--tray-slide)) (not (in pink-bowl dish-rack--tray-slide)) (not (open air-fryer--basket-slide)) (held pink-bowl) (on blue-bowl air-fryer) (on cream-plate green-plate) (on front-tart observed-table) (on green-bowl air-fryer) (on green-plate observed-table) (on rear-tart observed-table) (open dish-rack--tray-slide) (slotted pink-plate dish-rack) (upright pink-plate))"
+            },
+            {
+              "index": 5,
+              "instruction": "Set pink bowl upright on table.",
+              "object_ids": [
+                "pink_bowl",
+                "observed_table"
+              ],
+              "precondition": "(and (held pink-bowl))",
+              "effect": "(and (not (held pink-bowl)) (on pink-bowl observed-table))",
+              "state_after": "(and (not (held dish-rack--tray-slide)) (not (held pink-bowl)) (not (in pink-bowl dish-rack--tray-slide)) (not (open air-fryer--basket-slide)) (on blue-bowl air-fryer) (on cream-plate green-plate) (on front-tart observed-table) (on green-bowl air-fryer) (on green-plate observed-table) (on pink-bowl observed-table) (on rear-tart observed-table) (open dish-rack--tray-slide) (slotted pink-plate dish-rack) (upright pink-plate))"
+            },
+            {
+              "index": 6,
+              "instruction": "Lift green bowl.",
+              "object_ids": [
+                "green_bowl"
+              ],
+              "precondition": "(and (on green-bowl air-fryer))",
+              "effect": "(and (not (on green-bowl air-fryer)) (held green-bowl))",
+              "state_after": "(and (not (held dish-rack--tray-slide)) (not (held pink-bowl)) (not (in pink-bowl dish-rack--tray-slide)) (not (on green-bowl air-fryer)) (not (open air-fryer--basket-slide)) (held green-bowl) (on blue-bowl air-fryer) (on cream-plate green-plate) (on front-tart observed-table) (on green-plate observed-table) (on pink-bowl observed-table) (on rear-tart observed-table) (open dish-rack--tray-slide) (slotted pink-plate dish-rack) (upright pink-plate))"
+            },
+            {
+              "index": 7,
+              "instruction": "Nest green bowl in pink bowl.",
+              "object_ids": [
+                "green_bowl",
+                "pink_bowl"
+              ],
+              "precondition": "(and (held green-bowl))",
+              "effect": "(and (not (held green-bowl)) (in green-bowl pink-bowl))",
+              "state_after": "(and (not (held dish-rack--tray-slide)) (not (held green-bowl)) (not (held pink-bowl)) (not (in pink-bowl dish-rack--tray-slide)) (not (on green-bowl air-fryer)) (not (open air-fryer--basket-slide)) (in green-bowl pink-bowl) (on blue-bowl air-fryer) (on cream-plate green-plate) (on front-tart observed-table) (on green-plate observed-table) (on pink-bowl observed-table) (on rear-tart observed-table) (open dish-rack--tray-slide) (slotted pink-plate dish-rack) (upright pink-plate))"
+            },
+            {
+              "index": 8,
+              "instruction": "Lift blue bowl.",
+              "object_ids": [
+                "blue_bowl"
+              ],
+              "precondition": "(and (on blue-bowl air-fryer))",
+              "effect": "(and (not (on blue-bowl air-fryer)) (held blue-bowl))",
+              "state_after": "(and (not (held dish-rack--tray-slide)) (not (held green-bowl)) (not (held pink-bowl)) (not (in pink-bowl dish-rack--tray-slide)) (not (on blue-bowl air-fryer)) (not (on green-bowl air-fryer)) (not (open air-fryer--basket-slide)) (held blue-bowl) (in green-bowl pink-bowl) (on cream-plate green-plate) (on front-tart observed-table) (on green-plate observed-table) (on pink-bowl observed-table) (on rear-tart observed-table) (open dish-rack--tray-slide) (slotted pink-plate dish-rack) (upright pink-plate))"
+            },
+            {
+              "index": 9,
+              "instruction": "Nest blue bowl in green bowl.",
+              "object_ids": [
+                "blue_bowl",
+                "green_bowl"
+              ],
+              "precondition": "(and (held blue-bowl))",
+              "effect": "(and (not (held blue-bowl)) (in blue-bowl green-bowl))",
+              "state_after": "(and (not (held blue-bowl)) (not (held dish-rack--tray-slide)) (not (held green-bowl)) (not (held pink-bowl)) (not (in pink-bowl dish-rack--tray-slide)) (not (on blue-bowl air-fryer)) (not (on green-bowl air-fryer)) (not (open air-fryer--basket-slide)) (in blue-bowl green-bowl) (in green-bowl pink-bowl) (on cream-plate green-plate) (on front-tart observed-table) (on green-plate observed-table) (on pink-bowl observed-table) (on rear-tart observed-table) (open dish-rack--tray-slide) (slotted pink-plate dish-rack) (upright pink-plate))"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "task_name": "share_plate",
+      "required_initial_facts": "(and (on cream-plate green-plate) (on front-tart observed-table) (on rear-tart observed-table))",
+      "feasible": true,
+      "paths": [
+        {
+          "path_id": "path-1",
+          "atomic_steps": [
+            {
+              "index": 1,
+              "instruction": "Lift cream plate clear.",
+              "object_ids": [
+                "cream_plate"
+              ],
+              "precondition": "(and (on cream-plate green-plate))",
+              "effect": "(and (not (on cream-plate green-plate)) (held cream-plate))",
+              "state_after": "(and (not (on cream-plate green-plate)) (not (open air-fryer--basket-slide)) (not (open dish-rack--tray-slide)) (held cream-plate) (in pink-bowl dish-rack--tray-slide) (on blue-bowl air-fryer) (on front-tart observed-table) (on green-bowl air-fryer) (on green-plate observed-table) (on rear-tart observed-table) (slotted pink-plate dish-rack) (upright pink-plate))"
+            },
+            {
+              "index": 2,
+              "instruction": "Place on clear tabletop.",
+              "object_ids": [
+                "cream_plate",
+                "observed_table"
+              ],
+              "precondition": "(and (held cream-plate))",
+              "effect": "(and (not (held cream-plate)) (on cream-plate observed-table))",
+              "state_after": "(and (not (held cream-plate)) (not (on cream-plate green-plate)) (not (open air-fryer--basket-slide)) (not (open dish-rack--tray-slide)) (in pink-bowl dish-rack--tray-slide) (on blue-bowl air-fryer) (on cream-plate observed-table) (on front-tart observed-table) (on green-bowl air-fryer) (on green-plate observed-table) (on rear-tart observed-table) (slotted pink-plate dish-rack) (upright pink-plate))"
+            },
+            {
+              "index": 3,
+              "instruction": "Lift front tart.",
+              "object_ids": [
+                "front_tart"
+              ],
+              "precondition": "(and (on front-tart observed-table))",
+              "effect": "(and (not (on front-tart observed-table)) (held front-tart))",
+              "state_after": "(and (not (held cream-plate)) (not (on cream-plate green-plate)) (not (on front-tart observed-table)) (not (open air-fryer--basket-slide)) (not (open dish-rack--tray-slide)) (held front-tart) (in pink-bowl dish-rack--tray-slide) (on blue-bowl air-fryer) (on cream-plate observed-table) (on green-bowl air-fryer) (on green-plate observed-table) (on rear-tart observed-table) (slotted pink-plate dish-rack) (upright pink-plate))"
+            },
+            {
+              "index": 4,
+              "instruction": "Place on cream plate.",
+              "object_ids": [
+                "front_tart",
+                "cream_plate"
+              ],
+              "precondition": "(and (held front-tart))",
+              "effect": "(and (not (held front-tart)) (on front-tart cream-plate))",
+              "state_after": "(and (not (held cream-plate)) (not (held front-tart)) (not (on cream-plate green-plate)) (not (on front-tart observed-table)) (not (open air-fryer--basket-slide)) (not (open dish-rack--tray-slide)) (in pink-bowl dish-rack--tray-slide) (on blue-bowl air-fryer) (on cream-plate observed-table) (on front-tart cream-plate) (on green-bowl air-fryer) (on green-plate observed-table) (on rear-tart observed-table) (slotted pink-plate dish-rack) (upright pink-plate))"
+            },
+            {
+              "index": 5,
+              "instruction": "Lift rear tart.",
+              "object_ids": [
+                "rear_tart"
+              ],
+              "precondition": "(and (on rear-tart observed-table))",
+              "effect": "(and (not (on rear-tart observed-table)) (held rear-tart))",
+              "state_after": "(and (not (held cream-plate)) (not (held front-tart)) (not (on cream-plate green-plate)) (not (on front-tart observed-table)) (not (on rear-tart observed-table)) (not (open air-fryer--basket-slide)) (not (open dish-rack--tray-slide)) (held rear-tart) (in pink-bowl dish-rack--tray-slide) (on blue-bowl air-fryer) (on cream-plate observed-table) (on front-tart cream-plate) (on green-bowl air-fryer) (on green-plate observed-table) (slotted pink-plate dish-rack) (upright pink-plate))"
+            },
+            {
+              "index": 6,
+              "instruction": "Place on free half of cream plate.",
+              "object_ids": [
+                "rear_tart",
+                "cream_plate"
+              ],
+              "precondition": "(and (held rear-tart))",
+              "effect": "(and (not (held rear-tart)) (on rear-tart cream-plate))",
+              "state_after": "(and (not (held cream-plate)) (not (held front-tart)) (not (held rear-tart)) (not (on cream-plate green-plate)) (not (on front-tart observed-table)) (not (on rear-tart observed-table)) (not (open air-fryer--basket-slide)) (not (open dish-rack--tray-slide)) (in pink-bowl dish-rack--tray-slide) (on blue-bowl air-fryer) (on cream-plate observed-table) (on front-tart cream-plate) (on green-bowl air-fryer) (on green-plate observed-table) (on rear-tart cream-plate) (slotted pink-plate dish-rack) (upright pink-plate))"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "task_name": "split_dessert",
+      "required_initial_facts": "(and (on cream-plate green-plate) (on front-tart observed-table) (on green-plate observed-table) (on rear-tart observed-table))",
+      "feasible": true,
+      "paths": [
+        {
+          "path_id": "path-1",
+          "atomic_steps": [
+            {
+              "index": 1,
+              "instruction": "Lift cream plate.",
+              "object_ids": [
+                "cream_plate"
+              ],
+              "precondition": "(and (on cream-plate green-plate))",
+              "effect": "(and (not (on cream-plate green-plate)) (held cream-plate))",
+              "state_after": "(and (not (on cream-plate green-plate)) (not (open air-fryer--basket-slide)) (not (open dish-rack--tray-slide)) (held cream-plate) (in pink-bowl dish-rack--tray-slide) (on blue-bowl air-fryer) (on front-tart observed-table) (on green-bowl air-fryer) (on green-plate observed-table) (on rear-tart observed-table) (slotted pink-plate dish-rack) (upright pink-plate))"
+            },
+            {
+              "index": 2,
+              "instruction": "Place on clear tabletop.",
+              "object_ids": [
+                "cream_plate",
+                "observed_table"
+              ],
+              "precondition": "(and (held cream-plate))",
+              "effect": "(and (not (held cream-plate)) (on cream-plate observed-table))",
+              "state_after": "(and (not (held cream-plate)) (not (on cream-plate green-plate)) (not (open air-fryer--basket-slide)) (not (open dish-rack--tray-slide)) (in pink-bowl dish-rack--tray-slide) (on blue-bowl air-fryer) (on cream-plate observed-table) (on front-tart observed-table) (on green-bowl air-fryer) (on green-plate observed-table) (on rear-tart observed-table) (slotted pink-plate dish-rack) (upright pink-plate))"
+            },
+            {
+              "index": 3,
+              "instruction": "Lift front tart.",
+              "object_ids": [
+                "front_tart"
+              ],
+              "precondition": "(and (on front-tart observed-table))",
+              "effect": "(and (not (on front-tart observed-table)) (held front-tart))",
+              "state_after": "(and (not (held cream-plate)) (not (on cream-plate green-plate)) (not (on front-tart observed-table)) (not (open air-fryer--basket-slide)) (not (open dish-rack--tray-slide)) (held front-tart) (in pink-bowl dish-rack--tray-slide) (on blue-bowl air-fryer) (on cream-plate observed-table) (on green-bowl air-fryer) (on green-plate observed-table) (on rear-tart observed-table) (slotted pink-plate dish-rack) (upright pink-plate))"
+            },
+            {
+              "index": 4,
+              "instruction": "Place on green plate.",
+              "object_ids": [
+                "front_tart",
+                "green_plate"
+              ],
+              "precondition": "(and (not (on cream-plate green-plate)) (held front-tart))",
+              "effect": "(and (not (held front-tart)) (on front-tart green-plate))",
+              "state_after": "(and (not (held cream-plate)) (not (held front-tart)) (not (on cream-plate green-plate)) (not (on front-tart observed-table)) (not (open air-fryer--basket-slide)) (not (open dish-rack--tray-slide)) (in pink-bowl dish-rack--tray-slide) (on blue-bowl air-fryer) (on cream-plate observed-table) (on front-tart green-plate) (on green-bowl air-fryer) (on green-plate observed-table) (on rear-tart observed-table) (slotted pink-plate dish-rack) (upright pink-plate))"
+            },
+            {
+              "index": 5,
+              "instruction": "Lift rear tart.",
+              "object_ids": [
+                "rear_tart"
+              ],
+              "precondition": "(and (on rear-tart observed-table))",
+              "effect": "(and (not (on rear-tart observed-table)) (held rear-tart))",
+              "state_after": "(and (not (held cream-plate)) (not (held front-tart)) (not (on cream-plate green-plate)) (not (on front-tart observed-table)) (not (on rear-tart observed-table)) (not (open air-fryer--basket-slide)) (not (open dish-rack--tray-slide)) (held rear-tart) (in pink-bowl dish-rack--tray-slide) (on blue-bowl air-fryer) (on cream-plate observed-table) (on front-tart green-plate) (on green-bowl air-fryer) (on green-plate observed-table) (slotted pink-plate dish-rack) (upright pink-plate))"
+            },
+            {
+              "index": 6,
+              "instruction": "Place on cream plate.",
+              "object_ids": [
+                "rear_tart",
+                "cream_plate"
+              ],
+              "precondition": "(and (held rear-tart))",
+              "effect": "(and (not (held rear-tart)) (on rear-tart cream-plate))",
+              "state_after": "(and (not (held cream-plate)) (not (held front-tart)) (not (held rear-tart)) (not (on cream-plate green-plate)) (not (on front-tart observed-table)) (not (on rear-tart observed-table)) (not (open air-fryer--basket-slide)) (not (open dish-rack--tray-slide)) (in pink-bowl dish-rack--tray-slide) (on blue-bowl air-fryer) (on cream-plate observed-table) (on front-tart green-plate) (on green-bowl air-fryer) (on green-plate observed-table) (on rear-tart cream-plate) (slotted pink-plate dish-rack) (upright pink-plate))"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "task_name": "bowl_servings",
+      "required_initial_facts": "(and (on blue-bowl air-fryer) (on front-tart observed-table) (on green-bowl air-fryer) (on rear-tart observed-table))",
+      "feasible": true,
+      "paths": [
+        {
+          "path_id": "path-1",
+          "atomic_steps": [
+            {
+              "index": 1,
+              "instruction": "Lift blue bowl.",
+              "object_ids": [
+                "blue_bowl"
+              ],
+              "precondition": "(and (on blue-bowl air-fryer))",
+              "effect": "(and (not (on blue-bowl air-fryer)) (held blue-bowl))",
+              "state_after": "(and (not (on blue-bowl air-fryer)) (not (open air-fryer--basket-slide)) (not (open dish-rack--tray-slide)) (held blue-bowl) (in pink-bowl dish-rack--tray-slide) (on cream-plate green-plate) (on front-tart observed-table) (on green-bowl air-fryer) (on green-plate observed-table) (on rear-tart observed-table) (slotted pink-plate dish-rack) (upright pink-plate))"
+            },
+            {
+              "index": 2,
+              "instruction": "Set on table.",
+              "object_ids": [
+                "blue_bowl",
+                "observed_table"
+              ],
+              "precondition": "(and (held blue-bowl))",
+              "effect": "(and (not (held blue-bowl)) (on blue-bowl observed-table))",
+              "state_after": "(and (not (held blue-bowl)) (not (on blue-bowl air-fryer)) (not (open air-fryer--basket-slide)) (not (open dish-rack--tray-slide)) (in pink-bowl dish-rack--tray-slide) (on blue-bowl observed-table) (on cream-plate green-plate) (on front-tart observed-table) (on green-bowl air-fryer) (on green-plate observed-table) (on rear-tart observed-table) (slotted pink-plate dish-rack) (upright pink-plate))"
+            },
+            {
+              "index": 3,
+              "instruction": "Lift green bowl.",
+              "object_ids": [
+                "green_bowl"
+              ],
+              "precondition": "(and (on green-bowl air-fryer))",
+              "effect": "(and (not (on green-bowl air-fryer)) (held green-bowl))",
+              "state_after": "(and (not (held blue-bowl)) (not (on blue-bowl air-fryer)) (not (on green-bowl air-fryer)) (not (open air-fryer--basket-slide)) (not (open dish-rack--tray-slide)) (held green-bowl) (in pink-bowl dish-rack--tray-slide) (on blue-bowl observed-table) (on cream-plate green-plate) (on front-tart observed-table) (on green-plate observed-table) (on rear-tart observed-table) (slotted pink-plate dish-rack) (upright pink-plate))"
+            },
+            {
+              "index": 4,
+              "instruction": "Set on table.",
+              "object_ids": [
+                "green_bowl",
+                "observed_table"
+              ],
+              "precondition": "(and (held green-bowl))",
+              "effect": "(and (not (held green-bowl)) (on green-bowl observed-table))",
+              "state_after": "(and (not (held blue-bowl)) (not (held green-bowl)) (not (on blue-bowl air-fryer)) (not (on green-bowl air-fryer)) (not (open air-fryer--basket-slide)) (not (open dish-rack--tray-slide)) (in pink-bowl dish-rack--tray-slide) (on blue-bowl observed-table) (on cream-plate green-plate) (on front-tart observed-table) (on green-bowl observed-table) (on green-plate observed-table) (on rear-tart observed-table) (slotted pink-plate dish-rack) (upright pink-plate))"
+            },
+            {
+              "index": 5,
+              "instruction": "Lift front tart.",
+              "object_ids": [
+                "front_tart"
+              ],
+              "precondition": "(and (on front-tart observed-table))",
+              "effect": "(and (not (on front-tart observed-table)) (held front-tart))",
+              "state_after": "(and (not (held blue-bowl)) (not (held green-bowl)) (not (on blue-bowl air-fryer)) (not (on front-tart observed-table)) (not (on green-bowl air-fryer)) (not (open air-fryer--basket-slide)) (not (open dish-rack--tray-slide)) (held front-tart) (in pink-bowl dish-rack--tray-slide) (on blue-bowl observed-table) (on cream-plate green-plate) (on green-bowl observed-table) (on green-plate observed-table) (on rear-tart observed-table) (slotted pink-plate dish-rack) (upright pink-plate))"
+            },
+            {
+              "index": 6,
+              "instruction": "Place in blue bowl.",
+              "object_ids": [
+                "front_tart",
+                "blue_bowl"
+              ],
+              "precondition": "(and (held front-tart))",
+              "effect": "(and (not (held front-tart)) (in front-tart blue-bowl))",
+              "state_after": "(and (not (held blue-bowl)) (not (held front-tart)) (not (held green-bowl)) (not (on blue-bowl air-fryer)) (not (on front-tart observed-table)) (not (on green-bowl air-fryer)) (not (open air-fryer--basket-slide)) (not (open dish-rack--tray-slide)) (in front-tart blue-bowl) (in pink-bowl dish-rack--tray-slide) (on blue-bowl observed-table) (on cream-plate green-plate) (on green-bowl observed-table) (on green-plate observed-table) (on rear-tart observed-table) (slotted pink-plate dish-rack) (upright pink-plate))"
+            },
+            {
+              "index": 7,
+              "instruction": "Lift rear tart.",
+              "object_ids": [
+                "rear_tart"
+              ],
+              "precondition": "(and (on rear-tart observed-table))",
+              "effect": "(and (not (on rear-tart observed-table)) (held rear-tart))",
+              "state_after": "(and (not (held blue-bowl)) (not (held front-tart)) (not (held green-bowl)) (not (on blue-bowl air-fryer)) (not (on front-tart observed-table)) (not (on green-bowl air-fryer)) (not (on rear-tart observed-table)) (not (open air-fryer--basket-slide)) (not (open dish-rack--tray-slide)) (held rear-tart) (in front-tart blue-bowl) (in pink-bowl dish-rack--tray-slide) (on blue-bowl observed-table) (on cream-plate green-plate) (on green-bowl observed-table) (on green-plate observed-table) (slotted pink-plate dish-rack) (upright pink-plate))"
+            },
+            {
+              "index": 8,
+              "instruction": "Place in green bowl.",
+              "object_ids": [
+                "rear_tart",
+                "green_bowl"
+              ],
+              "precondition": "(and (held rear-tart))",
+              "effect": "(and (not (held rear-tart)) (in rear-tart green-bowl))",
+              "state_after": "(and (not (held blue-bowl)) (not (held front-tart)) (not (held green-bowl)) (not (held rear-tart)) (not (on blue-bowl air-fryer)) (not (on front-tart observed-table)) (not (on green-bowl air-fryer)) (not (on rear-tart observed-table)) (not (open air-fryer--basket-slide)) (not (open dish-rack--tray-slide)) (in front-tart blue-bowl) (in pink-bowl dish-rack--tray-slide) (in rear-tart green-bowl) (on blue-bowl observed-table) (on cream-plate green-plate) (on green-bowl observed-table) (on green-plate observed-table) (slotted pink-plate dish-rack) (upright pink-plate))"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "task_name": "pink_setting",
+      "required_initial_facts": "(and (not (open dish-rack--tray-slide)) (in pink-bowl dish-rack--tray-slide) (slotted pink-plate dish-rack) (upright pink-plate))",
+      "feasible": true,
+      "paths": [
+        {
+          "path_id": "path-1",
+          "atomic_steps": [
+            {
+              "index": 1,
+              "instruction": "Lift pink plate out.",
+              "object_ids": [
+                "pink_plate",
+                "dish_rack"
+              ],
+              "precondition": "(and (slotted pink-plate dish-rack))",
+              "effect": "(and (not (slotted pink-plate dish-rack)) (held pink-plate))",
+              "state_after": "(and (not (open air-fryer--basket-slide)) (not (open dish-rack--tray-slide)) (not (slotted pink-plate dish-rack)) (held pink-plate) (in pink-bowl dish-rack--tray-slide) (on blue-bowl air-fryer) (on cream-plate green-plate) (on front-tart observed-table) (on green-bowl air-fryer) (on green-plate observed-table) (on rear-tart observed-table) (upright pink-plate))"
+            },
+            {
+              "index": 2,
+              "instruction": "Turn plate face up.",
+              "object_ids": [
+                "pink_plate"
+              ],
+              "precondition": "(and (held pink-plate) (upright pink-plate))",
+              "effect": "(and (not (upright pink-plate)))",
+              "state_after": "(and (not (open air-fryer--basket-slide)) (not (open dish-rack--tray-slide)) (not (slotted pink-plate dish-rack)) (not (upright pink-plate)) (held pink-plate) (in pink-bowl dish-rack--tray-slide) (on blue-bowl air-fryer) (on cream-plate green-plate) (on front-tart observed-table) (on green-bowl air-fryer) (on green-plate observed-table) (on rear-tart observed-table))"
+            },
+            {
+              "index": 3,
+              "instruction": "Place on table.",
+              "object_ids": [
+                "pink_plate",
+                "observed_table"
+              ],
+              "precondition": "(and (not (upright pink-plate)) (held pink-plate))",
+              "effect": "(and (not (held pink-plate)) (on pink-plate observed-table))",
+              "state_after": "(and (not (held pink-plate)) (not (open air-fryer--basket-slide)) (not (open dish-rack--tray-slide)) (not (slotted pink-plate dish-rack)) (not (upright pink-plate)) (in pink-bowl dish-rack--tray-slide) (on blue-bowl air-fryer) (on cream-plate green-plate) (on front-tart observed-table) (on green-bowl air-fryer) (on green-plate observed-table) (on pink-plate observed-table) (on rear-tart observed-table))"
+            },
+            {
+              "index": 4,
+              "instruction": "Grasp tray handle.",
+              "object_ids": [
+                "dish_rack__tray_slide"
+              ],
+              "precondition": "(and)",
+              "effect": "(and (held dish-rack--tray-slide))",
+              "state_after": "(and (not (held pink-plate)) (not (open air-fryer--basket-slide)) (not (open dish-rack--tray-slide)) (not (slotted pink-plate dish-rack)) (not (upright pink-plate)) (held dish-rack--tray-slide) (in pink-bowl dish-rack--tray-slide) (on blue-bowl air-fryer) (on cream-plate green-plate) (on front-tart observed-table) (on green-bowl air-fryer) (on green-plate observed-table) (on pink-plate observed-table) (on rear-tart observed-table))"
+            },
+            {
+              "index": 5,
+              "instruction": "Pull tray out.",
+              "object_ids": [
+                "dish_rack__tray_slide"
+              ],
+              "precondition": "(and (not (open dish-rack--tray-slide)) (held dish-rack--tray-slide))",
+              "effect": "(and (open dish-rack--tray-slide))",
+              "state_after": "(and (not (held pink-plate)) (not (open air-fryer--basket-slide)) (not (slotted pink-plate dish-rack)) (not (upright pink-plate)) (held dish-rack--tray-slide) (in pink-bowl dish-rack--tray-slide) (on blue-bowl air-fryer) (on cream-plate green-plate) (on front-tart observed-table) (on green-bowl air-fryer) (on green-plate observed-table) (on pink-plate observed-table) (on rear-tart observed-table) (open dish-rack--tray-slide))"
+            },
+            {
+              "index": 6,
+              "instruction": "Release handle.",
+              "object_ids": [
+                "dish_rack__tray_slide"
+              ],
+              "precondition": "(and (held dish-rack--tray-slide))",
+              "effect": "(and (not (held dish-rack--tray-slide)))",
+              "state_after": "(and (not (held dish-rack--tray-slide)) (not (held pink-plate)) (not (open air-fryer--basket-slide)) (not (slotted pink-plate dish-rack)) (not (upright pink-plate)) (in pink-bowl dish-rack--tray-slide) (on blue-bowl air-fryer) (on cream-plate green-plate) (on front-tart observed-table) (on green-bowl air-fryer) (on green-plate observed-table) (on pink-plate observed-table) (on rear-tart observed-table) (open dish-rack--tray-slide))"
+            },
+            {
+              "index": 7,
+              "instruction": "Lift pink bowl.",
+              "object_ids": [
+                "pink_bowl",
+                "dish_rack__tray_slide"
+              ],
+              "precondition": "(and (in pink-bowl dish-rack--tray-slide) (open dish-rack--tray-slide))",
+              "effect": "(and (not (in pink-bowl dish-rack--tray-slide)) (held pink-bowl))",
+              "state_after": "(and (not (held dish-rack--tray-slide)) (not (held pink-plate)) (not (in pink-bowl dish-rack--tray-slide)) (not (open air-fryer--basket-slide)) (not (slotted pink-plate dish-rack)) (not (upright pink-plate)) (held pink-bowl) (on blue-bowl air-fryer) (on cream-plate green-plate) (on front-tart observed-table) (on green-bowl air-fryer) (on green-plate observed-table) (on pink-plate observed-table) (on rear-tart observed-table) (open dish-rack--tray-slide))"
+            },
+            {
+              "index": 8,
+              "instruction": "Place on table beside pink plate.",
+              "object_ids": [
+                "pink_bowl",
+                "pink_plate",
+                "observed_table"
+              ],
+              "precondition": "(and (held pink-bowl) (on pink-plate observed-table))",
+              "effect": "(and (not (held pink-bowl)) (near pink-bowl pink-plate) (on pink-bowl observed-table))",
+              "state_after": "(and (not (held dish-rack--tray-slide)) (not (held pink-bowl)) (not (held pink-plate)) (not (in pink-bowl dish-rack--tray-slide)) (not (open air-fryer--basket-slide)) (not (slotted pink-plate dish-rack)) (not (upright pink-plate)) (near pink-bowl pink-plate) (on blue-bowl air-fryer) (on cream-plate green-plate) (on front-tart observed-table) (on green-bowl air-fryer) (on green-plate observed-table) (on pink-bowl observed-table) (on pink-plate observed-table) (on rear-tart observed-table) (open dish-rack--tray-slide))"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "task_name": "clear_fryer",
+      "required_initial_facts": "(and (on blue-bowl air-fryer) (on green-bowl air-fryer))",
+      "feasible": true,
+      "paths": [
+        {
+          "path_id": "path-1",
+          "atomic_steps": [
+            {
+              "index": 1,
+              "instruction": "Lift blue bowl.",
+              "object_ids": [
+                "blue_bowl"
+              ],
+              "precondition": "(and (on blue-bowl air-fryer))",
+              "effect": "(and (not (on blue-bowl air-fryer)) (held blue-bowl))",
+              "state_after": "(and (not (on blue-bowl air-fryer)) (not (open air-fryer--basket-slide)) (not (open dish-rack--tray-slide)) (held blue-bowl) (in pink-bowl dish-rack--tray-slide) (on cream-plate green-plate) (on front-tart observed-table) (on green-bowl air-fryer) (on green-plate observed-table) (on rear-tart observed-table) (slotted pink-plate dish-rack) (upright pink-plate))"
+            },
+            {
+              "index": 2,
+              "instruction": "Set on table.",
+              "object_ids": [
+                "blue_bowl",
+                "observed_table"
+              ],
+              "precondition": "(and (held blue-bowl))",
+              "effect": "(and (not (held blue-bowl)) (on blue-bowl observed-table))",
+              "state_after": "(and (not (held blue-bowl)) (not (on blue-bowl air-fryer)) (not (open air-fryer--basket-slide)) (not (open dish-rack--tray-slide)) (in pink-bowl dish-rack--tray-slide) (on blue-bowl observed-table) (on cream-plate green-plate) (on front-tart observed-table) (on green-bowl air-fryer) (on green-plate observed-table) (on rear-tart observed-table) (slotted pink-plate dish-rack) (upright pink-plate))"
+            },
+            {
+              "index": 3,
+              "instruction": "Lift green bowl.",
+              "object_ids": [
+                "green_bowl"
+              ],
+              "precondition": "(and (on green-bowl air-fryer))",
+              "effect": "(and (not (on green-bowl air-fryer)) (held green-bowl))",
+              "state_after": "(and (not (held blue-bowl)) (not (on blue-bowl air-fryer)) (not (on green-bowl air-fryer)) (not (open air-fryer--basket-slide)) (not (open dish-rack--tray-slide)) (held green-bowl) (in pink-bowl dish-rack--tray-slide) (on blue-bowl observed-table) (on cream-plate green-plate) (on front-tart observed-table) (on green-plate observed-table) (on rear-tart observed-table) (slotted pink-plate dish-rack) (upright pink-plate))"
+            },
+            {
+              "index": 4,
+              "instruction": "Set on table.",
+              "object_ids": [
+                "green_bowl",
+                "observed_table"
+              ],
+              "precondition": "(and (held green-bowl))",
+              "effect": "(and (not (held green-bowl)) (on green-bowl observed-table))",
+              "state_after": "(and (not (held blue-bowl)) (not (held green-bowl)) (not (on blue-bowl air-fryer)) (not (on green-bowl air-fryer)) (not (open air-fryer--basket-slide)) (not (open dish-rack--tray-slide)) (in pink-bowl dish-rack--tray-slide) (on blue-bowl observed-table) (on cream-plate green-plate) (on front-tart observed-table) (on green-bowl observed-table) (on green-plate observed-table) (on rear-tart observed-table) (slotted pink-plate dish-rack) (upright pink-plate))"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "task_name": "matching_sets",
+      "required_initial_facts": "(and (not (open dish-rack--tray-slide)) (in pink-bowl dish-rack--tray-slide) (on blue-bowl air-fryer) (on cream-plate green-plate) (on green-bowl air-fryer) (on green-plate observed-table) (slotted pink-plate dish-rack) (upright pink-plate))",
+      "feasible": true,
+      "paths": [
+        {
+          "path_id": "path-1",
+          "atomic_steps": [
+            {
+              "index": 1,
+              "instruction": "Lift cream plate.",
+              "object_ids": [
+                "cream_plate"
+              ],
+              "precondition": "(and (on cream-plate green-plate))",
+              "effect": "(and (not (on cream-plate green-plate)) (held cream-plate))",
+              "state_after": "(and (not (on cream-plate green-plate)) (not (open air-fryer--basket-slide)) (not (open dish-rack--tray-slide)) (held cream-plate) (in pink-bowl dish-rack--tray-slide) (on blue-bowl air-fryer) (on front-tart observed-table) (on green-bowl air-fryer) (on green-plate observed-table) (on rear-tart observed-table) (slotted pink-plate dish-rack) (upright pink-plate))"
+            },
+            {
+              "index": 2,
+              "instruction": "Set separately on table.",
+              "object_ids": [
+                "cream_plate",
+                "observed_table"
+              ],
+              "precondition": "(and (held cream-plate))",
+              "effect": "(and (not (held cream-plate)) (on cream-plate observed-table))",
+              "state_after": "(and (not (held cream-plate)) (not (on cream-plate green-plate)) (not (open air-fryer--basket-slide)) (not (open dish-rack--tray-slide)) (in pink-bowl dish-rack--tray-slide) (on blue-bowl air-fryer) (on cream-plate observed-table) (on front-tart observed-table) (on green-bowl air-fryer) (on green-plate observed-table) (on rear-tart observed-table) (slotted pink-plate dish-rack) (upright pink-plate))"
+            },
+            {
+              "index": 3,
+              "instruction": "Lift blue bowl.",
+              "object_ids": [
+                "blue_bowl"
+              ],
+              "precondition": "(and (on blue-bowl air-fryer))",
+              "effect": "(and (not (on blue-bowl air-fryer)) (held blue-bowl))",
+              "state_after": "(and (not (held cream-plate)) (not (on blue-bowl air-fryer)) (not (on cream-plate green-plate)) (not (open air-fryer--basket-slide)) (not (open dish-rack--tray-slide)) (held blue-bowl) (in pink-bowl dish-rack--tray-slide) (on cream-plate observed-table) (on front-tart observed-table) (on green-bowl air-fryer) (on green-plate observed-table) (on rear-tart observed-table) (slotted pink-plate dish-rack) (upright pink-plate))"
+            },
+            {
+              "index": 4,
+              "instruction": "Set beside cream plate.",
+              "object_ids": [
+                "blue_bowl",
+                "cream_plate",
+                "observed_table"
+              ],
+              "precondition": "(and (held blue-bowl) (on cream-plate observed-table))",
+              "effect": "(and (not (held blue-bowl)) (near blue-bowl cream-plate) (on blue-bowl observed-table))",
+              "state_after": "(and (not (held blue-bowl)) (not (held cream-plate)) (not (on blue-bowl air-fryer)) (not (on cream-plate green-plate)) (not (open air-fryer--basket-slide)) (not (open dish-rack--tray-slide)) (in pink-bowl dish-rack--tray-slide) (near blue-bowl cream-plate) (on blue-bowl observed-table) (on cream-plate observed-table) (on front-tart observed-table) (on green-bowl air-fryer) (on green-plate observed-table) (on rear-tart observed-table) (slotted pink-plate dish-rack) (upright pink-plate))"
+            },
+            {
+              "index": 5,
+              "instruction": "Lift green bowl.",
+              "object_ids": [
+                "green_bowl"
+              ],
+              "precondition": "(and (on green-bowl air-fryer))",
+              "effect": "(and (not (on green-bowl air-fryer)) (held green-bowl))",
+              "state_after": "(and (not (held blue-bowl)) (not (held cream-plate)) (not (on blue-bowl air-fryer)) (not (on cream-plate green-plate)) (not (on green-bowl air-fryer)) (not (open air-fryer--basket-slide)) (not (open dish-rack--tray-slide)) (held green-bowl) (in pink-bowl dish-rack--tray-slide) (near blue-bowl cream-plate) (on blue-bowl observed-table) (on cream-plate observed-table) (on front-tart observed-table) (on green-plate observed-table) (on rear-tart observed-table) (slotted pink-plate dish-rack) (upright pink-plate))"
+            },
+            {
+              "index": 6,
+              "instruction": "Set beside green plate.",
+              "object_ids": [
+                "green_bowl",
+                "green_plate",
+                "observed_table"
+              ],
+              "precondition": "(and (held green-bowl) (on green-plate observed-table))",
+              "effect": "(and (not (held green-bowl)) (near green-bowl green-plate) (on green-bowl observed-table))",
+              "state_after": "(and (not (held blue-bowl)) (not (held cream-plate)) (not (held green-bowl)) (not (on blue-bowl air-fryer)) (not (on cream-plate green-plate)) (not (on green-bowl air-fryer)) (not (open air-fryer--basket-slide)) (not (open dish-rack--tray-slide)) (in pink-bowl dish-rack--tray-slide) (near blue-bowl cream-plate) (near green-bowl green-plate) (on blue-bowl observed-table) (on cream-plate observed-table) (on front-tart observed-table) (on green-bowl observed-table) (on green-plate observed-table) (on rear-tart observed-table) (slotted pink-plate dish-rack) (upright pink-plate))"
+            },
+            {
+              "index": 7,
+              "instruction": "Lift pink plate out of slot.",
+              "object_ids": [
+                "pink_plate",
+                "dish_rack"
+              ],
+              "precondition": "(and (slotted pink-plate dish-rack))",
+              "effect": "(and (not (slotted pink-plate dish-rack)) (held pink-plate))",
+              "state_after": "(and (not (held blue-bowl)) (not (held cream-plate)) (not (held green-bowl)) (not (on blue-bowl air-fryer)) (not (on cream-plate green-plate)) (not (on green-bowl air-fryer)) (not (open air-fryer--basket-slide)) (not (open dish-rack--tray-slide)) (not (slotted pink-plate dish-rack)) (held pink-plate) (in pink-bowl dish-rack--tray-slide) (near blue-bowl cream-plate) (near green-bowl green-plate) (on blue-bowl observed-table) (on cream-plate observed-table) (on front-tart observed-table) (on green-bowl observed-table) (on green-plate observed-table) (on rear-tart observed-table) (upright pink-plate))"
+            },
+            {
+              "index": 8,
+              "instruction": "Turn plate face up.",
+              "object_ids": [
+                "pink_plate"
+              ],
+              "precondition": "(and (held pink-plate) (upright pink-plate))",
+              "effect": "(and (not (upright pink-plate)))",
+              "state_after": "(and (not (held blue-bowl)) (not (held cream-plate)) (not (held green-bowl)) (not (on blue-bowl air-fryer)) (not (on cream-plate green-plate)) (not (on green-bowl air-fryer)) (not (open air-fryer--basket-slide)) (not (open dish-rack--tray-slide)) (not (slotted pink-plate dish-rack)) (not (upright pink-plate)) (held pink-plate) (in pink-bowl dish-rack--tray-slide) (near blue-bowl cream-plate) (near green-bowl green-plate) (on blue-bowl observed-table) (on cream-plate observed-table) (on front-tart observed-table) (on green-bowl observed-table) (on green-plate observed-table) (on rear-tart observed-table))"
+            },
+            {
+              "index": 9,
+              "instruction": "Place on table apart from other pairs.",
+              "object_ids": [
+                "pink_plate",
+                "observed_table"
+              ],
+              "precondition": "(and (not (upright pink-plate)) (held pink-plate))",
+              "effect": "(and (not (held pink-plate)) (on pink-plate observed-table))",
+              "state_after": "(and (not (held blue-bowl)) (not (held cream-plate)) (not (held green-bowl)) (not (held pink-plate)) (not (on blue-bowl air-fryer)) (not (on cream-plate green-plate)) (not (on green-bowl air-fryer)) (not (open air-fryer--basket-slide)) (not (open dish-rack--tray-slide)) (not (slotted pink-plate dish-rack)) (not (upright pink-plate)) (in pink-bowl dish-rack--tray-slide) (near blue-bowl cream-plate) (near green-bowl green-plate) (on blue-bowl observed-table) (on cream-plate observed-table) (on front-tart observed-table) (on green-bowl observed-table) (on green-plate observed-table) (on pink-plate observed-table) (on rear-tart observed-table))"
+            },
+            {
+              "index": 10,
+              "instruction": "Grasp tray handle.",
+              "object_ids": [
+                "dish_rack__tray_slide"
+              ],
+              "precondition": "(and)",
+              "effect": "(and (held dish-rack--tray-slide))",
+              "state_after": "(and (not (held blue-bowl)) (not (held cream-plate)) (not (held green-bowl)) (not (held pink-plate)) (not (on blue-bowl air-fryer)) (not (on cream-plate green-plate)) (not (on green-bowl air-fryer)) (not (open air-fryer--basket-slide)) (not (open dish-rack--tray-slide)) (not (slotted pink-plate dish-rack)) (not (upright pink-plate)) (held dish-rack--tray-slide) (in pink-bowl dish-rack--tray-slide) (near blue-bowl cream-plate) (near green-bowl green-plate) (on blue-bowl observed-table) (on cream-plate observed-table) (on front-tart observed-table) (on green-bowl observed-table) (on green-plate observed-table) (on pink-plate observed-table) (on rear-tart observed-table))"
+            },
+            {
+              "index": 11,
+              "instruction": "Pull tray out.",
+              "object_ids": [
+                "dish_rack__tray_slide"
+              ],
+              "precondition": "(and (not (open dish-rack--tray-slide)) (held dish-rack--tray-slide))",
+              "effect": "(and (open dish-rack--tray-slide))",
+              "state_after": "(and (not (held blue-bowl)) (not (held cream-plate)) (not (held green-bowl)) (not (held pink-plate)) (not (on blue-bowl air-fryer)) (not (on cream-plate green-plate)) (not (on green-bowl air-fryer)) (not (open air-fryer--basket-slide)) (not (slotted pink-plate dish-rack)) (not (upright pink-plate)) (held dish-rack--tray-slide) (in pink-bowl dish-rack--tray-slide) (near blue-bowl cream-plate) (near green-bowl green-plate) (on blue-bowl observed-table) (on cream-plate observed-table) (on front-tart observed-table) (on green-bowl observed-table) (on green-plate observed-table) (on pink-plate observed-table) (on rear-tart observed-table) (open dish-rack--tray-slide))"
+            },
+            {
+              "index": 12,
+              "instruction": "Release tray.",
+              "object_ids": [
+                "dish_rack__tray_slide"
+              ],
+              "precondition": "(and (held dish-rack--tray-slide))",
+              "effect": "(and (not (held dish-rack--tray-slide)))",
+              "state_after": "(and (not (held blue-bowl)) (not (held cream-plate)) (not (held dish-rack--tray-slide)) (not (held green-bowl)) (not (held pink-plate)) (not (on blue-bowl air-fryer)) (not (on cream-plate green-plate)) (not (on green-bowl air-fryer)) (not (open air-fryer--basket-slide)) (not (slotted pink-plate dish-rack)) (not (upright pink-plate)) (in pink-bowl dish-rack--tray-slide) (near blue-bowl cream-plate) (near green-bowl green-plate) (on blue-bowl observed-table) (on cream-plate observed-table) (on front-tart observed-table) (on green-bowl observed-table) (on green-plate observed-table) (on pink-plate observed-table) (on rear-tart observed-table) (open dish-rack--tray-slide))"
+            },
+            {
+              "index": 13,
+              "instruction": "Lift pink bowl.",
+              "object_ids": [
+                "pink_bowl",
+                "dish_rack__tray_slide"
+              ],
+              "precondition": "(and (in pink-bowl dish-rack--tray-slide) (open dish-rack--tray-slide))",
+              "effect": "(and (not (in pink-bowl dish-rack--tray-slide)) (held pink-bowl))",
+              "state_after": "(and (not (held blue-bowl)) (not (held cream-plate)) (not (held dish-rack--tray-slide)) (not (held green-bowl)) (not (held pink-plate)) (not (in pink-bowl dish-rack--tray-slide)) (not (on blue-bowl air-fryer)) (not (on cream-plate green-plate)) (not (on green-bowl air-fryer)) (not (open air-fryer--basket-slide)) (not (slotted pink-plate dish-rack)) (not (upright pink-plate)) (held pink-bowl) (near blue-bowl cream-plate) (near green-bowl green-plate) (on blue-bowl observed-table) (on cream-plate observed-table) (on front-tart observed-table) (on green-bowl observed-table) (on green-plate observed-table) (on pink-plate observed-table) (on rear-tart observed-table) (open dish-rack--tray-slide))"
+            },
+            {
+              "index": 14,
+              "instruction": "Set beside pink plate.",
+              "object_ids": [
+                "pink_bowl",
+                "pink_plate",
+                "observed_table"
+              ],
+              "precondition": "(and (held pink-bowl) (on pink-plate observed-table))",
+              "effect": "(and (not (held pink-bowl)) (near pink-bowl pink-plate) (on pink-bowl observed-table))",
+              "state_after": "(and (not (held blue-bowl)) (not (held cream-plate)) (not (held dish-rack--tray-slide)) (not (held green-bowl)) (not (held pink-bowl)) (not (held pink-plate)) (not (in pink-bowl dish-rack--tray-slide)) (not (on blue-bowl air-fryer)) (not (on cream-plate green-plate)) (not (on green-bowl air-fryer)) (not (open air-fryer--basket-slide)) (not (slotted pink-plate dish-rack)) (not (upright pink-plate)) (near blue-bowl cream-plate) (near green-bowl green-plate) (near pink-bowl pink-plate) (on blue-bowl observed-table) (on cream-plate observed-table) (on front-tart observed-table) (on green-bowl observed-table) (on green-plate observed-table) (on pink-bowl observed-table) (on pink-plate observed-table) (on rear-tart observed-table) (open dish-rack--tray-slide))"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "task_name": "store_lower_plates",
+      "required_initial_facts": "(and (not (open dish-rack--tray-slide)) (on cream-plate green-plate) (on green-plate observed-table))",
+      "feasible": true,
+      "paths": [
+        {
+          "path_id": "path-1",
+          "atomic_steps": [
+            {
+              "index": 1,
+              "instruction": "Grasp tray handle.",
+              "object_ids": [
+                "dish_rack__tray_slide"
+              ],
+              "precondition": "(and)",
+              "effect": "(and (held dish-rack--tray-slide))",
+              "state_after": "(and (not (open air-fryer--basket-slide)) (not (open dish-rack--tray-slide)) (held dish-rack--tray-slide) (in pink-bowl dish-rack--tray-slide) (on blue-bowl air-fryer) (on cream-plate green-plate) (on front-tart observed-table) (on green-bowl air-fryer) (on green-plate observed-table) (on rear-tart observed-table) (slotted pink-plate dish-rack) (upright pink-plate))"
+            },
+            {
+              "index": 2,
+              "instruction": "Pull tray out.",
+              "object_ids": [
+                "dish_rack__tray_slide"
+              ],
+              "precondition": "(and (not (open dish-rack--tray-slide)) (held dish-rack--tray-slide))",
+              "effect": "(and (open dish-rack--tray-slide))",
+              "state_after": "(and (not (open air-fryer--basket-slide)) (held dish-rack--tray-slide) (in pink-bowl dish-rack--tray-slide) (on blue-bowl air-fryer) (on cream-plate green-plate) (on front-tart observed-table) (on green-bowl air-fryer) (on green-plate observed-table) (on rear-tart observed-table) (open dish-rack--tray-slide) (slotted pink-plate dish-rack) (upright pink-plate))"
+            },
+            {
+              "index": 3,
+              "instruction": "Release tray.",
+              "object_ids": [
+                "dish_rack__tray_slide"
+              ],
+              "precondition": "(and (held dish-rack--tray-slide))",
+              "effect": "(and (not (held dish-rack--tray-slide)))",
+              "state_after": "(and (not (held dish-rack--tray-slide)) (not (open air-fryer--basket-slide)) (in pink-bowl dish-rack--tray-slide) (on blue-bowl air-fryer) (on cream-plate green-plate) (on front-tart observed-table) (on green-bowl air-fryer) (on green-plate observed-table) (on rear-tart observed-table) (open dish-rack--tray-slide) (slotted pink-plate dish-rack) (upright pink-plate))"
+            },
+            {
+              "index": 4,
+              "instruction": "Lift cream plate.",
+              "object_ids": [
+                "cream_plate"
+              ],
+              "precondition": "(and (on cream-plate green-plate))",
+              "effect": "(and (not (on cream-plate green-plate)) (held cream-plate))",
+              "state_after": "(and (not (held dish-rack--tray-slide)) (not (on cream-plate green-plate)) (not (open air-fryer--basket-slide)) (held cream-plate) (in pink-bowl dish-rack--tray-slide) (on blue-bowl air-fryer) (on front-tart observed-table) (on green-bowl air-fryer) (on green-plate observed-table) (on rear-tart observed-table) (open dish-rack--tray-slide) (slotted pink-plate dish-rack) (upright pink-plate))"
+            },
+            {
+              "index": 5,
+              "instruction": "Place cream plate flat in free tray space beside bowl.",
+              "object_ids": [
+                "cream_plate",
+                "dish_rack__tray_slide"
+              ],
+              "precondition": "(and (held cream-plate) (open dish-rack--tray-slide))",
+              "effect": "(and (not (held cream-plate)) (in cream-plate dish-rack--tray-slide))",
+              "state_after": "(and (not (held cream-plate)) (not (held dish-rack--tray-slide)) (not (on cream-plate green-plate)) (not (open air-fryer--basket-slide)) (in cream-plate dish-rack--tray-slide) (in pink-bowl dish-rack--tray-slide) (on blue-bowl air-fryer) (on front-tart observed-table) (on green-bowl air-fryer) (on green-plate observed-table) (on rear-tart observed-table) (open dish-rack--tray-slide) (slotted pink-plate dish-rack) (upright pink-plate))"
+            },
+            {
+              "index": 6,
+              "instruction": "Lift green plate.",
+              "object_ids": [
+                "green_plate"
+              ],
+              "precondition": "(and (not (on cream-plate green-plate)) (on green-plate observed-table))",
+              "effect": "(and (not (on green-plate observed-table)) (held green-plate))",
+              "state_after": "(and (not (held cream-plate)) (not (held dish-rack--tray-slide)) (not (on cream-plate green-plate)) (not (on green-plate observed-table)) (not (open air-fryer--basket-slide)) (held green-plate) (in cream-plate dish-rack--tray-slide) (in pink-bowl dish-rack--tray-slide) (on blue-bowl air-fryer) (on front-tart observed-table) (on green-bowl air-fryer) (on rear-tart observed-table) (open dish-rack--tray-slide) (slotted pink-plate dish-rack) (upright pink-plate))"
+            },
+            {
+              "index": 7,
+              "instruction": "Stack green plate on cream plate in tray.",
+              "object_ids": [
+                "green_plate",
+                "cream_plate",
+                "dish_rack__tray_slide"
+              ],
+              "precondition": "(and (held green-plate) (in cream-plate dish-rack--tray-slide) (open dish-rack--tray-slide))",
+              "effect": "(and (not (held green-plate)) (in green-plate dish-rack--tray-slide) (on green-plate cream-plate))",
+              "state_after": "(and (not (held cream-plate)) (not (held dish-rack--tray-slide)) (not (held green-plate)) (not (on cream-plate green-plate)) (not (on green-plate observed-table)) (not (open air-fryer--basket-slide)) (in cream-plate dish-rack--tray-slide) (in green-plate dish-rack--tray-slide) (in pink-bowl dish-rack--tray-slide) (on blue-bowl air-fryer) (on front-tart observed-table) (on green-bowl air-fryer) (on green-plate cream-plate) (on rear-tart observed-table) (open dish-rack--tray-slide) (slotted pink-plate dish-rack) (upright pink-plate))"
+            },
+            {
+              "index": 8,
+              "instruction": "Push tray in.",
+              "object_ids": [
+                "dish_rack__tray_slide"
+              ],
+              "precondition": "(and (open dish-rack--tray-slide))",
+              "effect": "(and (not (open dish-rack--tray-slide)))",
+              "state_after": "(and (not (held cream-plate)) (not (held dish-rack--tray-slide)) (not (held green-plate)) (not (on cream-plate green-plate)) (not (on green-plate observed-table)) (not (open air-fryer--basket-slide)) (not (open dish-rack--tray-slide)) (in cream-plate dish-rack--tray-slide) (in green-plate dish-rack--tray-slide) (in pink-bowl dish-rack--tray-slide) (on blue-bowl air-fryer) (on front-tart observed-table) (on green-bowl air-fryer) (on green-plate cream-plate) (on rear-tart observed-table) (slotted pink-plate dish-rack) (upright pink-plate))"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "task_name": "prepare_one",
+      "required_initial_facts": "(and (not (open air-fryer--basket-slide)) (on cream-plate green-plate) (on front-tart observed-table) (on rear-tart observed-table))",
+      "feasible": true,
+      "paths": [
+        {
+          "path_id": "path-1",
+          "atomic_steps": [
+            {
+              "index": 1,
+              "instruction": "Grasp basket handle.",
+              "object_ids": [
+                "air_fryer__basket_slide"
+              ],
+              "precondition": "(and)",
+              "effect": "(and (held air-fryer--basket-slide))",
+              "state_after": "(and (not (open air-fryer--basket-slide)) (not (open dish-rack--tray-slide)) (held air-fryer--basket-slide) (in pink-bowl dish-rack--tray-slide) (on blue-bowl air-fryer) (on cream-plate green-plate) (on front-tart observed-table) (on green-bowl air-fryer) (on green-plate observed-table) (on rear-tart observed-table) (slotted pink-plate dish-rack) (upright pink-plate))"
+            },
+            {
+              "index": 2,
+              "instruction": "Pull basket open.",
+              "object_ids": [
+                "air_fryer__basket_slide"
+              ],
+              "precondition": "(and (not (open air-fryer--basket-slide)) (held air-fryer--basket-slide))",
+              "effect": "(and (open air-fryer--basket-slide))",
+              "state_after": "(and (not (open dish-rack--tray-slide)) (held air-fryer--basket-slide) (in pink-bowl dish-rack--tray-slide) (on blue-bowl air-fryer) (on cream-plate green-plate) (on front-tart observed-table) (on green-bowl air-fryer) (on green-plate observed-table) (on rear-tart observed-table) (open air-fryer--basket-slide) (slotted pink-plate dish-rack) (upright pink-plate))"
+            },
+            {
+              "index": 3,
+              "instruction": "Release handle.",
+              "object_ids": [
+                "air_fryer__basket_slide"
+              ],
+              "precondition": "(and (held air-fryer--basket-slide))",
+              "effect": "(and (not (held air-fryer--basket-slide)))",
+              "state_after": "(and (not (held air-fryer--basket-slide)) (not (open dish-rack--tray-slide)) (in pink-bowl dish-rack--tray-slide) (on blue-bowl air-fryer) (on cream-plate green-plate) (on front-tart observed-table) (on green-bowl air-fryer) (on green-plate observed-table) (on rear-tart observed-table) (open air-fryer--basket-slide) (slotted pink-plate dish-rack) (upright pink-plate))"
+            },
+            {
+              "index": 4,
+              "instruction": "Lift front tart.",
+              "object_ids": [
+                "front_tart"
+              ],
+              "precondition": "(and (on front-tart observed-table))",
+              "effect": "(and (not (on front-tart observed-table)) (held front-tart))",
+              "state_after": "(and (not (held air-fryer--basket-slide)) (not (on front-tart observed-table)) (not (open dish-rack--tray-slide)) (held front-tart) (in pink-bowl dish-rack--tray-slide) (on blue-bowl air-fryer) (on cream-plate green-plate) (on green-bowl air-fryer) (on green-plate observed-table) (on rear-tart observed-table) (open air-fryer--basket-slide) (slotted pink-plate dish-rack) (upright pink-plate))"
+            },
+            {
+              "index": 5,
+              "instruction": "Place in open basket.",
+              "object_ids": [
+                "front_tart",
+                "air_fryer__basket_slide"
+              ],
+              "precondition": "(and (held front-tart) (open air-fryer--basket-slide))",
+              "effect": "(and (not (held front-tart)) (in front-tart air-fryer--basket-slide))",
+              "state_after": "(and (not (held air-fryer--basket-slide)) (not (held front-tart)) (not (on front-tart observed-table)) (not (open dish-rack--tray-slide)) (in front-tart air-fryer--basket-slide) (in pink-bowl dish-rack--tray-slide) (on blue-bowl air-fryer) (on cream-plate green-plate) (on green-bowl air-fryer) (on green-plate observed-table) (on rear-tart observed-table) (open air-fryer--basket-slide) (slotted pink-plate dish-rack) (upright pink-plate))"
+            },
+            {
+              "index": 6,
+              "instruction": "Lift cream plate.",
+              "object_ids": [
+                "cream_plate"
+              ],
+              "precondition": "(and (on cream-plate green-plate))",
+              "effect": "(and (not (on cream-plate green-plate)) (held cream-plate))",
+              "state_after": "(and (not (held air-fryer--basket-slide)) (not (held front-tart)) (not (on cream-plate green-plate)) (not (on front-tart observed-table)) (not (open dish-rack--tray-slide)) (held cream-plate) (in front-tart air-fryer--basket-slide) (in pink-bowl dish-rack--tray-slide) (on blue-bowl air-fryer) (on green-bowl air-fryer) (on green-plate observed-table) (on rear-tart observed-table) (open air-fryer--basket-slide) (slotted pink-plate dish-rack) (upright pink-plate))"
+            },
+            {
+              "index": 7,
+              "instruction": "Set on table.",
+              "object_ids": [
+                "cream_plate",
+                "observed_table"
+              ],
+              "precondition": "(and (held cream-plate))",
+              "effect": "(and (not (held cream-plate)) (on cream-plate observed-table))",
+              "state_after": "(and (not (held air-fryer--basket-slide)) (not (held cream-plate)) (not (held front-tart)) (not (on cream-plate green-plate)) (not (on front-tart observed-table)) (not (open dish-rack--tray-slide)) (in front-tart air-fryer--basket-slide) (in pink-bowl dish-rack--tray-slide) (on blue-bowl air-fryer) (on cream-plate observed-table) (on green-bowl air-fryer) (on green-plate observed-table) (on rear-tart observed-table) (open air-fryer--basket-slide) (slotted pink-plate dish-rack) (upright pink-plate))"
+            },
+            {
+              "index": 8,
+              "instruction": "Lift rear tart.",
+              "object_ids": [
+                "rear_tart"
+              ],
+              "precondition": "(and (on rear-tart observed-table))",
+              "effect": "(and (not (on rear-tart observed-table)) (held rear-tart))",
+              "state_after": "(and (not (held air-fryer--basket-slide)) (not (held cream-plate)) (not (held front-tart)) (not (on cream-plate green-plate)) (not (on front-tart observed-table)) (not (on rear-tart observed-table)) (not (open dish-rack--tray-slide)) (held rear-tart) (in front-tart air-fryer--basket-slide) (in pink-bowl dish-rack--tray-slide) (on blue-bowl air-fryer) (on cream-plate observed-table) (on green-bowl air-fryer) (on green-plate observed-table) (open air-fryer--basket-slide) (slotted pink-plate dish-rack) (upright pink-plate))"
+            },
+            {
+              "index": 9,
+              "instruction": "Place on cream plate.",
+              "object_ids": [
+                "rear_tart",
+                "cream_plate"
+              ],
+              "precondition": "(and (held rear-tart))",
+              "effect": "(and (not (held rear-tart)) (on rear-tart cream-plate))",
+              "state_after": "(and (not (held air-fryer--basket-slide)) (not (held cream-plate)) (not (held front-tart)) (not (held rear-tart)) (not (on cream-plate green-plate)) (not (on front-tart observed-table)) (not (on rear-tart observed-table)) (not (open dish-rack--tray-slide)) (in front-tart air-fryer--basket-slide) (in pink-bowl dish-rack--tray-slide) (on blue-bowl air-fryer) (on cream-plate observed-table) (on green-bowl air-fryer) (on green-plate observed-table) (on rear-tart cream-plate) (open air-fryer--basket-slide) (slotted pink-plate dish-rack) (upright pink-plate))"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "equivalent_task_groups": []
+}

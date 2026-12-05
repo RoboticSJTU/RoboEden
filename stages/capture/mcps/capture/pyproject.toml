@@ -1,0 +1,12 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+[project]
+name = "roboeden-capture-mcp"
+version = "0.1.0"
+requires-python = ">=3.11"
+dependencies = ["mcp>=1.30,<2", "roboeden-capture"]
+[project.scripts]
+roboeden-capture-mcp = "roboeden_capture_mcp.server:main"
+[tool.setuptools.packages.find]
+where = ["src"]

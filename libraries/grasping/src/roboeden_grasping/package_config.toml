@@ -1,0 +1,85 @@
+# Shared configuration for RoboEden Python packages.
+# Each package owns its namespace; add future packages as sibling tables.
+schema_version = 1
+
+[pointcloud]
+# Circumsphere radius of an occupied voxel; independent of collision padding.
+voxel_radius_m = 0.005
+
+# Target-only correction after mask/depth association; never edits collision clouds.
+[pointcloud.target_postprocess]
+# Euclidean connectivity and maximum distance of every recovered point to the target.
+# Zero radius or zero budget disables both completion and isolated-cluster removal.
+radius_m = 0.02
+# Maximum distinct fused voxel points in each recoverable/removable small cluster.
+max_isolated_points = 8
+
+[motion_planning]
+# Radius of each VAMP obstacle point, independent of the voxel grid resolution.
+point_radius_m = 0.002
+# Robot-managed collision cloud: spherical workspace centered on robot base (metres).
+workspace_radius_m = 1.5
+
+[motion_planning.interpolation]
+# Output interpolation density in native joint-space distance units.
+# Start with the current published models' density (32). This does not change
+# the compiled collision-check resolution and is not a strict max-step bound.
+resolution = 32
+
+[motion_planning.tracking]
+# Maximum Cartesian spacing for pick/place straight-line IK targets, in metres.
+cartesian_spacing_m = 0.02
+
+[motion_planning.execution]
+# Common arm-joint target speed for all pick/place phases, in radians/second.
+joint_speed_rad_s = 0.6
+
+
+[robot.attachment]
+# Coarsen the convex-volume grid when needed; never truncate its sphere cover.
+max_spheres = 4096
+max_protrusion_m = 0.005
+max_uncovered_gap_m = 0.005
+
+[grasping]
+max_view_approach_angle_deg = 75.0
+friction_coefficient = 0.5
+surface_spacing_m = 0.002
+contact_tolerance_m = 0.002
+min_contact_area_m2 = 0.000016
+edge_margin_m = 0.001
+clearance_m = 0.0003
+# Maximum upward adjustment against local collision points before screening.
+max_local_lift_m = 0.03
+# GPU chunk budgets, interval iteration limit, and tangency separation.
+local_lift_pose_chunk = 64
+local_lift_point_chunk = 2048
+local_lift_max_iterations = 64
+local_lift_epsilon_m = 0.00001
+approach_m = 0.08
+collision_spacing_m = 0.005
+max_surface_points = 8000
+max_anchors = 192
+max_candidates = 3072
+roll_samples = 8
+# Shallower sampling allowance along each pose's approach axis; 0 = deepest only.
+depth_relaxation_m = 0.0
+robustness_translation_m = 0.001
+normal_margin_deg = 2.0
+outline_depth_m = 0.008
+balance_weight = 0.5
+
+[grasping_network]
+proposal_count = 3072
+proposal_chunk = 256
+
+[grasping_support]
+# Visible background ring around the observed target footprint.
+search_radius_m = 0.04
+exclusion_margin_m = 0.004
+distance_tolerance_m = 0.003
+max_tilt_deg = 20.0
+min_points = 30
+min_sectors = 3
+max_samples = 4096
+hypothesis_count = 128

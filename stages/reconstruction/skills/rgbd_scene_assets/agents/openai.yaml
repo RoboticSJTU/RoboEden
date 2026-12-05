@@ -1,0 +1,4 @@
+interface:
+  display_name: "Recorded RGB-D Scene Reconstruction"
+  short_description: "Reconstruct and package interactive scenes from recorded RGB-D"
+  default_prompt: "Use $rgbd-scene-assets. Import the specified recording, reconstruct and place the objects, verify articulated motion, and deliver the Stage 3 bundle."

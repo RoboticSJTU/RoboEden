@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "asset-conversion-mcp"
+version = "0.1.0"
+description = "Isolated Blender to GLB conversion tools for robotics agents"
+requires-python = ">=3.11"
+dependencies = ["mcp>=1.30,<2"]
+
+[project.scripts]
+asset-conversion-mcp = "asset_conversion_mcp.server:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+asset_conversion_mcp = ["instructions.md"]

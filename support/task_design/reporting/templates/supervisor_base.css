@@ -1,0 +1,24 @@
+* {box-sizing:border-box}
+    body {background:#f1f5f3;color:#162f28;margin:0;font:1rem/1.6 system-ui,"Noto Sans CJK SC",sans-serif}
+    main {max-width:1220px;margin:auto;padding:2.5rem 1.2rem 4rem}
+    h1 {font-size:clamp(1.9rem,5vw,3.1rem);margin:0;color:#143c31;line-height:1.2}
+    h2 {font-size:1.15rem;margin:1.7rem 0 .6rem}
+    p {margin:.55rem 0}
+    a {color:#085240}
+    #meta {color:#3e5e56}
+    #summary {display:flex;flex-wrap:wrap;gap:.5rem 1.5rem;padding:.8rem 0 1.1rem;border-bottom:1px solid #a5bdb3}
+    #summary span {font-size:.94rem}
+    #summary strong {padding-left:.45rem}
+    .scroll {overflow:auto;border:1px solid #b7c9c1;border-radius:.55rem;background:white}
+    table {width:100%;border-collapse:collapse;text-align:left;min-width:640px}
+    th, td {padding:.58rem .8rem;vertical-align:top;font-size:.92rem}
+    th {background:#dceae3}
+    td:last-child {overflow-wrap:anywhere;min-width:6rem}
+    td:first-child {white-space:nowrap}
+    tr + tr {border-top:1px solid #dde7e2}
+.plot-card{margin:1rem 0;padding:1rem 1.2rem;background:white;border:1px solid #cfddd6;border-radius:.65rem}
+.plot-card header,.plot-legend{display:flex;align-items:center;flex-wrap:wrap;gap:.4rem}
+.plot-card header{justify-content:space-between}.plot-card h3{margin:0;font-size:1.12rem}
+.plot-card svg{width:100%;height:auto;display:block}.plot-card p{color:#526961;font-size:.88rem}
+.plot-legend button{font:inherit;font-size:.85rem;background:white;color:#173e37;border:1px solid #bcd1c7;padding:.15rem .5rem;border-radius:.35rem;cursor:pointer}
+.plot-legend button[aria-pressed=false]{opacity:.45}

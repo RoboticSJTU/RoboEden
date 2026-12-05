@@ -1,0 +1,1 @@
+../scene_tools/revise_operator_specification.py

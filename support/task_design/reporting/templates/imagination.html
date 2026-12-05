@@ -1,0 +1,14 @@
+<!-- roboeden:human-review-report -->
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ sid }} · Imagine 指令审阅</title>
+<style>
+*{box-sizing:border-box}body{max-width:1000px;margin:auto;padding:28px 24px 80px;color:#18302a;font:16px/1.55 system-ui,sans-serif}header{border-bottom:2px solid #268276}h1{font-size:2.1rem;margin:0}h2{font-size:1.3rem;margin-top:2rem}small,figcaption,summary{color:#416157}small{letter-spacing:.09em}figure{margin:0}img{width:100%;border-radius:6px}section.views{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}@media(max-width:570px){section.views{grid-template-columns:1fr}}ol{padding-left:2rem}li{padding:12px 0;border-bottom:1px solid #d6e2de}p{margin:.4rem 0 .75rem}.instruction{font-size:1.1rem}code{overflow-wrap:anywhere}details{margin:.4rem 0}summary{cursor:pointer}pre{white-space:pre-wrap}a{color:#075e5b}
+</style><header><small>ROBOEDEN / TASK DESIGN</small><h1>{{ sid }} · Imagine 指令审阅</h1>
+<p>{{ tasks|length }} 条指令 · {{ robot.camera_count }} 个相机 · {{ images|length }} 张输入图 · {{ first.model }}{% if first.elapsed_seconds is defined %} · 模型请求 {{ first.elapsed_seconds }} 秒{% endif %}</p></header>
+<h2>机器人看到的场景</h2><section class="views">{% for img in images %}<figure><img src="data:image/png;base64,{{ img.data }}" alt="{{ img.name }} 相机：{% if img.state == "initial" %}起始状态{% else %}关节对端参考状态{% endif %}"><figcaption>{{ img.name }} · {% if img.state == "initial" %}起始状态{% else %}所有场景关节同时位于另一端（仅作参考，不是起始状态）{% endif %}</figcaption></figure>{% endfor %}</section>
+<details><summary>机器人能力与物体／关节清单</summary><pre>{{ robot|pretty }}
+{{ config|pretty }}</pre></details>
+<h2>全部语言指令（{{ tasks|length }}）</h2><p>按生成顺序列出原始指令。展开可查看指令涉及的场景物体。</p>
+<ol>{% for t in tasks %}<li data-task="{{ t.name }}"><small>{{ t.name }}</small><p class="instruction" lang="en">{{ t.instruction }}</p><details><summary>相关物体</summary><p>物体：<code>{{ t.relevant_objects|join(' · ') or '无' }}</code></p></details></li>{% endfor %}</ol>
+<h2>核对依据</h2><p>{% if journal %}<a href="imagination/{{ sid }}/conversation.jsonl">带时间戳的完整可见对话与工具记录</a> · {% endif %}<a href="imagination/{{ sid }}/response.raw.txt">指令原始输出</a> · <a href="tasks.json">任务清单 JSON</a></p>
+<p>本报告只覆盖任务想象，不代表已生成动作序列，也不代表机器人已验证任务可执行性。</p></html>

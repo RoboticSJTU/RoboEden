@@ -1,0 +1,4 @@
+interface:
+  display_name: "Robot Spheres & VAMP"
+  short_description: "Prepare sphere models and VAMP kernels for a new robot"
+  default_prompt: "Use $robot-spheres-vamp to add this new robot by generating and validating its sphere collision URDFs and VAMP headers, including the gripper."

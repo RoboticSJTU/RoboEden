@@ -1,0 +1,265 @@
+{
+  "hood": {
+    "variants": {
+      "ochre": "assets/hood/ochre.glb",
+      "berry": "assets/hood/berry.glb"
+    },
+    "collisions": [
+      "assets/hood/hull_00.obj",
+      "assets/hood/hull_01.obj",
+      "assets/hood/hull_02.obj"
+    ],
+    "scale": 1.0,
+    "dimensions_m": [
+      0.039168,
+      0.020297,
+      0.063
+    ],
+    "density_kg_m3": 700
+  },
+  "elder": {
+    "variants": {
+      "blue": "assets/elder/blue.glb",
+      "green": "assets/elder/green.glb"
+    },
+    "collisions": [
+      "assets/elder/hull_00.obj",
+      "assets/elder/hull_01.obj",
+      "assets/elder/hull_02.obj"
+    ],
+    "scale": 1.0,
+    "dimensions_m": [
+      0.045714,
+      0.016236,
+      0.067
+    ],
+    "density_kg_m3": 700
+  },
+  "bus": {
+    "variants": {
+      "yellow": "assets/bus/yellow.glb",
+      "blue": "assets/bus/blue.glb"
+    },
+    "collisions": [
+      "assets/bus/hull_00.obj",
+      "assets/bus/hull_01.obj",
+      "assets/bus/hull_02.obj"
+    ],
+    "scale": 1.0,
+    "dimensions_m": [
+      0.02376,
+      0.073,
+      0.028578
+    ],
+    "density_kg_m3": 700
+  },
+  "racer": {
+    "variants": {
+      "lime": "assets/racer/lime.glb",
+      "pink": "assets/racer/pink.glb"
+    },
+    "collisions": [
+      "assets/racer/hull_00.obj",
+      "assets/racer/hull_01.obj",
+      "assets/racer/hull_02.obj"
+    ],
+    "scale": 1.0,
+    "dimensions_m": [
+      0.042714,
+      0.041028,
+      0.052
+    ],
+    "density_kg_m3": 700
+  },
+  "basket": {
+    "variants": {
+      "natural": "assets/basket/natural.glb"
+    },
+    "collisions": [
+      "assets/basket/hull_00.obj",
+      "assets/basket/hull_01.obj",
+      "assets/basket/hull_02.obj",
+      "assets/basket/hull_03.obj",
+      "assets/basket/hull_04.obj"
+    ],
+    "scale": 1.5,
+    "dimensions_m": [
+      0.2565,
+      0.173863,
+      0.158233
+    ],
+    "density_kg_m3": 650
+  },
+  "fluted": {
+    "variants": {
+      "sage": "assets/fluted/sage.glb",
+      "blue": "assets/fluted/blue.glb"
+    },
+    "collisions": [
+      "assets/fluted/hull_00.obj",
+      "assets/fluted/hull_01.obj",
+      "assets/fluted/hull_02.obj",
+      "assets/fluted/hull_03.obj",
+      "assets/fluted/hull_04.obj",
+      "assets/fluted/hull_05.obj",
+      "assets/fluted/hull_06.obj",
+      "assets/fluted/hull_07.obj",
+      "assets/fluted/hull_08.obj",
+      "assets/fluted/hull_09.obj",
+      "assets/fluted/hull_10.obj",
+      "assets/fluted/hull_11.obj",
+      "assets/fluted/hull_12.obj"
+    ],
+    "scale": 1.0,
+    "dimensions_m": [
+      0.066,
+      0.065864,
+      0.048118
+    ],
+    "density_kg_m3": 1600
+  },
+  "tall": {
+    "variants": {
+      "teal": "assets/tall/teal.glb",
+      "berry": "assets/tall/berry.glb"
+    },
+    "collisions": [
+      "assets/tall/hull_00.obj",
+      "assets/tall/hull_01.obj",
+      "assets/tall/hull_02.obj",
+      "assets/tall/hull_03.obj",
+      "assets/tall/hull_04.obj",
+      "assets/tall/hull_05.obj",
+      "assets/tall/hull_06.obj",
+      "assets/tall/hull_07.obj",
+      "assets/tall/hull_08.obj",
+      "assets/tall/hull_09.obj",
+      "assets/tall/hull_10.obj",
+      "assets/tall/hull_11.obj",
+      "assets/tall/hull_12.obj"
+    ],
+    "scale": 1.0,
+    "dimensions_m": [
+      0.064029,
+      0.064845,
+      0.077
+    ],
+    "density_kg_m3": 1600
+  },
+  "footed": {
+    "variants": {
+      "sand": "assets/footed/sand.glb",
+      "coral": "assets/footed/coral.glb"
+    },
+    "collisions": [
+      "assets/footed/hull_00.obj",
+      "assets/footed/hull_01.obj",
+      "assets/footed/hull_02.obj",
+      "assets/footed/hull_03.obj",
+      "assets/footed/hull_04.obj",
+      "assets/footed/hull_05.obj",
+      "assets/footed/hull_06.obj",
+      "assets/footed/hull_07.obj",
+      "assets/footed/hull_08.obj",
+      "assets/footed/hull_09.obj",
+      "assets/footed/hull_10.obj",
+      "assets/footed/hull_11.obj",
+      "assets/footed/hull_12.obj"
+    ],
+    "scale": 1.0,
+    "dimensions_m": [
+      0.09165,
+      0.092,
+      0.061985
+    ],
+    "density_kg_m3": 1600
+  },
+  "coupe": {
+    "variants": {
+      "ivory": "assets/coupe/ivory.glb",
+      "slate": "assets/coupe/slate.glb"
+    },
+    "collisions": [
+      "assets/coupe/hull_00.obj",
+      "assets/coupe/hull_01.obj",
+      "assets/coupe/hull_02.obj",
+      "assets/coupe/hull_03.obj",
+      "assets/coupe/hull_04.obj",
+      "assets/coupe/hull_05.obj",
+      "assets/coupe/hull_06.obj",
+      "assets/coupe/hull_07.obj",
+      "assets/coupe/hull_08.obj",
+      "assets/coupe/hull_09.obj",
+      "assets/coupe/hull_10.obj",
+      "assets/coupe/hull_11.obj",
+      "assets/coupe/hull_12.obj"
+    ],
+    "scale": 1.0,
+    "dimensions_m": [
+      0.097482,
+      0.098,
+      0.032247
+    ],
+    "density_kg_m3": 1600
+  },
+  "cereal": {
+    "variants": {
+      "aqua": "../../scenes/assets/tabletop_props_v1/bowl_turquoise/model.glb",
+      "plum": "assets/cereal/plum.glb"
+    },
+    "collisions": [
+      "assets/cereal/hull_00.obj",
+      "assets/cereal/hull_01.obj",
+      "assets/cereal/hull_02.obj",
+      "assets/cereal/hull_03.obj",
+      "assets/cereal/hull_04.obj",
+      "assets/cereal/hull_05.obj",
+      "assets/cereal/hull_06.obj",
+      "assets/cereal/hull_07.obj",
+      "assets/cereal/hull_08.obj",
+      "assets/cereal/hull_09.obj",
+      "assets/cereal/hull_10.obj",
+      "assets/cereal/hull_11.obj",
+      "assets/cereal/hull_12.obj"
+    ],
+    "scale": 0.5597216501343057,
+    "dimensions_m": [
+      0.087813,
+      0.088,
+      0.046214
+    ],
+    "density_kg_m3": 1048.937472186493
+  },
+  "letter": {
+    "variants": {
+      "jade": "assets/letter/jade.glb",
+      "navy": "assets/letter/navy.glb"
+    },
+    "collisions": [
+      "assets/letter/hull_00.obj"
+    ],
+    "scale": 1.0,
+    "dimensions_m": [
+      0.0347,
+      0.0347,
+      0.0347
+    ],
+    "density_kg_m3": 550
+  },
+  "roof": {
+    "variants": {
+      "vermilion": "assets/roof/vermilion.glb",
+      "saffron": "assets/roof/saffron.glb"
+    },
+    "collisions": [
+      "assets/roof/hull_00.obj"
+    ],
+    "scale": 1.0,
+    "dimensions_m": [
+      0.0427,
+      0.0307,
+      0.0317
+    ],
+    "density_kg_m3": 550
+  }
+}

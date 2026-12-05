@@ -1,0 +1,226 @@
+[
+  {
+    "scene_id": "ws001",
+    "entities": [
+      {
+        "name": "observed_table",
+        "joints": []
+      },
+      {
+        "name": "blue_tape",
+        "joints": []
+      },
+      {
+        "name": "orange_tape",
+        "joints": []
+      },
+      {
+        "name": "black_tape",
+        "joints": []
+      },
+      {
+        "name": "eraser",
+        "joints": []
+      },
+      {
+        "name": "headphone_stand",
+        "joints": []
+      },
+      {
+        "name": "keyboard",
+        "joints": []
+      },
+      {
+        "name": "monitor",
+        "joints": []
+      },
+      {
+        "name": "headphones",
+        "joints": []
+      },
+      {
+        "name": "mug",
+        "joints": []
+      },
+      {
+        "name": "mouse",
+        "joints": []
+      },
+      {
+        "name": "drawer_box",
+        "joints": [
+          {
+            "name": "drawer_box__slide"
+          }
+        ]
+      }
+    ],
+    "tasks": [
+      {
+        "name": "open_drawer",
+        "instruction": "Open the purple desk drawer.",
+        "relevant_objects": [
+          "drawer_box",
+          "drawer_box__slide"
+        ]
+      },
+      {
+        "name": "hang_headphones",
+        "instruction": "Hang the headphones by their headband on the blue stand.",
+        "relevant_objects": [
+          "headphones",
+          "headphone_stand"
+        ]
+      },
+      {
+        "name": "straighten_keyboard",
+        "instruction": "Center the keyboard in front of the monitor with its long edge parallel to the screen.",
+        "relevant_objects": [
+          "keyboard",
+          "monitor"
+        ]
+      },
+      {
+        "name": "set_out_mouse",
+        "instruction": "Move the mouse onto the desk to the right of the keyboard, leaving room to use it.",
+        "relevant_objects": [
+          "mouse",
+          "keyboard"
+        ]
+      },
+      {
+        "name": "prepare_workstation",
+        "instruction": "Set up the desk for computer work: straighten the keyboard in front of the monitor, place the mouse beside the keyboard, and hang the headphones on their stand.",
+        "relevant_objects": [
+          "keyboard",
+          "monitor",
+          "mouse",
+          "headphones",
+          "headphone_stand"
+        ]
+      },
+      {
+        "name": "move_mug_aside",
+        "instruction": "Set the mug upright toward the back left of the desk, away from the keyboard.",
+        "relevant_objects": [
+          "mug",
+          "keyboard"
+        ]
+      },
+      {
+        "name": "group_tapes",
+        "instruction": "Gather the blue, orange, and black tape rolls into one stack on the desk.",
+        "relevant_objects": [
+          "blue_tape",
+          "orange_tape",
+          "black_tape"
+        ]
+      },
+      {
+        "name": "store_tapes",
+        "instruction": "Open the purple drawer, put all three tape rolls inside, and close it.",
+        "relevant_objects": [
+          "blue_tape",
+          "orange_tape",
+          "black_tape",
+          "drawer_box",
+          "drawer_box__slide"
+        ]
+      },
+      {
+        "name": "store_blue",
+        "instruction": "Open the purple drawer, put the blue tape roll inside, and close it.",
+        "relevant_objects": [
+          "blue_tape",
+          "drawer_box",
+          "drawer_box__slide"
+        ]
+      },
+      {
+        "name": "store_orange",
+        "instruction": "Open the purple drawer, put the orange tape roll inside, and close it.",
+        "relevant_objects": [
+          "orange_tape",
+          "drawer_box",
+          "drawer_box__slide"
+        ]
+      },
+      {
+        "name": "store_black",
+        "instruction": "Open the purple drawer, put the black tape roll inside, and close it.",
+        "relevant_objects": [
+          "black_tape",
+          "drawer_box",
+          "drawer_box__slide"
+        ]
+      },
+      {
+        "name": "store_eraser",
+        "instruction": "Open the purple drawer, put the blue-and-white eraser inside, and close it.",
+        "relevant_objects": [
+          "eraser",
+          "drawer_box",
+          "drawer_box__slide"
+        ]
+      },
+      {
+        "name": "store_mouse",
+        "instruction": "Open the purple drawer, put the mouse inside, and close it.",
+        "relevant_objects": [
+          "mouse",
+          "drawer_box",
+          "drawer_box__slide"
+        ]
+      },
+      {
+        "name": "collect_tapes_in_mug",
+        "instruction": "Put all three tape rolls inside the mug to keep them together.",
+        "relevant_objects": [
+          "blue_tape",
+          "orange_tape",
+          "black_tape",
+          "mug"
+        ]
+      },
+      {
+        "name": "keep_eraser_in_mug",
+        "instruction": "Put the eraser inside the mug so it is easy to find.",
+        "relevant_objects": [
+          "eraser",
+          "mug"
+        ]
+      },
+      {
+        "name": "clear_work_surface",
+        "instruction": "Clear the front of the desk for writing. Open the purple drawer, put the three tape rolls, the eraser, and the mouse inside, and close it. Hang the headphones on their stand and move the keyboard back near the monitor base.",
+        "relevant_objects": [
+          "drawer_box",
+          "drawer_box__slide",
+          "blue_tape",
+          "orange_tape",
+          "black_tape",
+          "eraser",
+          "headphones",
+          "headphone_stand",
+          "keyboard",
+          "monitor",
+          "mouse"
+        ]
+      }
+    ],
+    "robot_status": {
+      "camera_count": 2,
+      "camera_names": [
+        "wrist",
+        "external"
+      ],
+      "arm_count": 1,
+      "grippers": [
+        {
+          "max_opening_m": 0.07996,
+          "usable_depth_m": 0.0542
+        }
+      ]
+    }
+  }
+]

@@ -1,0 +1,5 @@
+Input: initial scene view, candidates (id, task, steps), and steps (id, action, objects, optional known family). Plan the cold order, not the final seat assignment.
+Output: JSON only:
+{"order":["task_id", ...], "families":{"step_id":"method/family", ...}}.
+Rank every candidate once for a cold start. Label only steps without a family, once each with its principal reusable manipulation capability. The host schedules one seat at a time and recalculates contention and published reuse from real assignments.
+{% include 'campaign/supervisor/guidance.md' %}

@@ -1,0 +1,20 @@
+schema_version = 1
+
+[segmentation]
+# Relative paths are resolved from this config file, following its symlink.
+# Installed wheels require an explicit checkpoint_path or a deployment config.
+checkpoint_path = "../../../resources/models/sam3/sam3.pt"
+# Native score > threshold; zero retains all positive-score candidates.
+confidence_threshold = 0.0
+# Reject masked depths farther than the valid-mask median plus this allowance.
+max_depth_deviation_m = 0.25
+
+[segmentation.geometry_filter]
+enabled = false
+voxel_size_m = 0.005
+cluster_link_radius_m = 0.015
+min_separation_m = 0.05
+max_isolated_voxels = 20
+max_isolated_fraction = 0.02
+anchor_mode = "largest"
+remove_clusters = true

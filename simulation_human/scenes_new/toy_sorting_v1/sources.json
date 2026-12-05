@@ -1,0 +1,38 @@
+{
+  "3D_Dollhouse_Happy_Brother": {
+    "model.obj": "9364aaba46be0dcae437fa8f0a2c34af73abea02e63427bbddd24513fc24c2ac",
+    "texture.png": "34b4c3eade6ca4ea100359593ecf047f2fd50e523a1269b0db2d2b3bc16175ae"
+  },
+  "GRANDFATHER_DOLL": {
+    "model.obj": "26bea040710f28fa879f7abf9e901ec37f9759b168690060cab6b4431f4643cb",
+    "texture.png": "5201aafce41c799baa0a29ef7a4a30e3f06eb0f20a55d046073c771a81858fe5"
+  },
+  "SCHOOL_BUS": {
+    "model.obj": "2a44571dac469c6407f4b3773723c78cba607df71967cd5d8db79e0b8ded6e74",
+    "texture.png": "e69bc934ff69c2e446d20f16dc83686d8a8cf09256dc323bb41210b2a4b7f56f"
+  },
+  "BUNNY_RACER": {
+    "model.obj": "978041192c68b14407296583f35a9581ed205bc097ed00ee8d986ff4f9789e79",
+    "texture.png": "224069e7cb0a3cdd87938fd95b2660d48a62b1e6d28859b81051c5b5f48ec829"
+  },
+  "Threshold_Basket_Natural_Finish_Fabric_Liner_Small": {
+    "model.obj": "a0ef0f3b5dd50f0d89862c7855f3034bbaa6151d2d06fb268b06666039708a93",
+    "texture.png": "ff18f7124701db3d9844e8a10af26d215c13cd0fecd2bea99f083219c2c8d54c"
+  },
+  "Footed_Bowl_Sand": {
+    "model.obj": "cbbdb8e131368c3a5dba482faf6aeb230837f477243e0e61c95b871ad5e9dd4a",
+    "texture.png": "60ae5a2fbdba0c0dac30ee3642fb5eee6c3a21e0c5b2ab784f6790be3da9a5e6"
+  },
+  "Threshold_Porcelain_Serving_Bowl_Coupe_White": {
+    "model.obj": "9e1ebf25aac22364fe8dab2881b03b5d4e75510415e014ac00f0b92571b6fe1b",
+    "texture.png": "8abefdee23c56ec5e987116836655f7194b25862f301d136cc791a9035e70eb3"
+  },
+  "BIA_Porcelain_Ramekin_With_Glazed_Rim_35_45_oz_cup": {
+    "model.obj": "63adfcc66f4fbe507e0b9ba7d1155295007e1f92490b90ca8e7c73304c3a2ce1",
+    "texture.png": "7323b1d08b6242dd9127f853e23bb5b2651c8665dcb3c78ed00a632aef567750"
+  },
+  "BIA_Cordon_Bleu_White_Porcelain_Utensil_Holder_900028": {
+    "model.obj": "85ea7cc6ed5576690188be64fb64cf8bc13c0bd09eb79a642425fda623f5985d",
+    "texture.png": "664ef705e3d6ffb9482b3d0b3115623d38c59bd8de63553feb6b1ddc22e4619f"
+  }
+}

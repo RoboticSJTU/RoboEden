@@ -1,0 +1,14 @@
+{
+  "format": 1,
+  "name": "Online Starter",
+  "robot": "fr3_real",
+  "scenes": [
+    "ws001",
+    "cd001",
+    "ts001",
+    "dw001"
+  ],
+  "method": "online",
+  "sha256": "722303c2610db2785e2cea6afdb055f025e202b07c5a845ba9e58624b871ffd9",
+  "upstream_revision": "efficient-v4"
+}

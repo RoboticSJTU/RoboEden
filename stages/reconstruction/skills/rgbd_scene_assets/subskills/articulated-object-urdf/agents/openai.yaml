@@ -1,0 +1,4 @@
+interface:
+  display_name: "Articulated Object Reconstruction"
+  short_description: "Build and verify movable URDF parts from recorded motion"
+  default_prompt: "Use $rgbd-articulated-object-urdf. Split and complete the selected mesh from recorded motion, then preview the URDF and verify physical opening and closing."

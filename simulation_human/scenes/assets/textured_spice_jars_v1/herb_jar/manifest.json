@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "kind": "sealed_textured_spice_jar",
+  "visual_mesh": "model.glb",
+  "collision_meshes": [
+    "glass_collision.obj",
+    "cap_collision.obj"
+  ],
+  "units": "metres",
+  "origin": "Bottom center; +Z up; label front -X",
+  "dimensions_m": [
+    0.03838745604393919,
+    0.038392075130664324,
+    0.08
+  ],
+  "total_height_m": 0.08,
+  "body_diameter_m": 0.03799703528834454,
+  "recommended_tcp_height_m": 0.039,
+  "recommended_finger_opening_m": 0.03,
+  "modeled_mass_kg": 0.065,
+  "density_kg_m3": 663.3841473626663,
+  "friction": 0.7,
+  "source_url": "https://huggingface.co/datasets/imagine-io/PhysicalAI-Simready-Kitchen-Assets/blob/3719a79735db5af63ae288413953e7d14e6b9a4d/Models/clutters/spice_jar.glb",
+  "source_sha256": "f6c3288ae8dd287da524269a4965a53220da733073ba724233c5e988c064b50d",
+  "source_nodes": [
+    "glass_1",
+    "cap_1",
+    "sticker_1"
+  ],
+  "source_revision": "3719a79735db5af63ae288413953e7d14e6b9a4d",
+  "source_author": "imagine-io",
+  "license": "CC-BY-4.0",
+  "source_type": "Authored textured asset, not verified as a physical scan",
+  "modifications": "Extracted one jar; recentered; label rotated toward -X; uniformly scaled to 80 mm height; original texture pixels retained; source texture transforms baked into UV; glass replaced by an opaque colored body per user request; enclosed contents omitted; no alpha blending or transmission; two convex closed-jar collision parts with a planar support foot.",
+  "physical_assumptions": "Sealed opaque rigid jar with fixed cap; no simulated contents. 65 g mass and friction 0.7 are simulation assumptions. Label contents are inherited art, not a certified product specification.",
+  "boundary": "Physical grasp and rendered semantic segmentation require separate validation."
+}

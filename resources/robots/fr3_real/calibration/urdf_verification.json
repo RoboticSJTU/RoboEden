@@ -1,0 +1,8 @@
+{
+  "mesh_count": 11,
+  "tcp_matrix_max_abs_difference": 0.0,
+  "commanded_model_width_m": 0.0522667,
+  "finger_origin_separation_m": 0.05226669999999998,
+  "no_width_visible_meshes": 9,
+  "original_visual_triangles": 255330
+}

@@ -1,0 +1,26 @@
+const $=id=>document.getElementById(id),offline=location.pathname==='/offline';
+let session, active='',timer,version=0;
+function el(tag,text){const n=document.createElement(tag);n.textContent=text;return n}
+async function req(url,data){const r=await fetch(url,data?{method:'POST',headers:{'Content-Type':'application/json','X-Studio-Token':session.token},body:JSON.stringify(data)}:{});const result=await r.json();if(!r.ok)throw Error(result.error);return result}
+function list(title,rows){if(!rows.length)return;const node=$('details');node.append(el('h3',title));const ul=el('ul','');for(const row of rows)ul.append(el('li',row));node.append(ul)}
+function draw(tree){const ns='http://www.w3.org/2000/svg',svg=document.createElementNS(ns,'svg'),m=new Map([[tree.root,0]]),rows=[];for(let i=0;i<tree.arcs.length+1;i++){let changed=false;for(const e of tree.arcs)if(m.has(e.source)&&!m.has(e.target)){m.set(e.target,m.get(e.source)+1);changed=true}if(!changed)break}
+for(const [v,d] of m)(rows[d]??=[]).push(v);const point=new Map();rows.forEach((r,d)=>r.forEach((v,i)=>point.set(v,[18+(680*d)/Math.max(1,rows.length-1),14+245*(i+.5)/r.length])));svg.setAttribute('viewBox','0 0 720 275');
+for(const e of tree.arcs){const l=document.createElementNS(ns,'line'),a=point.get(e.source),b=point.get(e.target);for(const [k,v] of Object.entries({x1:a[0],y1:a[1],x2:b[0],y2:b[1],stroke:e.kind==='action'?'#23877a':'#a8b6b1'}))l.setAttribute(k,v);if(e.kind==='implication')l.setAttribute('stroke-dasharray','3');svg.append(l)}
+for(const [v,p] of point){const c=document.createElementNS(ns,'circle');c.setAttribute('cx',p[0]);c.setAttribute('cy',p[1]);c.setAttribute('r',3);c.setAttribute('fill','#164e47');svg.append(c)}$('details').append(svg)}
+async function refresh(){if(!active)return;const id=active,ver=++version;try{const d=await req('/api/jobs/'+id);if(ver!==version||id!==active)return;$('status').textContent=d.status||'Starting';$('meta').textContent=[d.scene,d.phase,d.method,d.planner_result,d.result||d.reason].filter(Boolean).join(' · ');for(const k of ['visual','details','artifacts'])$(k).replaceChildren();
+for(const k of ['live.jpg','wrist.png','external.png','capture.jpg','initial.png'].filter(k=>d.artifacts.includes(k))){const f=el('figure',''),im=document.createElement('img');im.src='/artifacts/'+id+'/'+k+(k==='live.jpg'?'?t='+Date.now():'');im.alt=k;f.append(im,el('figcaption',k==='live.jpg'?'Host review camera (not planner input)':k));$('visual').append(f)}
+list('Verified handoffs',Object.keys(d.completed||{}));if(d.tree){list('Minimum graph',[d.tree.before+' → '+d.tree.after+' directed edges · '+Object.keys(d.tree.goals).length+' goal witnesses']);draw(d.tree)}
+list('Developing edges',(d.edges||[]).map(e=>e.task+' · '+e.action+' · '+e.scope));list('Assigned work',(d.jobs||[]).map(j=>j.status+' · '+j.task));list('Proposed tasks',d.tasks||[]);
+list('Action receipts',(d.actions||[]).map(a=>[a.tool||a.name||a.action,a.status||'admitted',a.reason].filter(Boolean).join(' · ')));
+if(d.supervisor){const a=el('a','Open live edge graph →');a.href=d.supervisor;a.target='_blank';a.rel='noopener';$('artifacts').append(a)}
+for(const k of d.artifacts){const a=el('a',k);a.href='/artifacts/'+id+'/'+k;a.target='_blank';a.rel='noopener';$('artifacts').append(a)}
+}catch(e){$('message').textContent=e.message}}
+async function init(){session=await req('/api/session');for(const [id,name] of Object.entries(session.scenes))$('scene').add(new Option(name,id));for(const id of session.runs)$('history').add(new Option(id,id));$('rid').value='run-'+Date.now().toString(36);$('learn').hidden=!offline;$('plans').hidden=offline;
+if(offline){$('title').textContent='Offline learning.';$('intro').textContent='Observe the scene, reconstruct its twin, then practice and verify reusable skills.'}
+$('history').onchange=()=>{active=$('history').value;$('rid').value=active;if(active)req('/api/jobs/'+active).then(d=>{if(d.id!==active)return;$('scene').value=d.scene;if(d.method!=='offline'){$('method').value=d.method;$('method').onchange()}else if(d.phase)$('phase').value=d.phase});refresh()};$('method').onchange=()=>$('packLabel').hidden=$('method').value==='online';
+$('start').onclick=async()=>{try{const id=$('rid').value;await req('/api/start',{id,scene:$('scene').value,method:offline?'offline':$('method').value,task:$('task').value,pack:$('method').value==='online'?'':$('pack').value,phase:$('phase').value});active=id;$('message').textContent='Job submitted';if(![...$('history').options].some(o=>o.value===id))$('history').add(new Option(id,id));$('history').value=id;setTimeout(refresh,900)}catch(e){$('message').textContent=e.message}};
+$('stop').onclick=async()=>{try{await req('/api/stop',{id:active});$('message').textContent='Stop requested at the next supported boundary.'}catch(e){$('message').textContent=e.message}};
+$('settings').onclick=()=>{for(const [k,v] of Object.entries(session.settings))$('profile').elements[k].value=v;$('dialog').showModal()};$('cancel').onclick=()=>$('dialog').close();
+$('profile').onsubmit=async e=>{e.preventDefault();try{const cfg=Object.fromEntries(new FormData(e.target));await req('/api/settings',cfg);session.settings=cfg;$('dialog').close()}catch(err){$('err').textContent=err.message}};
+timer=setInterval(refresh,3500)}
+init().catch(e=>$('message').textContent=e.message)

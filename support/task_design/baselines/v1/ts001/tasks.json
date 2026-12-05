@@ -1,0 +1,311 @@
+[
+  {
+    "scene_id": "ts001",
+    "entities": [
+      {
+        "name": "observed_table",
+        "joints": []
+      },
+      {
+        "name": "basket",
+        "joints": []
+      },
+      {
+        "name": "red_bowl",
+        "joints": []
+      },
+      {
+        "name": "green_figure",
+        "joints": []
+      },
+      {
+        "name": "green_cup",
+        "joints": []
+      },
+      {
+        "name": "white_dish",
+        "joints": []
+      },
+      {
+        "name": "blue_a_block",
+        "joints": []
+      },
+      {
+        "name": "red_roof",
+        "joints": []
+      },
+      {
+        "name": "tan_bowl",
+        "joints": []
+      },
+      {
+        "name": "purple_bowl",
+        "joints": []
+      },
+      {
+        "name": "teal_cup",
+        "joints": []
+      },
+      {
+        "name": "cyan_bowl",
+        "joints": []
+      },
+      {
+        "name": "blue_bus",
+        "joints": []
+      },
+      {
+        "name": "yellow_figure",
+        "joints": []
+      },
+      {
+        "name": "blue_figure",
+        "joints": []
+      },
+      {
+        "name": "blue_dish",
+        "joints": []
+      },
+      {
+        "name": "blue_cup",
+        "joints": []
+      },
+      {
+        "name": "pink_wheeled_toy",
+        "joints": []
+      },
+      {
+        "name": "green_wheeled_toy",
+        "joints": []
+      },
+      {
+        "name": "green_a_block",
+        "joints": []
+      },
+      {
+        "name": "pink_figure",
+        "joints": []
+      },
+      {
+        "name": "yellow_bus",
+        "joints": []
+      },
+      {
+        "name": "yellow_roof",
+        "joints": []
+      },
+      {
+        "name": "magenta_cup",
+        "joints": []
+      }
+    ],
+    "tasks": [
+      {
+        "name": "put_away_figures",
+        "instruction": "Put the green, yellow, blue, and pink people figures in the basket.",
+        "relevant_objects": [
+          "green_figure",
+          "yellow_figure",
+          "blue_figure",
+          "pink_figure",
+          "basket"
+        ]
+      },
+      {
+        "name": "put_away_buses",
+        "instruction": "Put the yellow bus and the blue bus in the basket.",
+        "relevant_objects": [
+          "yellow_bus",
+          "blue_bus",
+          "basket"
+        ]
+      },
+      {
+        "name": "put_away_wheeled_animals",
+        "instruction": "Put the animal with green wheels and the animal with pink wheels in the basket.",
+        "relevant_objects": [
+          "green_wheeled_toy",
+          "pink_wheeled_toy",
+          "basket"
+        ]
+      },
+      {
+        "name": "put_away_building_pieces",
+        "instruction": "Put both letter A blocks and both roof pieces in the basket.",
+        "relevant_objects": [
+          "green_a_block",
+          "blue_a_block",
+          "red_roof",
+          "yellow_roof",
+          "basket"
+        ]
+      },
+      {
+        "name": "clear_toys",
+        "instruction": "Clear the toys off the table by putting the four figures, both buses, both wheeled animals, both roof pieces, and both letter blocks in the basket. Leave the tableware out.",
+        "relevant_objects": [
+          "basket",
+          "green_figure",
+          "pink_figure",
+          "yellow_figure",
+          "blue_figure",
+          "yellow_bus",
+          "blue_bus",
+          "pink_wheeled_toy",
+          "green_wheeled_toy",
+          "red_roof",
+          "yellow_roof",
+          "blue_a_block",
+          "green_a_block"
+        ]
+      },
+      {
+        "name": "store_cups",
+        "instruction": "Put the blue, green, magenta, and teal cups in the basket.",
+        "relevant_objects": [
+          "basket",
+          "blue_cup",
+          "green_cup",
+          "magenta_cup",
+          "teal_cup"
+        ]
+      },
+      {
+        "name": "store_dishes",
+        "instruction": "Put the shallow blue and white dishes in the basket.",
+        "relevant_objects": [
+          "basket",
+          "blue_dish",
+          "white_dish"
+        ]
+      },
+      {
+        "name": "store_bowls",
+        "instruction": "Pack the tan, red, cyan, and purple bowls in the basket.",
+        "relevant_objects": [
+          "basket",
+          "tan_bowl",
+          "red_bowl",
+          "cyan_bowl",
+          "purple_bowl"
+        ]
+      },
+      {
+        "name": "nest_shallow_bowls",
+        "instruction": "Stack the purple and cyan bowls together to save space.",
+        "relevant_objects": [
+          "purple_bowl",
+          "cyan_bowl"
+        ]
+      },
+      {
+        "name": "nest_deep_bowls",
+        "instruction": "Stack the red and tan bowls together to save space.",
+        "relevant_objects": [
+          "red_bowl",
+          "tan_bowl"
+        ]
+      },
+      {
+        "name": "stack_dishes",
+        "instruction": "Stack the shallow white and blue dishes together.",
+        "relevant_objects": [
+          "blue_dish",
+          "white_dish"
+        ]
+      },
+      {
+        "name": "nest_tall_cups",
+        "instruction": "Stack the two tall cups, magenta and teal, together.",
+        "relevant_objects": [
+          "magenta_cup",
+          "teal_cup"
+        ]
+      },
+      {
+        "name": "nest_short_cups",
+        "instruction": "Stack the short blue and green cups together.",
+        "relevant_objects": [
+          "blue_cup",
+          "green_cup"
+        ]
+      },
+      {
+        "name": "sort_building_pieces",
+        "instruction": "Sort the building pieces by shape: put both letter blocks in the cyan bowl and both roof pieces in the purple bowl.",
+        "relevant_objects": [
+          "blue_a_block",
+          "green_a_block",
+          "red_roof",
+          "yellow_roof",
+          "cyan_bowl",
+          "purple_bowl"
+        ]
+      },
+      {
+        "name": "collect_figures",
+        "instruction": "Collect the four people figures in the red bowl.",
+        "relevant_objects": [
+          "red_bowl",
+          "green_figure",
+          "yellow_figure",
+          "blue_figure",
+          "pink_figure"
+        ]
+      },
+      {
+        "name": "collect_animals",
+        "instruction": "Put both wheeled animals in the tan bowl so they stay together.",
+        "relevant_objects": [
+          "tan_bowl",
+          "green_wheeled_toy",
+          "pink_wheeled_toy"
+        ]
+      },
+      {
+        "name": "group_cups",
+        "instruction": "Gather the four cups together on the table, leaving each upright and ready to use.",
+        "relevant_objects": [
+          "magenta_cup",
+          "teal_cup",
+          "blue_cup",
+          "green_cup"
+        ]
+      },
+      {
+        "name": "group_bowls",
+        "instruction": "Gather the red, tan, purple, and cyan bowls together on the table, leaving each open for use.",
+        "relevant_objects": [
+          "red_bowl",
+          "tan_bowl",
+          "purple_bowl",
+          "cyan_bowl"
+        ]
+      },
+      {
+        "name": "set_out_dishes",
+        "instruction": "Set out two place settings: the white dish with the green cup beside it, and the blue dish with the blue cup beside it.",
+        "relevant_objects": [
+          "white_dish",
+          "blue_dish",
+          "green_cup",
+          "blue_cup"
+        ]
+      }
+    ],
+    "robot_status": {
+      "camera_count": 2,
+      "camera_names": [
+        "wrist",
+        "external"
+      ],
+      "arm_count": 1,
+      "grippers": [
+        {
+          "max_opening_m": 0.07996,
+          "usable_depth_m": 0.0542
+        }
+      ]
+    }
+  }
+]

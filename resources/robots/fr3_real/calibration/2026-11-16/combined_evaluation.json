@@ -1,0 +1,106 @@
+{
+  "split": {
+    "X": {
+      "translation_mm": 0.2108377821345743,
+      "rotation_deg": 0.029922539853306757
+    },
+    "Y": {
+      "translation_mm": 0.21753270277962272,
+      "rotation_deg": 0.08015585494078473
+    },
+    "C": {
+      "translation_mm": 0.010678677057695776,
+      "rotation_deg": 0.001932609587845476
+    },
+    "E": {
+      "translation_mm": 0.9063600685903219,
+      "rotation_deg": 0.07961359644920751
+    }
+  },
+  "holdouts": [
+    {
+      "wrist": {
+        "translation_mm": 0.24932557024090615,
+        "rotation_deg": 1.3433995527400302
+      },
+      "cross": {
+        "translation_mm": 0.2909065075691173,
+        "rotation_deg": 1.3396393470780072
+      },
+      "pixels": {
+        "wrist": 0.19358585789280974,
+        "external": 0.04197858087082451
+      }
+    },
+    {
+      "wrist": {
+        "translation_mm": 0.4954455257418144,
+        "rotation_deg": 0.38332476071714255
+      },
+      "cross": {
+        "translation_mm": 0.5690539312875257,
+        "rotation_deg": 0.3740311009601955
+      },
+      "pixels": {
+        "wrist": 0.16389147499760495,
+        "external": 0.04172177740510577
+      }
+    },
+    {
+      "wrist": {
+        "translation_mm": 0.32265594556895993,
+        "rotation_deg": 0.6857346426313327
+      },
+      "cross": {
+        "translation_mm": 0.2833654884258119,
+        "rotation_deg": 0.6921223873017729
+      },
+      "pixels": {
+        "wrist": 0.0868763605448292,
+        "external": 0.04096376876350788
+      }
+    },
+    {
+      "wrist": {
+        "translation_mm": 0.19654116907191094,
+        "rotation_deg": 0.4220263661243726
+      },
+      "cross": {
+        "translation_mm": 0.20127688564204424,
+        "rotation_deg": 0.42098875432242633
+      },
+      "pixels": {
+        "wrist": 0.166094029830115,
+        "external": 0.042203006528055656
+      }
+    },
+    {
+      "wrist": {
+        "translation_mm": 0.6814569280416918,
+        "rotation_deg": 0.9425748178342686
+      },
+      "cross": {
+        "translation_mm": 0.6758254038090483,
+        "rotation_deg": 0.9407447995251637
+      },
+      "pixels": {
+        "wrist": 0.07454658264088423,
+        "external": 0.04075060037218634
+      }
+    },
+    {
+      "wrist": {
+        "translation_mm": 0.07986783366835125,
+        "rotation_deg": 0.14094152334995017
+      },
+      "cross": {
+        "translation_mm": 0.05116863648341724,
+        "rotation_deg": 0.14341427424750472
+      },
+      "pixels": {
+        "wrist": 0.06134467000894634,
+        "external": 0.042645533715703024
+      }
+    }
+  ]
+}

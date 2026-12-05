@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "robot-spheres-mcp"
+version = "0.1.0"
+description = "URDF sphere collision generation, refinement, evaluation and Cricket/VAMP compilation"
+requires-python = ">=3.11"
+dependencies = ["mcp>=1.30,<2", "numpy>=1.26,<2", "scipy>=1.11", "trimesh>=4", "matplotlib>=3.8", "rtree>=1", "xmltodict>=0.14", "roboeden-robot[build]"]
+
+[project.scripts]
+robot-spheres-mcp = "robot_spheres_mcp.server:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+robot_spheres_mcp = ["instructions.md"]

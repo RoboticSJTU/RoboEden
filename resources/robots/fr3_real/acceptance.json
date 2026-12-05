@@ -1,0 +1,422 @@
+{
+  "schema_version": 1,
+  "robot_id": "fr3_real",
+  "status": "nominal_source_model_ready",
+  "hardware_execution_enabled": false,
+  "archive": {
+    "filename": "RoboEden_FR3_Calibration_2026-11-11.zip",
+    "sha256": "35ba8b03e5068d22803997f5e77df2ed8087db477ee97cdf9e56b4758c55ecd5"
+  },
+  "validated_artifacts_sha256": {
+    "robot.urdf": "09a386ec69f5b04160eb6e9365869babde6a775307a43850c5fd073340b9c06a",
+    "source/original_robot.urdf": "02b3683591b08fd5161b30df95455974c5652f3d319a4697b9a84a67bf8d3dde",
+    "gripper_source.urdf": "dd0832fa1f37c64ee29e53782e2d4198f48e17198f1dbe79b4b2ebfc9316b20b",
+    "robot_spheres.json": "5b97e0bd0548495a494a362ac2cd30df83f32a1d906fb297a6b76e0e2a7364c0",
+    "gripper_spheres.json": "778f9a73eeb762b8f2047c1c742c95ff1bc93fb1f075e91374d51713c883b04c",
+    "robot_vamp.hh": "d9e5726c07d5e7261cbe87ca64f80dc2859c9ac549fe2088390192234a412312",
+    "gripper_vamp.hh": "e5791d362b710fb050bf5a71bd09f0002b6f3ec8be0ffe09c5f1e9852e4392c2",
+    "cameras.json": "03a76217d2590541f7fa6afde519a44f664f40ded37e65a09e56ff646a70521f",
+    "graspgenx/gripper.json": "d92ab68ef8999960402fd18d525bd4c552606d7c0f576a803c6f4ad768c7bd65",
+    "native/linux-x86_64-cp311/build.json": "bc8b63a155242ba218cff2607015e0996633cfcd72162f7c846a88a842bc4ba0",
+    "grasping_native/posed_collision.so": "6dc9575d5283400018ff00ab9cb47059797c27c30f24265b6622076110130980",
+    "robot_config.json": "59613b0e44b3e8e831be759da95f7b9d26f1162910498bbe175a2dbc012db410"
+  },
+  "runtime_acceptance": {
+    "schema_version": 1,
+    "robot_id": "fr3_real",
+    "hardware_contacted": false,
+    "scope": "Nominal source-model simulation/planning acceptance only",
+    "kernel_dimensions": {
+      "robot": 9,
+      "gripper": 2,
+      "physical": 9
+    },
+    "cameras_sha256": "03a76217d2590541f7fa6afde519a44f664f40ded37e65a09e56ff646a70521f",
+    "fresh_states": 33,
+    "max_gpu_native_sphere_difference_m": 3.0100345611572266e-06,
+    "max_original_link_transform_difference": 3.3306690738754696e-16,
+    "camera_pose_errors": {
+      "wrist": 2.0710643777732685e-07,
+      "external": 0.0
+    },
+    "gripper_aperture_m": {
+      "open": 0.07995999744691137,
+      "closed": -4.0000764949294984e-05
+    },
+    "plans": {
+      "none": {
+        "statuses": [
+          "success"
+        ],
+        "waypoints": 2,
+        "physical_columns": 9
+      },
+      "gripper": {
+        "statuses": [
+          "success"
+        ],
+        "waypoints": 2,
+        "physical_columns": 9
+      },
+      "arm_subset": {
+        "statuses": [
+          "success"
+        ],
+        "waypoints": 2,
+        "physical_columns": 9
+      }
+    },
+    "ik_valid_returned": 1,
+    "all_fewer_than_requested_returned": true,
+    "attachment_isolated_contacts": {
+      "fr3v2_1_hand": 45,
+      "fr3v2_1_leftfinger": 32,
+      "fr3v2_1_rightfinger": 32
+    },
+    "carried_plan_statuses": [
+      "success"
+    ],
+    "runtime_receipt": {
+      "completed_steps": 7,
+      "total_steps": 7,
+      "command_outcome_unknown": false,
+      "status": "completed",
+      "truncated": false,
+      "recording_errors": []
+    },
+    "simulation_finger_difference_m": 0.0,
+    "asymmetric_observation_accepted": true,
+    "camera_intrinsic_errors": {
+      "wrist": 1.0172526060614473e-05,
+      "external": 1.0172526003771054e-05
+    },
+    "limitations": [
+      "Mounted camera, printed mount and cabling collision geometry intentionally excluded by user request.",
+      "Nominal URDF gripper endpoints used by user request; no physical homing or endpoint calibration claim.",
+      "No hardware driver or real hardware motion enabled.",
+      "Moving-camera exposure-to-joint synchronization remains deployment-specific."
+    ]
+  },
+  "independent_finger_migration": {
+    "requested_change": "Runtime mimic removed; both physical finger coordinates remain independent. Original archive URDF is unchanged.",
+    "spheres_unchanged": true,
+    "kernel_dimensions": {
+      "robot": 9,
+      "gripper": 2,
+      "physical": 9
+    },
+    "native_relocation_checks": "100 states per model, numeric outputs bitwise identical before and after portable export.",
+    "historical_results_scope": "Previous coupled-model checks below are historical only and do not certify the new runtime or task success."
+  },
+  "previous_coupled_model_acceptance": {
+    "runtime_acceptance": {
+      "schema_version": 1,
+      "robot_id": "fr3_real",
+      "hardware_contacted": false,
+      "scope": "Nominal source-model simulation/planning acceptance only",
+      "kernel_dimensions": {
+        "robot": 8,
+        "gripper": 1,
+        "physical": 9
+      },
+      "cameras_sha256": "03a76217d2590541f7fa6afde519a44f664f40ded37e65a09e56ff646a70521f",
+      "fresh_states": 33,
+      "max_gpu_native_sphere_difference_m": 2.3245811462402344e-06,
+      "max_original_link_transform_difference": 3.3306690738754696e-16,
+      "camera_pose_errors": {
+        "wrist": 1.9563393682808794e-07,
+        "external": 0.0
+      },
+      "gripper_aperture_m": {
+        "open": 0.07995999744691137,
+        "closed": -4.0000764949294984e-05
+      },
+      "plans": {
+        "none": {
+          "statuses": [
+            "success"
+          ],
+          "waypoints": 2,
+          "physical_columns": 9
+        },
+        "gripper": {
+          "statuses": [
+            "success"
+          ],
+          "waypoints": 2,
+          "physical_columns": 9
+        },
+        "arm_subset": {
+          "statuses": [
+            "success"
+          ],
+          "waypoints": 2,
+          "physical_columns": 9
+        }
+      },
+      "ik_valid_returned": 1,
+      "all_fewer_than_requested_returned": true,
+      "attachment_isolated_contacts": {
+        "fr3v2_1_hand": 45,
+        "fr3v2_1_leftfinger": 32,
+        "fr3v2_1_rightfinger": 32
+      },
+      "carried_plan_statuses": [
+        "success"
+      ],
+      "runtime_receipt": {
+        "completed_steps": 7,
+        "total_steps": 7,
+        "command_outcome_unknown": false,
+        "status": "completed",
+        "truncated": false,
+        "recording_errors": []
+      },
+      "simulation_mimic_residual_m": 0.0,
+      "camera_intrinsic_errors": {
+        "wrist": 1.0172526060614473e-05,
+        "external": 1.0172526003771054e-05
+      },
+      "limitations": [
+        "Mounted camera, printed mount and cabling collision geometry intentionally excluded by user request.",
+        "Nominal URDF gripper endpoints used by user request; no physical homing or endpoint calibration claim.",
+        "No hardware driver or real hardware motion enabled.",
+        "Moving-camera exposure-to-joint synchronization remains deployment-specific."
+      ]
+    },
+    "grasp_acceptance": {
+      "schema_version": 1,
+      "scope": "Controlled nominal SAPIEN cube RGB-D integration; color-derived fixture masks are not a SAM3 scene acceptance",
+      "robot_id": "fr3_real",
+      "grasp_root": "fr3v2_1_grasp",
+      "actual_public_generator": [
+        {
+          "camera": "external",
+          "mask_pixels": 459,
+          "returned": 6,
+          "finite": true,
+          "backend": "geometry"
+        },
+        {
+          "camera": "wrist",
+          "mask_pixels": 907,
+          "returned": 2,
+          "finite": true,
+          "backend": "geometry"
+        }
+      ],
+      "network_initialized": true,
+      "actual_network_proposals": 4,
+      "network_proposals_are_not_collision_validated": true,
+      "hardware_contacted": false
+    },
+    "grasp_to_ik": {
+      "schema_version": 1,
+      "scope": "Previously generated camera-frame grasps composed with exact fixed grasp-root-to-TCP transform, batched arm IK and native self-collision screening; not executed grasp and not full observed-environment/path acceptance",
+      "candidates": 8,
+      "attempts": 128,
+      "converged": 54,
+      "valid": 51,
+      "valid_by_camera": {
+        "external": 35,
+        "wrist": 16
+      },
+      "physical_mimic_expansion_consistent": true,
+      "hardware_contacted": false
+    },
+    "clearance_summary": {
+      "whole_robot": {
+        "selected": {
+          "false_rejections": 0,
+          "unsafe_accepts": 12
+        },
+        "baseline": {
+          "false_rejections": 230,
+          "unsafe_accepts": 0
+        },
+        "cases": 1242,
+        "reference_free": 450,
+        "source_hull_reference_links": [
+          "fr3v2_1_link7"
+        ]
+      },
+      "standalone_gripper": {
+        "selected": {
+          "false_rejections": 0,
+          "unsafe_accepts": 12
+        },
+        "baseline": {
+          "false_rejections": 230,
+          "unsafe_accepts": 0
+        },
+        "cases": 1242,
+        "reference_free": 450,
+        "source_hull_reference_links": []
+      }
+    },
+    "geometry_limitations": [
+      "Gripper palm and complete fingers are inscribed; intentional collision false negatives remain.",
+      "Original collision link7 is non-watertight; whole-solid coverage check is incomplete. Workspace reference only uses an explicit conservative convex hull for that open source mesh.",
+      "No continuous-path or hardware safety certificate."
+    ],
+    "rebuild_validation": "Both models actually passed Cricket generation, C++ compilation, fresh FK/collision checks and native Python binding publication. Exact post-portability shell rebuild scripts have not been executed again; provided commands use the same recorded workflow.",
+    "controller_reference_validation": {
+      "source": "calibration/fk_reference.json",
+      "samples": 27,
+      "errors": [
+        {
+          "tcp_max_abs": 2.220446049250313e-16,
+          "wrist_max_abs": 2.220446049250313e-16
+        },
+        {
+          "tcp_max_abs": 2.220446049250313e-16,
+          "wrist_max_abs": 2.220446049250313e-16
+        },
+        {
+          "tcp_max_abs": 2.220446049250313e-16,
+          "wrist_max_abs": 2.220446049250313e-16
+        },
+        {
+          "tcp_max_abs": 2.220446049250313e-16,
+          "wrist_max_abs": 2.220446049250313e-16
+        },
+        {
+          "tcp_max_abs": 2.220446049250313e-16,
+          "wrist_max_abs": 2.220446049250313e-16
+        },
+        {
+          "tcp_max_abs": 1.1102230246251565e-16,
+          "wrist_max_abs": 1.1102230246251565e-16
+        },
+        {
+          "tcp_max_abs": 2.220446049250313e-16,
+          "wrist_max_abs": 2.220446049250313e-16
+        },
+        {
+          "tcp_max_abs": 1.1102230246251565e-16,
+          "wrist_max_abs": 1.1102230246251565e-16
+        },
+        {
+          "tcp_max_abs": 1.1102230246251565e-16,
+          "wrist_max_abs": 1.1102230246251565e-16
+        },
+        {
+          "tcp_max_abs": 2.220446049250313e-16,
+          "wrist_max_abs": 2.220446049250313e-16
+        },
+        {
+          "tcp_max_abs": 1.1102230246251565e-16,
+          "wrist_max_abs": 1.1102230246251565e-16
+        },
+        {
+          "tcp_max_abs": 2.220446049250313e-16,
+          "wrist_max_abs": 2.220446049250313e-16
+        },
+        {
+          "tcp_max_abs": 1.1102230246251565e-16,
+          "wrist_max_abs": 1.1102230246251565e-16
+        },
+        {
+          "tcp_max_abs": 1.1102230246251565e-16,
+          "wrist_max_abs": 2.220446049250313e-16
+        },
+        {
+          "tcp_max_abs": 2.220446049250313e-16,
+          "wrist_max_abs": 2.220446049250313e-16
+        },
+        {
+          "tcp_max_abs": 1.1102230246251565e-16,
+          "wrist_max_abs": 1.1102230246251565e-16
+        },
+        {
+          "tcp_max_abs": 2.220446049250313e-16,
+          "wrist_max_abs": 3.3306690738754696e-16
+        },
+        {
+          "tcp_max_abs": 3.3306690738754696e-16,
+          "wrist_max_abs": 3.3306690738754696e-16
+        },
+        {
+          "tcp_max_abs": 1.1102230246251565e-16,
+          "wrist_max_abs": 1.1102230246251565e-16
+        },
+        {
+          "tcp_max_abs": 2.220446049250313e-16,
+          "wrist_max_abs": 2.220446049250313e-16
+        },
+        {
+          "tcp_max_abs": 1.1102230246251565e-16,
+          "wrist_max_abs": 1.1102230246251565e-16
+        },
+        {
+          "tcp_max_abs": 1.1102230246251565e-16,
+          "wrist_max_abs": 1.1102230246251565e-16
+        },
+        {
+          "tcp_max_abs": 2.220446049250313e-16,
+          "wrist_max_abs": 2.220446049250313e-16
+        },
+        {
+          "tcp_max_abs": 2.220446049250313e-16,
+          "wrist_max_abs": 2.220446049250313e-16
+        },
+        {
+          "tcp_max_abs": 2.220446049250313e-16,
+          "wrist_max_abs": 2.220446049250313e-16
+        },
+        {
+          "tcp_max_abs": 2.220446049250313e-16,
+          "wrist_max_abs": 2.220446049250313e-16
+        },
+        {
+          "tcp_max_abs": 2.220446049250313e-16,
+          "wrist_max_abs": 2.220446049250313e-16
+        }
+      ],
+      "hardware_contacted": false
+    },
+    "repository_regression": {
+      "passed": 728,
+      "skipped": 6,
+      "warnings": 7,
+      "scope": "Final default suite, plus independent targeted support and portability checks; not a physical task success claim"
+    }
+  },
+  "repository_regression": {
+    "passed": 739,
+    "skipped": 7,
+    "warnings": 7,
+    "additional_fr3_metadata_tests_passed": 3,
+    "source_scene_tests_passed": 3,
+    "scope": "Repository regression, native runtime acceptance and packaging checks; not complete-task or hardware success."
+  },
+  "observation_distance_policy": {
+    "bounds_m": {
+      "wrist": [
+        0.26,
+        3.0
+      ],
+      "external": [
+        0.26,
+        3.0
+      ]
+    },
+    "effective_view_interval_m": [
+      0.36,
+      2.9
+    ],
+    "basis": "Explicit user request to reuse previous Orbbec Gemini 335 settings. Profile/native validation and focused tests passed; not hardware operating-range certification.",
+    "geometry_and_calibration_unchanged": true,
+    "task_validation": {
+      "instruction": "Place the red block in the blue plate.",
+      "planner_status": "completed",
+      "executed_skills": [
+        "grasp_with_vertical_lift",
+        "view_localized_target",
+        "place_on_horizontal_surface"
+      ],
+      "visual_review": "Final host overview shows the red block inside the blue plate and the gripper withdrawn. Visual review only; no automated ground-truth success test was added.",
+      "scope": "One autonomous simulation trial, not repeated-success-rate or real-hardware certification."
+    }
+  }
+}

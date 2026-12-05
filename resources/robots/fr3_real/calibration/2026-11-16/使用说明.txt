@@ -1,0 +1,2 @@
+extrinsics.json 为两轮共 40 个拟合姿态冻结的结果。手腕相机随机械臂运动：T_base_wrist_rgb(q) = T_base_TCP(q) × T_tcp_wrist_rgb。注意 TCP 与 hand 安装法兰坐标系的区别。外部相机固定，直接使用 T_base_external_rgb。board 表示棋盘印刷面网格中心。
+combined_candidate.json 的 all 是全量拟合，even/odd 仅用于稳定性检查。combined_evaluation.json 记录分组差与原方法闭环。lm_board_evaluation.json 中 complement_round 的 index 20–25 是棋盘位姿优化后复核的六个留出姿态。现有数据达到分组平移 3 mm、留出旋转 1° 门限，尚未独立验证实物绝对精度。

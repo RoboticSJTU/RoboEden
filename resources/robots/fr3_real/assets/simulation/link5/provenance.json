@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "source_collision_mesh": "assets/franka_description/meshes/robots/fr3v2_1/collision/link5.stl",
+  "source_sha256": "293d21d6cfabd24f4855bf18313877d7b10cb957a8874952c2270f654dfd4867",
+  "source_urdf_sha256": "09a386ec69f5b04160eb6e9365869babde6a775307a43850c5fd073340b9c06a",
+  "link": "fr3v2_1_link5",
+  "coordinate_frame": "Original link5 frame; metres",
+  "generator": "coacd",
+  "generator_version": "1.0.14",
+  "settings": {
+    "threshold": 0.02,
+    "preprocess_mode": "off",
+    "resolution": 2000,
+    "mcts_iterations": 100,
+    "mcts_max_depth": 3,
+    "seed": 0
+  },
+  "piece_sha256": {
+    "part_00.stl": "a5e966d984b452718a494d6b3dd206446ab9f28a4d6848b15b478e66dff6b5f9",
+    "part_01.stl": "8dae1644d977535ab02ce6b141547ee421e6af8fcfebdb41034168c8642bedc0",
+    "part_02.stl": "b5a86482b28c5ea0fda4f749069a89dc9c821279fefe708db671dbc867cfdf95",
+    "part_03.stl": "d89c6056434714fc7e224e7881997b4f6ccf7d92e413d8063e2b8b24255551a3",
+    "part_04.stl": "57ba9b5534494825f4be36f38736490caa83b12c6f1e82977a89e68cbadb3682",
+    "part_05.stl": "e2beaf20bbe9844fa5cbb6e5a6c7876e0029ffd7e824ea3bb91c5129235d0aae",
+    "part_06.stl": "5be43225893519753db16121debe4d8080b1a17269e1982f566b59869bf994d6",
+    "part_07.stl": "6cf3ac7d1c873b2fa514b04f28f0af7771c8e3107a7e61536320d2c81cb56313",
+    "part_08.stl": "4eac52d6d4e55c361a95f30b34047c5af8eaca82636b13943d2ad0af754cfd23",
+    "part_09.stl": "0be43a18bc4b42122f74f4fc64a376456f5edc34d32874679afe0a251b0f3750",
+    "part_10.stl": "9c392236c0de6c896a1c6e757c73f00f25bc1e93ef1983589ffb9b8b5592c4ac",
+    "part_11.stl": "12f9d1bdc7612ce2bcb33b24cabd1f00aaaf662cd8b7cd42dd7821d170068bc6",
+    "part_12.stl": "e7084dbddac2486337b7da9b321c7b9556927f8f85e8f29d918c4ee9a95a03f0"
+  },
+  "source_volume_m3": 0.0017866315056596996,
+  "sum_piece_volumes_m3": 0.0017973177960987107
+}

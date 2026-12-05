@@ -1,0 +1,42 @@
+{
+  "status": "Default headphones in the complex workstation preset.",
+  "units": "metres",
+  "frame": "Right handed, Y up toward crown, X across cups.",
+  "visual_mesh": "slim-on-ear.glb",
+  "collision_meshes": [
+    "collisions/L_earpiece.obj",
+    "collisions/L_fork_-1_0.obj",
+    "collisions/L_fork_-1_1.obj",
+    "collisions/L_fork_1_0.obj",
+    "collisions/L_fork_1_1.obj",
+    "collisions/L_slider.obj",
+    "collisions/R_earpiece.obj",
+    "collisions/R_fork_-1_0.obj",
+    "collisions/R_fork_-1_1.obj",
+    "collisions/R_fork_1_0.obj",
+    "collisions/R_fork_1_1.obj",
+    "collisions/R_slider.obj",
+    "collisions/arch_00.obj",
+    "collisions/arch_01.obj",
+    "collisions/arch_02.obj",
+    "collisions/arch_03.obj",
+    "collisions/arch_04.obj",
+    "collisions/arch_05.obj",
+    "collisions/arch_06.obj",
+    "collisions/arch_07.obj",
+    "collisions/arch_08.obj",
+    "collisions/arch_09.obj",
+    "collisions/arch_10.obj",
+    "collisions/arch_11.obj"
+  ],
+  "overall_visual_xyz_mm": [
+    164.2,
+    167.25,
+    47.9
+  ],
+  "earpiece_collider_xyz_mm": [
+    15.08,
+    49.0,
+    43.0
+  ]
+}

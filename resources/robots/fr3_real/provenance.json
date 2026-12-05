@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "robot_id": "fr3_real",
+  "source_archive": {
+    "filename": "RoboEden_FR3_Calibration_2026-11-11.zip",
+    "sha256": "35ba8b03e5068d22803997f5e77df2ed8087db477ee97cdf9e56b4758c55ecd5"
+  },
+  "source_urdf_sha256": "09a386ec69f5b04160eb6e9365869babde6a775307a43850c5fd073340b9c06a",
+  "transformations": [
+    "Inserted fixed grasp frame with X opening and +Z approach without changing any original link world transform.",
+    "Named the existing fingertip box collision elements; no collision geometry changed.",
+    "Removed the runtime finger_joint2 mimic tag at the user request; both physical fingers are independent. Symmetric normalized commands still target both fingers equally. Original archive URDF is unchanged.",
+    "Wrist optical calibration parent changed from TCP to hand by composing the original fixed hand-to-TCP transform.",
+    "External world-fixed calibration preserved."
+  ],
+  "license": "licenses/franka_description_LICENSE",
+  "hardware_execution_enabled": false,
+  "frame_adapter": "frame_adapter.json",
+  "immutable_source": "source/original_robot.urdf",
+  "original_export_manifest": "source/export_manifest.json",
+  "full_source_archive_preserved_in_task_evidence": true,
+  "optical_calibration_update": {
+    "source": "calibration/2026-11-16/extrinsics.json",
+    "sha256": "1fbbdb5dfdffdfe3749df998b1325ab3178562b530bbb4f22039c4649f8bfab0",
+    "absolute_accuracy_verified": false,
+    "scope": "Supersedes optical extrinsics only; original source archive remains historical provenance."
+  }
+}

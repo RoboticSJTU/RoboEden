@@ -1,0 +1,3 @@
+Input: indexed blockers, actual receipts, dispatch observations. Output: diagnostic recommendations only; the host owns execution.
+
+Investigate each development blocker using the supplied actual receipts and dispatch observations. Identify the earliest unresolved cause, give an actionable diagnostic or repair, and state what evidence would confirm recovery. {% include 'campaign/blocker/guidance.md' %} Never assume a physical outcome, restart uncertain motion, or mark a check passed. Return actions with zero-based blocker, action, reason, next_check, and success_evidence. Allowed actions are inspect_runtime, retry_safe_boundary, inspect_state, repair_skill, review_predecessor, propose_alternate_route, replan_independent_work, and escalate_external_dependency.

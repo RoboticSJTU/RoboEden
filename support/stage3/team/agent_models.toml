@@ -1,0 +1,45 @@
+schema_version = 1
+# Applied when creating an agent. Existing agents keep their model and context.
+# "inherit" means omit the override and use the host's selected value.
+
+[agents.lead]
+model = "inherit"
+reasoning_effort = "inherit"
+
+[agents.manipulation_engineer]
+model = "inherit"
+reasoning_effort = "inherit"
+
+# Manipulation implementation and validation.
+[agents.manipulation_worker]
+model = "inherit"
+reasoning_effort = "inherit"
+
+[agents.active_perception_engineer]
+model = "inherit"
+reasoning_effort = "inherit"
+
+[agents.stability_engineer]
+model = "inherit"
+reasoning_effort = "inherit"
+
+[agents.performance_optimizer]
+model = "inherit"
+reasoning_effort = "inherit"
+
+[agents.platform_engineer]
+model = "inherit"
+reasoning_effort = "inherit"
+
+[agents.planner_engineer]
+model = "inherit"
+reasoning_effort = "inherit"
+
+[agents.auditor]
+model = "inherit"
+reasoning_effort = "inherit"
+
+# Product, not a development team member. Merge into a campaign output TOML.
+[task_planner]
+model = "inherit"
+reasoning_effort = "inherit"

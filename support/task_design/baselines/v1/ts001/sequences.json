@@ -1,0 +1,1481 @@
+{
+  "scene_id": "ts001",
+  "objects": [
+    {
+      "simulator_id": "basket",
+      "pddl_name": "basket"
+    },
+    {
+      "simulator_id": "blue_a_block",
+      "pddl_name": "blue-a-block"
+    },
+    {
+      "simulator_id": "blue_bus",
+      "pddl_name": "blue-bus"
+    },
+    {
+      "simulator_id": "blue_cup",
+      "pddl_name": "blue-cup"
+    },
+    {
+      "simulator_id": "blue_dish",
+      "pddl_name": "blue-dish"
+    },
+    {
+      "simulator_id": "blue_figure",
+      "pddl_name": "blue-figure"
+    },
+    {
+      "simulator_id": "cyan_bowl",
+      "pddl_name": "cyan-bowl"
+    },
+    {
+      "simulator_id": "green_a_block",
+      "pddl_name": "green-a-block"
+    },
+    {
+      "simulator_id": "green_cup",
+      "pddl_name": "green-cup"
+    },
+    {
+      "simulator_id": "green_figure",
+      "pddl_name": "green-figure"
+    },
+    {
+      "simulator_id": "green_wheeled_toy",
+      "pddl_name": "green-wheeled-toy"
+    },
+    {
+      "simulator_id": "magenta_cup",
+      "pddl_name": "magenta-cup"
+    },
+    {
+      "simulator_id": "observed_table",
+      "pddl_name": "observed-table"
+    },
+    {
+      "simulator_id": "pink_figure",
+      "pddl_name": "pink-figure"
+    },
+    {
+      "simulator_id": "pink_wheeled_toy",
+      "pddl_name": "pink-wheeled-toy"
+    },
+    {
+      "simulator_id": "purple_bowl",
+      "pddl_name": "purple-bowl"
+    },
+    {
+      "simulator_id": "red_bowl",
+      "pddl_name": "red-bowl"
+    },
+    {
+      "simulator_id": "red_roof",
+      "pddl_name": "red-roof"
+    },
+    {
+      "simulator_id": "tan_bowl",
+      "pddl_name": "tan-bowl"
+    },
+    {
+      "simulator_id": "teal_cup",
+      "pddl_name": "teal-cup"
+    },
+    {
+      "simulator_id": "white_dish",
+      "pddl_name": "white-dish"
+    },
+    {
+      "simulator_id": "yellow_bus",
+      "pddl_name": "yellow-bus"
+    },
+    {
+      "simulator_id": "yellow_figure",
+      "pddl_name": "yellow-figure"
+    },
+    {
+      "simulator_id": "yellow_roof",
+      "pddl_name": "yellow-roof"
+    }
+  ],
+  "predicates": [
+    "(on ?x ?s)",
+    "(held ?x)",
+    "(in ?x ?c)",
+    "(beside ?x ?y)",
+    "(upright ?x)"
+  ],
+  "initial_state": "(and (beside blue-cup blue-dish) (beside green-cup white-dish) (beside purple-bowl tan-bowl) (on blue-a-block observed-table) (on blue-bus observed-table) (on blue-cup observed-table) (on blue-dish observed-table) (on blue-figure observed-table) (on cyan-bowl observed-table) (on green-a-block observed-table) (on green-cup observed-table) (on green-figure observed-table) (on green-wheeled-toy observed-table) (on magenta-cup observed-table) (on pink-figure observed-table) (on pink-wheeled-toy observed-table) (on purple-bowl observed-table) (on red-bowl observed-table) (on red-roof observed-table) (on tan-bowl observed-table) (on teal-cup observed-table) (on white-dish observed-table) (on yellow-bus observed-table) (on yellow-figure observed-table) (on yellow-roof observed-table) (upright blue-cup) (upright cyan-bowl) (upright green-cup) (upright magenta-cup) (upright purple-bowl) (upright red-bowl) (upright tan-bowl) (upright teal-cup))",
+  "tasks": [
+    {
+      "task_name": "put_away_figures",
+      "required_initial_facts": "(and (on blue-figure observed-table) (on green-figure observed-table) (on pink-figure observed-table) (on yellow-figure observed-table))",
+      "feasible": true,
+      "paths": [
+        {
+          "path_id": "path-1",
+          "atomic_steps": [
+            {
+              "index": 1,
+              "instruction": "Lift the green figure.",
+              "object_ids": [
+                "green_figure"
+              ],
+              "precondition": "(and (on green-figure observed-table))",
+              "effect": "(and (not (on green-figure observed-table)) (held green-figure))",
+              "state_after": "(and (not (on green-figure observed-table)) (beside blue-cup blue-dish) (beside green-cup white-dish) (beside purple-bowl tan-bowl) (held green-figure) (on blue-a-block observed-table) (on blue-bus observed-table) (on blue-cup observed-table) (on blue-dish observed-table) (on blue-figure observed-table) (on cyan-bowl observed-table) (on green-a-block observed-table) (on green-cup observed-table) (on green-wheeled-toy observed-table) (on magenta-cup observed-table) (on pink-figure observed-table) (on pink-wheeled-toy observed-table) (on purple-bowl observed-table) (on red-bowl observed-table) (on red-roof observed-table) (on tan-bowl observed-table) (on teal-cup observed-table) (on white-dish observed-table) (on yellow-bus observed-table) (on yellow-figure observed-table) (on yellow-roof observed-table) (upright blue-cup) (upright cyan-bowl) (upright green-cup) (upright magenta-cup) (upright purple-bowl) (upright red-bowl) (upright tan-bowl) (upright teal-cup))"
+            },
+            {
+              "index": 2,
+              "instruction": "Place it in the basket.",
+              "object_ids": [
+                "green_figure",
+                "basket"
+              ],
+              "precondition": "(and (held green-figure))",
+              "effect": "(and (not (held green-figure)) (in green-figure basket))",
+              "state_after": "(and (not (held green-figure)) (not (on green-figure observed-table)) (beside blue-cup blue-dish) (beside green-cup white-dish) (beside purple-bowl tan-bowl) (in green-figure basket) (on blue-a-block observed-table) (on blue-bus observed-table) (on blue-cup observed-table) (on blue-dish observed-table) (on blue-figure observed-table) (on cyan-bowl observed-table) (on green-a-block observed-table) (on green-cup observed-table) (on green-wheeled-toy observed-table) (on magenta-cup observed-table) (on pink-figure observed-table) (on pink-wheeled-toy observed-table) (on purple-bowl observed-table) (on red-bowl observed-table) (on red-roof observed-table) (on tan-bowl observed-table) (on teal-cup observed-table) (on white-dish observed-table) (on yellow-bus observed-table) (on yellow-figure observed-table) (on yellow-roof observed-table) (upright blue-cup) (upright cyan-bowl) (upright green-cup) (upright magenta-cup) (upright purple-bowl) (upright red-bowl) (upright tan-bowl) (upright teal-cup))"
+            },
+            {
+              "index": 3,
+              "instruction": "Lift the yellow figure.",
+              "object_ids": [
+                "yellow_figure"
+              ],
+              "precondition": "(and (on yellow-figure observed-table))",
+              "effect": "(and (not (on yellow-figure observed-table)) (held yellow-figure))",
+              "state_after": "(and (not (held green-figure)) (not (on green-figure observed-table)) (not (on yellow-figure observed-table)) (beside blue-cup blue-dish) (beside green-cup white-dish) (beside purple-bowl tan-bowl) (held yellow-figure) (in green-figure basket) (on blue-a-block observed-table) (on blue-bus observed-table) (on blue-cup observed-table) (on blue-dish observed-table) (on blue-figure observed-table) (on cyan-bowl observed-table) (on green-a-block observed-table) (on green-cup observed-table) (on green-wheeled-toy observed-table) (on magenta-cup observed-table) (on pink-figure observed-table) (on pink-wheeled-toy observed-table) (on purple-bowl observed-table) (on red-bowl observed-table) (on red-roof observed-table) (on tan-bowl observed-table) (on teal-cup observed-table) (on white-dish observed-table) (on yellow-bus observed-table) (on yellow-roof observed-table) (upright blue-cup) (upright cyan-bowl) (upright green-cup) (upright magenta-cup) (upright purple-bowl) (upright red-bowl) (upright tan-bowl) (upright teal-cup))"
+            },
+            {
+              "index": 4,
+              "instruction": "Place it in the basket.",
+              "object_ids": [
+                "yellow_figure",
+                "basket"
+              ],
+              "precondition": "(and (held yellow-figure))",
+              "effect": "(and (not (held yellow-figure)) (in yellow-figure basket))",
+              "state_after": "(and (not (held green-figure)) (not (held yellow-figure)) (not (on green-figure observed-table)) (not (on yellow-figure observed-table)) (beside blue-cup blue-dish) (beside green-cup white-dish) (beside purple-bowl tan-bowl) (in green-figure basket) (in yellow-figure basket) (on blue-a-block observed-table) (on blue-bus observed-table) (on blue-cup observed-table) (on blue-dish observed-table) (on blue-figure observed-table) (on cyan-bowl observed-table) (on green-a-block observed-table) (on green-cup observed-table) (on green-wheeled-toy observed-table) (on magenta-cup observed-table) (on pink-figure observed-table) (on pink-wheeled-toy observed-table) (on purple-bowl observed-table) (on red-bowl observed-table) (on red-roof observed-table) (on tan-bowl observed-table) (on teal-cup observed-table) (on white-dish observed-table) (on yellow-bus observed-table) (on yellow-roof observed-table) (upright blue-cup) (upright cyan-bowl) (upright green-cup) (upright magenta-cup) (upright purple-bowl) (upright red-bowl) (upright tan-bowl) (upright teal-cup))"
+            },
+            {
+              "index": 5,
+              "instruction": "Lift the blue figure.",
+              "object_ids": [
+                "blue_figure"
+              ],
+              "precondition": "(and (on blue-figure observed-table))",
+              "effect": "(and (not (on blue-figure observed-table)) (held blue-figure))",
+              "state_after": "(and (not (held green-figure)) (not (held yellow-figure)) (not (on blue-figure observed-table)) (not (on green-figure observed-table)) (not (on yellow-figure observed-table)) (beside blue-cup blue-dish) (beside green-cup white-dish) (beside purple-bowl tan-bowl) (held blue-figure) (in green-figure basket) (in yellow-figure basket) (on blue-a-block observed-table) (on blue-bus observed-table) (on blue-cup observed-table) (on blue-dish observed-table) (on cyan-bowl observed-table) (on green-a-block observed-table) (on green-cup observed-table) (on green-wheeled-toy observed-table) (on magenta-cup observed-table) (on pink-figure observed-table) (on pink-wheeled-toy observed-table) (on purple-bowl observed-table) (on red-bowl observed-table) (on red-roof observed-table) (on tan-bowl observed-table) (on teal-cup observed-table) (on white-dish observed-table) (on yellow-bus observed-table) (on yellow-roof observed-table) (upright blue-cup) (upright cyan-bowl) (upright green-cup) (upright magenta-cup) (upright purple-bowl) (upright red-bowl) (upright tan-bowl) (upright teal-cup))"
+            },
+            {
+              "index": 6,
+              "instruction": "Place it in the basket.",
+              "object_ids": [
+                "blue_figure",
+                "basket"
+              ],
+              "precondition": "(and (held blue-figure))",
+              "effect": "(and (not (held blue-figure)) (in blue-figure basket))",
+              "state_after": "(and (not (held blue-figure)) (not (held green-figure)) (not (held yellow-figure)) (not (on blue-figure observed-table)) (not (on green-figure observed-table)) (not (on yellow-figure observed-table)) (beside blue-cup blue-dish) (beside green-cup white-dish) (beside purple-bowl tan-bowl) (in blue-figure basket) (in green-figure basket) (in yellow-figure basket) (on blue-a-block observed-table) (on blue-bus observed-table) (on blue-cup observed-table) (on blue-dish observed-table) (on cyan-bowl observed-table) (on green-a-block observed-table) (on green-cup observed-table) (on green-wheeled-toy observed-table) (on magenta-cup observed-table) (on pink-figure observed-table) (on pink-wheeled-toy observed-table) (on purple-bowl observed-table) (on red-bowl observed-table) (on red-roof observed-table) (on tan-bowl observed-table) (on teal-cup observed-table) (on white-dish observed-table) (on yellow-bus observed-table) (on yellow-roof observed-table) (upright blue-cup) (upright cyan-bowl) (upright green-cup) (upright magenta-cup) (upright purple-bowl) (upright red-bowl) (upright tan-bowl) (upright teal-cup))"
+            },
+            {
+              "index": 7,
+              "instruction": "Lift the pink figure.",
+              "object_ids": [
+                "pink_figure"
+              ],
+              "precondition": "(and (on pink-figure observed-table))",
+              "effect": "(and (not (on pink-figure observed-table)) (held pink-figure))",
+              "state_after": "(and (not (held blue-figure)) (not (held green-figure)) (not (held yellow-figure)) (not (on blue-figure observed-table)) (not (on green-figure observed-table)) (not (on pink-figure observed-table)) (not (on yellow-figure observed-table)) (beside blue-cup blue-dish) (beside green-cup white-dish) (beside purple-bowl tan-bowl) (held pink-figure) (in blue-figure basket) (in green-figure basket) (in yellow-figure basket) (on blue-a-block observed-table) (on blue-bus observed-table) (on blue-cup observed-table) (on blue-dish observed-table) (on cyan-bowl observed-table) (on green-a-block observed-table) (on green-cup observed-table) (on green-wheeled-toy observed-table) (on magenta-cup observed-table) (on pink-wheeled-toy observed-table) (on purple-bowl observed-table) (on red-bowl observed-table) (on red-roof observed-table) (on tan-bowl observed-table) (on teal-cup observed-table) (on white-dish observed-table) (on yellow-bus observed-table) (on yellow-roof observed-table) (upright blue-cup) (upright cyan-bowl) (upright green-cup) (upright magenta-cup) (upright purple-bowl) (upright red-bowl) (upright tan-bowl) (upright teal-cup))"
+            },
+            {
+              "index": 8,
+              "instruction": "Place it in the basket.",
+              "object_ids": [
+                "pink_figure",
+                "basket"
+              ],
+              "precondition": "(and (held pink-figure))",
+              "effect": "(and (not (held pink-figure)) (in pink-figure basket))",
+              "state_after": "(and (not (held blue-figure)) (not (held green-figure)) (not (held pink-figure)) (not (held yellow-figure)) (not (on blue-figure observed-table)) (not (on green-figure observed-table)) (not (on pink-figure observed-table)) (not (on yellow-figure observed-table)) (beside blue-cup blue-dish) (beside green-cup white-dish) (beside purple-bowl tan-bowl) (in blue-figure basket) (in green-figure basket) (in pink-figure basket) (in yellow-figure basket) (on blue-a-block observed-table) (on blue-bus observed-table) (on blue-cup observed-table) (on blue-dish observed-table) (on cyan-bowl observed-table) (on green-a-block observed-table) (on green-cup observed-table) (on green-wheeled-toy observed-table) (on magenta-cup observed-table) (on pink-wheeled-toy observed-table) (on purple-bowl observed-table) (on red-bowl observed-table) (on red-roof observed-table) (on tan-bowl observed-table) (on teal-cup observed-table) (on white-dish observed-table) (on yellow-bus observed-table) (on yellow-roof observed-table) (upright blue-cup) (upright cyan-bowl) (upright green-cup) (upright magenta-cup) (upright purple-bowl) (upright red-bowl) (upright tan-bowl) (upright teal-cup))"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "task_name": "put_away_buses",
+      "required_initial_facts": "(and (on blue-bus observed-table) (on yellow-bus observed-table))",
+      "feasible": true,
+      "paths": [
+        {
+          "path_id": "path-1",
+          "atomic_steps": [
+            {
+              "index": 1,
+              "instruction": "Lift the yellow bus across its width.",
+              "object_ids": [
+                "yellow_bus"
+              ],
+              "precondition": "(and (on yellow-bus observed-table))",
+              "effect": "(and (not (on yellow-bus observed-table)) (held yellow-bus))",
+              "state_after": "(and (not (on yellow-bus observed-table)) (beside blue-cup blue-dish) (beside green-cup white-dish) (beside purple-bowl tan-bowl) (held yellow-bus) (on blue-a-block observed-table) (on blue-bus observed-table) (on blue-cup observed-table) (on blue-dish observed-table) (on blue-figure observed-table) (on cyan-bowl observed-table) (on green-a-block observed-table) (on green-cup observed-table) (on green-figure observed-table) (on green-wheeled-toy observed-table) (on magenta-cup observed-table) (on pink-figure observed-table) (on pink-wheeled-toy observed-table) (on purple-bowl observed-table) (on red-bowl observed-table) (on red-roof observed-table) (on tan-bowl observed-table) (on teal-cup observed-table) (on white-dish observed-table) (on yellow-figure observed-table) (on yellow-roof observed-table) (upright blue-cup) (upright cyan-bowl) (upright green-cup) (upright magenta-cup) (upright purple-bowl) (upright red-bowl) (upright tan-bowl) (upright teal-cup))"
+            },
+            {
+              "index": 2,
+              "instruction": "Place it in the basket.",
+              "object_ids": [
+                "yellow_bus",
+                "basket"
+              ],
+              "precondition": "(and (held yellow-bus))",
+              "effect": "(and (not (held yellow-bus)) (in yellow-bus basket))",
+              "state_after": "(and (not (held yellow-bus)) (not (on yellow-bus observed-table)) (beside blue-cup blue-dish) (beside green-cup white-dish) (beside purple-bowl tan-bowl) (in yellow-bus basket) (on blue-a-block observed-table) (on blue-bus observed-table) (on blue-cup observed-table) (on blue-dish observed-table) (on blue-figure observed-table) (on cyan-bowl observed-table) (on green-a-block observed-table) (on green-cup observed-table) (on green-figure observed-table) (on green-wheeled-toy observed-table) (on magenta-cup observed-table) (on pink-figure observed-table) (on pink-wheeled-toy observed-table) (on purple-bowl observed-table) (on red-bowl observed-table) (on red-roof observed-table) (on tan-bowl observed-table) (on teal-cup observed-table) (on white-dish observed-table) (on yellow-figure observed-table) (on yellow-roof observed-table) (upright blue-cup) (upright cyan-bowl) (upright green-cup) (upright magenta-cup) (upright purple-bowl) (upright red-bowl) (upright tan-bowl) (upright teal-cup))"
+            },
+            {
+              "index": 3,
+              "instruction": "Lift the blue bus across its width.",
+              "object_ids": [
+                "blue_bus"
+              ],
+              "precondition": "(and (on blue-bus observed-table))",
+              "effect": "(and (not (on blue-bus observed-table)) (held blue-bus))",
+              "state_after": "(and (not (held yellow-bus)) (not (on blue-bus observed-table)) (not (on yellow-bus observed-table)) (beside blue-cup blue-dish) (beside green-cup white-dish) (beside purple-bowl tan-bowl) (held blue-bus) (in yellow-bus basket) (on blue-a-block observed-table) (on blue-cup observed-table) (on blue-dish observed-table) (on blue-figure observed-table) (on cyan-bowl observed-table) (on green-a-block observed-table) (on green-cup observed-table) (on green-figure observed-table) (on green-wheeled-toy observed-table) (on magenta-cup observed-table) (on pink-figure observed-table) (on pink-wheeled-toy observed-table) (on purple-bowl observed-table) (on red-bowl observed-table) (on red-roof observed-table) (on tan-bowl observed-table) (on teal-cup observed-table) (on white-dish observed-table) (on yellow-figure observed-table) (on yellow-roof observed-table) (upright blue-cup) (upright cyan-bowl) (upright green-cup) (upright magenta-cup) (upright purple-bowl) (upright red-bowl) (upright tan-bowl) (upright teal-cup))"
+            },
+            {
+              "index": 4,
+              "instruction": "Place it in the basket.",
+              "object_ids": [
+                "blue_bus",
+                "basket"
+              ],
+              "precondition": "(and (held blue-bus))",
+              "effect": "(and (not (held blue-bus)) (in blue-bus basket))",
+              "state_after": "(and (not (held blue-bus)) (not (held yellow-bus)) (not (on blue-bus observed-table)) (not (on yellow-bus observed-table)) (beside blue-cup blue-dish) (beside green-cup white-dish) (beside purple-bowl tan-bowl) (in blue-bus basket) (in yellow-bus basket) (on blue-a-block observed-table) (on blue-cup observed-table) (on blue-dish observed-table) (on blue-figure observed-table) (on cyan-bowl observed-table) (on green-a-block observed-table) (on green-cup observed-table) (on green-figure observed-table) (on green-wheeled-toy observed-table) (on magenta-cup observed-table) (on pink-figure observed-table) (on pink-wheeled-toy observed-table) (on purple-bowl observed-table) (on red-bowl observed-table) (on red-roof observed-table) (on tan-bowl observed-table) (on teal-cup observed-table) (on white-dish observed-table) (on yellow-figure observed-table) (on yellow-roof observed-table) (upright blue-cup) (upright cyan-bowl) (upright green-cup) (upright magenta-cup) (upright purple-bowl) (upright red-bowl) (upright tan-bowl) (upright teal-cup))"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "task_name": "put_away_wheeled_animals",
+      "required_initial_facts": "(and (on green-wheeled-toy observed-table) (on pink-wheeled-toy observed-table))",
+      "feasible": true,
+      "paths": [
+        {
+          "path_id": "path-1",
+          "atomic_steps": [
+            {
+              "index": 1,
+              "instruction": "Lift the green-wheeled animal by its body.",
+              "object_ids": [
+                "green_wheeled_toy"
+              ],
+              "precondition": "(and (on green-wheeled-toy observed-table))",
+              "effect": "(and (not (on green-wheeled-toy observed-table)) (held green-wheeled-toy))",
+              "state_after": "(and (not (on green-wheeled-toy observed-table)) (beside blue-cup blue-dish) (beside green-cup white-dish) (beside purple-bowl tan-bowl) (held green-wheeled-toy) (on blue-a-block observed-table) (on blue-bus observed-table) (on blue-cup observed-table) (on blue-dish observed-table) (on blue-figure observed-table) (on cyan-bowl observed-table) (on green-a-block observed-table) (on green-cup observed-table) (on green-figure observed-table) (on magenta-cup observed-table) (on pink-figure observed-table) (on pink-wheeled-toy observed-table) (on purple-bowl observed-table) (on red-bowl observed-table) (on red-roof observed-table) (on tan-bowl observed-table) (on teal-cup observed-table) (on white-dish observed-table) (on yellow-bus observed-table) (on yellow-figure observed-table) (on yellow-roof observed-table) (upright blue-cup) (upright cyan-bowl) (upright green-cup) (upright magenta-cup) (upright purple-bowl) (upright red-bowl) (upright tan-bowl) (upright teal-cup))"
+            },
+            {
+              "index": 2,
+              "instruction": "Place it in the basket.",
+              "object_ids": [
+                "green_wheeled_toy",
+                "basket"
+              ],
+              "precondition": "(and (held green-wheeled-toy))",
+              "effect": "(and (not (held green-wheeled-toy)) (in green-wheeled-toy basket))",
+              "state_after": "(and (not (held green-wheeled-toy)) (not (on green-wheeled-toy observed-table)) (beside blue-cup blue-dish) (beside green-cup white-dish) (beside purple-bowl tan-bowl) (in green-wheeled-toy basket) (on blue-a-block observed-table) (on blue-bus observed-table) (on blue-cup observed-table) (on blue-dish observed-table) (on blue-figure observed-table) (on cyan-bowl observed-table) (on green-a-block observed-table) (on green-cup observed-table) (on green-figure observed-table) (on magenta-cup observed-table) (on pink-figure observed-table) (on pink-wheeled-toy observed-table) (on purple-bowl observed-table) (on red-bowl observed-table) (on red-roof observed-table) (on tan-bowl observed-table) (on teal-cup observed-table) (on white-dish observed-table) (on yellow-bus observed-table) (on yellow-figure observed-table) (on yellow-roof observed-table) (upright blue-cup) (upright cyan-bowl) (upright green-cup) (upright magenta-cup) (upright purple-bowl) (upright red-bowl) (upright tan-bowl) (upright teal-cup))"
+            },
+            {
+              "index": 3,
+              "instruction": "Lift the pink-wheeled animal by its body.",
+              "object_ids": [
+                "pink_wheeled_toy"
+              ],
+              "precondition": "(and (on pink-wheeled-toy observed-table))",
+              "effect": "(and (not (on pink-wheeled-toy observed-table)) (held pink-wheeled-toy))",
+              "state_after": "(and (not (held green-wheeled-toy)) (not (on green-wheeled-toy observed-table)) (not (on pink-wheeled-toy observed-table)) (beside blue-cup blue-dish) (beside green-cup white-dish) (beside purple-bowl tan-bowl) (held pink-wheeled-toy) (in green-wheeled-toy basket) (on blue-a-block observed-table) (on blue-bus observed-table) (on blue-cup observed-table) (on blue-dish observed-table) (on blue-figure observed-table) (on cyan-bowl observed-table) (on green-a-block observed-table) (on green-cup observed-table) (on green-figure observed-table) (on magenta-cup observed-table) (on pink-figure observed-table) (on purple-bowl observed-table) (on red-bowl observed-table) (on red-roof observed-table) (on tan-bowl observed-table) (on teal-cup observed-table) (on white-dish observed-table) (on yellow-bus observed-table) (on yellow-figure observed-table) (on yellow-roof observed-table) (upright blue-cup) (upright cyan-bowl) (upright green-cup) (upright magenta-cup) (upright purple-bowl) (upright red-bowl) (upright tan-bowl) (upright teal-cup))"
+            },
+            {
+              "index": 4,
+              "instruction": "Place it in the basket.",
+              "object_ids": [
+                "pink_wheeled_toy",
+                "basket"
+              ],
+              "precondition": "(and (held pink-wheeled-toy))",
+              "effect": "(and (not (held pink-wheeled-toy)) (in pink-wheeled-toy basket))",
+              "state_after": "(and (not (held green-wheeled-toy)) (not (held pink-wheeled-toy)) (not (on green-wheeled-toy observed-table)) (not (on pink-wheeled-toy observed-table)) (beside blue-cup blue-dish) (beside green-cup white-dish) (beside purple-bowl tan-bowl) (in green-wheeled-toy basket) (in pink-wheeled-toy basket) (on blue-a-block observed-table) (on blue-bus observed-table) (on blue-cup observed-table) (on blue-dish observed-table) (on blue-figure observed-table) (on cyan-bowl observed-table) (on green-a-block observed-table) (on green-cup observed-table) (on green-figure observed-table) (on magenta-cup observed-table) (on pink-figure observed-table) (on purple-bowl observed-table) (on red-bowl observed-table) (on red-roof observed-table) (on tan-bowl observed-table) (on teal-cup observed-table) (on white-dish observed-table) (on yellow-bus observed-table) (on yellow-figure observed-table) (on yellow-roof observed-table) (upright blue-cup) (upright cyan-bowl) (upright green-cup) (upright magenta-cup) (upright purple-bowl) (upright red-bowl) (upright tan-bowl) (upright teal-cup))"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "task_name": "put_away_building_pieces",
+      "required_initial_facts": "(and (on blue-a-block observed-table) (on green-a-block observed-table) (on red-roof observed-table) (on yellow-roof observed-table))",
+      "feasible": true,
+      "paths": [
+        {
+          "path_id": "path-1",
+          "atomic_steps": [
+            {
+              "index": 1,
+              "instruction": "Lift the green A block.",
+              "object_ids": [
+                "green_a_block"
+              ],
+              "precondition": "(and (on green-a-block observed-table))",
+              "effect": "(and (not (on green-a-block observed-table)) (held green-a-block))",
+              "state_after": "(and (not (on green-a-block observed-table)) (beside blue-cup blue-dish) (beside green-cup white-dish) (beside purple-bowl tan-bowl) (held green-a-block) (on blue-a-block observed-table) (on blue-bus observed-table) (on blue-cup observed-table) (on blue-dish observed-table) (on blue-figure observed-table) (on cyan-bowl observed-table) (on green-cup observed-table) (on green-figure observed-table) (on green-wheeled-toy observed-table) (on magenta-cup observed-table) (on pink-figure observed-table) (on pink-wheeled-toy observed-table) (on purple-bowl observed-table) (on red-bowl observed-table) (on red-roof observed-table) (on tan-bowl observed-table) (on teal-cup observed-table) (on white-dish observed-table) (on yellow-bus observed-table) (on yellow-figure observed-table) (on yellow-roof observed-table) (upright blue-cup) (upright cyan-bowl) (upright green-cup) (upright magenta-cup) (upright purple-bowl) (upright red-bowl) (upright tan-bowl) (upright teal-cup))"
+            },
+            {
+              "index": 2,
+              "instruction": "Place it in the basket.",
+              "object_ids": [
+                "green_a_block",
+                "basket"
+              ],
+              "precondition": "(and (held green-a-block))",
+              "effect": "(and (not (held green-a-block)) (in green-a-block basket))",
+              "state_after": "(and (not (held green-a-block)) (not (on green-a-block observed-table)) (beside blue-cup blue-dish) (beside green-cup white-dish) (beside purple-bowl tan-bowl) (in green-a-block basket) (on blue-a-block observed-table) (on blue-bus observed-table) (on blue-cup observed-table) (on blue-dish observed-table) (on blue-figure observed-table) (on cyan-bowl observed-table) (on green-cup observed-table) (on green-figure observed-table) (on green-wheeled-toy observed-table) (on magenta-cup observed-table) (on pink-figure observed-table) (on pink-wheeled-toy observed-table) (on purple-bowl observed-table) (on red-bowl observed-table) (on red-roof observed-table) (on tan-bowl observed-table) (on teal-cup observed-table) (on white-dish observed-table) (on yellow-bus observed-table) (on yellow-figure observed-table) (on yellow-roof observed-table) (upright blue-cup) (upright cyan-bowl) (upright green-cup) (upright magenta-cup) (upright purple-bowl) (upright red-bowl) (upright tan-bowl) (upright teal-cup))"
+            },
+            {
+              "index": 3,
+              "instruction": "Lift the blue A block.",
+              "object_ids": [
+                "blue_a_block"
+              ],
+              "precondition": "(and (on blue-a-block observed-table))",
+              "effect": "(and (not (on blue-a-block observed-table)) (held blue-a-block))",
+              "state_after": "(and (not (held green-a-block)) (not (on blue-a-block observed-table)) (not (on green-a-block observed-table)) (beside blue-cup blue-dish) (beside green-cup white-dish) (beside purple-bowl tan-bowl) (held blue-a-block) (in green-a-block basket) (on blue-bus observed-table) (on blue-cup observed-table) (on blue-dish observed-table) (on blue-figure observed-table) (on cyan-bowl observed-table) (on green-cup observed-table) (on green-figure observed-table) (on green-wheeled-toy observed-table) (on magenta-cup observed-table) (on pink-figure observed-table) (on pink-wheeled-toy observed-table) (on purple-bowl observed-table) (on red-bowl observed-table) (on red-roof observed-table) (on tan-bowl observed-table) (on teal-cup observed-table) (on white-dish observed-table) (on yellow-bus observed-table) (on yellow-figure observed-table) (on yellow-roof observed-table) (upright blue-cup) (upright cyan-bowl) (upright green-cup) (upright magenta-cup) (upright purple-bowl) (upright red-bowl) (upright tan-bowl) (upright teal-cup))"
+            },
+            {
+              "index": 4,
+              "instruction": "Place it in the basket.",
+              "object_ids": [
+                "blue_a_block",
+                "basket"
+              ],
+              "precondition": "(and (held blue-a-block))",
+              "effect": "(and (not (held blue-a-block)) (in blue-a-block basket))",
+              "state_after": "(and (not (held blue-a-block)) (not (held green-a-block)) (not (on blue-a-block observed-table)) (not (on green-a-block observed-table)) (beside blue-cup blue-dish) (beside green-cup white-dish) (beside purple-bowl tan-bowl) (in blue-a-block basket) (in green-a-block basket) (on blue-bus observed-table) (on blue-cup observed-table) (on blue-dish observed-table) (on blue-figure observed-table) (on cyan-bowl observed-table) (on green-cup observed-table) (on green-figure observed-table) (on green-wheeled-toy observed-table) (on magenta-cup observed-table) (on pink-figure observed-table) (on pink-wheeled-toy observed-table) (on purple-bowl observed-table) (on red-bowl observed-table) (on red-roof observed-table) (on tan-bowl observed-table) (on teal-cup observed-table) (on white-dish observed-table) (on yellow-bus observed-table) (on yellow-figure observed-table) (on yellow-roof observed-table) (upright blue-cup) (upright cyan-bowl) (upright green-cup) (upright magenta-cup) (upright purple-bowl) (upright red-bowl) (upright tan-bowl) (upright teal-cup))"
+            },
+            {
+              "index": 5,
+              "instruction": "Lift the red roof by its ends.",
+              "object_ids": [
+                "red_roof"
+              ],
+              "precondition": "(and (on red-roof observed-table))",
+              "effect": "(and (not (on red-roof observed-table)) (held red-roof))",
+              "state_after": "(and (not (held blue-a-block)) (not (held green-a-block)) (not (on blue-a-block observed-table)) (not (on green-a-block observed-table)) (not (on red-roof observed-table)) (beside blue-cup blue-dish) (beside green-cup white-dish) (beside purple-bowl tan-bowl) (held red-roof) (in blue-a-block basket) (in green-a-block basket) (on blue-bus observed-table) (on blue-cup observed-table) (on blue-dish observed-table) (on blue-figure observed-table) (on cyan-bowl observed-table) (on green-cup observed-table) (on green-figure observed-table) (on green-wheeled-toy observed-table) (on magenta-cup observed-table) (on pink-figure observed-table) (on pink-wheeled-toy observed-table) (on purple-bowl observed-table) (on red-bowl observed-table) (on tan-bowl observed-table) (on teal-cup observed-table) (on white-dish observed-table) (on yellow-bus observed-table) (on yellow-figure observed-table) (on yellow-roof observed-table) (upright blue-cup) (upright cyan-bowl) (upright green-cup) (upright magenta-cup) (upright purple-bowl) (upright red-bowl) (upright tan-bowl) (upright teal-cup))"
+            },
+            {
+              "index": 6,
+              "instruction": "Place it in the basket.",
+              "object_ids": [
+                "red_roof",
+                "basket"
+              ],
+              "precondition": "(and (held red-roof))",
+              "effect": "(and (not (held red-roof)) (in red-roof basket))",
+              "state_after": "(and (not (held blue-a-block)) (not (held green-a-block)) (not (held red-roof)) (not (on blue-a-block observed-table)) (not (on green-a-block observed-table)) (not (on red-roof observed-table)) (beside blue-cup blue-dish) (beside green-cup white-dish) (beside purple-bowl tan-bowl) (in blue-a-block basket) (in green-a-block basket) (in red-roof basket) (on blue-bus observed-table) (on blue-cup observed-table) (on blue-dish observed-table) (on blue-figure observed-table) (on cyan-bowl observed-table) (on green-cup observed-table) (on green-figure observed-table) (on green-wheeled-toy observed-table) (on magenta-cup observed-table) (on pink-figure observed-table) (on pink-wheeled-toy observed-table) (on purple-bowl observed-table) (on red-bowl observed-table) (on tan-bowl observed-table) (on teal-cup observed-table) (on white-dish observed-table) (on yellow-bus observed-table) (on yellow-figure observed-table) (on yellow-roof observed-table) (upright blue-cup) (upright cyan-bowl) (upright green-cup) (upright magenta-cup) (upright purple-bowl) (upright red-bowl) (upright tan-bowl) (upright teal-cup))"
+            },
+            {
+              "index": 7,
+              "instruction": "Lift the yellow roof by its ends.",
+              "object_ids": [
+                "yellow_roof"
+              ],
+              "precondition": "(and (on yellow-roof observed-table))",
+              "effect": "(and (not (on yellow-roof observed-table)) (held yellow-roof))",
+              "state_after": "(and (not (held blue-a-block)) (not (held green-a-block)) (not (held red-roof)) (not (on blue-a-block observed-table)) (not (on green-a-block observed-table)) (not (on red-roof observed-table)) (not (on yellow-roof observed-table)) (beside blue-cup blue-dish) (beside green-cup white-dish) (beside purple-bowl tan-bowl) (held yellow-roof) (in blue-a-block basket) (in green-a-block basket) (in red-roof basket) (on blue-bus observed-table) (on blue-cup observed-table) (on blue-dish observed-table) (on blue-figure observed-table) (on cyan-bowl observed-table) (on green-cup observed-table) (on green-figure observed-table) (on green-wheeled-toy observed-table) (on magenta-cup observed-table) (on pink-figure observed-table) (on pink-wheeled-toy observed-table) (on purple-bowl observed-table) (on red-bowl observed-table) (on tan-bowl observed-table) (on teal-cup observed-table) (on white-dish observed-table) (on yellow-bus observed-table) (on yellow-figure observed-table) (upright blue-cup) (upright cyan-bowl) (upright green-cup) (upright magenta-cup) (upright purple-bowl) (upright red-bowl) (upright tan-bowl) (upright teal-cup))"
+            },
+            {
+              "index": 8,
+              "instruction": "Place it in the basket.",
+              "object_ids": [
+                "yellow_roof",
+                "basket"
+              ],
+              "precondition": "(and (held yellow-roof))",
+              "effect": "(and (not (held yellow-roof)) (in yellow-roof basket))",
+              "state_after": "(and (not (held blue-a-block)) (not (held green-a-block)) (not (held red-roof)) (not (held yellow-roof)) (not (on blue-a-block observed-table)) (not (on green-a-block observed-table)) (not (on red-roof observed-table)) (not (on yellow-roof observed-table)) (beside blue-cup blue-dish) (beside green-cup white-dish) (beside purple-bowl tan-bowl) (in blue-a-block basket) (in green-a-block basket) (in red-roof basket) (in yellow-roof basket) (on blue-bus observed-table) (on blue-cup observed-table) (on blue-dish observed-table) (on blue-figure observed-table) (on cyan-bowl observed-table) (on green-cup observed-table) (on green-figure observed-table) (on green-wheeled-toy observed-table) (on magenta-cup observed-table) (on pink-figure observed-table) (on pink-wheeled-toy observed-table) (on purple-bowl observed-table) (on red-bowl observed-table) (on tan-bowl observed-table) (on teal-cup observed-table) (on white-dish observed-table) (on yellow-bus observed-table) (on yellow-figure observed-table) (upright blue-cup) (upright cyan-bowl) (upright green-cup) (upright magenta-cup) (upright purple-bowl) (upright red-bowl) (upright tan-bowl) (upright teal-cup))"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "task_name": "clear_toys",
+      "required_initial_facts": "(and (on blue-a-block observed-table) (on blue-bus observed-table) (on blue-figure observed-table) (on green-a-block observed-table) (on green-figure observed-table) (on green-wheeled-toy observed-table) (on pink-figure observed-table) (on pink-wheeled-toy observed-table) (on red-roof observed-table) (on yellow-bus observed-table) (on yellow-figure observed-table) (on yellow-roof observed-table))",
+      "feasible": true,
+      "paths": [
+        {
+          "path_id": "path-1",
+          "atomic_steps": [
+            {
+              "index": 1,
+              "instruction": "Lift the yellow bus.",
+              "object_ids": [
+                "yellow_bus"
+              ],
+              "precondition": "(and (on yellow-bus observed-table))",
+              "effect": "(and (not (on yellow-bus observed-table)) (held yellow-bus))",
+              "state_after": "(and (not (on yellow-bus observed-table)) (beside blue-cup blue-dish) (beside green-cup white-dish) (beside purple-bowl tan-bowl) (held yellow-bus) (on blue-a-block observed-table) (on blue-bus observed-table) (on blue-cup observed-table) (on blue-dish observed-table) (on blue-figure observed-table) (on cyan-bowl observed-table) (on green-a-block observed-table) (on green-cup observed-table) (on green-figure observed-table) (on green-wheeled-toy observed-table) (on magenta-cup observed-table) (on pink-figure observed-table) (on pink-wheeled-toy observed-table) (on purple-bowl observed-table) (on red-bowl observed-table) (on red-roof observed-table) (on tan-bowl observed-table) (on teal-cup observed-table) (on white-dish observed-table) (on yellow-figure observed-table) (on yellow-roof observed-table) (upright blue-cup) (upright cyan-bowl) (upright green-cup) (upright magenta-cup) (upright purple-bowl) (upright red-bowl) (upright tan-bowl) (upright teal-cup))"
+            },
+            {
+              "index": 2,
+              "instruction": "Lay it along the basket bottom.",
+              "object_ids": [
+                "yellow_bus",
+                "basket"
+              ],
+              "precondition": "(and (held yellow-bus))",
+              "effect": "(and (not (held yellow-bus)) (in yellow-bus basket))",
+              "state_after": "(and (not (held yellow-bus)) (not (on yellow-bus observed-table)) (beside blue-cup blue-dish) (beside green-cup white-dish) (beside purple-bowl tan-bowl) (in yellow-bus basket) (on blue-a-block observed-table) (on blue-bus observed-table) (on blue-cup observed-table) (on blue-dish observed-table) (on blue-figure observed-table) (on cyan-bowl observed-table) (on green-a-block observed-table) (on green-cup observed-table) (on green-figure observed-table) (on green-wheeled-toy observed-table) (on magenta-cup observed-table) (on pink-figure observed-table) (on pink-wheeled-toy observed-table) (on purple-bowl observed-table) (on red-bowl observed-table) (on red-roof observed-table) (on tan-bowl observed-table) (on teal-cup observed-table) (on white-dish observed-table) (on yellow-figure observed-table) (on yellow-roof observed-table) (upright blue-cup) (upright cyan-bowl) (upright green-cup) (upright magenta-cup) (upright purple-bowl) (upright red-bowl) (upright tan-bowl) (upright teal-cup))"
+            },
+            {
+              "index": 3,
+              "instruction": "Lift the blue bus.",
+              "object_ids": [
+                "blue_bus"
+              ],
+              "precondition": "(and (on blue-bus observed-table))",
+              "effect": "(and (not (on blue-bus observed-table)) (held blue-bus))",
+              "state_after": "(and (not (held yellow-bus)) (not (on blue-bus observed-table)) (not (on yellow-bus observed-table)) (beside blue-cup blue-dish) (beside green-cup white-dish) (beside purple-bowl tan-bowl) (held blue-bus) (in yellow-bus basket) (on blue-a-block observed-table) (on blue-cup observed-table) (on blue-dish observed-table) (on blue-figure observed-table) (on cyan-bowl observed-table) (on green-a-block observed-table) (on green-cup observed-table) (on green-figure observed-table) (on green-wheeled-toy observed-table) (on magenta-cup observed-table) (on pink-figure observed-table) (on pink-wheeled-toy observed-table) (on purple-bowl observed-table) (on red-bowl observed-table) (on red-roof observed-table) (on tan-bowl observed-table) (on teal-cup observed-table) (on white-dish observed-table) (on yellow-figure observed-table) (on yellow-roof observed-table) (upright blue-cup) (upright cyan-bowl) (upright green-cup) (upright magenta-cup) (upright purple-bowl) (upright red-bowl) (upright tan-bowl) (upright teal-cup))"
+            },
+            {
+              "index": 4,
+              "instruction": "Lay it in the basket.",
+              "object_ids": [
+                "blue_bus",
+                "basket"
+              ],
+              "precondition": "(and (held blue-bus))",
+              "effect": "(and (not (held blue-bus)) (in blue-bus basket))",
+              "state_after": "(and (not (held blue-bus)) (not (held yellow-bus)) (not (on blue-bus observed-table)) (not (on yellow-bus observed-table)) (beside blue-cup blue-dish) (beside green-cup white-dish) (beside purple-bowl tan-bowl) (in blue-bus basket) (in yellow-bus basket) (on blue-a-block observed-table) (on blue-cup observed-table) (on blue-dish observed-table) (on blue-figure observed-table) (on cyan-bowl observed-table) (on green-a-block observed-table) (on green-cup observed-table) (on green-figure observed-table) (on green-wheeled-toy observed-table) (on magenta-cup observed-table) (on pink-figure observed-table) (on pink-wheeled-toy observed-table) (on purple-bowl observed-table) (on red-bowl observed-table) (on red-roof observed-table) (on tan-bowl observed-table) (on teal-cup observed-table) (on white-dish observed-table) (on yellow-figure observed-table) (on yellow-roof observed-table) (upright blue-cup) (upright cyan-bowl) (upright green-cup) (upright magenta-cup) (upright purple-bowl) (upright red-bowl) (upright tan-bowl) (upright teal-cup))"
+            },
+            {
+              "index": 5,
+              "instruction": "Lift the green A block.",
+              "object_ids": [
+                "green_a_block"
+              ],
+              "precondition": "(and (on green-a-block observed-table))",
+              "effect": "(and (not (on green-a-block observed-table)) (held green-a-block))",
+              "state_after": "(and (not (held blue-bus)) (not (held yellow-bus)) (not (on blue-bus observed-table)) (not (on green-a-block observed-table)) (not (on yellow-bus observed-table)) (beside blue-cup blue-dish) (beside green-cup white-dish) (beside purple-bowl tan-bowl) (held green-a-block) (in blue-bus basket) (in yellow-bus basket) (on blue-a-block observed-table) (on blue-cup observed-table) (on blue-dish observed-table) (on blue-figure observed-table) (on cyan-bowl observed-table) (on green-cup observed-table) (on green-figure observed-table) (on green-wheeled-toy observed-table) (on magenta-cup observed-table) (on pink-figure observed-table) (on pink-wheeled-toy observed-table) (on purple-bowl observed-table) (on red-bowl observed-table) (on red-roof observed-table) (on tan-bowl observed-table) (on teal-cup observed-table) (on white-dish observed-table) (on yellow-figure observed-table) (on yellow-roof observed-table) (upright blue-cup) (upright cyan-bowl) (upright green-cup) (upright magenta-cup) (upright purple-bowl) (upright red-bowl) (upright tan-bowl) (upright teal-cup))"
+            },
+            {
+              "index": 6,
+              "instruction": "Place it in the basket.",
+              "object_ids": [
+                "green_a_block",
+                "basket"
+              ],
+              "precondition": "(and (held green-a-block))",
+              "effect": "(and (not (held green-a-block)) (in green-a-block basket))",
+              "state_after": "(and (not (held blue-bus)) (not (held green-a-block)) (not (held yellow-bus)) (not (on blue-bus observed-table)) (not (on green-a-block observed-table)) (not (on yellow-bus observed-table)) (beside blue-cup blue-dish) (beside green-cup white-dish) (beside purple-bowl tan-bowl) (in blue-bus basket) (in green-a-block basket) (in yellow-bus basket) (on blue-a-block observed-table) (on blue-cup observed-table) (on blue-dish observed-table) (on blue-figure observed-table) (on cyan-bowl observed-table) (on green-cup observed-table) (on green-figure observed-table) (on green-wheeled-toy observed-table) (on magenta-cup observed-table) (on pink-figure observed-table) (on pink-wheeled-toy observed-table) (on purple-bowl observed-table) (on red-bowl observed-table) (on red-roof observed-table) (on tan-bowl observed-table) (on teal-cup observed-table) (on white-dish observed-table) (on yellow-figure observed-table) (on yellow-roof observed-table) (upright blue-cup) (upright cyan-bowl) (upright green-cup) (upright magenta-cup) (upright purple-bowl) (upright red-bowl) (upright tan-bowl) (upright teal-cup))"
+            },
+            {
+              "index": 7,
+              "instruction": "Lift the blue A block.",
+              "object_ids": [
+                "blue_a_block"
+              ],
+              "precondition": "(and (on blue-a-block observed-table))",
+              "effect": "(and (not (on blue-a-block observed-table)) (held blue-a-block))",
+              "state_after": "(and (not (held blue-bus)) (not (held green-a-block)) (not (held yellow-bus)) (not (on blue-a-block observed-table)) (not (on blue-bus observed-table)) (not (on green-a-block observed-table)) (not (on yellow-bus observed-table)) (beside blue-cup blue-dish) (beside green-cup white-dish) (beside purple-bowl tan-bowl) (held blue-a-block) (in blue-bus basket) (in green-a-block basket) (in yellow-bus basket) (on blue-cup observed-table) (on blue-dish observed-table) (on blue-figure observed-table) (on cyan-bowl observed-table) (on green-cup observed-table) (on green-figure observed-table) (on green-wheeled-toy observed-table) (on magenta-cup observed-table) (on pink-figure observed-table) (on pink-wheeled-toy observed-table) (on purple-bowl observed-table) (on red-bowl observed-table) (on red-roof observed-table) (on tan-bowl observed-table) (on teal-cup observed-table) (on white-dish observed-table) (on yellow-figure observed-table) (on yellow-roof observed-table) (upright blue-cup) (upright cyan-bowl) (upright green-cup) (upright magenta-cup) (upright purple-bowl) (upright red-bowl) (upright tan-bowl) (upright teal-cup))"
+            },
+            {
+              "index": 8,
+              "instruction": "Place it in the basket.",
+              "object_ids": [
+                "blue_a_block",
+                "basket"
+              ],
+              "precondition": "(and (held blue-a-block))",
+              "effect": "(and (not (held blue-a-block)) (in blue-a-block basket))",
+              "state_after": "(and (not (held blue-a-block)) (not (held blue-bus)) (not (held green-a-block)) (not (held yellow-bus)) (not (on blue-a-block observed-table)) (not (on blue-bus observed-table)) (not (on green-a-block observed-table)) (not (on yellow-bus observed-table)) (beside blue-cup blue-dish) (beside green-cup white-dish) (beside purple-bowl tan-bowl) (in blue-a-block basket) (in blue-bus basket) (in green-a-block basket) (in yellow-bus basket) (on blue-cup observed-table) (on blue-dish observed-table) (on blue-figure observed-table) (on cyan-bowl observed-table) (on green-cup observed-table) (on green-figure observed-table) (on green-wheeled-toy observed-table) (on magenta-cup observed-table) (on pink-figure observed-table) (on pink-wheeled-toy observed-table) (on purple-bowl observed-table) (on red-bowl observed-table) (on red-roof observed-table) (on tan-bowl observed-table) (on teal-cup observed-table) (on white-dish observed-table) (on yellow-figure observed-table) (on yellow-roof observed-table) (upright blue-cup) (upright cyan-bowl) (upright green-cup) (upright magenta-cup) (upright purple-bowl) (upright red-bowl) (upright tan-bowl) (upright teal-cup))"
+            },
+            {
+              "index": 9,
+              "instruction": "Lift the red roof.",
+              "object_ids": [
+                "red_roof"
+              ],
+              "precondition": "(and (on red-roof observed-table))",
+              "effect": "(and (not (on red-roof observed-table)) (held red-roof))",
+              "state_after": "(and (not (held blue-a-block)) (not (held blue-bus)) (not (held green-a-block)) (not (held yellow-bus)) (not (on blue-a-block observed-table)) (not (on blue-bus observed-table)) (not (on green-a-block observed-table)) (not (on red-roof observed-table)) (not (on yellow-bus observed-table)) (beside blue-cup blue-dish) (beside green-cup white-dish) (beside purple-bowl tan-bowl) (held red-roof) (in blue-a-block basket) (in blue-bus basket) (in green-a-block basket) (in yellow-bus basket) (on blue-cup observed-table) (on blue-dish observed-table) (on blue-figure observed-table) (on cyan-bowl observed-table) (on green-cup observed-table) (on green-figure observed-table) (on green-wheeled-toy observed-table) (on magenta-cup observed-table) (on pink-figure observed-table) (on pink-wheeled-toy observed-table) (on purple-bowl observed-table) (on red-bowl observed-table) (on tan-bowl observed-table) (on teal-cup observed-table) (on white-dish observed-table) (on yellow-figure observed-table) (on yellow-roof observed-table) (upright blue-cup) (upright cyan-bowl) (upright green-cup) (upright magenta-cup) (upright purple-bowl) (upright red-bowl) (upright tan-bowl) (upright teal-cup))"
+            },
+            {
+              "index": 10,
+              "instruction": "Place it in the basket.",
+              "object_ids": [
+                "red_roof",
+                "basket"
+              ],
+              "precondition": "(and (held red-roof))",
+              "effect": "(and (not (held red-roof)) (in red-roof basket))",
+              "state_after": "(and (not (held blue-a-block)) (not (held blue-bus)) (not (held green-a-block)) (not (held red-roof)) (not (held yellow-bus)) (not (on blue-a-block observed-table)) (not (on blue-bus observed-table)) (not (on green-a-block observed-table)) (not (on red-roof observed-table)) (not (on yellow-bus observed-table)) (beside blue-cup blue-dish) (beside green-cup white-dish) (beside purple-bowl tan-bowl) (in blue-a-block basket) (in blue-bus basket) (in green-a-block basket) (in red-roof basket) (in yellow-bus basket) (on blue-cup observed-table) (on blue-dish observed-table) (on blue-figure observed-table) (on cyan-bowl observed-table) (on green-cup observed-table) (on green-figure observed-table) (on green-wheeled-toy observed-table) (on magenta-cup observed-table) (on pink-figure observed-table) (on pink-wheeled-toy observed-table) (on purple-bowl observed-table) (on red-bowl observed-table) (on tan-bowl observed-table) (on teal-cup observed-table) (on white-dish observed-table) (on yellow-figure observed-table) (on yellow-roof observed-table) (upright blue-cup) (upright cyan-bowl) (upright green-cup) (upright magenta-cup) (upright purple-bowl) (upright red-bowl) (upright tan-bowl) (upright teal-cup))"
+            },
+            {
+              "index": 11,
+              "instruction": "Lift the yellow roof.",
+              "object_ids": [
+                "yellow_roof"
+              ],
+              "precondition": "(and (on yellow-roof observed-table))",
+              "effect": "(and (not (on yellow-roof observed-table)) (held yellow-roof))",
+              "state_after": "(and (not (held blue-a-block)) (not (held blue-bus)) (not (held green-a-block)) (not (held red-roof)) (not (held yellow-bus)) (not (on blue-a-block observed-table)) (not (on blue-bus observed-table)) (not (on green-a-block observed-table)) (not (on red-roof observed-table)) (not (on yellow-bus observed-table)) (not (on yellow-roof observed-table)) (beside blue-cup blue-dish) (beside green-cup white-dish) (beside purple-bowl tan-bowl) (held yellow-roof) (in blue-a-block basket) (in blue-bus basket) (in green-a-block basket) (in red-roof basket) (in yellow-bus basket) (on blue-cup observed-table) (on blue-dish observed-table) (on blue-figure observed-table) (on cyan-bowl observed-table) (on green-cup observed-table) (on green-figure observed-table) (on green-wheeled-toy observed-table) (on magenta-cup observed-table) (on pink-figure observed-table) (on pink-wheeled-toy observed-table) (on purple-bowl observed-table) (on red-bowl observed-table) (on tan-bowl observed-table) (on teal-cup observed-table) (on white-dish observed-table) (on yellow-figure observed-table) (upright blue-cup) (upright cyan-bowl) (upright green-cup) (upright magenta-cup) (upright purple-bowl) (upright red-bowl) (upright tan-bowl) (upright teal-cup))"
+            },
+            {
+              "index": 12,
+              "instruction": "Place it in the basket.",
+              "object_ids": [
+                "yellow_roof",
+                "basket"
+              ],
+              "precondition": "(and (held yellow-roof))",
+              "effect": "(and (not (held yellow-roof)) (in yellow-roof basket))",
+              "state_after": "(and (not (held blue-a-block)) (not (held blue-bus)) (not (held green-a-block)) (not (held red-roof)) (not (held yellow-bus)) (not (held yellow-roof)) (not (on blue-a-block observed-table)) (not (on blue-bus observed-table)) (not (on green-a-block observed-table)) (not (on red-roof observed-table)) (not (on yellow-bus observed-table)) (not (on yellow-roof observed-table)) (beside blue-cup blue-dish) (beside green-cup white-dish) (beside purple-bowl tan-bowl) (in blue-a-block basket) (in blue-bus basket) (in green-a-block basket) (in red-roof basket) (in yellow-bus basket) (in yellow-roof basket) (on blue-cup observed-table) (on blue-dish observed-table) (on blue-figure observed-table) (on cyan-bowl observed-table) (on green-cup observed-table) (on green-figure observed-table) (on green-wheeled-toy observed-table) (on magenta-cup observed-table) (on pink-figure observed-table) (on pink-wheeled-toy observed-table) (on purple-bowl observed-table) (on red-bowl observed-table) (on tan-bowl observed-table) (on teal-cup observed-table) (on white-dish observed-table) (on yellow-figure observed-table) (upright blue-cup) (upright cyan-bowl) (upright green-cup) (upright magenta-cup) (upright purple-bowl) (upright red-bowl) (upright tan-bowl) (upright teal-cup))"
+            },
+            {
+              "index": 13,
+              "instruction": "Lift the green-wheeled animal.",
+              "object_ids": [
+                "green_wheeled_toy"
+              ],
+              "precondition": "(and (on green-wheeled-toy observed-table))",
+              "effect": "(and (not (on green-wheeled-toy observed-table)) (held green-wheeled-toy))",
+              "state_after": "(and (not (held blue-a-block)) (not (held blue-bus)) (not (held green-a-block)) (not (held red-roof)) (not (held yellow-bus)) (not (held yellow-roof)) (not (on blue-a-block observed-table)) (not (on blue-bus observed-table)) (not (on green-a-block observed-table)) (not (on green-wheeled-toy observed-table)) (not (on red-roof observed-table)) (not (on yellow-bus observed-table)) (not (on yellow-roof observed-table)) (beside blue-cup blue-dish) (beside green-cup white-dish) (beside purple-bowl tan-bowl) (held green-wheeled-toy) (in blue-a-block basket) (in blue-bus basket) (in green-a-block basket) (in red-roof basket) (in yellow-bus basket) (in yellow-roof basket) (on blue-cup observed-table) (on blue-dish observed-table) (on blue-figure observed-table) (on cyan-bowl observed-table) (on green-cup observed-table) (on green-figure observed-table) (on magenta-cup observed-table) (on pink-figure observed-table) (on pink-wheeled-toy observed-table) (on purple-bowl observed-table) (on red-bowl observed-table) (on tan-bowl observed-table) (on teal-cup observed-table) (on white-dish observed-table) (on yellow-figure observed-table) (upright blue-cup) (upright cyan-bowl) (upright green-cup) (upright magenta-cup) (upright purple-bowl) (upright red-bowl) (upright tan-bowl) (upright teal-cup))"
+            },
+            {
+              "index": 14,
+              "instruction": "Place it in the basket.",
+              "object_ids": [
+                "green_wheeled_toy",
+                "basket"
+              ],
+              "precondition": "(and (held green-wheeled-toy))",
+              "effect": "(and (not (held green-wheeled-toy)) (in green-wheeled-toy basket))",
+              "state_after": "(and (not (held blue-a-block)) (not (held blue-bus)) (not (held green-a-block)) (not (held green-wheeled-toy)) (not (held red-roof)) (not (held yellow-bus)) (not (held yellow-roof)) (not (on blue-a-block observed-table)) (not (on blue-bus observed-table)) (not (on green-a-block observed-table)) (not (on green-wheeled-toy observed-table)) (not (on red-roof observed-table)) (not (on yellow-bus observed-table)) (not (on yellow-roof observed-table)) (beside blue-cup blue-dish) (beside green-cup white-dish) (beside purple-bowl tan-bowl) (in blue-a-block basket) (in blue-bus basket) (in green-a-block basket) (in green-wheeled-toy basket) (in red-roof basket) (in yellow-bus basket) (in yellow-roof basket) (on blue-cup observed-table) (on blue-dish observed-table) (on blue-figure observed-table) (on cyan-bowl observed-table) (on green-cup observed-table) (on green-figure observed-table) (on magenta-cup observed-table) (on pink-figure observed-table) (on pink-wheeled-toy observed-table) (on purple-bowl observed-table) (on red-bowl observed-table) (on tan-bowl observed-table) (on teal-cup observed-table) (on white-dish observed-table) (on yellow-figure observed-table) (upright blue-cup) (upright cyan-bowl) (upright green-cup) (upright magenta-cup) (upright purple-bowl) (upright red-bowl) (upright tan-bowl) (upright teal-cup))"
+            },
+            {
+              "index": 15,
+              "instruction": "Lift the pink-wheeled animal.",
+              "object_ids": [
+                "pink_wheeled_toy"
+              ],
+              "precondition": "(and (on pink-wheeled-toy observed-table))",
+              "effect": "(and (not (on pink-wheeled-toy observed-table)) (held pink-wheeled-toy))",
+              "state_after": "(and (not (held blue-a-block)) (not (held blue-bus)) (not (held green-a-block)) (not (held green-wheeled-toy)) (not (held red-roof)) (not (held yellow-bus)) (not (held yellow-roof)) (not (on blue-a-block observed-table)) (not (on blue-bus observed-table)) (not (on green-a-block observed-table)) (not (on green-wheeled-toy observed-table)) (not (on pink-wheeled-toy observed-table)) (not (on red-roof observed-table)) (not (on yellow-bus observed-table)) (not (on yellow-roof observed-table)) (beside blue-cup blue-dish) (beside green-cup white-dish) (beside purple-bowl tan-bowl) (held pink-wheeled-toy) (in blue-a-block basket) (in blue-bus basket) (in green-a-block basket) (in green-wheeled-toy basket) (in red-roof basket) (in yellow-bus basket) (in yellow-roof basket) (on blue-cup observed-table) (on blue-dish observed-table) (on blue-figure observed-table) (on cyan-bowl observed-table) (on green-cup observed-table) (on green-figure observed-table) (on magenta-cup observed-table) (on pink-figure observed-table) (on purple-bowl observed-table) (on red-bowl observed-table) (on tan-bowl observed-table) (on teal-cup observed-table) (on white-dish observed-table) (on yellow-figure observed-table) (upright blue-cup) (upright cyan-bowl) (upright green-cup) (upright magenta-cup) (upright purple-bowl) (upright red-bowl) (upright tan-bowl) (upright teal-cup))"
+            },
+            {
+              "index": 16,
+              "instruction": "Place it in the basket.",
+              "object_ids": [
+                "pink_wheeled_toy",
+                "basket"
+              ],
+              "precondition": "(and (held pink-wheeled-toy))",
+              "effect": "(and (not (held pink-wheeled-toy)) (in pink-wheeled-toy basket))",
+              "state_after": "(and (not (held blue-a-block)) (not (held blue-bus)) (not (held green-a-block)) (not (held green-wheeled-toy)) (not (held pink-wheeled-toy)) (not (held red-roof)) (not (held yellow-bus)) (not (held yellow-roof)) (not (on blue-a-block observed-table)) (not (on blue-bus observed-table)) (not (on green-a-block observed-table)) (not (on green-wheeled-toy observed-table)) (not (on pink-wheeled-toy observed-table)) (not (on red-roof observed-table)) (not (on yellow-bus observed-table)) (not (on yellow-roof observed-table)) (beside blue-cup blue-dish) (beside green-cup white-dish) (beside purple-bowl tan-bowl) (in blue-a-block basket) (in blue-bus basket) (in green-a-block basket) (in green-wheeled-toy basket) (in pink-wheeled-toy basket) (in red-roof basket) (in yellow-bus basket) (in yellow-roof basket) (on blue-cup observed-table) (on blue-dish observed-table) (on blue-figure observed-table) (on cyan-bowl observed-table) (on green-cup observed-table) (on green-figure observed-table) (on magenta-cup observed-table) (on pink-figure observed-table) (on purple-bowl observed-table) (on red-bowl observed-table) (on tan-bowl observed-table) (on teal-cup observed-table) (on white-dish observed-table) (on yellow-figure observed-table) (upright blue-cup) (upright cyan-bowl) (upright green-cup) (upright magenta-cup) (upright purple-bowl) (upright red-bowl) (upright tan-bowl) (upright teal-cup))"
+            },
+            {
+              "index": 17,
+              "instruction": "Lift the green figure.",
+              "object_ids": [
+                "green_figure"
+              ],
+              "precondition": "(and (on green-figure observed-table))",
+              "effect": "(and (not (on green-figure observed-table)) (held green-figure))",
+              "state_after": "(and (not (held blue-a-block)) (not (held blue-bus)) (not (held green-a-block)) (not (held green-wheeled-toy)) (not (held pink-wheeled-toy)) (not (held red-roof)) (not (held yellow-bus)) (not (held yellow-roof)) (not (on blue-a-block observed-table)) (not (on blue-bus observed-table)) (not (on green-a-block observed-table)) (not (on green-figure observed-table)) (not (on green-wheeled-toy observed-table)) (not (on pink-wheeled-toy observed-table)) (not (on red-roof observed-table)) (not (on yellow-bus observed-table)) (not (on yellow-roof observed-table)) (beside blue-cup blue-dish) (beside green-cup white-dish) (beside purple-bowl tan-bowl) (held green-figure) (in blue-a-block basket) (in blue-bus basket) (in green-a-block basket) (in green-wheeled-toy basket) (in pink-wheeled-toy basket) (in red-roof basket) (in yellow-bus basket) (in yellow-roof basket) (on blue-cup observed-table) (on blue-dish observed-table) (on blue-figure observed-table) (on cyan-bowl observed-table) (on green-cup observed-table) (on magenta-cup observed-table) (on pink-figure observed-table) (on purple-bowl observed-table) (on red-bowl observed-table) (on tan-bowl observed-table) (on teal-cup observed-table) (on white-dish observed-table) (on yellow-figure observed-table) (upright blue-cup) (upright cyan-bowl) (upright green-cup) (upright magenta-cup) (upright purple-bowl) (upright red-bowl) (upright tan-bowl) (upright teal-cup))"
+            },
+            {
+              "index": 18,
+              "instruction": "Place it in the basket.",
+              "object_ids": [
+                "green_figure",
+                "basket"
+              ],
+              "precondition": "(and (held green-figure))",
+              "effect": "(and (not (held green-figure)) (in green-figure basket))",
+              "state_after": "(and (not (held blue-a-block)) (not (held blue-bus)) (not (held green-a-block)) (not (held green-figure)) (not (held green-wheeled-toy)) (not (held pink-wheeled-toy)) (not (held red-roof)) (not (held yellow-bus)) (not (held yellow-roof)) (not (on blue-a-block observed-table)) (not (on blue-bus observed-table)) (not (on green-a-block observed-table)) (not (on green-figure observed-table)) (not (on green-wheeled-toy observed-table)) (not (on pink-wheeled-toy observed-table)) (not (on red-roof observed-table)) (not (on yellow-bus observed-table)) (not (on yellow-roof observed-table)) (beside blue-cup blue-dish) (beside green-cup white-dish) (beside purple-bowl tan-bowl) (in blue-a-block basket) (in blue-bus basket) (in green-a-block basket) (in green-figure basket) (in green-wheeled-toy basket) (in pink-wheeled-toy basket) (in red-roof basket) (in yellow-bus basket) (in yellow-roof basket) (on blue-cup observed-table) (on blue-dish observed-table) (on blue-figure observed-table) (on cyan-bowl observed-table) (on green-cup observed-table) (on magenta-cup observed-table) (on pink-figure observed-table) (on purple-bowl observed-table) (on red-bowl observed-table) (on tan-bowl observed-table) (on teal-cup observed-table) (on white-dish observed-table) (on yellow-figure observed-table) (upright blue-cup) (upright cyan-bowl) (upright green-cup) (upright magenta-cup) (upright purple-bowl) (upright red-bowl) (upright tan-bowl) (upright teal-cup))"
+            },
+            {
+              "index": 19,
+              "instruction": "Lift the yellow figure.",
+              "object_ids": [
+                "yellow_figure"
+              ],
+              "precondition": "(and (on yellow-figure observed-table))",
+              "effect": "(and (not (on yellow-figure observed-table)) (held yellow-figure))",
+              "state_after": "(and (not (held blue-a-block)) (not (held blue-bus)) (not (held green-a-block)) (not (held green-figure)) (not (held green-wheeled-toy)) (not (held pink-wheeled-toy)) (not (held red-roof)) (not (held yellow-bus)) (not (held yellow-roof)) (not (on blue-a-block observed-table)) (not (on blue-bus observed-table)) (not (on green-a-block observed-table)) (not (on green-figure observed-table)) (not (on green-wheeled-toy observed-table)) (not (on pink-wheeled-toy observed-table)) (not (on red-roof observed-table)) (not (on yellow-bus observed-table)) (not (on yellow-figure observed-table)) (not (on yellow-roof observed-table)) (beside blue-cup blue-dish) (beside green-cup white-dish) (beside purple-bowl tan-bowl) (held yellow-figure) (in blue-a-block basket) (in blue-bus basket) (in green-a-block basket) (in green-figure basket) (in green-wheeled-toy basket) (in pink-wheeled-toy basket) (in red-roof basket) (in yellow-bus basket) (in yellow-roof basket) (on blue-cup observed-table) (on blue-dish observed-table) (on blue-figure observed-table) (on cyan-bowl observed-table) (on green-cup observed-table) (on magenta-cup observed-table) (on pink-figure observed-table) (on purple-bowl observed-table) (on red-bowl observed-table) (on tan-bowl observed-table) (on teal-cup observed-table) (on white-dish observed-table) (upright blue-cup) (upright cyan-bowl) (upright green-cup) (upright magenta-cup) (upright purple-bowl) (upright red-bowl) (upright tan-bowl) (upright teal-cup))"
+            },
+            {
+              "index": 20,
+              "instruction": "Place it in the basket.",
+              "object_ids": [
+                "yellow_figure",
+                "basket"
+              ],
+              "precondition": "(and (held yellow-figure))",
+              "effect": "(and (not (held yellow-figure)) (in yellow-figure basket))",
+              "state_after": "(and (not (held blue-a-block)) (not (held blue-bus)) (not (held green-a-block)) (not (held green-figure)) (not (held green-wheeled-toy)) (not (held pink-wheeled-toy)) (not (held red-roof)) (not (held yellow-bus)) (not (held yellow-figure)) (not (held yellow-roof)) (not (on blue-a-block observed-table)) (not (on blue-bus observed-table)) (not (on green-a-block observed-table)) (not (on green-figure observed-table)) (not (on green-wheeled-toy observed-table)) (not (on pink-wheeled-toy observed-table)) (not (on red-roof observed-table)) (not (on yellow-bus observed-table)) (not (on yellow-figure observed-table)) (not (on yellow-roof observed-table)) (beside blue-cup blue-dish) (beside green-cup white-dish) (beside purple-bowl tan-bowl) (in blue-a-block basket) (in blue-bus basket) (in green-a-block basket) (in green-figure basket) (in green-wheeled-toy basket) (in pink-wheeled-toy basket) (in red-roof basket) (in yellow-bus basket) (in yellow-figure basket) (in yellow-roof basket) (on blue-cup observed-table) (on blue-dish observed-table) (on blue-figure observed-table) (on cyan-bowl observed-table) (on green-cup observed-table) (on magenta-cup observed-table) (on pink-figure observed-table) (on purple-bowl observed-table) (on red-bowl observed-table) (on tan-bowl observed-table) (on teal-cup observed-table) (on white-dish observed-table) (upright blue-cup) (upright cyan-bowl) (upright green-cup) (upright magenta-cup) (upright purple-bowl) (upright red-bowl) (upright tan-bowl) (upright teal-cup))"
+            },
+            {
+              "index": 21,
+              "instruction": "Lift the blue figure.",
+              "object_ids": [
+                "blue_figure"
+              ],
+              "precondition": "(and (on blue-figure observed-table))",
+              "effect": "(and (not (on blue-figure observed-table)) (held blue-figure))",
+              "state_after": "(and (not (held blue-a-block)) (not (held blue-bus)) (not (held green-a-block)) (not (held green-figure)) (not (held green-wheeled-toy)) (not (held pink-wheeled-toy)) (not (held red-roof)) (not (held yellow-bus)) (not (held yellow-figure)) (not (held yellow-roof)) (not (on blue-a-block observed-table)) (not (on blue-bus observed-table)) (not (on blue-figure observed-table)) (not (on green-a-block observed-table)) (not (on green-figure observed-table)) (not (on green-wheeled-toy observed-table)) (not (on pink-wheeled-toy observed-table)) (not (on red-roof observed-table)) (not (on yellow-bus observed-table)) (not (on yellow-figure observed-table)) (not (on yellow-roof observed-table)) (beside blue-cup blue-dish) (beside green-cup white-dish) (beside purple-bowl tan-bowl) (held blue-figure) (in blue-a-block basket) (in blue-bus basket) (in green-a-block basket) (in green-figure basket) (in green-wheeled-toy basket) (in pink-wheeled-toy basket) (in red-roof basket) (in yellow-bus basket) (in yellow-figure basket) (in yellow-roof basket) (on blue-cup observed-table) (on blue-dish observed-table) (on cyan-bowl observed-table) (on green-cup observed-table) (on magenta-cup observed-table) (on pink-figure observed-table) (on purple-bowl observed-table) (on red-bowl observed-table) (on tan-bowl observed-table) (on teal-cup observed-table) (on white-dish observed-table) (upright blue-cup) (upright cyan-bowl) (upright green-cup) (upright magenta-cup) (upright purple-bowl) (upright red-bowl) (upright tan-bowl) (upright teal-cup))"
+            },
+            {
+              "index": 22,
+              "instruction": "Place it in the basket.",
+              "object_ids": [
+                "blue_figure",
+                "basket"
+              ],
+              "precondition": "(and (held blue-figure))",
+              "effect": "(and (not (held blue-figure)) (in blue-figure basket))",
+              "state_after": "(and (not (held blue-a-block)) (not (held blue-bus)) (not (held blue-figure)) (not (held green-a-block)) (not (held green-figure)) (not (held green-wheeled-toy)) (not (held pink-wheeled-toy)) (not (held red-roof)) (not (held yellow-bus)) (not (held yellow-figure)) (not (held yellow-roof)) (not (on blue-a-block observed-table)) (not (on blue-bus observed-table)) (not (on blue-figure observed-table)) (not (on green-a-block observed-table)) (not (on green-figure observed-table)) (not (on green-wheeled-toy observed-table)) (not (on pink-wheeled-toy observed-table)) (not (on red-roof observed-table)) (not (on yellow-bus observed-table)) (not (on yellow-figure observed-table)) (not (on yellow-roof observed-table)) (beside blue-cup blue-dish) (beside green-cup white-dish) (beside purple-bowl tan-bowl) (in blue-a-block basket) (in blue-bus basket) (in blue-figure basket) (in green-a-block basket) (in green-figure basket) (in green-wheeled-toy basket) (in pink-wheeled-toy basket) (in red-roof basket) (in yellow-bus basket) (in yellow-figure basket) (in yellow-roof basket) (on blue-cup observed-table) (on blue-dish observed-table) (on cyan-bowl observed-table) (on green-cup observed-table) (on magenta-cup observed-table) (on pink-figure observed-table) (on purple-bowl observed-table) (on red-bowl observed-table) (on tan-bowl observed-table) (on teal-cup observed-table) (on white-dish observed-table) (upright blue-cup) (upright cyan-bowl) (upright green-cup) (upright magenta-cup) (upright purple-bowl) (upright red-bowl) (upright tan-bowl) (upright teal-cup))"
+            },
+            {
+              "index": 23,
+              "instruction": "Lift the pink figure.",
+              "object_ids": [
+                "pink_figure"
+              ],
+              "precondition": "(and (on pink-figure observed-table))",
+              "effect": "(and (not (on pink-figure observed-table)) (held pink-figure))",
+              "state_after": "(and (not (held blue-a-block)) (not (held blue-bus)) (not (held blue-figure)) (not (held green-a-block)) (not (held green-figure)) (not (held green-wheeled-toy)) (not (held pink-wheeled-toy)) (not (held red-roof)) (not (held yellow-bus)) (not (held yellow-figure)) (not (held yellow-roof)) (not (on blue-a-block observed-table)) (not (on blue-bus observed-table)) (not (on blue-figure observed-table)) (not (on green-a-block observed-table)) (not (on green-figure observed-table)) (not (on green-wheeled-toy observed-table)) (not (on pink-figure observed-table)) (not (on pink-wheeled-toy observed-table)) (not (on red-roof observed-table)) (not (on yellow-bus observed-table)) (not (on yellow-figure observed-table)) (not (on yellow-roof observed-table)) (beside blue-cup blue-dish) (beside green-cup white-dish) (beside purple-bowl tan-bowl) (held pink-figure) (in blue-a-block basket) (in blue-bus basket) (in blue-figure basket) (in green-a-block basket) (in green-figure basket) (in green-wheeled-toy basket) (in pink-wheeled-toy basket) (in red-roof basket) (in yellow-bus basket) (in yellow-figure basket) (in yellow-roof basket) (on blue-cup observed-table) (on blue-dish observed-table) (on cyan-bowl observed-table) (on green-cup observed-table) (on magenta-cup observed-table) (on purple-bowl observed-table) (on red-bowl observed-table) (on tan-bowl observed-table) (on teal-cup observed-table) (on white-dish observed-table) (upright blue-cup) (upright cyan-bowl) (upright green-cup) (upright magenta-cup) (upright purple-bowl) (upright red-bowl) (upright tan-bowl) (upright teal-cup))"
+            },
+            {
+              "index": 24,
+              "instruction": "Place it in the basket.",
+              "object_ids": [
+                "pink_figure",
+                "basket"
+              ],
+              "precondition": "(and (held pink-figure))",
+              "effect": "(and (not (held pink-figure)) (in pink-figure basket))",
+              "state_after": "(and (not (held blue-a-block)) (not (held blue-bus)) (not (held blue-figure)) (not (held green-a-block)) (not (held green-figure)) (not (held green-wheeled-toy)) (not (held pink-figure)) (not (held pink-wheeled-toy)) (not (held red-roof)) (not (held yellow-bus)) (not (held yellow-figure)) (not (held yellow-roof)) (not (on blue-a-block observed-table)) (not (on blue-bus observed-table)) (not (on blue-figure observed-table)) (not (on green-a-block observed-table)) (not (on green-figure observed-table)) (not (on green-wheeled-toy observed-table)) (not (on pink-figure observed-table)) (not (on pink-wheeled-toy observed-table)) (not (on red-roof observed-table)) (not (on yellow-bus observed-table)) (not (on yellow-figure observed-table)) (not (on yellow-roof observed-table)) (beside blue-cup blue-dish) (beside green-cup white-dish) (beside purple-bowl tan-bowl) (in blue-a-block basket) (in blue-bus basket) (in blue-figure basket) (in green-a-block basket) (in green-figure basket) (in green-wheeled-toy basket) (in pink-figure basket) (in pink-wheeled-toy basket) (in red-roof basket) (in yellow-bus basket) (in yellow-figure basket) (in yellow-roof basket) (on blue-cup observed-table) (on blue-dish observed-table) (on cyan-bowl observed-table) (on green-cup observed-table) (on magenta-cup observed-table) (on purple-bowl observed-table) (on red-bowl observed-table) (on tan-bowl observed-table) (on teal-cup observed-table) (on white-dish observed-table) (upright blue-cup) (upright cyan-bowl) (upright green-cup) (upright magenta-cup) (upright purple-bowl) (upright red-bowl) (upright tan-bowl) (upright teal-cup))"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "task_name": "store_cups",
+      "required_initial_facts": "(and (beside blue-cup blue-dish) (beside green-cup white-dish) (on blue-cup observed-table) (on green-cup observed-table) (on magenta-cup observed-table) (on teal-cup observed-table))",
+      "feasible": true,
+      "paths": [
+        {
+          "path_id": "path-1",
+          "atomic_steps": [
+            {
+              "index": 1,
+              "instruction": "Lift the teal cup by its rim.",
+              "object_ids": [
+                "teal_cup"
+              ],
+              "precondition": "(and (on teal-cup observed-table))",
+              "effect": "(and (not (on teal-cup observed-table)) (held teal-cup))",
+              "state_after": "(and (not (on teal-cup observed-table)) (beside blue-cup blue-dish) (beside green-cup white-dish) (beside purple-bowl tan-bowl) (held teal-cup) (on blue-a-block observed-table) (on blue-bus observed-table) (on blue-cup observed-table) (on blue-dish observed-table) (on blue-figure observed-table) (on cyan-bowl observed-table) (on green-a-block observed-table) (on green-cup observed-table) (on green-figure observed-table) (on green-wheeled-toy observed-table) (on magenta-cup observed-table) (on pink-figure observed-table) (on pink-wheeled-toy observed-table) (on purple-bowl observed-table) (on red-bowl observed-table) (on red-roof observed-table) (on tan-bowl observed-table) (on white-dish observed-table) (on yellow-bus observed-table) (on yellow-figure observed-table) (on yellow-roof observed-table) (upright blue-cup) (upright cyan-bowl) (upright green-cup) (upright magenta-cup) (upright purple-bowl) (upright red-bowl) (upright tan-bowl) (upright teal-cup))"
+            },
+            {
+              "index": 2,
+              "instruction": "Place it in the basket.",
+              "object_ids": [
+                "teal_cup",
+                "basket"
+              ],
+              "precondition": "(and (held teal-cup))",
+              "effect": "(and (not (held teal-cup)) (in teal-cup basket))",
+              "state_after": "(and (not (held teal-cup)) (not (on teal-cup observed-table)) (beside blue-cup blue-dish) (beside green-cup white-dish) (beside purple-bowl tan-bowl) (in teal-cup basket) (on blue-a-block observed-table) (on blue-bus observed-table) (on blue-cup observed-table) (on blue-dish observed-table) (on blue-figure observed-table) (on cyan-bowl observed-table) (on green-a-block observed-table) (on green-cup observed-table) (on green-figure observed-table) (on green-wheeled-toy observed-table) (on magenta-cup observed-table) (on pink-figure observed-table) (on pink-wheeled-toy observed-table) (on purple-bowl observed-table) (on red-bowl observed-table) (on red-roof observed-table) (on tan-bowl observed-table) (on white-dish observed-table) (on yellow-bus observed-table) (on yellow-figure observed-table) (on yellow-roof observed-table) (upright blue-cup) (upright cyan-bowl) (upright green-cup) (upright magenta-cup) (upright purple-bowl) (upright red-bowl) (upright tan-bowl) (upright teal-cup))"
+            },
+            {
+              "index": 3,
+              "instruction": "Lift the magenta cup by its rim.",
+              "object_ids": [
+                "magenta_cup"
+              ],
+              "precondition": "(and (on magenta-cup observed-table))",
+              "effect": "(and (not (on magenta-cup observed-table)) (held magenta-cup))",
+              "state_after": "(and (not (held teal-cup)) (not (on magenta-cup observed-table)) (not (on teal-cup observed-table)) (beside blue-cup blue-dish) (beside green-cup white-dish) (beside purple-bowl tan-bowl) (held magenta-cup) (in teal-cup basket) (on blue-a-block observed-table) (on blue-bus observed-table) (on blue-cup observed-table) (on blue-dish observed-table) (on blue-figure observed-table) (on cyan-bowl observed-table) (on green-a-block observed-table) (on green-cup observed-table) (on green-figure observed-table) (on green-wheeled-toy observed-table) (on pink-figure observed-table) (on pink-wheeled-toy observed-table) (on purple-bowl observed-table) (on red-bowl observed-table) (on red-roof observed-table) (on tan-bowl observed-table) (on white-dish observed-table) (on yellow-bus observed-table) (on yellow-figure observed-table) (on yellow-roof observed-table) (upright blue-cup) (upright cyan-bowl) (upright green-cup) (upright magenta-cup) (upright purple-bowl) (upright red-bowl) (upright tan-bowl) (upright teal-cup))"
+            },
+            {
+              "index": 4,
+              "instruction": "Place it in the basket.",
+              "object_ids": [
+                "magenta_cup",
+                "basket"
+              ],
+              "precondition": "(and (held magenta-cup))",
+              "effect": "(and (not (held magenta-cup)) (in magenta-cup basket))",
+              "state_after": "(and (not (held magenta-cup)) (not (held teal-cup)) (not (on magenta-cup observed-table)) (not (on teal-cup observed-table)) (beside blue-cup blue-dish) (beside green-cup white-dish) (beside purple-bowl tan-bowl) (in magenta-cup basket) (in teal-cup basket) (on blue-a-block observed-table) (on blue-bus observed-table) (on blue-cup observed-table) (on blue-dish observed-table) (on blue-figure observed-table) (on cyan-bowl observed-table) (on green-a-block observed-table) (on green-cup observed-table) (on green-figure observed-table) (on green-wheeled-toy observed-table) (on pink-figure observed-table) (on pink-wheeled-toy observed-table) (on purple-bowl observed-table) (on red-bowl observed-table) (on red-roof observed-table) (on tan-bowl observed-table) (on white-dish observed-table) (on yellow-bus observed-table) (on yellow-figure observed-table) (on yellow-roof observed-table) (upright blue-cup) (upright cyan-bowl) (upright green-cup) (upright magenta-cup) (upright purple-bowl) (upright red-bowl) (upright tan-bowl) (upright teal-cup))"
+            },
+            {
+              "index": 5,
+              "instruction": "Lift the green cup by its rim.",
+              "object_ids": [
+                "green_cup"
+              ],
+              "precondition": "(and (on green-cup observed-table))",
+              "effect": "(and (not (on green-cup observed-table)) (held green-cup))",
+              "state_after": "(and (not (held magenta-cup)) (not (held teal-cup)) (not (on green-cup observed-table)) (not (on magenta-cup observed-table)) (not (on teal-cup observed-table)) (beside blue-cup blue-dish) (beside green-cup white-dish) (beside purple-bowl tan-bowl) (held green-cup) (in magenta-cup basket) (in teal-cup basket) (on blue-a-block observed-table) (on blue-bus observed-table) (on blue-cup observed-table) (on blue-dish observed-table) (on blue-figure observed-table) (on cyan-bowl observed-table) (on green-a-block observed-table) (on green-figure observed-table) (on green-wheeled-toy observed-table) (on pink-figure observed-table) (on pink-wheeled-toy observed-table) (on purple-bowl observed-table) (on red-bowl observed-table) (on red-roof observed-table) (on tan-bowl observed-table) (on white-dish observed-table) (on yellow-bus observed-table) (on yellow-figure observed-table) (on yellow-roof observed-table) (upright blue-cup) (upright cyan-bowl) (upright green-cup) (upright magenta-cup) (upright purple-bowl) (upright red-bowl) (upright tan-bowl) (upright teal-cup))"
+            },
+            {
+              "index": 6,
+              "instruction": "Place it in the basket.",
+              "object_ids": [
+                "green_cup",
+                "basket"
+              ],
+              "precondition": "(and (held green-cup))",
+              "effect": "(and (not (beside green-cup white-dish)) (not (held green-cup)) (in green-cup basket))",
+              "state_after": "(and (not (beside green-cup white-dish)) (not (held green-cup)) (not (held magenta-cup)) (not (held teal-cup)) (not (on green-cup observed-table)) (not (on magenta-cup observed-table)) (not (on teal-cup observed-table)) (beside blue-cup blue-dish) (beside purple-bowl tan-bowl) (in green-cup basket) (in magenta-cup basket) (in teal-cup basket) (on blue-a-block observed-table) (on blue-bus observed-table) (on blue-cup observed-table) (on blue-dish observed-table) (on blue-figure observed-table) (on cyan-bowl observed-table) (on green-a-block observed-table) (on green-figure observed-table) (on green-wheeled-toy observed-table) (on pink-figure observed-table) (on pink-wheeled-toy observed-table) (on purple-bowl observed-table) (on red-bowl observed-table) (on red-roof observed-table) (on tan-bowl observed-table) (on white-dish observed-table) (on yellow-bus observed-table) (on yellow-figure observed-table) (on yellow-roof observed-table) (upright blue-cup) (upright cyan-bowl) (upright green-cup) (upright magenta-cup) (upright purple-bowl) (upright red-bowl) (upright tan-bowl) (upright teal-cup))"
+            },
+            {
+              "index": 7,
+              "instruction": "Lift the blue cup by its rim.",
+              "object_ids": [
+                "blue_cup"
+              ],
+              "precondition": "(and (on blue-cup observed-table))",
+              "effect": "(and (not (on blue-cup observed-table)) (held blue-cup))",
+              "state_after": "(and (not (beside green-cup white-dish)) (not (held green-cup)) (not (held magenta-cup)) (not (held teal-cup)) (not (on blue-cup observed-table)) (not (on green-cup observed-table)) (not (on magenta-cup observed-table)) (not (on teal-cup observed-table)) (beside blue-cup blue-dish) (beside purple-bowl tan-bowl) (held blue-cup) (in green-cup basket) (in magenta-cup basket) (in teal-cup basket) (on blue-a-block observed-table) (on blue-bus observed-table) (on blue-dish observed-table) (on blue-figure observed-table) (on cyan-bowl observed-table) (on green-a-block observed-table) (on green-figure observed-table) (on green-wheeled-toy observed-table) (on pink-figure observed-table) (on pink-wheeled-toy observed-table) (on purple-bowl observed-table) (on red-bowl observed-table) (on red-roof observed-table) (on tan-bowl observed-table) (on white-dish observed-table) (on yellow-bus observed-table) (on yellow-figure observed-table) (on yellow-roof observed-table) (upright blue-cup) (upright cyan-bowl) (upright green-cup) (upright magenta-cup) (upright purple-bowl) (upright red-bowl) (upright tan-bowl) (upright teal-cup))"
+            },
+            {
+              "index": 8,
+              "instruction": "Place it in the basket.",
+              "object_ids": [
+                "blue_cup",
+                "basket"
+              ],
+              "precondition": "(and (held blue-cup))",
+              "effect": "(and (not (beside blue-cup blue-dish)) (not (held blue-cup)) (in blue-cup basket))",
+              "state_after": "(and (not (beside blue-cup blue-dish)) (not (beside green-cup white-dish)) (not (held blue-cup)) (not (held green-cup)) (not (held magenta-cup)) (not (held teal-cup)) (not (on blue-cup observed-table)) (not (on green-cup observed-table)) (not (on magenta-cup observed-table)) (not (on teal-cup observed-table)) (beside purple-bowl tan-bowl) (in blue-cup basket) (in green-cup basket) (in magenta-cup basket) (in teal-cup basket) (on blue-a-block observed-table) (on blue-bus observed-table) (on blue-dish observed-table) (on blue-figure observed-table) (on cyan-bowl observed-table) (on green-a-block observed-table) (on green-figure observed-table) (on green-wheeled-toy observed-table) (on pink-figure observed-table) (on pink-wheeled-toy observed-table) (on purple-bowl observed-table) (on red-bowl observed-table) (on red-roof observed-table) (on tan-bowl observed-table) (on white-dish observed-table) (on yellow-bus observed-table) (on yellow-figure observed-table) (on yellow-roof observed-table) (upright blue-cup) (upright cyan-bowl) (upright green-cup) (upright magenta-cup) (upright purple-bowl) (upright red-bowl) (upright tan-bowl) (upright teal-cup))"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "task_name": "store_dishes",
+      "required_initial_facts": "(and (beside blue-cup blue-dish) (beside green-cup white-dish) (on blue-dish observed-table) (on white-dish observed-table))",
+      "feasible": true,
+      "paths": [
+        {
+          "path_id": "path-1",
+          "atomic_steps": [
+            {
+              "index": 1,
+              "instruction": "Lift the white dish by its rim.",
+              "object_ids": [
+                "white_dish"
+              ],
+              "precondition": "(and (on white-dish observed-table))",
+              "effect": "(and (not (on white-dish observed-table)) (held white-dish))",
+              "state_after": "(and (not (on white-dish observed-table)) (beside blue-cup blue-dish) (beside green-cup white-dish) (beside purple-bowl tan-bowl) (held white-dish) (on blue-a-block observed-table) (on blue-bus observed-table) (on blue-cup observed-table) (on blue-dish observed-table) (on blue-figure observed-table) (on cyan-bowl observed-table) (on green-a-block observed-table) (on green-cup observed-table) (on green-figure observed-table) (on green-wheeled-toy observed-table) (on magenta-cup observed-table) (on pink-figure observed-table) (on pink-wheeled-toy observed-table) (on purple-bowl observed-table) (on red-bowl observed-table) (on red-roof observed-table) (on tan-bowl observed-table) (on teal-cup observed-table) (on yellow-bus observed-table) (on yellow-figure observed-table) (on yellow-roof observed-table) (upright blue-cup) (upright cyan-bowl) (upright green-cup) (upright magenta-cup) (upright purple-bowl) (upright red-bowl) (upright tan-bowl) (upright teal-cup))"
+            },
+            {
+              "index": 2,
+              "instruction": "Set it flat in the basket.",
+              "object_ids": [
+                "white_dish",
+                "basket"
+              ],
+              "precondition": "(and (held white-dish))",
+              "effect": "(and (not (beside green-cup white-dish)) (not (held white-dish)) (in white-dish basket))",
+              "state_after": "(and (not (beside green-cup white-dish)) (not (held white-dish)) (not (on white-dish observed-table)) (beside blue-cup blue-dish) (beside purple-bowl tan-bowl) (in white-dish basket) (on blue-a-block observed-table) (on blue-bus observed-table) (on blue-cup observed-table) (on blue-dish observed-table) (on blue-figure observed-table) (on cyan-bowl observed-table) (on green-a-block observed-table) (on green-cup observed-table) (on green-figure observed-table) (on green-wheeled-toy observed-table) (on magenta-cup observed-table) (on pink-figure observed-table) (on pink-wheeled-toy observed-table) (on purple-bowl observed-table) (on red-bowl observed-table) (on red-roof observed-table) (on tan-bowl observed-table) (on teal-cup observed-table) (on yellow-bus observed-table) (on yellow-figure observed-table) (on yellow-roof observed-table) (upright blue-cup) (upright cyan-bowl) (upright green-cup) (upright magenta-cup) (upright purple-bowl) (upright red-bowl) (upright tan-bowl) (upright teal-cup))"
+            },
+            {
+              "index": 3,
+              "instruction": "Lift the blue dish by its rim.",
+              "object_ids": [
+                "blue_dish"
+              ],
+              "precondition": "(and (on blue-dish observed-table))",
+              "effect": "(and (not (on blue-dish observed-table)) (held blue-dish))",
+              "state_after": "(and (not (beside green-cup white-dish)) (not (held white-dish)) (not (on blue-dish observed-table)) (not (on white-dish observed-table)) (beside blue-cup blue-dish) (beside purple-bowl tan-bowl) (held blue-dish) (in white-dish basket) (on blue-a-block observed-table) (on blue-bus observed-table) (on blue-cup observed-table) (on blue-figure observed-table) (on cyan-bowl observed-table) (on green-a-block observed-table) (on green-cup observed-table) (on green-figure observed-table) (on green-wheeled-toy observed-table) (on magenta-cup observed-table) (on pink-figure observed-table) (on pink-wheeled-toy observed-table) (on purple-bowl observed-table) (on red-bowl observed-table) (on red-roof observed-table) (on tan-bowl observed-table) (on teal-cup observed-table) (on yellow-bus observed-table) (on yellow-figure observed-table) (on yellow-roof observed-table) (upright blue-cup) (upright cyan-bowl) (upright green-cup) (upright magenta-cup) (upright purple-bowl) (upright red-bowl) (upright tan-bowl) (upright teal-cup))"
+            },
+            {
+              "index": 4,
+              "instruction": "Set it inside the basket on the white dish.",
+              "object_ids": [
+                "blue_dish",
+                "basket",
+                "white_dish"
+              ],
+              "precondition": "(and (held blue-dish) (in white-dish basket))",
+              "effect": "(and (not (beside blue-cup blue-dish)) (not (held blue-dish)) (in blue-dish basket) (on blue-dish white-dish))",
+              "state_after": "(and (not (beside blue-cup blue-dish)) (not (beside green-cup white-dish)) (not (held blue-dish)) (not (held white-dish)) (not (on blue-dish observed-table)) (not (on white-dish observed-table)) (beside purple-bowl tan-bowl) (in blue-dish basket) (in white-dish basket) (on blue-a-block observed-table) (on blue-bus observed-table) (on blue-cup observed-table) (on blue-dish white-dish) (on blue-figure observed-table) (on cyan-bowl observed-table) (on green-a-block observed-table) (on green-cup observed-table) (on green-figure observed-table) (on green-wheeled-toy observed-table) (on magenta-cup observed-table) (on pink-figure observed-table) (on pink-wheeled-toy observed-table) (on purple-bowl observed-table) (on red-bowl observed-table) (on red-roof observed-table) (on tan-bowl observed-table) (on teal-cup observed-table) (on yellow-bus observed-table) (on yellow-figure observed-table) (on yellow-roof observed-table) (upright blue-cup) (upright cyan-bowl) (upright green-cup) (upright magenta-cup) (upright purple-bowl) (upright red-bowl) (upright tan-bowl) (upright teal-cup))"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "task_name": "store_bowls",
+      "required_initial_facts": "(and (beside purple-bowl tan-bowl) (on cyan-bowl observed-table) (on purple-bowl observed-table) (on red-bowl observed-table) (on tan-bowl observed-table))",
+      "feasible": true,
+      "paths": [
+        {
+          "path_id": "path-1",
+          "atomic_steps": [
+            {
+              "index": 1,
+              "instruction": "Lift the tan bowl by its rim.",
+              "object_ids": [
+                "tan_bowl"
+              ],
+              "precondition": "(and (on tan-bowl observed-table))",
+              "effect": "(and (not (on tan-bowl observed-table)) (held tan-bowl))",
+              "state_after": "(and (not (on tan-bowl observed-table)) (beside blue-cup blue-dish) (beside green-cup white-dish) (beside purple-bowl tan-bowl) (held tan-bowl) (on blue-a-block observed-table) (on blue-bus observed-table) (on blue-cup observed-table) (on blue-dish observed-table) (on blue-figure observed-table) (on cyan-bowl observed-table) (on green-a-block observed-table) (on green-cup observed-table) (on green-figure observed-table) (on green-wheeled-toy observed-table) (on magenta-cup observed-table) (on pink-figure observed-table) (on pink-wheeled-toy observed-table) (on purple-bowl observed-table) (on red-bowl observed-table) (on red-roof observed-table) (on teal-cup observed-table) (on white-dish observed-table) (on yellow-bus observed-table) (on yellow-figure observed-table) (on yellow-roof observed-table) (upright blue-cup) (upright cyan-bowl) (upright green-cup) (upright magenta-cup) (upright purple-bowl) (upright red-bowl) (upright tan-bowl) (upright teal-cup))"
+            },
+            {
+              "index": 2,
+              "instruction": "Set it upright in the basket.",
+              "object_ids": [
+                "tan_bowl",
+                "basket"
+              ],
+              "precondition": "(and (held tan-bowl))",
+              "effect": "(and (not (beside purple-bowl tan-bowl)) (not (held tan-bowl)) (in tan-bowl basket))",
+              "state_after": "(and (not (beside purple-bowl tan-bowl)) (not (held tan-bowl)) (not (on tan-bowl observed-table)) (beside blue-cup blue-dish) (beside green-cup white-dish) (in tan-bowl basket) (on blue-a-block observed-table) (on blue-bus observed-table) (on blue-cup observed-table) (on blue-dish observed-table) (on blue-figure observed-table) (on cyan-bowl observed-table) (on green-a-block observed-table) (on green-cup observed-table) (on green-figure observed-table) (on green-wheeled-toy observed-table) (on magenta-cup observed-table) (on pink-figure observed-table) (on pink-wheeled-toy observed-table) (on purple-bowl observed-table) (on red-bowl observed-table) (on red-roof observed-table) (on teal-cup observed-table) (on white-dish observed-table) (on yellow-bus observed-table) (on yellow-figure observed-table) (on yellow-roof observed-table) (upright blue-cup) (upright cyan-bowl) (upright green-cup) (upright magenta-cup) (upright purple-bowl) (upright red-bowl) (upright tan-bowl) (upright teal-cup))"
+            },
+            {
+              "index": 3,
+              "instruction": "Lift the red bowl by its rim.",
+              "object_ids": [
+                "red_bowl"
+              ],
+              "precondition": "(and (on red-bowl observed-table))",
+              "effect": "(and (not (on red-bowl observed-table)) (held red-bowl))",
+              "state_after": "(and (not (beside purple-bowl tan-bowl)) (not (held tan-bowl)) (not (on red-bowl observed-table)) (not (on tan-bowl observed-table)) (beside blue-cup blue-dish) (beside green-cup white-dish) (held red-bowl) (in tan-bowl basket) (on blue-a-block observed-table) (on blue-bus observed-table) (on blue-cup observed-table) (on blue-dish observed-table) (on blue-figure observed-table) (on cyan-bowl observed-table) (on green-a-block observed-table) (on green-cup observed-table) (on green-figure observed-table) (on green-wheeled-toy observed-table) (on magenta-cup observed-table) (on pink-figure observed-table) (on pink-wheeled-toy observed-table) (on purple-bowl observed-table) (on red-roof observed-table) (on teal-cup observed-table) (on white-dish observed-table) (on yellow-bus observed-table) (on yellow-figure observed-table) (on yellow-roof observed-table) (upright blue-cup) (upright cyan-bowl) (upright green-cup) (upright magenta-cup) (upright purple-bowl) (upright red-bowl) (upright tan-bowl) (upright teal-cup))"
+            },
+            {
+              "index": 4,
+              "instruction": "Nest it in the tan bowl in the basket.",
+              "object_ids": [
+                "red_bowl",
+                "tan_bowl",
+                "basket"
+              ],
+              "precondition": "(and (held red-bowl) (in tan-bowl basket))",
+              "effect": "(and (not (held red-bowl)) (in red-bowl basket) (in red-bowl tan-bowl))",
+              "state_after": "(and (not (beside purple-bowl tan-bowl)) (not (held red-bowl)) (not (held tan-bowl)) (not (on red-bowl observed-table)) (not (on tan-bowl observed-table)) (beside blue-cup blue-dish) (beside green-cup white-dish) (in red-bowl basket) (in red-bowl tan-bowl) (in tan-bowl basket) (on blue-a-block observed-table) (on blue-bus observed-table) (on blue-cup observed-table) (on blue-dish observed-table) (on blue-figure observed-table) (on cyan-bowl observed-table) (on green-a-block observed-table) (on green-cup observed-table) (on green-figure observed-table) (on green-wheeled-toy observed-table) (on magenta-cup observed-table) (on pink-figure observed-table) (on pink-wheeled-toy observed-table) (on purple-bowl observed-table) (on red-roof observed-table) (on teal-cup observed-table) (on white-dish observed-table) (on yellow-bus observed-table) (on yellow-figure observed-table) (on yellow-roof observed-table) (upright blue-cup) (upright cyan-bowl) (upright green-cup) (upright magenta-cup) (upright purple-bowl) (upright red-bowl) (upright tan-bowl) (upright teal-cup))"
+            },
+            {
+              "index": 5,
+              "instruction": "Lift the cyan bowl by its rim.",
+              "object_ids": [
+                "cyan_bowl"
+              ],
+              "precondition": "(and (on cyan-bowl observed-table))",
+              "effect": "(and (not (on cyan-bowl observed-table)) (held cyan-bowl))",
+              "state_after": "(and (not (beside purple-bowl tan-bowl)) (not (held red-bowl)) (not (held tan-bowl)) (not (on cyan-bowl observed-table)) (not (on red-bowl observed-table)) (not (on tan-bowl observed-table)) (beside blue-cup blue-dish) (beside green-cup white-dish) (held cyan-bowl) (in red-bowl basket) (in red-bowl tan-bowl) (in tan-bowl basket) (on blue-a-block observed-table) (on blue-bus observed-table) (on blue-cup observed-table) (on blue-dish observed-table) (on blue-figure observed-table) (on green-a-block observed-table) (on green-cup observed-table) (on green-figure observed-table) (on green-wheeled-toy observed-table) (on magenta-cup observed-table) (on pink-figure observed-table) (on pink-wheeled-toy observed-table) (on purple-bowl observed-table) (on red-roof observed-table) (on teal-cup observed-table) (on white-dish observed-table) (on yellow-bus observed-table) (on yellow-figure observed-table) (on yellow-roof observed-table) (upright blue-cup) (upright cyan-bowl) (upright green-cup) (upright magenta-cup) (upright purple-bowl) (upright red-bowl) (upright tan-bowl) (upright teal-cup))"
+            },
+            {
+              "index": 6,
+              "instruction": "Set it upright in the remaining basket space.",
+              "object_ids": [
+                "cyan_bowl",
+                "basket"
+              ],
+              "precondition": "(and (held cyan-bowl))",
+              "effect": "(and (not (held cyan-bowl)) (in cyan-bowl basket))",
+              "state_after": "(and (not (beside purple-bowl tan-bowl)) (not (held cyan-bowl)) (not (held red-bowl)) (not (held tan-bowl)) (not (on cyan-bowl observed-table)) (not (on red-bowl observed-table)) (not (on tan-bowl observed-table)) (beside blue-cup blue-dish) (beside green-cup white-dish) (in cyan-bowl basket) (in red-bowl basket) (in red-bowl tan-bowl) (in tan-bowl basket) (on blue-a-block observed-table) (on blue-bus observed-table) (on blue-cup observed-table) (on blue-dish observed-table) (on blue-figure observed-table) (on green-a-block observed-table) (on green-cup observed-table) (on green-figure observed-table) (on green-wheeled-toy observed-table) (on magenta-cup observed-table) (on pink-figure observed-table) (on pink-wheeled-toy observed-table) (on purple-bowl observed-table) (on red-roof observed-table) (on teal-cup observed-table) (on white-dish observed-table) (on yellow-bus observed-table) (on yellow-figure observed-table) (on yellow-roof observed-table) (upright blue-cup) (upright cyan-bowl) (upright green-cup) (upright magenta-cup) (upright purple-bowl) (upright red-bowl) (upright tan-bowl) (upright teal-cup))"
+            },
+            {
+              "index": 7,
+              "instruction": "Lift the purple bowl by its rim.",
+              "object_ids": [
+                "purple_bowl"
+              ],
+              "precondition": "(and (on purple-bowl observed-table))",
+              "effect": "(and (not (on purple-bowl observed-table)) (held purple-bowl))",
+              "state_after": "(and (not (beside purple-bowl tan-bowl)) (not (held cyan-bowl)) (not (held red-bowl)) (not (held tan-bowl)) (not (on cyan-bowl observed-table)) (not (on purple-bowl observed-table)) (not (on red-bowl observed-table)) (not (on tan-bowl observed-table)) (beside blue-cup blue-dish) (beside green-cup white-dish) (held purple-bowl) (in cyan-bowl basket) (in red-bowl basket) (in red-bowl tan-bowl) (in tan-bowl basket) (on blue-a-block observed-table) (on blue-bus observed-table) (on blue-cup observed-table) (on blue-dish observed-table) (on blue-figure observed-table) (on green-a-block observed-table) (on green-cup observed-table) (on green-figure observed-table) (on green-wheeled-toy observed-table) (on magenta-cup observed-table) (on pink-figure observed-table) (on pink-wheeled-toy observed-table) (on red-roof observed-table) (on teal-cup observed-table) (on white-dish observed-table) (on yellow-bus observed-table) (on yellow-figure observed-table) (on yellow-roof observed-table) (upright blue-cup) (upright cyan-bowl) (upright green-cup) (upright magenta-cup) (upright purple-bowl) (upright red-bowl) (upright tan-bowl) (upright teal-cup))"
+            },
+            {
+              "index": 8,
+              "instruction": "Nest it in the cyan bowl in the basket.",
+              "object_ids": [
+                "purple_bowl",
+                "cyan_bowl",
+                "basket"
+              ],
+              "precondition": "(and (held purple-bowl) (in cyan-bowl basket))",
+              "effect": "(and (not (held purple-bowl)) (in purple-bowl basket) (in purple-bowl cyan-bowl))",
+              "state_after": "(and (not (beside purple-bowl tan-bowl)) (not (held cyan-bowl)) (not (held purple-bowl)) (not (held red-bowl)) (not (held tan-bowl)) (not (on cyan-bowl observed-table)) (not (on purple-bowl observed-table)) (not (on red-bowl observed-table)) (not (on tan-bowl observed-table)) (beside blue-cup blue-dish) (beside green-cup white-dish) (in cyan-bowl basket) (in purple-bowl basket) (in purple-bowl cyan-bowl) (in red-bowl basket) (in red-bowl tan-bowl) (in tan-bowl basket) (on blue-a-block observed-table) (on blue-bus observed-table) (on blue-cup observed-table) (on blue-dish observed-table) (on blue-figure observed-table) (on green-a-block observed-table) (on green-cup observed-table) (on green-figure observed-table) (on green-wheeled-toy observed-table) (on magenta-cup observed-table) (on pink-figure observed-table) (on pink-wheeled-toy observed-table) (on red-roof observed-table) (on teal-cup observed-table) (on white-dish observed-table) (on yellow-bus observed-table) (on yellow-figure observed-table) (on yellow-roof observed-table) (upright blue-cup) (upright cyan-bowl) (upright green-cup) (upright magenta-cup) (upright purple-bowl) (upright red-bowl) (upright tan-bowl) (upright teal-cup))"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "task_name": "nest_shallow_bowls",
+      "required_initial_facts": "(and (beside purple-bowl tan-bowl) (on purple-bowl observed-table) (upright cyan-bowl))",
+      "feasible": true,
+      "paths": [
+        {
+          "path_id": "path-1",
+          "atomic_steps": [
+            {
+              "index": 1,
+              "instruction": "Lift the purple bowl by its rim.",
+              "object_ids": [
+                "purple_bowl"
+              ],
+              "precondition": "(and (on purple-bowl observed-table))",
+              "effect": "(and (not (on purple-bowl observed-table)) (held purple-bowl))",
+              "state_after": "(and (not (on purple-bowl observed-table)) (beside blue-cup blue-dish) (beside green-cup white-dish) (beside purple-bowl tan-bowl) (held purple-bowl) (on blue-a-block observed-table) (on blue-bus observed-table) (on blue-cup observed-table) (on blue-dish observed-table) (on blue-figure observed-table) (on cyan-bowl observed-table) (on green-a-block observed-table) (on green-cup observed-table) (on green-figure observed-table) (on green-wheeled-toy observed-table) (on magenta-cup observed-table) (on pink-figure observed-table) (on pink-wheeled-toy observed-table) (on red-bowl observed-table) (on red-roof observed-table) (on tan-bowl observed-table) (on teal-cup observed-table) (on white-dish observed-table) (on yellow-bus observed-table) (on yellow-figure observed-table) (on yellow-roof observed-table) (upright blue-cup) (upright cyan-bowl) (upright green-cup) (upright magenta-cup) (upright purple-bowl) (upright red-bowl) (upright tan-bowl) (upright teal-cup))"
+            },
+            {
+              "index": 2,
+              "instruction": "Lower its base into the cyan bowl and release once seated.",
+              "object_ids": [
+                "purple_bowl",
+                "cyan_bowl"
+              ],
+              "precondition": "(and (held purple-bowl) (upright cyan-bowl))",
+              "effect": "(and (not (beside purple-bowl tan-bowl)) (not (held purple-bowl)) (in purple-bowl cyan-bowl))",
+              "state_after": "(and (not (beside purple-bowl tan-bowl)) (not (held purple-bowl)) (not (on purple-bowl observed-table)) (beside blue-cup blue-dish) (beside green-cup white-dish) (in purple-bowl cyan-bowl) (on blue-a-block observed-table) (on blue-bus observed-table) (on blue-cup observed-table) (on blue-dish observed-table) (on blue-figure observed-table) (on cyan-bowl observed-table) (on green-a-block observed-table) (on green-cup observed-table) (on green-figure observed-table) (on green-wheeled-toy observed-table) (on magenta-cup observed-table) (on pink-figure observed-table) (on pink-wheeled-toy observed-table) (on red-bowl observed-table) (on red-roof observed-table) (on tan-bowl observed-table) (on teal-cup observed-table) (on white-dish observed-table) (on yellow-bus observed-table) (on yellow-figure observed-table) (on yellow-roof observed-table) (upright blue-cup) (upright cyan-bowl) (upright green-cup) (upright magenta-cup) (upright purple-bowl) (upright red-bowl) (upright tan-bowl) (upright teal-cup))"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "task_name": "nest_deep_bowls",
+      "required_initial_facts": "(and (on red-bowl observed-table) (upright tan-bowl))",
+      "feasible": true,
+      "paths": [
+        {
+          "path_id": "path-1",
+          "atomic_steps": [
+            {
+              "index": 1,
+              "instruction": "Lift the red bowl by its rim.",
+              "object_ids": [
+                "red_bowl"
+              ],
+              "precondition": "(and (on red-bowl observed-table))",
+              "effect": "(and (not (on red-bowl observed-table)) (held red-bowl))",
+              "state_after": "(and (not (on red-bowl observed-table)) (beside blue-cup blue-dish) (beside green-cup white-dish) (beside purple-bowl tan-bowl) (held red-bowl) (on blue-a-block observed-table) (on blue-bus observed-table) (on blue-cup observed-table) (on blue-dish observed-table) (on blue-figure observed-table) (on cyan-bowl observed-table) (on green-a-block observed-table) (on green-cup observed-table) (on green-figure observed-table) (on green-wheeled-toy observed-table) (on magenta-cup observed-table) (on pink-figure observed-table) (on pink-wheeled-toy observed-table) (on purple-bowl observed-table) (on red-roof observed-table) (on tan-bowl observed-table) (on teal-cup observed-table) (on white-dish observed-table) (on yellow-bus observed-table) (on yellow-figure observed-table) (on yellow-roof observed-table) (upright blue-cup) (upright cyan-bowl) (upright green-cup) (upright magenta-cup) (upright purple-bowl) (upright red-bowl) (upright tan-bowl) (upright teal-cup))"
+            },
+            {
+              "index": 2,
+              "instruction": "Seat it inside the tan bowl and release.",
+              "object_ids": [
+                "red_bowl",
+                "tan_bowl"
+              ],
+              "precondition": "(and (held red-bowl) (upright tan-bowl))",
+              "effect": "(and (not (held red-bowl)) (in red-bowl tan-bowl))",
+              "state_after": "(and (not (held red-bowl)) (not (on red-bowl observed-table)) (beside blue-cup blue-dish) (beside green-cup white-dish) (beside purple-bowl tan-bowl) (in red-bowl tan-bowl) (on blue-a-block observed-table) (on blue-bus observed-table) (on blue-cup observed-table) (on blue-dish observed-table) (on blue-figure observed-table) (on cyan-bowl observed-table) (on green-a-block observed-table) (on green-cup observed-table) (on green-figure observed-table) (on green-wheeled-toy observed-table) (on magenta-cup observed-table) (on pink-figure observed-table) (on pink-wheeled-toy observed-table) (on purple-bowl observed-table) (on red-roof observed-table) (on tan-bowl observed-table) (on teal-cup observed-table) (on white-dish observed-table) (on yellow-bus observed-table) (on yellow-figure observed-table) (on yellow-roof observed-table) (upright blue-cup) (upright cyan-bowl) (upright green-cup) (upright magenta-cup) (upright purple-bowl) (upright red-bowl) (upright tan-bowl) (upright teal-cup))"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "task_name": "stack_dishes",
+      "required_initial_facts": "(and (beside green-cup white-dish) (on white-dish observed-table))",
+      "feasible": true,
+      "paths": [
+        {
+          "path_id": "path-1",
+          "atomic_steps": [
+            {
+              "index": 1,
+              "instruction": "Lift the white dish by its rim.",
+              "object_ids": [
+                "white_dish"
+              ],
+              "precondition": "(and (on white-dish observed-table))",
+              "effect": "(and (not (on white-dish observed-table)) (held white-dish))",
+              "state_after": "(and (not (on white-dish observed-table)) (beside blue-cup blue-dish) (beside green-cup white-dish) (beside purple-bowl tan-bowl) (held white-dish) (on blue-a-block observed-table) (on blue-bus observed-table) (on blue-cup observed-table) (on blue-dish observed-table) (on blue-figure observed-table) (on cyan-bowl observed-table) (on green-a-block observed-table) (on green-cup observed-table) (on green-figure observed-table) (on green-wheeled-toy observed-table) (on magenta-cup observed-table) (on pink-figure observed-table) (on pink-wheeled-toy observed-table) (on purple-bowl observed-table) (on red-bowl observed-table) (on red-roof observed-table) (on tan-bowl observed-table) (on teal-cup observed-table) (on yellow-bus observed-table) (on yellow-figure observed-table) (on yellow-roof observed-table) (upright blue-cup) (upright cyan-bowl) (upright green-cup) (upright magenta-cup) (upright purple-bowl) (upright red-bowl) (upright tan-bowl) (upright teal-cup))"
+            },
+            {
+              "index": 2,
+              "instruction": "Set it concentrically on the blue dish.",
+              "object_ids": [
+                "white_dish",
+                "blue_dish"
+              ],
+              "precondition": "(and (held white-dish))",
+              "effect": "(and (not (beside green-cup white-dish)) (not (held white-dish)) (on white-dish blue-dish))",
+              "state_after": "(and (not (beside green-cup white-dish)) (not (held white-dish)) (not (on white-dish observed-table)) (beside blue-cup blue-dish) (beside purple-bowl tan-bowl) (on blue-a-block observed-table) (on blue-bus observed-table) (on blue-cup observed-table) (on blue-dish observed-table) (on blue-figure observed-table) (on cyan-bowl observed-table) (on green-a-block observed-table) (on green-cup observed-table) (on green-figure observed-table) (on green-wheeled-toy observed-table) (on magenta-cup observed-table) (on pink-figure observed-table) (on pink-wheeled-toy observed-table) (on purple-bowl observed-table) (on red-bowl observed-table) (on red-roof observed-table) (on tan-bowl observed-table) (on teal-cup observed-table) (on white-dish blue-dish) (on yellow-bus observed-table) (on yellow-figure observed-table) (on yellow-roof observed-table) (upright blue-cup) (upright cyan-bowl) (upright green-cup) (upright magenta-cup) (upright purple-bowl) (upright red-bowl) (upright tan-bowl) (upright teal-cup))"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "task_name": "nest_tall_cups",
+      "required_initial_facts": "(and (on magenta-cup observed-table) (upright teal-cup))",
+      "feasible": true,
+      "paths": [
+        {
+          "path_id": "path-1",
+          "atomic_steps": [
+            {
+              "index": 1,
+              "instruction": "Lift the magenta cup by its rim.",
+              "object_ids": [
+                "magenta_cup"
+              ],
+              "precondition": "(and (on magenta-cup observed-table))",
+              "effect": "(and (not (on magenta-cup observed-table)) (held magenta-cup))",
+              "state_after": "(and (not (on magenta-cup observed-table)) (beside blue-cup blue-dish) (beside green-cup white-dish) (beside purple-bowl tan-bowl) (held magenta-cup) (on blue-a-block observed-table) (on blue-bus observed-table) (on blue-cup observed-table) (on blue-dish observed-table) (on blue-figure observed-table) (on cyan-bowl observed-table) (on green-a-block observed-table) (on green-cup observed-table) (on green-figure observed-table) (on green-wheeled-toy observed-table) (on pink-figure observed-table) (on pink-wheeled-toy observed-table) (on purple-bowl observed-table) (on red-bowl observed-table) (on red-roof observed-table) (on tan-bowl observed-table) (on teal-cup observed-table) (on white-dish observed-table) (on yellow-bus observed-table) (on yellow-figure observed-table) (on yellow-roof observed-table) (upright blue-cup) (upright cyan-bowl) (upright green-cup) (upright magenta-cup) (upright purple-bowl) (upright red-bowl) (upright tan-bowl) (upright teal-cup))"
+            },
+            {
+              "index": 2,
+              "instruction": "Seat it base-first inside the teal cup.",
+              "object_ids": [
+                "magenta_cup",
+                "teal_cup"
+              ],
+              "precondition": "(and (held magenta-cup) (upright teal-cup))",
+              "effect": "(and (not (held magenta-cup)) (in magenta-cup teal-cup))",
+              "state_after": "(and (not (held magenta-cup)) (not (on magenta-cup observed-table)) (beside blue-cup blue-dish) (beside green-cup white-dish) (beside purple-bowl tan-bowl) (in magenta-cup teal-cup) (on blue-a-block observed-table) (on blue-bus observed-table) (on blue-cup observed-table) (on blue-dish observed-table) (on blue-figure observed-table) (on cyan-bowl observed-table) (on green-a-block observed-table) (on green-cup observed-table) (on green-figure observed-table) (on green-wheeled-toy observed-table) (on pink-figure observed-table) (on pink-wheeled-toy observed-table) (on purple-bowl observed-table) (on red-bowl observed-table) (on red-roof observed-table) (on tan-bowl observed-table) (on teal-cup observed-table) (on white-dish observed-table) (on yellow-bus observed-table) (on yellow-figure observed-table) (on yellow-roof observed-table) (upright blue-cup) (upright cyan-bowl) (upright green-cup) (upright magenta-cup) (upright purple-bowl) (upright red-bowl) (upright tan-bowl) (upright teal-cup))"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "task_name": "nest_short_cups",
+      "required_initial_facts": "(and (beside green-cup white-dish) (on green-cup observed-table) (upright blue-cup))",
+      "feasible": true,
+      "paths": [
+        {
+          "path_id": "path-1",
+          "atomic_steps": [
+            {
+              "index": 1,
+              "instruction": "Lift the green cup by its rim.",
+              "object_ids": [
+                "green_cup"
+              ],
+              "precondition": "(and (on green-cup observed-table))",
+              "effect": "(and (not (on green-cup observed-table)) (held green-cup))",
+              "state_after": "(and (not (on green-cup observed-table)) (beside blue-cup blue-dish) (beside green-cup white-dish) (beside purple-bowl tan-bowl) (held green-cup) (on blue-a-block observed-table) (on blue-bus observed-table) (on blue-cup observed-table) (on blue-dish observed-table) (on blue-figure observed-table) (on cyan-bowl observed-table) (on green-a-block observed-table) (on green-figure observed-table) (on green-wheeled-toy observed-table) (on magenta-cup observed-table) (on pink-figure observed-table) (on pink-wheeled-toy observed-table) (on purple-bowl observed-table) (on red-bowl observed-table) (on red-roof observed-table) (on tan-bowl observed-table) (on teal-cup observed-table) (on white-dish observed-table) (on yellow-bus observed-table) (on yellow-figure observed-table) (on yellow-roof observed-table) (upright blue-cup) (upright cyan-bowl) (upright green-cup) (upright magenta-cup) (upright purple-bowl) (upright red-bowl) (upright tan-bowl) (upright teal-cup))"
+            },
+            {
+              "index": 2,
+              "instruction": "Seat it base-first inside the blue cup.",
+              "object_ids": [
+                "green_cup",
+                "blue_cup"
+              ],
+              "precondition": "(and (held green-cup) (upright blue-cup))",
+              "effect": "(and (not (beside green-cup white-dish)) (not (held green-cup)) (in green-cup blue-cup))",
+              "state_after": "(and (not (beside green-cup white-dish)) (not (held green-cup)) (not (on green-cup observed-table)) (beside blue-cup blue-dish) (beside purple-bowl tan-bowl) (in green-cup blue-cup) (on blue-a-block observed-table) (on blue-bus observed-table) (on blue-cup observed-table) (on blue-dish observed-table) (on blue-figure observed-table) (on cyan-bowl observed-table) (on green-a-block observed-table) (on green-figure observed-table) (on green-wheeled-toy observed-table) (on magenta-cup observed-table) (on pink-figure observed-table) (on pink-wheeled-toy observed-table) (on purple-bowl observed-table) (on red-bowl observed-table) (on red-roof observed-table) (on tan-bowl observed-table) (on teal-cup observed-table) (on white-dish observed-table) (on yellow-bus observed-table) (on yellow-figure observed-table) (on yellow-roof observed-table) (upright blue-cup) (upright cyan-bowl) (upright green-cup) (upright magenta-cup) (upright purple-bowl) (upright red-bowl) (upright tan-bowl) (upright teal-cup))"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "task_name": "sort_building_pieces",
+      "required_initial_facts": "(and (on blue-a-block observed-table) (on green-a-block observed-table) (on red-roof observed-table) (on yellow-roof observed-table))",
+      "feasible": true,
+      "paths": [
+        {
+          "path_id": "path-1",
+          "atomic_steps": [
+            {
+              "index": 1,
+              "instruction": "Lift the green A block.",
+              "object_ids": [
+                "green_a_block"
+              ],
+              "precondition": "(and (on green-a-block observed-table))",
+              "effect": "(and (not (on green-a-block observed-table)) (held green-a-block))",
+              "state_after": "(and (not (on green-a-block observed-table)) (beside blue-cup blue-dish) (beside green-cup white-dish) (beside purple-bowl tan-bowl) (held green-a-block) (on blue-a-block observed-table) (on blue-bus observed-table) (on blue-cup observed-table) (on blue-dish observed-table) (on blue-figure observed-table) (on cyan-bowl observed-table) (on green-cup observed-table) (on green-figure observed-table) (on green-wheeled-toy observed-table) (on magenta-cup observed-table) (on pink-figure observed-table) (on pink-wheeled-toy observed-table) (on purple-bowl observed-table) (on red-bowl observed-table) (on red-roof observed-table) (on tan-bowl observed-table) (on teal-cup observed-table) (on white-dish observed-table) (on yellow-bus observed-table) (on yellow-figure observed-table) (on yellow-roof observed-table) (upright blue-cup) (upright cyan-bowl) (upright green-cup) (upright magenta-cup) (upright purple-bowl) (upright red-bowl) (upright tan-bowl) (upright teal-cup))"
+            },
+            {
+              "index": 2,
+              "instruction": "Place it inside the cyan bowl.",
+              "object_ids": [
+                "green_a_block",
+                "cyan_bowl"
+              ],
+              "precondition": "(and (held green-a-block))",
+              "effect": "(and (not (held green-a-block)) (in green-a-block cyan-bowl))",
+              "state_after": "(and (not (held green-a-block)) (not (on green-a-block observed-table)) (beside blue-cup blue-dish) (beside green-cup white-dish) (beside purple-bowl tan-bowl) (in green-a-block cyan-bowl) (on blue-a-block observed-table) (on blue-bus observed-table) (on blue-cup observed-table) (on blue-dish observed-table) (on blue-figure observed-table) (on cyan-bowl observed-table) (on green-cup observed-table) (on green-figure observed-table) (on green-wheeled-toy observed-table) (on magenta-cup observed-table) (on pink-figure observed-table) (on pink-wheeled-toy observed-table) (on purple-bowl observed-table) (on red-bowl observed-table) (on red-roof observed-table) (on tan-bowl observed-table) (on teal-cup observed-table) (on white-dish observed-table) (on yellow-bus observed-table) (on yellow-figure observed-table) (on yellow-roof observed-table) (upright blue-cup) (upright cyan-bowl) (upright green-cup) (upright magenta-cup) (upright purple-bowl) (upright red-bowl) (upright tan-bowl) (upright teal-cup))"
+            },
+            {
+              "index": 3,
+              "instruction": "Lift the blue A block.",
+              "object_ids": [
+                "blue_a_block"
+              ],
+              "precondition": "(and (on blue-a-block observed-table))",
+              "effect": "(and (not (on blue-a-block observed-table)) (held blue-a-block))",
+              "state_after": "(and (not (held green-a-block)) (not (on blue-a-block observed-table)) (not (on green-a-block observed-table)) (beside blue-cup blue-dish) (beside green-cup white-dish) (beside purple-bowl tan-bowl) (held blue-a-block) (in green-a-block cyan-bowl) (on blue-bus observed-table) (on blue-cup observed-table) (on blue-dish observed-table) (on blue-figure observed-table) (on cyan-bowl observed-table) (on green-cup observed-table) (on green-figure observed-table) (on green-wheeled-toy observed-table) (on magenta-cup observed-table) (on pink-figure observed-table) (on pink-wheeled-toy observed-table) (on purple-bowl observed-table) (on red-bowl observed-table) (on red-roof observed-table) (on tan-bowl observed-table) (on teal-cup observed-table) (on white-dish observed-table) (on yellow-bus observed-table) (on yellow-figure observed-table) (on yellow-roof observed-table) (upright blue-cup) (upright cyan-bowl) (upright green-cup) (upright magenta-cup) (upright purple-bowl) (upright red-bowl) (upright tan-bowl) (upright teal-cup))"
+            },
+            {
+              "index": 4,
+              "instruction": "Place it in the remaining space in the cyan bowl.",
+              "object_ids": [
+                "blue_a_block",
+                "cyan_bowl"
+              ],
+              "precondition": "(and (held blue-a-block))",
+              "effect": "(and (not (held blue-a-block)) (in blue-a-block cyan-bowl))",
+              "state_after": "(and (not (held blue-a-block)) (not (held green-a-block)) (not (on blue-a-block observed-table)) (not (on green-a-block observed-table)) (beside blue-cup blue-dish) (beside green-cup white-dish) (beside purple-bowl tan-bowl) (in blue-a-block cyan-bowl) (in green-a-block cyan-bowl) (on blue-bus observed-table) (on blue-cup observed-table) (on blue-dish observed-table) (on blue-figure observed-table) (on cyan-bowl observed-table) (on green-cup observed-table) (on green-figure observed-table) (on green-wheeled-toy observed-table) (on magenta-cup observed-table) (on pink-figure observed-table) (on pink-wheeled-toy observed-table) (on purple-bowl observed-table) (on red-bowl observed-table) (on red-roof observed-table) (on tan-bowl observed-table) (on teal-cup observed-table) (on white-dish observed-table) (on yellow-bus observed-table) (on yellow-figure observed-table) (on yellow-roof observed-table) (upright blue-cup) (upright cyan-bowl) (upright green-cup) (upright magenta-cup) (upright purple-bowl) (upright red-bowl) (upright tan-bowl) (upright teal-cup))"
+            },
+            {
+              "index": 5,
+              "instruction": "Lift the red roof.",
+              "object_ids": [
+                "red_roof"
+              ],
+              "precondition": "(and (on red-roof observed-table))",
+              "effect": "(and (not (on red-roof observed-table)) (held red-roof))",
+              "state_after": "(and (not (held blue-a-block)) (not (held green-a-block)) (not (on blue-a-block observed-table)) (not (on green-a-block observed-table)) (not (on red-roof observed-table)) (beside blue-cup blue-dish) (beside green-cup white-dish) (beside purple-bowl tan-bowl) (held red-roof) (in blue-a-block cyan-bowl) (in green-a-block cyan-bowl) (on blue-bus observed-table) (on blue-cup observed-table) (on blue-dish observed-table) (on blue-figure observed-table) (on cyan-bowl observed-table) (on green-cup observed-table) (on green-figure observed-table) (on green-wheeled-toy observed-table) (on magenta-cup observed-table) (on pink-figure observed-table) (on pink-wheeled-toy observed-table) (on purple-bowl observed-table) (on red-bowl observed-table) (on tan-bowl observed-table) (on teal-cup observed-table) (on white-dish observed-table) (on yellow-bus observed-table) (on yellow-figure observed-table) (on yellow-roof observed-table) (upright blue-cup) (upright cyan-bowl) (upright green-cup) (upright magenta-cup) (upright purple-bowl) (upright red-bowl) (upright tan-bowl) (upright teal-cup))"
+            },
+            {
+              "index": 6,
+              "instruction": "Place it inside the purple bowl.",
+              "object_ids": [
+                "red_roof",
+                "purple_bowl"
+              ],
+              "precondition": "(and (held red-roof))",
+              "effect": "(and (not (held red-roof)) (in red-roof purple-bowl))",
+              "state_after": "(and (not (held blue-a-block)) (not (held green-a-block)) (not (held red-roof)) (not (on blue-a-block observed-table)) (not (on green-a-block observed-table)) (not (on red-roof observed-table)) (beside blue-cup blue-dish) (beside green-cup white-dish) (beside purple-bowl tan-bowl) (in blue-a-block cyan-bowl) (in green-a-block cyan-bowl) (in red-roof purple-bowl) (on blue-bus observed-table) (on blue-cup observed-table) (on blue-dish observed-table) (on blue-figure observed-table) (on cyan-bowl observed-table) (on green-cup observed-table) (on green-figure observed-table) (on green-wheeled-toy observed-table) (on magenta-cup observed-table) (on pink-figure observed-table) (on pink-wheeled-toy observed-table) (on purple-bowl observed-table) (on red-bowl observed-table) (on tan-bowl observed-table) (on teal-cup observed-table) (on white-dish observed-table) (on yellow-bus observed-table) (on yellow-figure observed-table) (on yellow-roof observed-table) (upright blue-cup) (upright cyan-bowl) (upright green-cup) (upright magenta-cup) (upright purple-bowl) (upright red-bowl) (upright tan-bowl) (upright teal-cup))"
+            },
+            {
+              "index": 7,
+              "instruction": "Lift the yellow roof.",
+              "object_ids": [
+                "yellow_roof"
+              ],
+              "precondition": "(and (on yellow-roof observed-table))",
+              "effect": "(and (not (on yellow-roof observed-table)) (held yellow-roof))",
+              "state_after": "(and (not (held blue-a-block)) (not (held green-a-block)) (not (held red-roof)) (not (on blue-a-block observed-table)) (not (on green-a-block observed-table)) (not (on red-roof observed-table)) (not (on yellow-roof observed-table)) (beside blue-cup blue-dish) (beside green-cup white-dish) (beside purple-bowl tan-bowl) (held yellow-roof) (in blue-a-block cyan-bowl) (in green-a-block cyan-bowl) (in red-roof purple-bowl) (on blue-bus observed-table) (on blue-cup observed-table) (on blue-dish observed-table) (on blue-figure observed-table) (on cyan-bowl observed-table) (on green-cup observed-table) (on green-figure observed-table) (on green-wheeled-toy observed-table) (on magenta-cup observed-table) (on pink-figure observed-table) (on pink-wheeled-toy observed-table) (on purple-bowl observed-table) (on red-bowl observed-table) (on tan-bowl observed-table) (on teal-cup observed-table) (on white-dish observed-table) (on yellow-bus observed-table) (on yellow-figure observed-table) (upright blue-cup) (upright cyan-bowl) (upright green-cup) (upright magenta-cup) (upright purple-bowl) (upright red-bowl) (upright tan-bowl) (upright teal-cup))"
+            },
+            {
+              "index": 8,
+              "instruction": "Place it in the remaining space in the purple bowl.",
+              "object_ids": [
+                "yellow_roof",
+                "purple_bowl"
+              ],
+              "precondition": "(and (held yellow-roof))",
+              "effect": "(and (not (held yellow-roof)) (in yellow-roof purple-bowl))",
+              "state_after": "(and (not (held blue-a-block)) (not (held green-a-block)) (not (held red-roof)) (not (held yellow-roof)) (not (on blue-a-block observed-table)) (not (on green-a-block observed-table)) (not (on red-roof observed-table)) (not (on yellow-roof observed-table)) (beside blue-cup blue-dish) (beside green-cup white-dish) (beside purple-bowl tan-bowl) (in blue-a-block cyan-bowl) (in green-a-block cyan-bowl) (in red-roof purple-bowl) (in yellow-roof purple-bowl) (on blue-bus observed-table) (on blue-cup observed-table) (on blue-dish observed-table) (on blue-figure observed-table) (on cyan-bowl observed-table) (on green-cup observed-table) (on green-figure observed-table) (on green-wheeled-toy observed-table) (on magenta-cup observed-table) (on pink-figure observed-table) (on pink-wheeled-toy observed-table) (on purple-bowl observed-table) (on red-bowl observed-table) (on tan-bowl observed-table) (on teal-cup observed-table) (on white-dish observed-table) (on yellow-bus observed-table) (on yellow-figure observed-table) (upright blue-cup) (upright cyan-bowl) (upright green-cup) (upright magenta-cup) (upright purple-bowl) (upright red-bowl) (upright tan-bowl) (upright teal-cup))"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "task_name": "collect_figures",
+      "required_initial_facts": "(and (on blue-figure observed-table) (on green-figure observed-table) (on pink-figure observed-table) (on yellow-figure observed-table))",
+      "feasible": true,
+      "paths": [
+        {
+          "path_id": "path-1",
+          "atomic_steps": [
+            {
+              "index": 1,
+              "instruction": "Lift the green figure.",
+              "object_ids": [
+                "green_figure"
+              ],
+              "precondition": "(and (on green-figure observed-table))",
+              "effect": "(and (not (on green-figure observed-table)) (held green-figure))",
+              "state_after": "(and (not (on green-figure observed-table)) (beside blue-cup blue-dish) (beside green-cup white-dish) (beside purple-bowl tan-bowl) (held green-figure) (on blue-a-block observed-table) (on blue-bus observed-table) (on blue-cup observed-table) (on blue-dish observed-table) (on blue-figure observed-table) (on cyan-bowl observed-table) (on green-a-block observed-table) (on green-cup observed-table) (on green-wheeled-toy observed-table) (on magenta-cup observed-table) (on pink-figure observed-table) (on pink-wheeled-toy observed-table) (on purple-bowl observed-table) (on red-bowl observed-table) (on red-roof observed-table) (on tan-bowl observed-table) (on teal-cup observed-table) (on white-dish observed-table) (on yellow-bus observed-table) (on yellow-figure observed-table) (on yellow-roof observed-table) (upright blue-cup) (upright cyan-bowl) (upright green-cup) (upright magenta-cup) (upright purple-bowl) (upright red-bowl) (upright tan-bowl) (upright teal-cup))"
+            },
+            {
+              "index": 2,
+              "instruction": "Set it inside the red bowl toward one side.",
+              "object_ids": [
+                "green_figure",
+                "red_bowl"
+              ],
+              "precondition": "(and (held green-figure))",
+              "effect": "(and (not (held green-figure)) (in green-figure red-bowl))",
+              "state_after": "(and (not (held green-figure)) (not (on green-figure observed-table)) (beside blue-cup blue-dish) (beside green-cup white-dish) (beside purple-bowl tan-bowl) (in green-figure red-bowl) (on blue-a-block observed-table) (on blue-bus observed-table) (on blue-cup observed-table) (on blue-dish observed-table) (on blue-figure observed-table) (on cyan-bowl observed-table) (on green-a-block observed-table) (on green-cup observed-table) (on green-wheeled-toy observed-table) (on magenta-cup observed-table) (on pink-figure observed-table) (on pink-wheeled-toy observed-table) (on purple-bowl observed-table) (on red-bowl observed-table) (on red-roof observed-table) (on tan-bowl observed-table) (on teal-cup observed-table) (on white-dish observed-table) (on yellow-bus observed-table) (on yellow-figure observed-table) (on yellow-roof observed-table) (upright blue-cup) (upright cyan-bowl) (upright green-cup) (upright magenta-cup) (upright purple-bowl) (upright red-bowl) (upright tan-bowl) (upright teal-cup))"
+            },
+            {
+              "index": 3,
+              "instruction": "Lift the yellow figure.",
+              "object_ids": [
+                "yellow_figure"
+              ],
+              "precondition": "(and (on yellow-figure observed-table))",
+              "effect": "(and (not (on yellow-figure observed-table)) (held yellow-figure))",
+              "state_after": "(and (not (held green-figure)) (not (on green-figure observed-table)) (not (on yellow-figure observed-table)) (beside blue-cup blue-dish) (beside green-cup white-dish) (beside purple-bowl tan-bowl) (held yellow-figure) (in green-figure red-bowl) (on blue-a-block observed-table) (on blue-bus observed-table) (on blue-cup observed-table) (on blue-dish observed-table) (on blue-figure observed-table) (on cyan-bowl observed-table) (on green-a-block observed-table) (on green-cup observed-table) (on green-wheeled-toy observed-table) (on magenta-cup observed-table) (on pink-figure observed-table) (on pink-wheeled-toy observed-table) (on purple-bowl observed-table) (on red-bowl observed-table) (on red-roof observed-table) (on tan-bowl observed-table) (on teal-cup observed-table) (on white-dish observed-table) (on yellow-bus observed-table) (on yellow-roof observed-table) (upright blue-cup) (upright cyan-bowl) (upright green-cup) (upright magenta-cup) (upright purple-bowl) (upright red-bowl) (upright tan-bowl) (upright teal-cup))"
+            },
+            {
+              "index": 4,
+              "instruction": "Place it in the red bowl.",
+              "object_ids": [
+                "yellow_figure",
+                "red_bowl"
+              ],
+              "precondition": "(and (held yellow-figure))",
+              "effect": "(and (not (held yellow-figure)) (in yellow-figure red-bowl))",
+              "state_after": "(and (not (held green-figure)) (not (held yellow-figure)) (not (on green-figure observed-table)) (not (on yellow-figure observed-table)) (beside blue-cup blue-dish) (beside green-cup white-dish) (beside purple-bowl tan-bowl) (in green-figure red-bowl) (in yellow-figure red-bowl) (on blue-a-block observed-table) (on blue-bus observed-table) (on blue-cup observed-table) (on blue-dish observed-table) (on blue-figure observed-table) (on cyan-bowl observed-table) (on green-a-block observed-table) (on green-cup observed-table) (on green-wheeled-toy observed-table) (on magenta-cup observed-table) (on pink-figure observed-table) (on pink-wheeled-toy observed-table) (on purple-bowl observed-table) (on red-bowl observed-table) (on red-roof observed-table) (on tan-bowl observed-table) (on teal-cup observed-table) (on white-dish observed-table) (on yellow-bus observed-table) (on yellow-roof observed-table) (upright blue-cup) (upright cyan-bowl) (upright green-cup) (upright magenta-cup) (upright purple-bowl) (upright red-bowl) (upright tan-bowl) (upright teal-cup))"
+            },
+            {
+              "index": 5,
+              "instruction": "Lift the blue figure.",
+              "object_ids": [
+                "blue_figure"
+              ],
+              "precondition": "(and (on blue-figure observed-table))",
+              "effect": "(and (not (on blue-figure observed-table)) (held blue-figure))",
+              "state_after": "(and (not (held green-figure)) (not (held yellow-figure)) (not (on blue-figure observed-table)) (not (on green-figure observed-table)) (not (on yellow-figure observed-table)) (beside blue-cup blue-dish) (beside green-cup white-dish) (beside purple-bowl tan-bowl) (held blue-figure) (in green-figure red-bowl) (in yellow-figure red-bowl) (on blue-a-block observed-table) (on blue-bus observed-table) (on blue-cup observed-table) (on blue-dish observed-table) (on cyan-bowl observed-table) (on green-a-block observed-table) (on green-cup observed-table) (on green-wheeled-toy observed-table) (on magenta-cup observed-table) (on pink-figure observed-table) (on pink-wheeled-toy observed-table) (on purple-bowl observed-table) (on red-bowl observed-table) (on red-roof observed-table) (on tan-bowl observed-table) (on teal-cup observed-table) (on white-dish observed-table) (on yellow-bus observed-table) (on yellow-roof observed-table) (upright blue-cup) (upright cyan-bowl) (upright green-cup) (upright magenta-cup) (upright purple-bowl) (upright red-bowl) (upright tan-bowl) (upright teal-cup))"
+            },
+            {
+              "index": 6,
+              "instruction": "Place it in the red bowl.",
+              "object_ids": [
+                "blue_figure",
+                "red_bowl"
+              ],
+              "precondition": "(and (held blue-figure))",
+              "effect": "(and (not (held blue-figure)) (in blue-figure red-bowl))",
+              "state_after": "(and (not (held blue-figure)) (not (held green-figure)) (not (held yellow-figure)) (not (on blue-figure observed-table)) (not (on green-figure observed-table)) (not (on yellow-figure observed-table)) (beside blue-cup blue-dish) (beside green-cup white-dish) (beside purple-bowl tan-bowl) (in blue-figure red-bowl) (in green-figure red-bowl) (in yellow-figure red-bowl) (on blue-a-block observed-table) (on blue-bus observed-table) (on blue-cup observed-table) (on blue-dish observed-table) (on cyan-bowl observed-table) (on green-a-block observed-table) (on green-cup observed-table) (on green-wheeled-toy observed-table) (on magenta-cup observed-table) (on pink-figure observed-table) (on pink-wheeled-toy observed-table) (on purple-bowl observed-table) (on red-bowl observed-table) (on red-roof observed-table) (on tan-bowl observed-table) (on teal-cup observed-table) (on white-dish observed-table) (on yellow-bus observed-table) (on yellow-roof observed-table) (upright blue-cup) (upright cyan-bowl) (upright green-cup) (upright magenta-cup) (upright purple-bowl) (upright red-bowl) (upright tan-bowl) (upright teal-cup))"
+            },
+            {
+              "index": 7,
+              "instruction": "Lift the pink figure.",
+              "object_ids": [
+                "pink_figure"
+              ],
+              "precondition": "(and (on pink-figure observed-table))",
+              "effect": "(and (not (on pink-figure observed-table)) (held pink-figure))",
+              "state_after": "(and (not (held blue-figure)) (not (held green-figure)) (not (held yellow-figure)) (not (on blue-figure observed-table)) (not (on green-figure observed-table)) (not (on pink-figure observed-table)) (not (on yellow-figure observed-table)) (beside blue-cup blue-dish) (beside green-cup white-dish) (beside purple-bowl tan-bowl) (held pink-figure) (in blue-figure red-bowl) (in green-figure red-bowl) (in yellow-figure red-bowl) (on blue-a-block observed-table) (on blue-bus observed-table) (on blue-cup observed-table) (on blue-dish observed-table) (on cyan-bowl observed-table) (on green-a-block observed-table) (on green-cup observed-table) (on green-wheeled-toy observed-table) (on magenta-cup observed-table) (on pink-wheeled-toy observed-table) (on purple-bowl observed-table) (on red-bowl observed-table) (on red-roof observed-table) (on tan-bowl observed-table) (on teal-cup observed-table) (on white-dish observed-table) (on yellow-bus observed-table) (on yellow-roof observed-table) (upright blue-cup) (upright cyan-bowl) (upright green-cup) (upright magenta-cup) (upright purple-bowl) (upright red-bowl) (upright tan-bowl) (upright teal-cup))"
+            },
+            {
+              "index": 8,
+              "instruction": "Place it in the remaining space in the red bowl.",
+              "object_ids": [
+                "pink_figure",
+                "red_bowl"
+              ],
+              "precondition": "(and (held pink-figure))",
+              "effect": "(and (not (held pink-figure)) (in pink-figure red-bowl))",
+              "state_after": "(and (not (held blue-figure)) (not (held green-figure)) (not (held pink-figure)) (not (held yellow-figure)) (not (on blue-figure observed-table)) (not (on green-figure observed-table)) (not (on pink-figure observed-table)) (not (on yellow-figure observed-table)) (beside blue-cup blue-dish) (beside green-cup white-dish) (beside purple-bowl tan-bowl) (in blue-figure red-bowl) (in green-figure red-bowl) (in pink-figure red-bowl) (in yellow-figure red-bowl) (on blue-a-block observed-table) (on blue-bus observed-table) (on blue-cup observed-table) (on blue-dish observed-table) (on cyan-bowl observed-table) (on green-a-block observed-table) (on green-cup observed-table) (on green-wheeled-toy observed-table) (on magenta-cup observed-table) (on pink-wheeled-toy observed-table) (on purple-bowl observed-table) (on red-bowl observed-table) (on red-roof observed-table) (on tan-bowl observed-table) (on teal-cup observed-table) (on white-dish observed-table) (on yellow-bus observed-table) (on yellow-roof observed-table) (upright blue-cup) (upright cyan-bowl) (upright green-cup) (upright magenta-cup) (upright purple-bowl) (upright red-bowl) (upright tan-bowl) (upright teal-cup))"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "task_name": "collect_animals",
+      "required_initial_facts": "(and (on green-wheeled-toy observed-table) (on pink-wheeled-toy observed-table))",
+      "feasible": true,
+      "paths": [
+        {
+          "path_id": "path-1",
+          "atomic_steps": [
+            {
+              "index": 1,
+              "instruction": "Lift the green-wheeled animal.",
+              "object_ids": [
+                "green_wheeled_toy"
+              ],
+              "precondition": "(and (on green-wheeled-toy observed-table))",
+              "effect": "(and (not (on green-wheeled-toy observed-table)) (held green-wheeled-toy))",
+              "state_after": "(and (not (on green-wheeled-toy observed-table)) (beside blue-cup blue-dish) (beside green-cup white-dish) (beside purple-bowl tan-bowl) (held green-wheeled-toy) (on blue-a-block observed-table) (on blue-bus observed-table) (on blue-cup observed-table) (on blue-dish observed-table) (on blue-figure observed-table) (on cyan-bowl observed-table) (on green-a-block observed-table) (on green-cup observed-table) (on green-figure observed-table) (on magenta-cup observed-table) (on pink-figure observed-table) (on pink-wheeled-toy observed-table) (on purple-bowl observed-table) (on red-bowl observed-table) (on red-roof observed-table) (on tan-bowl observed-table) (on teal-cup observed-table) (on white-dish observed-table) (on yellow-bus observed-table) (on yellow-figure observed-table) (on yellow-roof observed-table) (upright blue-cup) (upright cyan-bowl) (upright green-cup) (upright magenta-cup) (upright purple-bowl) (upright red-bowl) (upright tan-bowl) (upright teal-cup))"
+            },
+            {
+              "index": 2,
+              "instruction": "Place it toward one side inside the tan bowl.",
+              "object_ids": [
+                "green_wheeled_toy",
+                "tan_bowl"
+              ],
+              "precondition": "(and (held green-wheeled-toy))",
+              "effect": "(and (not (held green-wheeled-toy)) (in green-wheeled-toy tan-bowl))",
+              "state_after": "(and (not (held green-wheeled-toy)) (not (on green-wheeled-toy observed-table)) (beside blue-cup blue-dish) (beside green-cup white-dish) (beside purple-bowl tan-bowl) (in green-wheeled-toy tan-bowl) (on blue-a-block observed-table) (on blue-bus observed-table) (on blue-cup observed-table) (on blue-dish observed-table) (on blue-figure observed-table) (on cyan-bowl observed-table) (on green-a-block observed-table) (on green-cup observed-table) (on green-figure observed-table) (on magenta-cup observed-table) (on pink-figure observed-table) (on pink-wheeled-toy observed-table) (on purple-bowl observed-table) (on red-bowl observed-table) (on red-roof observed-table) (on tan-bowl observed-table) (on teal-cup observed-table) (on white-dish observed-table) (on yellow-bus observed-table) (on yellow-figure observed-table) (on yellow-roof observed-table) (upright blue-cup) (upright cyan-bowl) (upright green-cup) (upright magenta-cup) (upright purple-bowl) (upright red-bowl) (upright tan-bowl) (upright teal-cup))"
+            },
+            {
+              "index": 3,
+              "instruction": "Lift the pink-wheeled animal.",
+              "object_ids": [
+                "pink_wheeled_toy"
+              ],
+              "precondition": "(and (on pink-wheeled-toy observed-table))",
+              "effect": "(and (not (on pink-wheeled-toy observed-table)) (held pink-wheeled-toy))",
+              "state_after": "(and (not (held green-wheeled-toy)) (not (on green-wheeled-toy observed-table)) (not (on pink-wheeled-toy observed-table)) (beside blue-cup blue-dish) (beside green-cup white-dish) (beside purple-bowl tan-bowl) (held pink-wheeled-toy) (in green-wheeled-toy tan-bowl) (on blue-a-block observed-table) (on blue-bus observed-table) (on blue-cup observed-table) (on blue-dish observed-table) (on blue-figure observed-table) (on cyan-bowl observed-table) (on green-a-block observed-table) (on green-cup observed-table) (on green-figure observed-table) (on magenta-cup observed-table) (on pink-figure observed-table) (on purple-bowl observed-table) (on red-bowl observed-table) (on red-roof observed-table) (on tan-bowl observed-table) (on teal-cup observed-table) (on white-dish observed-table) (on yellow-bus observed-table) (on yellow-figure observed-table) (on yellow-roof observed-table) (upright blue-cup) (upright cyan-bowl) (upright green-cup) (upright magenta-cup) (upright purple-bowl) (upright red-bowl) (upright tan-bowl) (upright teal-cup))"
+            },
+            {
+              "index": 4,
+              "instruction": "Place it in the remaining space inside the tan bowl.",
+              "object_ids": [
+                "pink_wheeled_toy",
+                "tan_bowl"
+              ],
+              "precondition": "(and (held pink-wheeled-toy))",
+              "effect": "(and (not (held pink-wheeled-toy)) (in pink-wheeled-toy tan-bowl))",
+              "state_after": "(and (not (held green-wheeled-toy)) (not (held pink-wheeled-toy)) (not (on green-wheeled-toy observed-table)) (not (on pink-wheeled-toy observed-table)) (beside blue-cup blue-dish) (beside green-cup white-dish) (beside purple-bowl tan-bowl) (in green-wheeled-toy tan-bowl) (in pink-wheeled-toy tan-bowl) (on blue-a-block observed-table) (on blue-bus observed-table) (on blue-cup observed-table) (on blue-dish observed-table) (on blue-figure observed-table) (on cyan-bowl observed-table) (on green-a-block observed-table) (on green-cup observed-table) (on green-figure observed-table) (on magenta-cup observed-table) (on pink-figure observed-table) (on purple-bowl observed-table) (on red-bowl observed-table) (on red-roof observed-table) (on tan-bowl observed-table) (on teal-cup observed-table) (on white-dish observed-table) (on yellow-bus observed-table) (on yellow-figure observed-table) (on yellow-roof observed-table) (upright blue-cup) (upright cyan-bowl) (upright green-cup) (upright magenta-cup) (upright purple-bowl) (upright red-bowl) (upright tan-bowl) (upright teal-cup))"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "task_name": "group_cups",
+      "required_initial_facts": "(and (beside blue-cup blue-dish) (beside green-cup white-dish) (on blue-cup observed-table) (on green-cup observed-table) (on magenta-cup observed-table) (on teal-cup observed-table) (upright blue-cup) (upright green-cup) (upright magenta-cup) (upright teal-cup))",
+      "feasible": true,
+      "paths": [
+        {
+          "path_id": "path-1",
+          "atomic_steps": [
+            {
+              "index": 1,
+              "instruction": "Lift the teal cup upright by the rim.",
+              "object_ids": [
+                "teal_cup"
+              ],
+              "precondition": "(and (on teal-cup observed-table))",
+              "effect": "(and (not (on teal-cup observed-table)) (held teal-cup))",
+              "state_after": "(and (not (on teal-cup observed-table)) (beside blue-cup blue-dish) (beside green-cup white-dish) (beside purple-bowl tan-bowl) (held teal-cup) (on blue-a-block observed-table) (on blue-bus observed-table) (on blue-cup observed-table) (on blue-dish observed-table) (on blue-figure observed-table) (on cyan-bowl observed-table) (on green-a-block observed-table) (on green-cup observed-table) (on green-figure observed-table) (on green-wheeled-toy observed-table) (on magenta-cup observed-table) (on pink-figure observed-table) (on pink-wheeled-toy observed-table) (on purple-bowl observed-table) (on red-bowl observed-table) (on red-roof observed-table) (on tan-bowl observed-table) (on white-dish observed-table) (on yellow-bus observed-table) (on yellow-figure observed-table) (on yellow-roof observed-table) (upright blue-cup) (upright cyan-bowl) (upright green-cup) (upright magenta-cup) (upright purple-bowl) (upright red-bowl) (upright tan-bowl) (upright teal-cup))"
+            },
+            {
+              "index": 2,
+              "instruction": "Stand it next to the magenta cup, leaving the mouths separate.",
+              "object_ids": [
+                "teal_cup",
+                "magenta_cup",
+                "observed_table"
+              ],
+              "precondition": "(and (held teal-cup) (on magenta-cup observed-table))",
+              "effect": "(and (not (held teal-cup)) (beside teal-cup magenta-cup) (on teal-cup observed-table))",
+              "state_after": "(and (not (held teal-cup)) (beside blue-cup blue-dish) (beside green-cup white-dish) (beside purple-bowl tan-bowl) (beside teal-cup magenta-cup) (on blue-a-block observed-table) (on blue-bus observed-table) (on blue-cup observed-table) (on blue-dish observed-table) (on blue-figure observed-table) (on cyan-bowl observed-table) (on green-a-block observed-table) (on green-cup observed-table) (on green-figure observed-table) (on green-wheeled-toy observed-table) (on magenta-cup observed-table) (on pink-figure observed-table) (on pink-wheeled-toy observed-table) (on purple-bowl observed-table) (on red-bowl observed-table) (on red-roof observed-table) (on tan-bowl observed-table) (on teal-cup observed-table) (on white-dish observed-table) (on yellow-bus observed-table) (on yellow-figure observed-table) (on yellow-roof observed-table) (upright blue-cup) (upright cyan-bowl) (upright green-cup) (upright magenta-cup) (upright purple-bowl) (upright red-bowl) (upright tan-bowl) (upright teal-cup))"
+            },
+            {
+              "index": 3,
+              "instruction": "Lift the blue cup upright by the rim.",
+              "object_ids": [
+                "blue_cup"
+              ],
+              "precondition": "(and (on blue-cup observed-table))",
+              "effect": "(and (not (on blue-cup observed-table)) (held blue-cup))",
+              "state_after": "(and (not (held teal-cup)) (not (on blue-cup observed-table)) (beside blue-cup blue-dish) (beside green-cup white-dish) (beside purple-bowl tan-bowl) (beside teal-cup magenta-cup) (held blue-cup) (on blue-a-block observed-table) (on blue-bus observed-table) (on blue-dish observed-table) (on blue-figure observed-table) (on cyan-bowl observed-table) (on green-a-block observed-table) (on green-cup observed-table) (on green-figure observed-table) (on green-wheeled-toy observed-table) (on magenta-cup observed-table) (on pink-figure observed-table) (on pink-wheeled-toy observed-table) (on purple-bowl observed-table) (on red-bowl observed-table) (on red-roof observed-table) (on tan-bowl observed-table) (on teal-cup observed-table) (on white-dish observed-table) (on yellow-bus observed-table) (on yellow-figure observed-table) (on yellow-roof observed-table) (upright blue-cup) (upright cyan-bowl) (upright green-cup) (upright magenta-cup) (upright purple-bowl) (upright red-bowl) (upright tan-bowl) (upright teal-cup))"
+            },
+            {
+              "index": 4,
+              "instruction": "Stand it on a free side of the magenta cup.",
+              "object_ids": [
+                "blue_cup",
+                "magenta_cup",
+                "observed_table"
+              ],
+              "precondition": "(and (held blue-cup) (on magenta-cup observed-table))",
+              "effect": "(and (not (beside blue-cup blue-dish)) (not (held blue-cup)) (beside blue-cup magenta-cup) (on blue-cup observed-table))",
+              "state_after": "(and (not (beside blue-cup blue-dish)) (not (held blue-cup)) (not (held teal-cup)) (beside blue-cup magenta-cup) (beside green-cup white-dish) (beside purple-bowl tan-bowl) (beside teal-cup magenta-cup) (on blue-a-block observed-table) (on blue-bus observed-table) (on blue-cup observed-table) (on blue-dish observed-table) (on blue-figure observed-table) (on cyan-bowl observed-table) (on green-a-block observed-table) (on green-cup observed-table) (on green-figure observed-table) (on green-wheeled-toy observed-table) (on magenta-cup observed-table) (on pink-figure observed-table) (on pink-wheeled-toy observed-table) (on purple-bowl observed-table) (on red-bowl observed-table) (on red-roof observed-table) (on tan-bowl observed-table) (on teal-cup observed-table) (on white-dish observed-table) (on yellow-bus observed-table) (on yellow-figure observed-table) (on yellow-roof observed-table) (upright blue-cup) (upright cyan-bowl) (upright green-cup) (upright magenta-cup) (upright purple-bowl) (upright red-bowl) (upright tan-bowl) (upright teal-cup))"
+            },
+            {
+              "index": 5,
+              "instruction": "Lift the green cup upright by the rim.",
+              "object_ids": [
+                "green_cup"
+              ],
+              "precondition": "(and (on green-cup observed-table))",
+              "effect": "(and (not (on green-cup observed-table)) (held green-cup))",
+              "state_after": "(and (not (beside blue-cup blue-dish)) (not (held blue-cup)) (not (held teal-cup)) (not (on green-cup observed-table)) (beside blue-cup magenta-cup) (beside green-cup white-dish) (beside purple-bowl tan-bowl) (beside teal-cup magenta-cup) (held green-cup) (on blue-a-block observed-table) (on blue-bus observed-table) (on blue-cup observed-table) (on blue-dish observed-table) (on blue-figure observed-table) (on cyan-bowl observed-table) (on green-a-block observed-table) (on green-figure observed-table) (on green-wheeled-toy observed-table) (on magenta-cup observed-table) (on pink-figure observed-table) (on pink-wheeled-toy observed-table) (on purple-bowl observed-table) (on red-bowl observed-table) (on red-roof observed-table) (on tan-bowl observed-table) (on teal-cup observed-table) (on white-dish observed-table) (on yellow-bus observed-table) (on yellow-figure observed-table) (on yellow-roof observed-table) (upright blue-cup) (upright cyan-bowl) (upright green-cup) (upright magenta-cup) (upright purple-bowl) (upright red-bowl) (upright tan-bowl) (upright teal-cup))"
+            },
+            {
+              "index": 6,
+              "instruction": "Stand it on another free side of the magenta cup.",
+              "object_ids": [
+                "green_cup",
+                "magenta_cup",
+                "observed_table"
+              ],
+              "precondition": "(and (held green-cup) (on magenta-cup observed-table))",
+              "effect": "(and (not (beside green-cup white-dish)) (not (held green-cup)) (beside green-cup magenta-cup) (on green-cup observed-table))",
+              "state_after": "(and (not (beside blue-cup blue-dish)) (not (beside green-cup white-dish)) (not (held blue-cup)) (not (held green-cup)) (not (held teal-cup)) (beside blue-cup magenta-cup) (beside green-cup magenta-cup) (beside purple-bowl tan-bowl) (beside teal-cup magenta-cup) (on blue-a-block observed-table) (on blue-bus observed-table) (on blue-cup observed-table) (on blue-dish observed-table) (on blue-figure observed-table) (on cyan-bowl observed-table) (on green-a-block observed-table) (on green-cup observed-table) (on green-figure observed-table) (on green-wheeled-toy observed-table) (on magenta-cup observed-table) (on pink-figure observed-table) (on pink-wheeled-toy observed-table) (on purple-bowl observed-table) (on red-bowl observed-table) (on red-roof observed-table) (on tan-bowl observed-table) (on teal-cup observed-table) (on white-dish observed-table) (on yellow-bus observed-table) (on yellow-figure observed-table) (on yellow-roof observed-table) (upright blue-cup) (upright cyan-bowl) (upright green-cup) (upright magenta-cup) (upright purple-bowl) (upright red-bowl) (upright tan-bowl) (upright teal-cup))"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "task_name": "group_bowls",
+      "required_initial_facts": "(and (beside purple-bowl tan-bowl) (on cyan-bowl observed-table) (on purple-bowl observed-table) (on red-bowl observed-table) (on tan-bowl observed-table) (upright cyan-bowl) (upright purple-bowl) (upright red-bowl) (upright tan-bowl))",
+      "feasible": true,
+      "paths": [
+        {
+          "path_id": "path-1",
+          "atomic_steps": [
+            {
+              "index": 1,
+              "instruction": "Lift the cyan bowl by its rim.",
+              "object_ids": [
+                "cyan_bowl"
+              ],
+              "precondition": "(and (on cyan-bowl observed-table))",
+              "effect": "(and (not (on cyan-bowl observed-table)) (held cyan-bowl))",
+              "state_after": "(and (not (on cyan-bowl observed-table)) (beside blue-cup blue-dish) (beside green-cup white-dish) (beside purple-bowl tan-bowl) (held cyan-bowl) (on blue-a-block observed-table) (on blue-bus observed-table) (on blue-cup observed-table) (on blue-dish observed-table) (on blue-figure observed-table) (on green-a-block observed-table) (on green-cup observed-table) (on green-figure observed-table) (on green-wheeled-toy observed-table) (on magenta-cup observed-table) (on pink-figure observed-table) (on pink-wheeled-toy observed-table) (on purple-bowl observed-table) (on red-bowl observed-table) (on red-roof observed-table) (on tan-bowl observed-table) (on teal-cup observed-table) (on white-dish observed-table) (on yellow-bus observed-table) (on yellow-figure observed-table) (on yellow-roof observed-table) (upright blue-cup) (upright cyan-bowl) (upright green-cup) (upright magenta-cup) (upright purple-bowl) (upright red-bowl) (upright tan-bowl) (upright teal-cup))"
+            },
+            {
+              "index": 2,
+              "instruction": "Set it mouth-up just behind the purple bowl, clear of the other rims.",
+              "object_ids": [
+                "cyan_bowl",
+                "purple_bowl",
+                "observed_table"
+              ],
+              "precondition": "(and (held cyan-bowl) (on purple-bowl observed-table))",
+              "effect": "(and (not (held cyan-bowl)) (beside cyan-bowl purple-bowl) (on cyan-bowl observed-table))",
+              "state_after": "(and (not (held cyan-bowl)) (beside blue-cup blue-dish) (beside cyan-bowl purple-bowl) (beside green-cup white-dish) (beside purple-bowl tan-bowl) (on blue-a-block observed-table) (on blue-bus observed-table) (on blue-cup observed-table) (on blue-dish observed-table) (on blue-figure observed-table) (on cyan-bowl observed-table) (on green-a-block observed-table) (on green-cup observed-table) (on green-figure observed-table) (on green-wheeled-toy observed-table) (on magenta-cup observed-table) (on pink-figure observed-table) (on pink-wheeled-toy observed-table) (on purple-bowl observed-table) (on red-bowl observed-table) (on red-roof observed-table) (on tan-bowl observed-table) (on teal-cup observed-table) (on white-dish observed-table) (on yellow-bus observed-table) (on yellow-figure observed-table) (on yellow-roof observed-table) (upright blue-cup) (upright cyan-bowl) (upright green-cup) (upright magenta-cup) (upright purple-bowl) (upright red-bowl) (upright tan-bowl) (upright teal-cup))"
+            },
+            {
+              "index": 3,
+              "instruction": "Lift the red bowl by its rim.",
+              "object_ids": [
+                "red_bowl"
+              ],
+              "precondition": "(and (on red-bowl observed-table))",
+              "effect": "(and (not (on red-bowl observed-table)) (held red-bowl))",
+              "state_after": "(and (not (held cyan-bowl)) (not (on red-bowl observed-table)) (beside blue-cup blue-dish) (beside cyan-bowl purple-bowl) (beside green-cup white-dish) (beside purple-bowl tan-bowl) (held red-bowl) (on blue-a-block observed-table) (on blue-bus observed-table) (on blue-cup observed-table) (on blue-dish observed-table) (on blue-figure observed-table) (on cyan-bowl observed-table) (on green-a-block observed-table) (on green-cup observed-table) (on green-figure observed-table) (on green-wheeled-toy observed-table) (on magenta-cup observed-table) (on pink-figure observed-table) (on pink-wheeled-toy observed-table) (on purple-bowl observed-table) (on red-roof observed-table) (on tan-bowl observed-table) (on teal-cup observed-table) (on white-dish observed-table) (on yellow-bus observed-table) (on yellow-figure observed-table) (on yellow-roof observed-table) (upright blue-cup) (upright cyan-bowl) (upright green-cup) (upright magenta-cup) (upright purple-bowl) (upright red-bowl) (upright tan-bowl) (upright teal-cup))"
+            },
+            {
+              "index": 4,
+              "instruction": "Set it mouth-up on a clear side of the cyan bowl near the purple bowl.",
+              "object_ids": [
+                "red_bowl",
+                "cyan_bowl",
+                "observed_table"
+              ],
+              "precondition": "(and (held red-bowl) (on cyan-bowl observed-table))",
+              "effect": "(and (not (held red-bowl)) (beside red-bowl cyan-bowl) (on red-bowl observed-table))",
+              "state_after": "(and (not (held cyan-bowl)) (not (held red-bowl)) (beside blue-cup blue-dish) (beside cyan-bowl purple-bowl) (beside green-cup white-dish) (beside purple-bowl tan-bowl) (beside red-bowl cyan-bowl) (on blue-a-block observed-table) (on blue-bus observed-table) (on blue-cup observed-table) (on blue-dish observed-table) (on blue-figure observed-table) (on cyan-bowl observed-table) (on green-a-block observed-table) (on green-cup observed-table) (on green-figure observed-table) (on green-wheeled-toy observed-table) (on magenta-cup observed-table) (on pink-figure observed-table) (on pink-wheeled-toy observed-table) (on purple-bowl observed-table) (on red-bowl observed-table) (on red-roof observed-table) (on tan-bowl observed-table) (on teal-cup observed-table) (on white-dish observed-table) (on yellow-bus observed-table) (on yellow-figure observed-table) (on yellow-roof observed-table) (upright blue-cup) (upright cyan-bowl) (upright green-cup) (upright magenta-cup) (upright purple-bowl) (upright red-bowl) (upright tan-bowl) (upright teal-cup))"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "task_name": "set_out_dishes",
+      "required_initial_facts": "(and (beside blue-cup blue-dish) (beside green-cup white-dish) (on blue-cup observed-table) (on blue-dish observed-table) (on green-cup observed-table) (on white-dish observed-table))",
+      "feasible": true,
+      "paths": [
+        {
+          "path_id": "path-1",
+          "atomic_steps": []
+        }
+      ]
+    }
+  ],
+  "equivalent_task_groups": []
+}

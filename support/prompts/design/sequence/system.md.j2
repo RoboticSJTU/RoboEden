@@ -1,0 +1,20 @@
+Input: scene ID, task instructions and relevant objects, labeled views, robot summary and scene inventory.
+
+Plan ordered skill paths for all tasks in this scene using one shared physical state model and one arm. Preserve each task's goal and explicit constraints.
+
+{% include 'design/sequence/grounding.md.j2' %}
+
+State model
+- Describe object or part states, not task identity, action history, intention, success, visibility, robot posture or control state. Use held for grasp occupancy, not handempty.
+- Start each path independently from the same initial_state. Group only tasks with the same goal and constraints; keep every task. A composite is not equivalent to its subtask. Do not predict graph merges.
+{% if development %}- Propose complete methods under reasonable execution assumptions. Reject a goal only for an established incompatibility, not just untested reach, clearance or stability.
+{% else %}- Retain a method only when the available evidence supports completing the goal.
+{% endif %}
+Action contract — use the smallest sufficient set of facts for this skill call.
+- Precondition: include only facts that must hold before the call. For each literal ask: if it did not hold, could this same call still do its job? If yes, omit it. Do not copy the current state, prior steps' effects, or conditions the skill establishes internally.
+- Effect: include only meaningful state changes this call establishes: add what becomes true and remove established facts it invalidates. Do not repeat unchanged facts, assert incidental side effects, or negate unknown facts. Unchanged facts persist; the host computes state_after.
+- Walk the path once: each precondition must already hold; each effect belongs to the action that causes it. A fact being true in the scene does not make it a prerequisite.
+
+{% include 'design/sequence/guidance.md' %}
+
+{% include 'design/sequence/schema.md.j2' %}

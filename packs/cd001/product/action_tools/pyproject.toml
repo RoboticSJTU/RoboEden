@@ -1,0 +1,16 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "roboeden-action-tools"
+version = "0.5.0"
+description = "Perception, geometry and motion planning for RoboEden action skills"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = ["numpy>=1.24,<2", "scipy>=1.10", "torch==2.7.1", "roboeden-pointcloud>=0.1.2,<0.2", "roboeden-robot>=0.1.4,<0.2"]
+
+[project.optional-dependencies]
+
+[tool.setuptools.packages.find]
+where = ["src"]

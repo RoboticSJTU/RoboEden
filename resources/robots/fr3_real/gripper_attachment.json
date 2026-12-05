@@ -1,0 +1,44 @@
+{
+  "full_robot_urdf": "./robot.urdf",
+  "root_link": "fr3v2_1_grasp",
+  "root_pose": "Identity in standalone model. For world queries use T_world_gripper_root from full-robot FK/base pose; no arm or mount is included.",
+  "incoming_joint": {
+    "name": "fr3v2_1_grasp_frame_joint",
+    "type": "fixed",
+    "parent": "fr3v2_1_link8",
+    "child": "fr3v2_1_grasp"
+  },
+  "T_parent_root_at_joint_zero": [
+    [
+      0.7071067811865478,
+      -0.7071067811865475,
+      0.0,
+      0.0
+    ],
+    [
+      0.7071067811865475,
+      0.7071067811865478,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      1.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "retained_joints": [
+    "fr3v2_1_hand_joint",
+    "fr3v2_1_hand_tcp_joint",
+    "fr3v2_1_finger_joint1",
+    "fr3v2_1_finger_joint2"
+  ],
+  "scope": "Kinematic subtree, inertial/visual/collision/materials preserved; simulator extensions/transmissions are not copied."
+}

@@ -1,0 +1,180 @@
+{
+  "configuration": {
+    "signature": "(self, joints)",
+    "keywords": [
+      "joints"
+    ]
+  },
+  "expand_trajectory": {
+    "signature": "(self, values, *, joint_order=None)",
+    "keywords": [
+      "values",
+      "joint_order"
+    ]
+  },
+  "configuration_from_observation": {
+    "signature": "(self, joints, *, reference_joints=None)",
+    "keywords": [
+      "joints",
+      "reference_joints"
+    ]
+  },
+  "ik_joint_names": {
+    "signature": "(self)",
+    "keywords": []
+  },
+  "fk": {
+    "signature": "(self, joints)",
+    "keywords": [
+      "joints"
+    ]
+  },
+  "eefk": {
+    "signature": "(self, joints)",
+    "keywords": [
+      "joints"
+    ]
+  },
+  "ik": {
+    "signature": "(self, target_poses, *, gripper=None, reference_joints=None, retry_configs=None, num_retries=32, num_solutions=None, joint_limits=None, solver_options=None, pointcloud=None, point_radius=None, spheres=None, attachment=None, query_radius_range=None, config_path=None, context=None)",
+    "keywords": [
+      "target_poses",
+      "gripper",
+      "reference_joints",
+      "retry_configs",
+      "num_retries",
+      "num_solutions",
+      "joint_limits",
+      "solver_options",
+      "pointcloud",
+      "point_radius",
+      "spheres",
+      "attachment",
+      "query_radius_range",
+      "config_path",
+      "context"
+    ]
+  },
+  "ik_kinematics": {
+    "signature": "(self, target_poses, *, retry_configs=None, num_retries=32, joint_limits=None, solver_options=None)",
+    "keywords": [
+      "target_poses",
+      "retry_configs",
+      "num_retries",
+      "joint_limits",
+      "solver_options"
+    ]
+  },
+  "ik_track": {
+    "signature": "(self, target_poses, start, *, num_solutions=None, num_retries=32, retry_configs=None, max_joint_step=0.25, joint_limits=None, solver_options=None, filtered_pointcloud=None, point_radius=None, spheres=None, attachment=None, query_radius_range=None, config_path=None, context=None, group_contexts=None)",
+    "keywords": [
+      "target_poses",
+      "start",
+      "num_solutions",
+      "num_retries",
+      "retry_configs",
+      "max_joint_step",
+      "joint_limits",
+      "solver_options",
+      "filtered_pointcloud",
+      "point_radius",
+      "spheres",
+      "attachment",
+      "query_radius_range",
+      "config_path",
+      "context",
+      "group_contexts"
+    ]
+  },
+  "filter_self_from_pointcloud": {
+    "signature": "(self, points, observed_joints, *, point_radius=None, attachment=None, config_path=None, return_indices=False)",
+    "keywords": [
+      "points",
+      "observed_joints",
+      "point_radius",
+      "attachment",
+      "config_path",
+      "return_indices"
+    ]
+  },
+  "validate": {
+    "signature": "(self, joints, *, pointcloud=None, point_radius=None, spheres=None, attachment=None, query_radius_range=None, config_path=None, context=None)",
+    "keywords": [
+      "joints",
+      "pointcloud",
+      "point_radius",
+      "spheres",
+      "attachment",
+      "query_radius_range",
+      "config_path",
+      "context"
+    ]
+  },
+  "plan_trajectory": {
+    "signature": "(self, start, goals, *, time_limit, filtered_pointcloud=None, point_radius=None, attachment=None, query_radius_range=None, lock_joints=None, settings=None, config_path=None, context=None)",
+    "keywords": [
+      "start",
+      "goals",
+      "time_limit",
+      "filtered_pointcloud",
+      "point_radius",
+      "attachment",
+      "query_radius_range",
+      "lock_joints",
+      "settings",
+      "config_path",
+      "context"
+    ]
+  },
+  "update_pointcloud": {
+    "signature": "(self, context, *, remove_ids=(), add_points=None)",
+    "keywords": [
+      "context",
+      "remove_ids",
+      "add_points"
+    ]
+  },
+  "prepare_voxel_context": {
+    "signature": "(self, voxels, *, T_root_world=None, point_radius=None, spheres=None, attachment=None, query_radius_range=None, config_path=None)",
+    "keywords": [
+      "voxels",
+      "T_root_world",
+      "point_radius",
+      "spheres",
+      "attachment",
+      "query_radius_range",
+      "config_path"
+    ]
+  },
+  "update_voxel_context": {
+    "signature": "(self, context, voxels)",
+    "keywords": [
+      "context",
+      "voxels"
+    ]
+  },
+  "fork_context": {
+    "signature": "(self, context, *, attachment=None)",
+    "keywords": [
+      "context",
+      "attachment"
+    ]
+  },
+  "validate_motions": {
+    "signature": "(self, starts, goals, *, context, check_starts=True)",
+    "keywords": [
+      "starts",
+      "goals",
+      "context",
+      "check_starts"
+    ]
+  },
+  "validate_observed_motion": {
+    "signature": "(self, measured, goal, *, context)",
+    "keywords": [
+      "measured",
+      "goal",
+      "context"
+    ]
+  }
+}

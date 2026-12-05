@@ -1,0 +1,172 @@
+<?xml version='1.0' encoding='utf-8'?>
+<robot name="opaque_air_fryer">
+  <link name="fryer_housing">
+    <inertial>
+      <origin xyz="0 0 0.13" />
+      <mass value="4" />
+      <inertia ixx="0.04" iyy="0.04" izz="0.04" ixy="0" ixz="0" iyz="0" />
+    </inertial>
+    <collision>
+      <origin xyz="0 0 0.21" rpy="0 0 0" />
+      <geometry>
+        <box size="0.246 0.24 0.125" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0 0 0.272" rpy="0 0 0" />
+      <geometry>
+        <box size="0.239 0.235 0.007" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0 0 0.012" rpy="0 0 0" />
+      <geometry>
+        <box size="0.24 0.233 0.013" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.117 0.01 0.083" rpy="0 0 0" />
+      <geometry>
+        <box size="0.009 0.211 0.139" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.089 0.074 0.0055" rpy="0 0 0" />
+      <geometry>
+        <box size="0.035 0.038 0.011" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.089 -0.074 0.0055" rpy="0 0 0" />
+      <geometry>
+        <box size="0.035 0.038 0.011" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.117 0.01 0.083" rpy="0 0 0" />
+      <geometry>
+        <box size="0.009 0.211 0.139" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.089 0.074 0.0055" rpy="0 0 0" />
+      <geometry>
+        <box size="0.035 0.038 0.011" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.089 -0.074 0.0055" rpy="0 0 0" />
+      <geometry>
+        <box size="0.035 0.038 0.011" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0 0.112 0.083" rpy="0 0 0" />
+      <geometry>
+        <box size="0.231 0.009 0.137" />
+      </geometry>
+    </collision>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="fryer_housing.glb" />
+      </geometry>
+    </visual>
+  </link>
+  <link name="fry_basket">
+    <inertial>
+      <origin xyz="0 -0.03 0.066" />
+      <mass value="0.36" />
+      <inertia ixx="0.002" iyy="0.002" izz="0.003" ixy="0" ixz="0" iyz="0" />
+    </inertial>
+    <collision>
+      <origin xyz="0 -0.107 0.082" rpy="0 0 0" />
+      <geometry>
+        <box size="0.242 0.029 0.13" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0 -0.004 0.025" rpy="0 0 0" />
+      <geometry>
+        <box size="0.211 0.178 0.006" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.103 -0.004 0.072" rpy="0 0 0" />
+      <geometry>
+        <box size="0.005 0.176 0.09" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.103 -0.004 0.072" rpy="0 0 0" />
+      <geometry>
+        <box size="0.005 0.176 0.09" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0 0.082 0.071" rpy="0 0 0" />
+      <geometry>
+        <box size="0.21 0.005 0.09" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0 -0.091 0.071" rpy="0 0 0" />
+      <geometry>
+        <box size="0.21 0.005 0.09" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0 -0.148 0.131" rpy="0 0 0" />
+      <geometry>
+        <box size="0.031 0.059 0.018" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0 -0.178 0.086" rpy="0 0 0" />
+      <geometry>
+        <box size="0.03 0.022 0.102" />
+      </geometry>
+    </collision>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="fry_basket.glb" />
+      </geometry>
+    </visual>
+  </link>
+  <link name="timer_dial">
+    <inertial>
+      <origin xyz="0 -0.011 0" />
+      <mass value="0.045" />
+      <inertia ixx="1.2e-05" iyy="2e-05" izz="1.2e-05" ixy="0" ixz="0" iyz="0" />
+    </inertial>
+    <collision>
+      <origin xyz="0 -0.012 0" rpy="1.5707963 0 0" />
+      <geometry>
+        <cylinder radius="0.022" length="0.023" />
+      </geometry>
+    </collision>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="timer_dial.glb" />
+      </geometry>
+    </visual>
+  </link>
+  <joint name="basket_slide" type="prismatic">
+    <parent link="fryer_housing" />
+    <child link="fry_basket" />
+    <origin xyz="0 0 0" />
+    <axis xyz="0 -1 0" />
+    <limit lower="0" upper=".151" effort="32" velocity=".18" />
+    <dynamics damping=".7" friction=".04" />
+  </joint>
+  <joint name="timer_turn" type="revolute">
+    <parent link="fryer_housing" />
+    <child link="timer_dial" />
+    <origin xyz="0 -.124 .207" />
+    <axis xyz="0 -1 0" />
+    <limit lower="0" upper="4.60" effort=".8" velocity=".7" />
+    <dynamics damping=".03" friction=".04" />
+  </joint>
+</robot>

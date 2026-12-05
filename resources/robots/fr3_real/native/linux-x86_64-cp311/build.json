@@ -1,0 +1,146 @@
+{
+  "schema": 1,
+  "simd_masks": {
+    "collision/capt.hh": {
+      "before": "ec37c0fbc7290a291b300058ccf07bf141a31b90b721cb5d84ea4bc0797f5b3e",
+      "after": "125ce43f1fcb67f10a430cbd3c1b4f6484a337d091599833b79683bb27e6ee58",
+      "patch": "collision_capt.hh.patch"
+    },
+    "collision/validity.hh": {
+      "before": "168f82942152c04ec2ff54fc797f9ea2d4098907eb190a52ca18e75c886b455d",
+      "after": "309c3746020019511b8db922d76865b13a6dab14d43d105177164967ef6dfc0e",
+      "patch": "collision_validity.hh.patch"
+    },
+    "bindings/python/robot_helper.hh": {
+      "before": "94fc1ad70699987dbce277c47c0eea4db0dddba6e57f12bc17e1544d11c29feb",
+      "after": "93bfd17c7fd084b29ce7485f742c834e745cb12907bc4897ee2fb9434bef289b",
+      "patch": "bindings_python_robot_helper.hh.patch"
+    },
+    "bindings/python/environment.cc": {
+      "before": "6506ef3e02488e9732698c78290ff5f857e6cbb3191f1c810276f6bc90686f66",
+      "after": "491879f572b4a9ccfdb9abd1cd032e62aeb8676fecd50581a2e5f07159c12ca2",
+      "patch": "bindings_python_environment.cc.patch"
+    }
+  },
+  "toolchain": {
+    "compilers": {
+      "C": {
+        "executable": "/usr/bin/x86_64-linux-gnu-gcc-11",
+        "arguments": [],
+        "version": "x86_64-linux-gnu-gcc-11 (Ubuntu 11.4.0-1ubuntu1~22.04) 11.4.0\nCopyright (C) 2021 Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.\n\n",
+        "sha256": "fb60c5945ce785d0cb2ef0303dac5249f25bd0d0324317a0734aae6aa24f609b"
+      },
+      "CXX": {
+        "executable": "/usr/bin/x86_64-linux-gnu-g++-11",
+        "arguments": [],
+        "version": "x86_64-linux-gnu-g++-11 (Ubuntu 11.4.0-1ubuntu1~22.04) 11.4.0\nCopyright (C) 2021 Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.\n\n",
+        "sha256": "d7122fd9a7a8fe12d12c00c54d3a6fbebcb3e9285cf675709674e751d900fc63"
+      }
+    },
+    "flags": {
+      "CFLAGS": "",
+      "CXXFLAGS": "",
+      "CPPFLAGS": "",
+      "LDFLAGS": ""
+    }
+  },
+  "native_support_sha256": "b7e705fdb79d155cad882496ab4f5c63f7501b5eafc5ae0c5277304089daf35a",
+  "models": {
+    "fr3_real/robot": {
+      "key": "fr3_real/robot",
+      "module": "f_r3_real_robot",
+      "class_name": "FR3RealRobot",
+      "joint_names": [
+        "fr3v2_1_joint1",
+        "fr3v2_1_joint2",
+        "fr3v2_1_joint3",
+        "fr3v2_1_joint4",
+        "fr3v2_1_joint5",
+        "fr3v2_1_joint6",
+        "fr3v2_1_joint7",
+        "fr3v2_1_finger_joint1",
+        "fr3v2_1_finger_joint2"
+      ],
+      "hashes": {
+        "header": "d9e5726c07d5e7261cbe87ca64f80dc2859c9ac549fe2088390192234a412312",
+        "source_urdf": "09a386ec69f5b04160eb6e9365869babde6a775307a43850c5fd073340b9c06a",
+        "sphere_urdf": "f89197aacb713b38b7b417d3d62a5af8b1d7414d0f6743048da2a8a6ffda6d0b",
+        "spheres_json": "5b97e0bd0548495a494a362ac2cd30df83f32a1d906fb297a6b76e0e2a7364c0",
+        "manifest": "cb276b67f40fe0b533c85d1ebd619db6481a491df988aa89100da8d287d58709"
+      },
+      "attachment_ignored_links": [
+        "fr3v2_1_grasp",
+        "fr3v2_1_hand",
+        "fr3v2_1_hand_tcp",
+        "fr3v2_1_leftfinger",
+        "fr3v2_1_rightfinger"
+      ]
+    },
+    "fr3_real/gripper": {
+      "key": "fr3_real/gripper",
+      "module": "f_r3_real_gripper",
+      "class_name": "FR3RealGripper",
+      "joint_names": [
+        "fr3v2_1_finger_joint1",
+        "fr3v2_1_finger_joint2"
+      ],
+      "hashes": {
+        "header": "e5791d362b710fb050bf5a71bd09f0002b6f3ec8be0ffe09c5f1e9852e4392c2",
+        "source_urdf": "dd0832fa1f37c64ee29e53782e2d4198f48e17198f1dbe79b4b2ebfc9316b20b",
+        "sphere_urdf": "8cb8a48521233be82bc84b649053d420ee63e0013ff9d9aea6da1f573cfc65df",
+        "spheres_json": "778f9a73eeb762b8f2047c1c742c95ff1bc93fb1f075e91374d51713c883b04c",
+        "manifest": "5f0812020d0e3713b27f79295716360a93d02f9b87eced017cb99418779726da"
+      },
+      "attachment_ignored_links": [
+        "fr3v2_1_grasp",
+        "fr3v2_1_hand",
+        "fr3v2_1_hand_tcp",
+        "fr3v2_1_leftfinger",
+        "fr3v2_1_rightfinger"
+      ]
+    }
+  },
+  "planning_indices": {
+    "fr3_real/robot": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "fr3_real/gripper": []
+  },
+  "vamp_sha256": "f33b42b7421ff59cb9cd1c5ed7bbc78bc67e36a00a8ee9675ff334a3d6695ae7",
+  "python_abi": "cpython-311-x86_64-linux-gnu",
+  "nanobind": "3.1.0",
+  "optimization": "1",
+  "recipe": {
+    "build.py": "5226db38337c66d69ef2307d1c5530e6e00503c15f3f4f5558fb0b902793f115",
+    "rrtc_batch.hh": "8118f4eac4374633be980790eb9c67289293b745c6f287f3e2fc6670380f103a",
+    "CMakeLists.txt": "0aa2286c04c740ca5c81c2f5ab69df517cf89e7d8005d2e4e0987399db345d54",
+    "collision_context.hh": "9e44019aa2624c062dfa84e685a7d24a026a861c28ace892d468283ebdee12c8",
+    "locked_model.hh": "cfbc561ee9b7ddbf89dcc18c6d6dbdd753b7a36fb3ce296f3b3ccf2cda84182c"
+  },
+  "dependencies": {
+    "vendor": "../../../../../third_party/robot_spheres/vendor",
+    "eigen": "/usr/include/eigen3",
+    "hashes": {
+      "../../../../../third_party/robot_spheres/vendor/nigh/src": "156320ecbcf8baa4f348047180731304c4429ee87fe543d65344c3fc61f2eb3c",
+      "../../../../../third_party/robot_spheres/vendor/pdqsort": "3f2424030e70dd007408b2773b4911fc0496952c7087bb1bbc11ceb28f6f2045",
+      "../../../../../third_party/robot_spheres/vendor/SIMDxorshift/include": "b29efba6156a854a8a0780ea16bdde0231a849245d670047fe24178c35fad9a0",
+      "../../../../../third_party/robot_spheres/vendor/SIMDxorshift/src": "efd5f21fff8cc458ba33ddd94b954e0a6909a763389af265e4acf428c5a570d9",
+      "../../../../../third_party/robot_spheres/vendor/cddlib/lib-src": "4de34516091d4130eb3312716b1215aab6233cac148c5d98788076a296c249c3",
+      "/usr/include/eigen3/Eigen": "5b764e6b3f30a6bac2cea377df235d5294f8457ab1bd931112e4711c4374276e"
+    }
+  },
+  "module_name": "_roboeden_vamp_1afd131eb0a78f18",
+  "extension": "_roboeden_vamp_1afd131eb0a78f18.cpython-311-x86_64-linux-gnu.so",
+  "extension_sha256": "4a618e995a42618c7990b6f7643184ff3ffaa6c1bc8319f17318359ec7eaebfc",
+  "vamp_source": "../../../../../third_party/vamp",
+  "path_only_relocation": {
+    "scope": "Only publication path strings/visual mesh URIs and dependent record hashes changed; source collision geometry, sphere arrays, headers and extension bytes are unchanged.",
+    "original_build_manifest_sha256": "67f5325d9e7d3cfe33767b466c658745e8b97c98dcd748fbef0028003a4d4628"
+  }
+}

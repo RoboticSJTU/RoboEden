@@ -1,0 +1,88 @@
+schema_version = 1
+
+[inputs]
+video = "scene_rgb.mp4"
+calibration = "calibration.json"
+depth_manifest = "depth_manifest.json"
+camera_poses = "camera_poses.json"
+recording_segments = "recording_segments.json"
+initial_objects = "initial_objects.json"
+recording_provenance = "recording_provenance.json"
+
+[agents]
+model = "gpt-6-astra"
+reasoning_effort = "high"
+
+# Attempts include first execution and failed/cancelled attempts.
+# *_revision_attempts count feedback revisions AFTER the first delivery.
+[retries]
+video_analysis_attempts = 2
+segmentation_attempts = 3 # Per object/view group.
+sam3d_generation_attempts = 4 # Initial generation plus at most three retries per object.
+sam3d_local_revision_attempts = 5
+backup_initial_attempts = 1
+backup_revision_attempts = 5
+registration_attempts = 2
+articulation_attempts = 1
+articulation_revision_attempts = 5
+scene_validation_attempts = 3
+
+[sampling]
+# Use the views needed for each object. Mark independent diagnostic views in the mask manifest.
+max_registration_views_per_object = 0 # No default view quota.
+
+[localization]
+source = "recorded_camera"
+
+[fusion]
+render_diagnostics = false # Use --plots or --plot-existing when a visual check is useful.
+mask_erosion_pixels = 2
+depth_edge_window_pixels = 5
+depth_edge_max_range_m = 0.015
+voxel_size_m = 0.002
+max_points_per_view = 16000
+min_points_per_view = 1 # Keep valid interior samples. Point count alone cannot certify placement.
+background_stride = 100
+support_min_depth_m = 0.15
+support_max_depth_m = 2.5 # Candidate support points only; object depth remains unchanged.
+table_inlier_m = 0.002
+table_validation_near_m = 0.003
+outlier_floor_m = 0.012
+outlier_mad_multiplier = 6.0
+
+[fitting]
+method = "semantic_first"
+# The reviewed rotation is fixed; whole-object proportions may change along native axes.
+scale_mode = "anisotropic"
+yaw_candidates = 4 # Unranked fallback previews; skip when direction is already clear.
+model_surface_samples = 6000
+observed_samples = 1200
+max_nfev = 25 # Upper bound, not a target. No automatic retry for residuals.
+distance_tolerance_m = 0.01
+relative_distance_tolerance = 0.03 # Fraction of the initial model diagonal.
+coverage_quantile = 0.8 # Coarse geometry diagnostic, never a feature acceptance test.
+scale_adjustment_fraction = 0.15
+translation_fraction = 0.15
+min_translation_m = 0.01
+max_translation_m = 0.05
+seed = 173
+
+[generation]
+seed = 42
+reduction_factor = 10 # Backend contract; do not simplify an already reduced mesh again.
+texture_resolution = 2048 # Backend contract.
+
+[collision]
+backend = "cuacd"
+profile = "default" # Fixed normalized threshold 0.05, auto preprocessing at 64.
+# New resources only. Do not replace existing scenes or robot collision models.
+
+[quality]
+profile = "skill_development"
+require_rendered_sam3 = false # Enable only to resolve uncertain recognition.
+sam_confidence_threshold = 0.2
+geometry_metrics = "diagnostic"
+
+[validation]
+physics_hz = 240 # Scene loader setting; previews do not advance simulation.
+preview_views = 2 # Add views only when the current previews leave a relevant ambiguity.

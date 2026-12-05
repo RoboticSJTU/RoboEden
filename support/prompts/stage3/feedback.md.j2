@@ -1,0 +1,23 @@
+# Stage 3 attempt and skill feedback
+
+When adapting the run-local `agent_generated/examples/grasp_and_place/run.py` MCP client, keep
+the explicit runtime `PYTHONPATH` in `StdioServerParameters.env`. Verify MCP initialization
+before a motion trial. If initialization fails, repair the child environment and retry the
+same edge from its last verified snapshot.
+For the run-local generic planner, pass the same runtime search path through
+`mcp_servers.<robot-server>.env.PYTHONPATH` in its Codex configuration. The outer
+planner process importing the launcher does not verify that the MCP child can import it.
+
+Read a cached source observation with `RobotSessionClient.get_observation()`. This read
+does not advance the simulator. Use `Robot.capture_context()` for calibrated camera fields.
+Avoid wrapping custom cached-image reads or offline image analysis in a controller command.
+
+Write each completed physical or independently reviewed attempt to a fresh, immutable `edge-attempts/<attempt>.json`. Save all referenced files first, then publish the JSON with atomic rename. Paths below are relative to your current Stage 3 run. The campaign watcher archives the attempt and updates other lanes’ full experience registries. Obtain a fresh `prepare` packet again before each subsequent attempt.
+
+The attempt JSON requires `attempt_id`, `edge_id`, `status` (`accepted`, `failed`, or `uncertain`), `context` (fresh edge context JSON), `observed_outcome`, and `evidence` (run-relative evidence paths). Include the original `action_receipt` from `host/control/logs/<action-id>/result.json` whenever the controller handled the attempt. For a blocker detected before motion, record the independent `source_assessment`, include its actual source images, and log the blocker in `work.md`. Include `transfer_notes`, `skill`, and evidenced `elapsed_seconds` and `token_usage` when available.
+
+For `accepted`, include `acceptance` (raw independent visual judge file). Its observation ID must equal the action’s final observation ID and every required target or retained condition must explicitly pass. Include final RGB image paths and physical checkpoint proof in `evidence`. Compare the full operator formula, including negative predicates. Capture and verify intermediate state inclusion separately on the same physical endpoint when `route-witness.json` specifies it. Never run a motion to satisfy a graph-only inclusion or reuse an unrelated observation ID.
+
+For a new skill or a material capability change, write a separate `skill-diary/<skill-id>-<attempt>.md` describing the technique, action family, observations that support reuse, and limitations. Then attach that file in the accepted attempt’s `evidence`; supply `new_capability` with `skill_id`, `implementation` (exact changed file under `agent_generated`), `capability_version` (SHA-256 of that file), and `applies_to` (optional raw edge IDs within the exact same `category` and `detail` in `dispatch/action-classes.json`). Explicitly note the case dependencies and concrete applicability. Leave `applies_to` empty when the evidence does not support other edges.
+
+For `failed` or `uncertain`, the campaign writes `failure-review/<attempt>.json`, which includes the failed edge, full preceding route, and incoming predecessors. Review this together with your actual prior snapshots, applicable full experience, and current action evidence. Write `failure-review/<attempt>.decision.json` containing exactly `operator_id`, `target_state` (verbatim failed edge contract), `choice`, `experiment_id` (same value as choice), `hypotheses` (list of objects with `reason`, `evidence_ids`, `uncertainty`), `evidence_ids` (from the cited review’s failure evidence), `reason`, and `expected_observation`. Possible choices are `observe`, `diagnose`, `repair_current`, `revise_predecessor` (requires an explicit `predecessor_checkpoint` with `state_id` and `manifest_sha256` in the attempt), and `revise_specification`. Select `revise_specification` when evidence implicates graph predicates, with the suspected prior node and required observable condition in the reason. The coordinator handles revision and reevaluation; keep using the assigned version until it explicitly supplies another. Do not promote a failed or uncertain edge before actual validation.

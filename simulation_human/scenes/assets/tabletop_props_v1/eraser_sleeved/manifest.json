@@ -1,0 +1,36 @@
+{
+  "id": "eraser_sleeved",
+  "visual_mesh": "model.glb",
+  "collision_meshes": [
+    "collision_00.obj",
+    "collision_01.obj"
+  ],
+  "units": "metres",
+  "origin": "Bottom center of the horizontal object envelope",
+  "dimensions_m": [
+    0.065,
+    0.0234,
+    0.013420000000000001
+  ],
+  "bounds_m": [
+    [
+      -0.0325,
+      -0.0117,
+      0.0
+    ],
+    [
+      0.0325,
+      0.0117,
+      0.013420000000000001
+    ]
+  ],
+  "mass_kg": 0.02,
+  "density_kg_m3": 611.4815929762993,
+  "friction": 0.8,
+  "source": "Original detailed parametric model; not a scan or SAM3D result.",
+  "description": "65 x 23 x 13 mm rubber eraser with rounded edges and a printed original paper sleeve.",
+  "dimension_reference": "https://www.staedtler.com/uk/en/products/pencils-and-accessories/erasers/staedtler-525-b-eraser-525-b20/ (size reference, not branded reproduction).",
+  "mass_status": "Estimated simulation mass; not a measured product specification.",
+  "sam3d_invoked": false,
+  "validation_status": "pending"
+}

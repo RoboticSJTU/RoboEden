@@ -1,0 +1,24 @@
+<!-- roboeden:human-review-report -->
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>RoboEden 任务与 Operator 开发</title>
+<style>body{font:16px system-ui;max-width:1400px;margin:32px auto;padding:0 24px;background:#f5f7fb;color:#20304a}h1{font-size:28px}a{color:#245fc0}nav,.card,details{background:white;padding:18px;border-radius:12px;margin:16px 0}table{width:100%;border-collapse:collapse;background:white}td,th{padding:10px;text-align:left;border-bottom:1px solid #dde3ec}pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:12px}img{width:100%;height:auto}summary{cursor:pointer}.notice{background:#fff1cc;padding:18px;border-radius:10px}</style>
+<h1>RoboEden · 任务想象与 Operator 开发</h1><p>机器人 RGB 与能力摘要 → 开放任务想象 → 共用状态模型与全部子任务/算子 → 符号验证 → 状态包含图。</p>
+<nav><a href="report.html">打开交互包含图</a> · <a href="priority.html">Operator 清单</a> · <a href="tasks.json">全部想象任务</a> · <a href="decompositions.json">子任务与算子</a> · <a href="validation.json">验证依据</a> · <a href="manifest.json">输入与模型记录</a></nav>
+{% if development %}<p class="notice">开发规划模式：默认任务在列出的执行假设下可实现。有效完整表示候选拆解完整且符号一致，不表示容量、可达性或物理执行已验证。只有明确配置冲突才拒绝完整方案。</p>{% endif %}
+<p class="notice">{% if simulator %}物体和关节以提供的场景清单为准；未提供 simulator 任务目标。{% else %}实体名称来自图像推断，未使用 simulator 配置或任务目标。{% endif %}未运行额外结果扩展或图补全。包含关系与优先级是逻辑范围分析，不代表物理执行成功。</p>
+{% if summary.get('derived_receptacles') %}<p class="notice">另有 {{ summary.derived_receptacles }} 个子 receptacle 来自第二阶段的图像/配置推断，已保存父实体与依据；它们不是 simulator 原生区域，也不表示几何可行性已验证。</p>{% endif %}
+<p>{% for label, key in [('场景','scenes_requested'),('想象任务','tasks_imagined'),('有效完整任务','tasks_valid_complete'),('符号无效任务','tasks_invalid'),('不可完整实现任务','tasks_infeasible'),('未生成 sequence','tasks_without_generated_sequences')] %}{{ label }} <b>{{ summary.get(key,0) }}</b>{% if not loop.last %} · {% endif %}{% endfor %}</p>
+<table><thead><tr>{% for h in ['场景','机器人','任务','有效完整','有效前缀','无路径','无效/场景阻塞','未生成'] %}<th>{{ h }}</th>{% endfor %}</tr></thead><tbody>
+{% for row in rows %}<tr><td>{{ row.scene.scene_id }}</td><td>{{ row.scene.get('robot_status',{}).get('arm_count','?') }} 臂</td><td>{{ row.scene.tasks|length }}</td>{% for v in row.counts %}<td>{{ v }}</td>{% endfor %}</tr>{% endfor %}
+</tbody></table>
+{% for row in rows %}<section class="card"><h2>{{ row.scene.scene_id }}</h2>
+{% if row.image %}<img alt="{{ row.scene.scene_id }} 机器人 RGB" src="data:image/png;base64,{{ row.image }}">{% endif %}
+<p><a href="imagination/{{ row.url }}/prompt.json">想象 prompt</a> · <a href="imagination/{{ row.url }}/response.raw.txt">指令原始输出</a> · <a href="joint_generation/{{ row.url }}/prompt.json">联合生成 prompt</a> · <a href="joint_generation/{{ row.url }}/response.raw.txt">联合原始输出</a> · <a href="joint_generation/{{ row.url }}/response_metadata.json">模型与用量</a></p>
+<ol>{% for t in row.scene.tasks %}<li><b>{{ t.name }}</b>：{{ t.get('instruction', t.get('description', '')) }}</li>{% endfor %}</ol>
+{% for r in row.records if r.decomposition.get('planning_basis') == 'assumed_feasible_for_development' %}
+<details class="execution-assumptions"><summary>{{ r.task.name }} · 执行假设与验证方式</summary>
+{% if r.decomposition.get("execution_assumptions") %}<ul>{% for a in r.decomposition.execution_assumptions %}<li>{{ a.condition }}<br><b>下游验证：</b>{{ a.validation }}</li>{% endfor %}</ul>{% else %}<p>未声明额外执行假设。</p>{% endif %}
+{% if r.decomposition.get("known_conflicts") %}<p>明确冲突：{{ r.decomposition.known_conflicts | join('；') }}</p>{% endif %}</details>
+{% endfor %}
+<details><summary>逐任务验证、错误与未完成原因</summary><pre>{{ (row.validation if row.validation is not none else {'status':'未生成或未验证'}) | pretty }}</pre></details></section>
+{% endfor %}
+<details><summary>完整统计与运行错误</summary><pre>{{ summary | pretty }}</pre></details></html>

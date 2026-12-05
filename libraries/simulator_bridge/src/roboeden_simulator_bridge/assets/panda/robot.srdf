@@ -1,0 +1,28 @@
+<?xml version='1.0' encoding='utf-8'?>
+<robot name="libero_panda">
+  <disable_collisions link1="gripper0_eef" link2="gripper0_right_gripper" reason="Explicit policy or input SRDF" />
+  <disable_collisions link1="gripper0_eef" link2="robot0_link7" reason="Explicit policy or input SRDF" />
+  <disable_collisions link1="gripper0_eef" link2="robot0_right_hand" reason="Explicit policy or input SRDF" />
+  <disable_collisions link1="gripper0_finger_joint1_tip" link2="gripper0_finger_joint2_tip" reason="Explicit policy or input SRDF" />
+  <disable_collisions link1="gripper0_finger_joint1_tip" link2="gripper0_leftfinger" reason="Explicit policy or input SRDF" />
+  <disable_collisions link1="gripper0_finger_joint1_tip" link2="gripper0_right_gripper" reason="Explicit policy or input SRDF" />
+  <disable_collisions link1="gripper0_finger_joint1_tip" link2="gripper0_rightfinger" reason="Explicit policy or input SRDF" />
+  <disable_collisions link1="gripper0_finger_joint2_tip" link2="gripper0_leftfinger" reason="Explicit policy or input SRDF" />
+  <disable_collisions link1="gripper0_finger_joint2_tip" link2="gripper0_right_gripper" reason="Explicit policy or input SRDF" />
+  <disable_collisions link1="gripper0_finger_joint2_tip" link2="gripper0_rightfinger" reason="Explicit policy or input SRDF" />
+  <disable_collisions link1="gripper0_leftfinger" link2="gripper0_right_gripper" reason="Explicit policy or input SRDF" />
+  <disable_collisions link1="gripper0_leftfinger" link2="gripper0_rightfinger" reason="Explicit policy or input SRDF" />
+  <disable_collisions link1="gripper0_right_gripper" link2="gripper0_rightfinger" reason="Explicit policy or input SRDF" />
+  <disable_collisions link1="gripper0_right_gripper" link2="robot0_link6" reason="Explicit policy or input SRDF" />
+  <disable_collisions link1="gripper0_right_gripper" link2="robot0_link7" reason="Explicit policy or input SRDF" />
+  <disable_collisions link1="gripper0_right_gripper" link2="robot0_right_hand" reason="Explicit policy or input SRDF" />
+  <disable_collisions link1="robot0_base" link2="robot0_link0" reason="Explicit policy or input SRDF" />
+  <disable_collisions link1="robot0_link0" link2="robot0_link1" reason="Explicit policy or input SRDF" />
+  <disable_collisions link1="robot0_link1" link2="robot0_link2" reason="Explicit policy or input SRDF" />
+  <disable_collisions link1="robot0_link2" link2="robot0_link3" reason="Explicit policy or input SRDF" />
+  <disable_collisions link1="robot0_link3" link2="robot0_link4" reason="Explicit policy or input SRDF" />
+  <disable_collisions link1="robot0_link4" link2="robot0_link5" reason="Explicit policy or input SRDF" />
+  <disable_collisions link1="robot0_link5" link2="robot0_link6" reason="Explicit policy or input SRDF" />
+  <disable_collisions link1="robot0_link7" link2="robot0_right_hand" reason="Explicit policy or input SRDF" />
+  <disable_collisions link1="robot0_link6" link2="robot0_link7" reason="Adjacent links joined by robot0_joint7; newly enabled link7 visual-derived collision" />
+</robot>

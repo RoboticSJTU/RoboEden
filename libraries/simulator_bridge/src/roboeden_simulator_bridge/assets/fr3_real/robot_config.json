@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "robot_id": "fr3_real",
+  "source_urdf": "robot.urdf",
+  "root_link": "base",
+  "end_effector": "fr3v2_1_hand_tcp",
+  "cameras": "cameras.json",
+  "graspgenx_config": "graspgenx/gripper.json",
+  "camera_depth_ranges_m": {
+    "wrist": [
+      0.26,
+      3.0
+    ],
+    "external": [
+      0.26,
+      3.0
+    ]
+  },
+  "simulation_collision_meshes": {
+    "fr3v2_1_link5": [
+      "assets/simulation/link5/part_00.stl",
+      "assets/simulation/link5/part_01.stl",
+      "assets/simulation/link5/part_02.stl",
+      "assets/simulation/link5/part_03.stl",
+      "assets/simulation/link5/part_04.stl",
+      "assets/simulation/link5/part_05.stl",
+      "assets/simulation/link5/part_06.stl",
+      "assets/simulation/link5/part_07.stl",
+      "assets/simulation/link5/part_08.stl",
+      "assets/simulation/link5/part_09.stl",
+      "assets/simulation/link5/part_10.stl",
+      "assets/simulation/link5/part_11.stl",
+      "assets/simulation/link5/part_12.stl"
+    ]
+  }
+}

@@ -1,0 +1,17 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+[project]
+name = "robot-interface"
+version = "0.2.1"
+description = "Neutral RGB-D and normalized-gripper joint position API"
+readme = "README.md"
+requires-python = ">=3.8"
+dependencies = ["numpy>=1.22,<2"]
+[project.optional-dependencies]
+recording = ["Pillow>=9"]
+test = ["pytest>=7,<9", "Pillow>=9"]
+[tool.setuptools.packages.find]
+where = ["src"]
+[tool.pytest.ini_options]
+testpaths = ["tests"]

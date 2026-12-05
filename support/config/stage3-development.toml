@@ -1,0 +1,4 @@
+# Strict upper bounds in individual tokens (1 M = 1,000,000).
+[limits]
+action_tokens = 100_000_000
+task_tokens = 1_000_000_000

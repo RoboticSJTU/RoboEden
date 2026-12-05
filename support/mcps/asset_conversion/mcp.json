@@ -1,0 +1,15 @@
+{
+  "mcpServers": {
+    "asset-conversion": {
+      "command": "python",
+      "args": [
+        "-I",
+        "-m",
+        "asset_conversion_mcp.server"
+      ],
+      "env": {
+        "ASSET_CONVERTER_OUTPUT_DIR": "runs/support/asset_conversion/converted"
+      }
+    }
+  }
+}

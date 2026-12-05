@@ -1,0 +1,21 @@
+{
+  "id": "complex_workstation_v1",
+  "axes": "World X away from the robot, Y left, Z up. XY in metres. Yaw rotates each native mesh about +Z; -90 degrees is straight-on for the authored models and drawer.",
+  "surface_z_m": 0.8,
+  "objects": [
+    {"name":"table","model":"tabletop","body_type":"static","xy_m":[0.525,0.0],"yaw_deg":-90},
+    {"name":"monitor","model":"monitor","body_type":"static","xy_m":[0.905,0.0],"yaw_deg":-90},
+    {"name":"wireless_keyboard","model":"keyboard","density":920,"xy_m":[0.465,0.0],"yaw_deg":-125},
+    {"name":"headphone_stand","manifest":"desk_markers_saddle_v1/headphone_stand_curved/manifest.json","xy_m":[0.708,0.372],"yaw_deg":-108,
+     "ballast":{"collision_mesh":"collision_04.obj","density_kg_m3":7800}},
+    {"name":"headphones","manifest":"slim_on_ear_v1/spec.json","density":610,"xy_m":[0.3882,0.3022],"support_height_m":0.02395,"yaw_deg":-54},
+    {"name":"amber_tape_roll","manifest":"mini_tape_v1/amber/manifest.json","xy_m":[0.600,-0.204],"yaw_deg":-119},
+    {"name":"wireless_mouse","manifest":"objects/white_wireless_mouse_scan_derived/manifest.json","scale":1.85,"density":710,"xy_m":[0.74,-0.392],"support_height_m":0.100,"yaw_deg":-103},
+    {"name":"coffee_mug","manifest":"tabletop_props_v1/mug_beaded_white/manifest.json","scale":0.85,"xy_m":[0.652,0.198],"yaw_deg":36},
+    {"name":"blue_tape_roll","manifest":"mini_tape_v1/blue/manifest.json","xy_m":[0.619,-0.004],"yaw_deg":61},
+    {"name":"graphite_tape_roll","manifest":"mini_tape_v1/graphite/manifest.json","xy_m":[0.329,-0.209],"yaw_deg":-70},
+    {"name":"eraser","manifest":"tabletop_props_v1/eraser_sleeved/manifest.json","xy_m":[0.535,-0.260],"yaw_deg":28}
+  ],
+  "drawer":{"urdf":"reference_storage_v1/drawer_lavender_short_neck/model.urdf","xy_m":[0.74,-0.392],"yaw_deg":-90},
+  "asset_root":"../../scenes/assets"
+}

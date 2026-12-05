@@ -1,0 +1,83 @@
+{
+  "schema_version": 1,
+  "imagine_baseline": "imagine-v1",
+  "sequence_baseline": "sequence-v1",
+  "designation": "official",
+  "path_base": "manifest_directory",
+  "scenes": [
+    {
+      "scene_id": "ts001",
+      "source_run": "ts001-20261122T092725Z-minimal-actions-0969e2ff",
+      "sequence_response_sha256": "af4a1db18937169f09e6ec11e4b483f7ffc824aa3347f646754e4c55ae917df6",
+      "tasks": 19,
+      "handoff_tasks": 18,
+      "excluded_from_handoff": [
+        "set_out_dishes"
+      ],
+      "files": {
+        "tasks": {
+          "path": "ts001/tasks.json",
+          "sha256": "3b1c3337694c56a51f7e8a491ddca6041cc97d2f53c09434c62f8480a0faf9e0"
+        },
+        "sequences": {
+          "path": "ts001/sequences.json",
+          "sha256": "f5e7875f51d7bbead57cb11b07d639daea1eb6061f515cdc3df29e8e910f2efa"
+        }
+      }
+    },
+    {
+      "scene_id": "cd001",
+      "source_run": "cd001-20261122T093950Z-fdc4ed7f",
+      "sequence_response_sha256": "2373613e60f9fa4d702598e77614fa1a4cd8fee0cd19fce2c38eebca27f84cc1",
+      "tasks": 26,
+      "handoff_tasks": 26,
+      "excluded_from_handoff": [],
+      "files": {
+        "tasks": {
+          "path": "cd001/tasks.json",
+          "sha256": "909e507f4552050410a11fb68e319bc477a10f7de2260202414d8eafc25e9a28"
+        },
+        "sequences": {
+          "path": "cd001/sequences.json",
+          "sha256": "b51496234eb4e96d1c98b86f489bbfb7da0dd96c7a458740fcbbb49ddb118c6b"
+        }
+      }
+    },
+    {
+      "scene_id": "ws001",
+      "source_run": "ws001-20261122T093950Z-fdc4ed7f",
+      "sequence_response_sha256": "ba7792df80eccf5db57eb7c32546965fe1bd9f3c5b0cf19b29f8bbef88b28d51",
+      "tasks": 16,
+      "handoff_tasks": 16,
+      "excluded_from_handoff": [],
+      "files": {
+        "tasks": {
+          "path": "ws001/tasks.json",
+          "sha256": "318221985cd14aa9cc758e8957891907d429b3b1c9e67c2cd97136ee8ccb32c6"
+        },
+        "sequences": {
+          "path": "ws001/sequences.json",
+          "sha256": "7e41fdb0b8e70e5add73ef7431cff949515a750a5a1c1647808dcec164ce2f3d"
+        }
+      }
+    },
+    {
+      "scene_id": "dw001",
+      "source_run": "dw001-20261122T093950Z-fdc4ed7f",
+      "sequence_response_sha256": "ba42991794b7653201af455c81a4ab17088bbca43e56eb5ddb2c8a19557af2f9",
+      "tasks": 16,
+      "handoff_tasks": 16,
+      "excluded_from_handoff": [],
+      "files": {
+        "tasks": {
+          "path": "dw001/tasks.json",
+          "sha256": "4df2b54a9363e6074dfc297e95c187a6f6b9e2c1814390ce8ba6ba59adb5eec4"
+        },
+        "sequences": {
+          "path": "dw001/sequences.json",
+          "sha256": "e79e475d3fd9624b37d297427a629197b722fcc8b9e8a9660d73ab0eba0f8cf8"
+        }
+      }
+    }
+  ]
+}

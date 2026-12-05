@@ -1,0 +1,360 @@
+<?xml version='1.0' encoding='utf-8'?>
+<robot name="sliding_door_cabinet">
+  <link name="case">
+    <inertial>
+      <origin xyz="0.009143359966638804 0.018450115296606725 0.14290855455640852" />
+      <mass value="3.5939468117239746" />
+      <inertia ixx="0.05473363563251249" iyy="0.13118994107687673" izz="0.11262499824430236" ixy="0.0006062846151729763" ixz="0.00024345065469841536" iyz="0.0004912518663389496" />
+    </inertial>
+    <collision name="left">
+      <origin xyz="-0.245 0 0.1355" />
+      <geometry>
+        <mesh filename="meshes/case_left.obj" />
+      </geometry>
+    </collision>
+    <collision name="right">
+      <origin xyz="0.245 0 0.1355" />
+      <geometry>
+        <mesh filename="meshes/case_right.obj" />
+      </geometry>
+    </collision>
+    <collision name="bottom">
+      <origin xyz="0 0 0.005" />
+      <geometry>
+        <mesh filename="meshes/case_bottom.obj" />
+      </geometry>
+    </collision>
+    <collision name="back">
+      <origin xyz="0 0.106 0.1355" />
+      <geometry>
+        <mesh filename="meshes/case_back.obj" />
+      </geometry>
+    </collision>
+    <collision name="center_divider">
+      <origin xyz="0 0 0.1355" />
+      <geometry>
+        <mesh filename="meshes/case_center_divider.obj" />
+      </geometry>
+    </collision>
+    <collision name="right_shelf">
+      <origin xyz="0.1225 0 0.1355" />
+      <geometry>
+        <mesh filename="meshes/case_right_shelf.obj" />
+      </geometry>
+    </collision>
+    <collision name="wood_top">
+      <origin xyz="0 0 0.267" />
+      <geometry>
+        <mesh filename="meshes/case_wood_top.obj" />
+      </geometry>
+    </collision>
+    <visual name="left">
+      <origin xyz="-0.245 0 0.1355" />
+      <geometry>
+        <mesh filename="meshes/case_left.obj" />
+      </geometry>
+      <material name="left_material">
+        <color rgba="0.88 0.9 0.88 1" />
+      </material>
+    </visual>
+    <visual name="right">
+      <origin xyz="0.245 0 0.1355" />
+      <geometry>
+        <mesh filename="meshes/case_right.obj" />
+      </geometry>
+      <material name="right_material">
+        <color rgba="0.88 0.9 0.88 1" />
+      </material>
+    </visual>
+    <visual name="bottom">
+      <origin xyz="0 0 0.005" />
+      <geometry>
+        <mesh filename="meshes/case_bottom.obj" />
+      </geometry>
+      <material name="bottom_material">
+        <color rgba="0.88 0.9 0.88 1" />
+      </material>
+    </visual>
+    <visual name="back">
+      <origin xyz="0 0.106 0.1355" />
+      <geometry>
+        <mesh filename="meshes/case_back.obj" />
+      </geometry>
+      <material name="back_material">
+        <color rgba="0.88 0.9 0.88 1" />
+      </material>
+    </visual>
+    <visual name="center_divider">
+      <origin xyz="0 0 0.1355" />
+      <geometry>
+        <mesh filename="meshes/case_center_divider.obj" />
+      </geometry>
+      <material name="center_divider_material">
+        <color rgba="0.88 0.9 0.88 1" />
+      </material>
+    </visual>
+    <visual name="right_shelf">
+      <origin xyz="0.1225 0 0.1355" />
+      <geometry>
+        <mesh filename="meshes/case_right_shelf.obj" />
+      </geometry>
+      <material name="right_shelf_material">
+        <color rgba="0.88 0.9 0.88 1" />
+      </material>
+    </visual>
+    <visual name="wood_top">
+      <origin xyz="0 0 0.267" />
+      <geometry>
+        <mesh filename="meshes/case_wood_top.obj" />
+      </geometry>
+      <material name="wood_top_material">
+        <color rgba="0.68 0.49 0.27 1" />
+      </material>
+    </visual>
+  </link>
+  <link name="door">
+    <inertial>
+      <origin xyz="-0.1229965108841316 -0.12311116277297975 0.13550000000000004" />
+      <mass value="0.3257310842363251" />
+      <inertia ixx="0.001624187421862133" iyy="0.0032780306087322286" izz="0.0016829294791817747" ixy="3.184947957141645e-05" ixz="-3.006966962752766e-20" iyz="-3.705769144237564e-21" />
+    </inertial>
+    <collision name="door_panel">
+      <origin xyz="-0.126 -0.122 0.1355" />
+      <geometry>
+        <mesh filename="meshes/door_door_panel.obj" />
+      </geometry>
+    </collision>
+    <collision name="handle_bar">
+      <origin xyz="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/door_handle_bar.obj" />
+      </geometry>
+    </collision>
+    <collision name="handle_tube_00">
+      <origin xyz="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/door_handle_tube_00.obj" />
+      </geometry>
+    </collision>
+    <collision name="handle_tube_01">
+      <origin xyz="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/door_handle_tube_01.obj" />
+      </geometry>
+    </collision>
+    <collision name="handle_tube_02">
+      <origin xyz="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/door_handle_tube_02.obj" />
+      </geometry>
+    </collision>
+    <collision name="handle_tube_03">
+      <origin xyz="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/door_handle_tube_03.obj" />
+      </geometry>
+    </collision>
+    <collision name="handle_tube_04">
+      <origin xyz="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/door_handle_tube_04.obj" />
+      </geometry>
+    </collision>
+    <collision name="handle_tube_05">
+      <origin xyz="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/door_handle_tube_05.obj" />
+      </geometry>
+    </collision>
+    <collision name="handle_tube_06">
+      <origin xyz="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/door_handle_tube_06.obj" />
+      </geometry>
+    </collision>
+    <collision name="handle_tube_07">
+      <origin xyz="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/door_handle_tube_07.obj" />
+      </geometry>
+    </collision>
+    <collision name="handle_tube_08">
+      <origin xyz="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/door_handle_tube_08.obj" />
+      </geometry>
+    </collision>
+    <collision name="handle_tube_09">
+      <origin xyz="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/door_handle_tube_09.obj" />
+      </geometry>
+    </collision>
+    <collision name="handle_tube_10">
+      <origin xyz="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/door_handle_tube_10.obj" />
+      </geometry>
+    </collision>
+    <collision name="handle_tube_11">
+      <origin xyz="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/door_handle_tube_11.obj" />
+      </geometry>
+    </collision>
+    <collision name="handle_tube_12">
+      <origin xyz="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/door_handle_tube_12.obj" />
+      </geometry>
+    </collision>
+    <collision name="handle_tube_13">
+      <origin xyz="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/door_handle_tube_13.obj" />
+      </geometry>
+    </collision>
+    <collision name="handle_tube_14">
+      <origin xyz="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/door_handle_tube_14.obj" />
+      </geometry>
+    </collision>
+    <collision name="handle_tube_15">
+      <origin xyz="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/door_handle_tube_15.obj" />
+      </geometry>
+    </collision>
+    <collision name="handle_tube_16">
+      <origin xyz="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/door_handle_tube_16.obj" />
+      </geometry>
+    </collision>
+    <collision name="handle_tube_18">
+      <origin xyz="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/door_handle_tube_18.obj" />
+      </geometry>
+    </collision>
+    <collision name="handle_tube_19">
+      <origin xyz="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/door_handle_tube_19.obj" />
+      </geometry>
+    </collision>
+    <collision name="handle_tube_20">
+      <origin xyz="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/door_handle_tube_20.obj" />
+      </geometry>
+    </collision>
+    <collision name="handle_tube_21">
+      <origin xyz="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/door_handle_tube_21.obj" />
+      </geometry>
+    </collision>
+    <collision name="handle_tube_22">
+      <origin xyz="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/door_handle_tube_22.obj" />
+      </geometry>
+    </collision>
+    <collision name="handle_tube_23">
+      <origin xyz="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/door_handle_tube_23.obj" />
+      </geometry>
+    </collision>
+    <collision name="handle_tube_24">
+      <origin xyz="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/door_handle_tube_24.obj" />
+      </geometry>
+    </collision>
+    <collision name="handle_tube_25">
+      <origin xyz="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/door_handle_tube_25.obj" />
+      </geometry>
+    </collision>
+    <collision name="handle_tube_26">
+      <origin xyz="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/door_handle_tube_26.obj" />
+      </geometry>
+    </collision>
+    <collision name="handle_tube_27">
+      <origin xyz="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/door_handle_tube_27.obj" />
+      </geometry>
+    </collision>
+    <collision name="handle_tube_28">
+      <origin xyz="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/door_handle_tube_28.obj" />
+      </geometry>
+    </collision>
+    <collision name="handle_tube_29">
+      <origin xyz="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/door_handle_tube_29.obj" />
+      </geometry>
+    </collision>
+    <collision name="handle_tube_30">
+      <origin xyz="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/door_handle_tube_30.obj" />
+      </geometry>
+    </collision>
+    <collision name="handle_tube_31">
+      <origin xyz="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/door_handle_tube_31.obj" />
+      </geometry>
+    </collision>
+    <collision name="handle_tube_32">
+      <origin xyz="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/door_handle_tube_32.obj" />
+      </geometry>
+    </collision>
+    <collision name="handle_tube_33">
+      <origin xyz="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/door_handle_tube_33.obj" />
+      </geometry>
+    </collision>
+    <collision name="handle_tube_34">
+      <origin xyz="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/door_handle_tube_34.obj" />
+      </geometry>
+    </collision>
+    <visual name="door_panel">
+      <origin xyz="-0.126 -0.122 0.1355" />
+      <geometry>
+        <mesh filename="meshes/door_door_panel.obj" />
+      </geometry>
+      <material name="door_panel_material">
+        <color rgba="0.88 0.9 0.88 1" />
+      </material>
+    </visual>
+    <visual name="silver_pull">
+      <origin xyz="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/silver_pull.glb" />
+      </geometry>
+    </visual>
+  </link>
+  <joint name="door_slide" type="prismatic">
+    <parent link="case" />
+    <child link="door" />
+    <axis xyz="1 0 0" />
+    <limit lower="0" upper="0.25" effort="25" velocity=".12" />
+    <dynamics damping="1" friction=".15" />
+  </joint>
+</robot>

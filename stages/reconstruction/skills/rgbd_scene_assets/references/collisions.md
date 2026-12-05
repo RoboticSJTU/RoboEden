@@ -1,0 +1,11 @@
+# New Asset Collisions: CuACD Default
+
+Use CuACD 0.1.0 default for new Stage 2 resources. No source-scene colliders, category-specific shells, asset migration or alternate backend. See the [maintained implementation](../../../functions/scene_assets/docs/collision-generation.md).
+
+1. **Rigid:** From the selected metric-local visual, call `start_collision_generation(mesh_path=<absolute-path>)` and poll `get_job`. CLI: `python stages/reconstruction/functions/scripts/generate_collisions.py --mesh <mesh> --output <new-directory>`. This is fixed postprocessing, not another model generation.
+2. **Articulated:** Complete metric link visuals, then call `start_collision_generation(urdf_path=<absolute-path>)`. Use returned files per link in the new URDF. Do not combine across joints or reapply visual origin/scale.
+3. **Fit the rigid-object limit:** Deliver at most 300 convex collision files per rigid object. If generation exceeds the limit, keep the raw output and merge or reshape adjacent collision pieces in a separate copy. Do not simply drop excess files. Keep accepted visuals unchanged unless the visual itself is wrong.
+4. **Review and assemble:** Compare the final collision pieces with the accepted visual at the same pose. Keep container mouths, interiors and handle gaps open wherever the visual is open. At the underside, preserve intended load-bearing contact surfaces; reject a hull that extends below the base or feet and changes [tabletop support](validation.md#tabletop-stability). Reject a hull that caps, fills or bridges usable space; if only the collision is wrong, repair it without altering the visual. Package the reviewed files with relative paths; keep receipts and hashes outside the bundle.
+5. **Articulations:** Run the [physical mobility check](../subskills/articulated-object-urdf/references/mobility.md) on the exported collisions. After a visual geometry edit, regenerate and review only affected assets/links.
+
+Fixed profile: normalized threshold 0.05 (not metric clearance), auto preprocessing at 64, component decomposition and merge, 2 GiB pool with one 8 GiB allocator-OOM retry, no forced part cap. Use `mesh_units="native"` only for an explicit native-coordinate candidate. Apply the same registration scale and pose as its visual, exactly once.

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Simulated Human and Environment"
+  short_description: "Prepare the scene, execute and record commands, and operate requested joints"
+  default_prompt: "Use $scene-demo-agent with the supplied deployment. Start the host, watch public dialogue, answer travel questions without motion, and operate only explicitly requested scene joints. Listen until session: ended or user stop, then give a final reply and end the turn immediately. Do not add checks, outcome reviews or other work."

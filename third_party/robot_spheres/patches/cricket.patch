@@ -1,0 +1,16 @@
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -23,12 +23,7 @@
+   set(ENV{CPM_SOURCE_CACHE} ${CMAKE_CURRENT_SOURCE_DIR}/.cpm-cache)
+ endif()
+ 
+-file(
+-  DOWNLOAD
+-  https://github.com/cpm-cmake/CPM.cmake/releases/download/v0.42.0/CPM.cmake
+-  ${CMAKE_CURRENT_BINARY_DIR}/cmake/CPM.cmake
+-)
+-include(${CMAKE_CURRENT_BINARY_DIR}/cmake/CPM.cmake)
++include(${CMAKE_CURRENT_SOURCE_DIR}/../CPM.cmake)
+ 
+ # Find required packages
+ find_package(PkgConfig REQUIRED)

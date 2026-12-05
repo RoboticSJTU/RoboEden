@@ -1,0 +1,167 @@
+{
+  "schema_version": 1,
+  "visual_mesh": "model.glb",
+  "collision_meshes": [
+    "base_collision.obj",
+    "rim_00_collision.obj",
+    "rim_01_collision.obj",
+    "rim_02_collision.obj",
+    "rim_03_collision.obj",
+    "rim_04_collision.obj",
+    "rim_05_collision.obj",
+    "rim_06_collision.obj",
+    "rim_07_collision.obj",
+    "rim_08_collision.obj",
+    "rim_09_collision.obj",
+    "rim_10_collision.obj",
+    "rim_11_collision.obj",
+    "rim_12_collision.obj",
+    "rim_13_collision.obj",
+    "rim_14_collision.obj",
+    "rim_15_collision.obj",
+    "rim_16_collision.obj",
+    "rim_17_collision.obj",
+    "rim_18_collision.obj",
+    "rim_19_collision.obj",
+    "rim_20_collision.obj",
+    "rim_21_collision.obj",
+    "rim_22_collision.obj",
+    "rim_23_collision.obj",
+    "rim_24_collision.obj",
+    "rim_25_collision.obj",
+    "rim_26_collision.obj",
+    "rim_27_collision.obj",
+    "rim_28_collision.obj",
+    "rim_29_collision.obj",
+    "rim_30_collision.obj",
+    "rim_31_collision.obj",
+    "rim_32_collision.obj",
+    "rim_33_collision.obj",
+    "rim_34_collision.obj",
+    "rim_35_collision.obj",
+    "rim_36_collision.obj",
+    "rim_37_collision.obj",
+    "rim_38_collision.obj",
+    "rim_39_collision.obj",
+    "rim_40_collision.obj",
+    "rim_41_collision.obj",
+    "rim_42_collision.obj",
+    "rim_43_collision.obj",
+    "rim_44_collision.obj",
+    "rim_45_collision.obj",
+    "rim_46_collision.obj",
+    "rim_47_collision.obj",
+    "stem_collision.obj",
+    "peg_1_collision.obj",
+    "peg_2_collision.obj",
+    "peg_3_collision.obj",
+    "peg_4_collision.obj"
+  ],
+  "units": "metres",
+  "origin": "Bottom center of base; +Z up",
+  "total_height_m": 0.28,
+  "base_diameter_m": 0.13,
+  "base_height_m": 0.012,
+  "rim_height_m": 0.015,
+  "stem_diameter_m": 0.025,
+  "peg_count": 4,
+  "pegs": [
+    {
+      "name": "peg_1",
+      "azimuth_deg": 90,
+      "upward_tilt_deg": 25,
+      "length_m": 0.078,
+      "diameter_m": 0.01,
+      "start_m": [
+        3.6739403974420597e-19,
+        0.006,
+        0.224
+      ],
+      "tip_m": [
+        4.6960310684475485e-18,
+        0.0766920073888587,
+        0.25696422441577454
+      ],
+      "direction": [
+        5.549534652183772e-17,
+        0.9063077870366499,
+        0.42261826174069944
+      ]
+    },
+    {
+      "name": "peg_2",
+      "azimuth_deg": 270,
+      "upward_tilt_deg": 25,
+      "length_m": 0.078,
+      "diameter_m": 0.01,
+      "start_m": [
+        -1.1021821192326178e-18,
+        -0.006,
+        0.232
+      ],
+      "tip_m": [
+        -1.4088093205342645e-17,
+        -0.0766920073888587,
+        0.26496422441577455
+      ],
+      "direction": [
+        -1.6648603956551316e-16,
+        -0.9063077870366499,
+        0.42261826174069944
+      ]
+    },
+    {
+      "name": "peg_3",
+      "azimuth_deg": 0,
+      "upward_tilt_deg": 40,
+      "length_m": 0.06,
+      "diameter_m": 0.01,
+      "start_m": [
+        0.006,
+        0.0,
+        0.17
+      ],
+      "tip_m": [
+        0.051962666587138676,
+        0.0,
+        0.20856725658119235
+      ],
+      "direction": [
+        0.766044443118978,
+        0.0,
+        0.6427876096865393
+      ]
+    },
+    {
+      "name": "peg_4",
+      "azimuth_deg": 180,
+      "upward_tilt_deg": 40,
+      "length_m": 0.06,
+      "diameter_m": 0.01,
+      "start_m": [
+        -0.006,
+        7.347880794884119e-19,
+        0.151
+      ],
+      "tip_m": [
+        -0.051962666587138676,
+        6.36359133111005e-18,
+        0.18956725658119233
+      ],
+      "direction": [
+        -0.766044443118978,
+        9.381338752702731e-17,
+        0.6427876096865393
+      ]
+    }
+  ],
+  "body_type_default": "static",
+  "density_kg_m3_for_optional_dynamic_load": 750,
+  "friction": 0.7,
+  "material_appearance": "Uniform walnut-brown satin finish; cylindrical post and flat beveled peg ends.",
+  "contains_mugs": false,
+  "contains_other_props": false,
+  "source": "Original procedural geometry modeled from the user-supplied product reference image.",
+  "dimensions_interpretation": "Only 280 mm overall height and 130 mm base diameter are annotated. Stem and peg diameters, branch lengths, angles, azimuths, offsets, and tray rim are proportional estimates from one perspective image, not measured CAD.",
+  "boundary": "Static rack in pb005. No hanging trajectory, loaded rack stability or autonomous task success is established."
+}

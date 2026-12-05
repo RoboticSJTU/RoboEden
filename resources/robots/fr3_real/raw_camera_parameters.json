@@ -1,0 +1,211 @@
+{
+  "schema_version": 1,
+  "cameras": {
+    "wrist": {
+      "serial_number": "CP0T963000TL",
+      "model": "Orbbec Gemini 335 Developer Kit",
+      "color": {
+        "width": 1920,
+        "height": 1080,
+        "K": [
+          [
+            1034.5318603515625,
+            0,
+            963.6162109375
+          ],
+          [
+            0,
+            1034.4241943359375,
+            537.140869140625
+          ],
+          [
+            0,
+            0,
+            1
+          ]
+        ],
+        "D": [
+          0.005342909134924412,
+          -0.04251527786254883,
+          -0.00011681905743898824,
+          0.00041912440792657435,
+          0.029392283409833908,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "distortion_model": "rational_polynomial",
+        "sdk_distortion_model": "BROWN_CONRADY_K6",
+        "sdk_distortion": {
+          "k1": 0.005342909134924412,
+          "k2": -0.04251527786254883,
+          "p1": -0.00011681905743898824,
+          "p2": 0.00041912440792657435,
+          "k3": 0.029392283409833908,
+          "k4": 0.0,
+          "k5": 0.0,
+          "k6": 0.0
+        }
+      },
+      "native_depth": {
+        "intrinsics": {
+          "fx": 409.64459228515625,
+          "fy": 409.64459228515625,
+          "cx": 422.6750183105469,
+          "cy": 239.00625610351562,
+          "width": 848,
+          "height": 480
+        },
+        "distortion": {
+          "k1": 0.0,
+          "k2": 0.0,
+          "p1": 0.0,
+          "p2": 0.0,
+          "k3": 0.0,
+          "k4": 0.0,
+          "k5": 0.0,
+          "k6": 0.0
+        },
+        "distortion_model": "OBCameraDistortionModel.BROWN_CONRADY",
+        "unit": "SDK PointsFrame coordinates * position_value_scale / 1000 -> meters",
+        "invalid_raw_values": [
+          0,
+          65535
+        ],
+        "raw_unit_to_m": 0.001
+      },
+      "T_color_optical_depth_optical": [
+        [
+          0.9999998211860657,
+          -0.00023932283511385322,
+          0.0005462875124067068,
+          -0.014037640765309334
+        ],
+        [
+          0.00023859646171331406,
+          0.9999991059303284,
+          0.001329331542365253,
+          -8.774607522354927e-06
+        ],
+        [
+          -0.0005466051516123116,
+          -0.001329201040789485,
+          0.9999989867210388,
+          -0.002027821494266391
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "depth_correction_applied": false,
+      "source": "Current active SDK stream profiles; calibration factory parameters verified unchanged",
+      "factory_readback_host_time": 1794383369.116253
+    },
+    "external": {
+      "serial_number": "CP0T96300127",
+      "model": "Orbbec Gemini 335 Developer Kit",
+      "color": {
+        "width": 1920,
+        "height": 1080,
+        "K": [
+          [
+            1038.59619140625,
+            0,
+            961.1904907226562
+          ],
+          [
+            0,
+            1038.3033447265625,
+            539.9838256835938
+          ],
+          [
+            0,
+            0,
+            1
+          ]
+        ],
+        "D": [
+          0.008861307054758072,
+          -0.053851477801799774,
+          -0.0005128867924213409,
+          -0.000175666602444835,
+          0.03600713238120079,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "distortion_model": "rational_polynomial",
+        "sdk_distortion_model": "BROWN_CONRADY_K6",
+        "sdk_distortion": {
+          "k1": 0.008861307054758072,
+          "k2": -0.053851477801799774,
+          "p1": -0.0005128867924213409,
+          "p2": -0.000175666602444835,
+          "k3": 0.03600713238120079,
+          "k4": 0.0,
+          "k5": 0.0,
+          "k6": 0.0
+        }
+      },
+      "native_depth": {
+        "intrinsics": {
+          "fx": 411.39434814453125,
+          "fy": 411.39434814453125,
+          "cx": 421.6812744140625,
+          "cy": 239.3375244140625,
+          "width": 848,
+          "height": 480
+        },
+        "distortion": {
+          "k1": 0.0,
+          "k2": 0.0,
+          "p1": 0.0,
+          "p2": 0.0,
+          "k3": 0.0,
+          "k4": 0.0,
+          "k5": 0.0,
+          "k6": 0.0
+        },
+        "distortion_model": "OBCameraDistortionModel.BROWN_CONRADY",
+        "unit": "SDK PointsFrame coordinates * position_value_scale / 1000 -> meters",
+        "invalid_raw_values": [
+          0,
+          65535
+        ],
+        "raw_unit_to_m": 0.001
+      },
+      "T_color_optical_depth_optical": [
+        [
+          0.9999975562095642,
+          -0.0021037759725004435,
+          0.0006385386222973466,
+          -0.013874071650207043
+        ],
+        [
+          0.0021047829650342464,
+          0.999996542930603,
+          -0.0015802723355591297,
+          -2.5423110855626874e-05
+        ],
+        [
+          -0.0006352118216454983,
+          0.0015816125087440014,
+          0.9999985694885254,
+          -0.0019777861889451742
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "depth_correction_applied": false,
+      "source": "Current active SDK stream profiles; calibration factory parameters verified unchanged",
+      "factory_readback_host_time": 1794383369.1199532
+    }
+  }
+}

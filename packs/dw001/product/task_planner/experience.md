@@ -1,0 +1,17 @@
+For an upright sliding handle, box the projecting stem and a second flat patch of the sliding front. Keep the handle mount and the stationary cabinet outside the front patch. A clear view of the floor behind the moved front helps verify that release and retreat left the basket open.
+
+For a shallow container, use a view that shows the exposed opening, its inner walls and some floor. In an oblique view, a patch of visible floor can lie under an overhang. Use the bounds of the accessible mouth and a separate patch on the upper rim. For a partly filled container, box a clear landing area inside the mouth. Keep the surrounding tabletop outside the opening box so its depth cannot be mistaken for the container floor. The wrist image during withdrawal may show the released item behind a lip that hides it from the external camera after return.
+
+For overlapping shallow dishes, cover the whole upper dish with the target box. A separate contact box on its projecting rim keeps the grasp away from the lower dish.
+
+A curved plate can have little level surface for a small food item. Its raised lip can make shallow-container placement suitable. For an off-center release, box a free part of the inner serving area large enough for the item and select a tight patch of the visible upper lip as the rim hint. A current wrist view facing the dish makes both features easier to identify.
+
+For a bowl on a support, box the complete bowl with `target_hints` to retain its carrying geometry. Use `contact_hints` around a short, exposed near-side rim segment, including the lip and a narrow strip of wall below it. This lets the fingers straddle one wall while keeping clearance from the neighboring dish.
+
+For a horizontal pull bar that projects on two short brackets, use the oblique external view when it shows the gap behind the bar and both bracket ends. Box the full length of the outer grip, from end to end, snugly around its width. The parallel front rail closer to the cabinet moves with the drawer but offers little space behind it for the fingers. If two depth clusters match, switch to the view that separates the grip from the rail. Shrinking a box down to a few pixels of bar changes the available grasp geometry.
+
+Judge drawer travel in the same external camera before and after a pull. Compare the moving front edge to a stationary side post. The wrist camera returns to a slightly different pose and can make a stationary front look displaced. Before picking up a load for an open tray, check that the exposed floor can support its entire footprint and that the hand has a clear path in. A narrow strip of floor below a shelf still leaves the loading area obstructed. Once the floor is exposed, use the camera that shows its boundaries to box the full usable opening beside any existing contents.
+
+For placement on a clear tabletop, box a region large enough to support the whole carried object with room to shift the landing point. If the skill reports `no_observed_table_site`, widen the box over visible free tabletop and allow an off-center landing when the instruction permits.
+
+For an upright plate between rack dividers, box the whole plate and select a short exposed side rim where both fingers can clear the rack. After the lift, check the slot and the gripper in the same view. If the plate shifted in the slot, use its current outline and a newly exposed rim segment for the next grasp.

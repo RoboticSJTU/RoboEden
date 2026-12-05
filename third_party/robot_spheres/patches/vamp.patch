@@ -1,0 +1,23 @@
+--- a/cmake/FetchInitCPM.cmake
++++ b/cmake/FetchInitCPM.cmake
+@@ -1,8 +1,2 @@
+-file(
+-  DOWNLOAD
+-  https://github.com/cpm-cmake/CPM.cmake/releases/download/v0.40.1/CPM.cmake
+-  ${CMAKE_CURRENT_BINARY_DIR}/cmake/CPM.cmake
+-  EXPECTED_HASH SHA256=117cbf2711572f113bab262933eb5187b08cfc06dce0714a1ee94f2183ddc3ec
+-)
+ set(CPM_USE_LOCAL_PACKAGES ON)
+-include(${CMAKE_CURRENT_BINARY_DIR}/cmake/CPM.cmake)
++include(${CMAKE_CURRENT_SOURCE_DIR}/../CPM.cmake)
+--- a/cmake/Python.cmake
++++ b/cmake/Python.cmake
+@@ -7,7 +7,7 @@
+     REQUIRED COMPONENTS Interpreter Development.Module
+     OPTIONAL_COMPONENTS Development.SABIModule)
+ 
+-  CPMAddPackage("gh:wjakob/nanobind#9a25aed8a7edfe60ef9ad1c911e57667bc4916c4")
++  find_package(nanobind CONFIG REQUIRED)
+ 
+   # Check if Python is available
+   if(NOT Python_FOUND)

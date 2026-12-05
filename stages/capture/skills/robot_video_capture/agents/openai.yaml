@@ -1,0 +1,4 @@
+interface:
+  display_name: "Robot Scene Capture"
+  short_description: "Capture reconstruction-ready RGB-D from reachable views"
+  default_prompt: "Use $robot-video-capture. Keep the image upright (roll only); choose pitch and viewing side freely. Use observe_box to reach a starting pose; if planning fails before execution, retry from another angle. Use track_camera to film the overview and enough modeling features for every object. Judge the video, not the positioning preview. Keep the camera parked during demonstrations."

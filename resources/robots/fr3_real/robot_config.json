@@ -1,0 +1,178 @@
+{
+  "schema_version": 1,
+  "robot_id": "fr3_real",
+  "source_urdf": "robot.urdf",
+  "assets": "assets",
+  "cameras": "cameras.json",
+  "provenance": "provenance.json",
+  "root_link": "base",
+  "end_effector": "fr3v2_1_hand_tcp",
+  "gripper_root_link": "fr3v2_1_grasp",
+  "controllable_joint_order": [
+    "fr3v2_1_joint1",
+    "fr3v2_1_joint2",
+    "fr3v2_1_joint3",
+    "fr3v2_1_joint4",
+    "fr3v2_1_joint5",
+    "fr3v2_1_joint6",
+    "fr3v2_1_joint7"
+  ],
+  "simulator_joint_order": [
+    "fr3v2_1_joint1",
+    "fr3v2_1_joint2",
+    "fr3v2_1_joint3",
+    "fr3v2_1_joint4",
+    "fr3v2_1_joint5",
+    "fr3v2_1_joint6",
+    "fr3v2_1_joint7",
+    "fr3v2_1_finger_joint1",
+    "fr3v2_1_finger_joint2"
+  ],
+  "models": {
+    "robot": {
+      "source_urdf": "robot.urdf",
+      "srdf": "robot.srdf"
+    },
+    "gripper": {
+      "source_urdf": "gripper_source.urdf",
+      "srdf": "gripper.srdf"
+    }
+  },
+  "graspgenx_config": "graspgenx/gripper.json",
+  "runtime_integration": {
+    "status": "nominal_source_model_ready",
+    "execution_enabled": false,
+    "native_planning_ready": true,
+    "scope": "Nominal supplied robot geometry and nominal URDF gripper endpoints only. Camera, mount and cabling excluded by user request. No hardware execution.",
+    "missing": [],
+    "approved_scope_exclusions": [
+      "Mounted camera, printed mount and cabling collision geometry intentionally excluded by user request.",
+      "Nominal URDF gripper endpoints used by user request; no physical homing or endpoint calibration claim.",
+      "No hardware driver or real hardware motion enabled.",
+      "Moving-camera exposure-to-joint synchronization remains deployment-specific."
+    ],
+    "simulation_ready": true,
+    "grasping_ready": true,
+    "validation_report": "acceptance.json"
+  },
+  "attachment_collision": {
+    "ignore_gripper": true
+  },
+  "grasping": {
+    "schema_version": 1,
+    "closing_axis": [
+      1,
+      0,
+      0
+    ],
+    "approach_axis": [
+      0,
+      0,
+      1
+    ],
+    "pad_collision_names": [
+      "fr3v2_1_left_pad_collision",
+      "fr3v2_1_right_pad_collision"
+    ],
+    "open": {
+      "fr3v2_1_finger_joint1": 0.04,
+      "fr3v2_1_finger_joint2": 0.04
+    },
+    "close": {
+      "fr3v2_1_finger_joint1": 0.0,
+      "fr3v2_1_finger_joint2": 0.0
+    }
+  },
+  "python_bindings": {
+    "schema_version": 1,
+    "directory": "native/linux-x86_64-cp311",
+    "build_manifest_sha256": "bc8b63a155242ba218cff2607015e0996633cfcd72162f7c846a88a842bc4ba0",
+    "module_name": "_roboeden_vamp_1afd131eb0a78f18",
+    "extension_sha256": "4a618e995a42618c7990b6f7643184ff3ffaa6c1bc8319f17318359ec7eaebfc",
+    "optimization": "1",
+    "scope": "Native VAMP Python bindings verified against published robot_configs; no runtime compilation."
+  },
+  "quality_evidence": [
+    "robot_vamp_build/model/quality.json",
+    "gripper_vamp_build/model/quality.json"
+  ],
+  "pointcloud_self_filter": {
+    "schema_version": 1,
+    "global_extra_margin_m": 0.0085,
+    "quantization_m": 0.0005,
+    "max_extra_margin_m": 0.015,
+    "models": {
+      "robot": {
+        "extra_margin_m": 0.0075,
+        "link_extra_margin_m": {
+          "fr3v2_1_hand": 0.0075,
+          "fr3v2_1_leftfinger": 0.006,
+          "fr3v2_1_link0": 0.0,
+          "fr3v2_1_link1": 0.0,
+          "fr3v2_1_link2": 0.0,
+          "fr3v2_1_link3": 0.0,
+          "fr3v2_1_link4": 0.0,
+          "fr3v2_1_link5": 0.0,
+          "fr3v2_1_link6": 0.0,
+          "fr3v2_1_link7": 0.0,
+          "fr3v2_1_rightfinger": 0.006
+        },
+        "inner_links": [
+          "fr3v2_1_hand",
+          "fr3v2_1_leftfinger",
+          "fr3v2_1_rightfinger"
+        ],
+        "spheres_sha256": "5b97e0bd0548495a494a362ac2cd30df83f32a1d906fb297a6b76e0e2a7364c0",
+        "quality_sha256": "c2e897a87a8bf724cbdcd72b66ca16c24be6ff13f1569b72939e9d0cf6829434"
+      },
+      "gripper": {
+        "extra_margin_m": 0.0085,
+        "link_extra_margin_m": {
+          "fr3v2_1_hand": 0.0085,
+          "fr3v2_1_leftfinger": 0.006,
+          "fr3v2_1_rightfinger": 0.006
+        },
+        "inner_links": [
+          "fr3v2_1_hand",
+          "fr3v2_1_leftfinger",
+          "fr3v2_1_rightfinger"
+        ],
+        "spheres_sha256": "778f9a73eeb762b8f2047c1c742c95ff1bc93fb1f075e91374d51713c883b04c",
+        "quality_sha256": "9cef35fa2849fb4f517c75a5f429c877cfbe6accd615396f7841a1de5fe0225f"
+      }
+    },
+    "scope": "Uniform observation self-filter expansion, added to caller base margin. Maximum across all links of all published robot/gripper models. Sampled coverage reserve; does not change collision radii or certify continuous coverage."
+  },
+  "camera_depth_ranges_m": {
+    "wrist": [
+      0.26,
+      3.0
+    ],
+    "external": [
+      0.26,
+      3.0
+    ]
+  },
+  "depth_range_provenance": {
+    "reference_profile": "../reconstructed_scene_gemini335/libero_panda/robot_config.json",
+    "policy": "User-requested reuse of the previous Orbbec Gemini 335 inclusive optical-Z range in meters. The existing simulator marks out-of-range sensor depth as unknown (zero). Observation-pose planning uses the same bounds with its separate margin; skills apply no additional clipping.",
+    "scope": "Deployment policy only; does not change calibrated intrinsics/extrinsics or establish measured hardware operating limits."
+  },
+  "simulation_collision_meshes": {
+    "fr3v2_1_link5": [
+      "assets/simulation/link5/part_00.stl",
+      "assets/simulation/link5/part_01.stl",
+      "assets/simulation/link5/part_02.stl",
+      "assets/simulation/link5/part_03.stl",
+      "assets/simulation/link5/part_04.stl",
+      "assets/simulation/link5/part_05.stl",
+      "assets/simulation/link5/part_06.stl",
+      "assets/simulation/link5/part_07.stl",
+      "assets/simulation/link5/part_08.stl",
+      "assets/simulation/link5/part_09.stl",
+      "assets/simulation/link5/part_10.stl",
+      "assets/simulation/link5/part_11.stl",
+      "assets/simulation/link5/part_12.stl"
+    ]
+  }
+}

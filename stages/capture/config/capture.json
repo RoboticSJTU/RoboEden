@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "depth_stride": 1,
+  "depth_limit_m": 2.5,
+  "workspace_radius_m": 1.5,
+  "ik_retries": 24,
+  "track_retries": 3,
+  "plan_time_limit_s": 8,
+  "review_timeout_s": 600,
+  "demo_watchdog_wall_s": 300,
+  "camera_name": "wrist",
+  "coordination_directory": "runs/capture_public/coordination",
+  "robot_selection": "robot.toml"
+}

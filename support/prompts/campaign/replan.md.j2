@@ -1,0 +1,3 @@
+Input: pending tasks, active assignments, future_slots, heuristic and scene image. Return choices, not dispatch commands.
+
+Select up to future_slots pending tasks in development order using the recomputed heuristic, reclassified actions, and actual scene image. Choose existing compatible tasks with pairwise disjoint undeveloped edge IDs. {% include 'campaign/replan/guidance.md' %} Active assignments continue. Return JSON with a choices array whose entries have task, reason, and first_step_check.

@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "source_sha256": "4b0fb36726d13a4150c435219e232a1276cb85461be666d7cc32c04d25dbf816",
+  "binary_sha256": "6dc9575d5283400018ff00ab9cb47059797c27c30f24265b6622076110130980",
+  "command": [
+    "g++",
+    "-shared",
+    "-fPIC",
+    "-O3",
+    "-std=c++17",
+    "-mavx2",
+    "-mfma",
+    "-pthread",
+    "-Wno-ignored-attributes",
+    "-I",
+    "../../../../third_party/vamp/src/impl",
+    "-I",
+    "../../../../third_party/robot_spheres/vendor/pdqsort",
+    "-I",
+    "/usr/include/eigen3",
+    "../../../../libraries/grasping/src/roboeden_grasping/native/posed_collision.cpp",
+    "-o",
+    "./posed_collision.so"
+  ],
+  "backend": "VAMP CAPT / AVX2 eight independent query lanes"
+}

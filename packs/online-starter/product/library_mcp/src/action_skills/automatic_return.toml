@@ -1,0 +1,5 @@
+# Operator-owned runtime configuration; Stage 3 agents must not change this file.
+# Radians in the selected robot's controllable_joint_order, excluding fingers.
+# Franka Ready pose: [0, -pi/4, 0, -3*pi/4, 0, pi/2, pi/4].
+arm_joint_positions = [0.0, -0.7853981633974483, 0.0, -2.356194490192345, 0.0, 1.5707963267948966, 0.7853981633974483]
+planning_time_s = 2.0

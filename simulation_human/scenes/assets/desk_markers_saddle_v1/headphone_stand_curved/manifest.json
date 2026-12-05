@@ -1,0 +1,44 @@
+{
+  "id": "headphone_stand_curved",
+  "visual_mesh": "model.glb",
+  "collision_meshes": [
+    "collision_00.obj",
+    "collision_01.obj",
+    "collision_02.obj",
+    "collision_03.obj",
+    "collision_04.obj",
+    "collision_05.obj",
+    "collision_06.obj",
+    "collision_07.obj",
+    "collision_08.obj",
+    "collision_09.obj",
+    "collision_10.obj",
+    "collision_11.obj",
+    "collision_12.obj",
+    "collision_13.obj",
+    "collision_14.obj"
+  ],
+  "units": "metres",
+  "origin": "Horizontal bottom center, +Z up.",
+  "dimensions_m": [
+    0.12,
+    0.23,
+    0.2965
+  ],
+  "bounds_m": [
+    [
+      -0.06,
+      -0.115,
+      0.0
+    ],
+    [
+      0.06,
+      0.115,
+      0.2965
+    ]
+  ],
+  "density_kg_m3": 1100,
+  "friction": 0.75,
+  "source": "Original parametric geometry and materials.",
+  "description": "120 mm foot with a 21 mm post and matching round crossbar with short upturned ends."
+}

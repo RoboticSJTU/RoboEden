@@ -1,0 +1,9 @@
+Select one bundle of tasks to develop in parallel in this scene. The host supplies the nondominated compatible bundles that can fill the most currently vacant seats. Running tasks keep their current seats.
+
+Maximize the three normalized objectives together. Choose the trade-off using the raw values, original task routes, published capabilities, ongoing work and the initial scene image.
+
+- downstream_gain measures projected reuse of newly developed capability families by other pending tasks. The downstream field names those opportunities.
+- simplicity is higher when the bundle needs fewer action steps whose capability families are unpublished.
+- diversity is higher when the unpublished families and methods overlap less within the bundle and against running tasks.
+
+Return only a JSON object with "option_id" and an English "reason". Select exactly one supplied option ID and explain the decisive trade-off using the available evidence.

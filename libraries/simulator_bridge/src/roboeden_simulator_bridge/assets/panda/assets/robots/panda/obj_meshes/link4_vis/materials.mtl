@@ -1,0 +1,33 @@
+# Shared materials matching the bundled robot.urdf visual colors.
+
+newmtl Part__Feature001_001_003_001
+Kd 1.000000 1.000000 1.000000
+Ka 0 0 0
+Ks 0.1 0.1 0.1
+Ns 2.8828125
+d 1
+illum 2
+
+newmtl Part__Feature002_001_003_001
+Kd 1.000000 1.000000 1.000000
+Ka 0 0 0
+Ks 0.1 0.1 0.1
+Ns 2.8828125
+d 1
+illum 2
+
+newmtl Part__Feature003_001_003_001
+Kd 0.250980 0.250980 0.250980
+Ka 0 0 0
+Ks 0.1 0.1 0.1
+Ns 2.8828125
+d 1
+illum 2
+
+newmtl Part__Feature_002_003_001
+Kd 1.000000 1.000000 1.000000
+Ka 0 0 0
+Ks 0.1 0.1 0.1
+Ns 2.8828125
+d 1
+illum 2

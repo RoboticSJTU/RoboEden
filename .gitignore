@@ -1,0 +1,17 @@
+runs/
+.local/
+__pycache__/
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+third_party/GraspGenX/
+third_party/sam3/
+third_party/dinov2/
+third_party/sam-3d-objects/
+third_party/meshoptimizer/
+resources/models/graspgenx/
+resources/models/sam3/
+resources/models/sam3d/
+resources/models/moge/
+third_party/robot_spheres/vendor/
+third_party/robot_spheres/output/

@@ -1,0 +1,380 @@
+{
+  "repository": "https://github.com/KavrakiLab/vamp",
+  "commit": "27cb9b66ebd8d101ce88d330f3b028398afc1cfa",
+  "archive_sha256": "5eca02c3160b0dbca8f12d10f7320c1d162e70ddf60da0ca60ecefcd50bed7a6",
+  "scope": "Vendored runtime/build source and licenses; upstream demo assets and local generated robot headers are excluded. Robot kernels live in robot_configs.",
+  "files": {
+    "CITATION.bib": {
+      "sha256": "65db1b088247687495d02668d2e23bd67bcf58e3bfddb548eb80fa53547d7177",
+      "upstream_sha256": "65db1b088247687495d02668d2e23bd67bcf58e3bfddb548eb80fa53547d7177"
+    },
+    "CMakeLists.txt": {
+      "sha256": "995d6cd571c86df6f84a2dc7be5415849dba1d021e18d8cf345a213689853fce",
+      "upstream_sha256": "6c02ab1f2e770570bbded4cf15e2e4eb8e5da17deb364ce0d6c1d8982c11ec11"
+    },
+    "LICENSE.txt": {
+      "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+      "upstream_sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+    },
+    "README.md": {
+      "sha256": "cdfc0f9a079413a9f9ae570198fd86ad25b6cb3e7500347f09bdda34b382c159",
+      "upstream_sha256": "cdfc0f9a079413a9f9ae570198fd86ad25b6cb3e7500347f09bdda34b382c159"
+    },
+    "cmake/CompilerSettings.cmake": {
+      "sha256": "8d39876c0e805df5fd1b887e4c8a1eafe444d182929fca7bb2734c60ede25800",
+      "upstream_sha256": "8d39876c0e805df5fd1b887e4c8a1eafe444d182929fca7bb2734c60ede25800"
+    },
+    "cmake/Dependencies.cmake": {
+      "sha256": "8240f10f8de42d3842c97e1d41e2a70c2c87036f100f20be51a0ca1c8cf62bbb",
+      "upstream_sha256": "8240f10f8de42d3842c97e1d41e2a70c2c87036f100f20be51a0ca1c8cf62bbb"
+    },
+    "cmake/EmscriptenBuild.cmake": {
+      "sha256": "aff64c253359502cd417717632c0fe8790b69d04d829f85c08c830a232a35dcb",
+      "upstream_sha256": "aff64c253359502cd417717632c0fe8790b69d04d829f85c08c830a232a35dcb"
+    },
+    "cmake/FetchInitCPM.cmake": {
+      "sha256": "0e61ea313661bf5d30448671b93024c70ea59473be6c75f67ae01cc04bd30b40",
+      "upstream_sha256": "e894f5342cb359e9b38bd7e440cb8d412172ce7b72905f84551d85f67b0ff08b"
+    },
+    "cmake/Python.cmake": {
+      "sha256": "fb7855de9eaf09c6bed6c8dc8a8181b19290463362b09cae3fab545ac46fe763",
+      "upstream_sha256": "d3b970d3691743e768e88606619d6a8ee2b61e2cb8f84b18fffb11effe8c4e57"
+    },
+    "cmake/macros.cmake": {
+      "sha256": "99ac9e4cf811655475918b6c5bb2c3b7e8d982dd6323b33ecbb2dcc42d5b882f",
+      "upstream_sha256": "99ac9e4cf811655475918b6c5bb2c3b7e8d982dd6323b33ecbb2dcc42d5b882f"
+    },
+    "cmake/vampConfig.cmake.in": {
+      "sha256": "91274965e42426b7bae9be635a708de7adf8e25607d5b5c940683c32def5755c",
+      "upstream_sha256": "91274965e42426b7bae9be635a708de7adf8e25607d5b5c940683c32def5755c"
+    },
+    "cmake/vamp_coreConfig.cmake.in": {
+      "sha256": "c928c329f9d4babd998c1c138eda14b8fc3674fffab73ec5d275faaa6aa7a5f9",
+      "upstream_sha256": "c928c329f9d4babd998c1c138eda14b8fc3674fffab73ec5d275faaa6aa7a5f9"
+    },
+    "licenses/SIMDxorshift/LICENSE": {
+      "sha256": "b40930bbcf80744c86c46a12bc9da056641d722716c378f5659b9e555ef833e1",
+      "upstream_sha256": "b40930bbcf80744c86c46a12bc9da056641d722716c378f5659b9e555ef833e1"
+    },
+    "licenses/nanobind/LICENSE": {
+      "sha256": "f305091a4e57805870b217a28ea4b1f16610eece8457d2370f822a9696b75836",
+      "upstream_sha256": "f305091a4e57805870b217a28ea4b1f16610eece8457d2370f822a9696b75836"
+    },
+    "licenses/nigh/LICENSE": {
+      "sha256": "660d028e066230d9be255723a242bcbf74558f280bf2f919af8adfc46a1733d4",
+      "upstream_sha256": "660d028e066230d9be255723a242bcbf74558f280bf2f919af8adfc46a1733d4"
+    },
+    "licenses/pdqsort/license.txt": {
+      "sha256": "323fc18e35fcf058d69d684022ef844f206cb8fefb2bac1298fa1767e0b9ae38",
+      "upstream_sha256": "323fc18e35fcf058d69d684022ef844f206cb8fefb2bac1298fa1767e0b9ae38"
+    },
+    "pyproject.toml": {
+      "sha256": "87902231395314947f048f7c9765975b250170517160a5a288f86073a8bcc8bd",
+      "upstream_sha256": "87902231395314947f048f7c9765975b250170517160a5a288f86073a8bcc8bd"
+    },
+    "src/impl/vamp/bindings/python/environment.cc": {
+      "sha256": "491879f572b4a9ccfdb9abd1cd032e62aeb8676fecd50581a2e5f07159c12ca2",
+      "upstream_sha256": "6506ef3e02488e9732698c78290ff5f857e6cbb3191f1c810276f6bc90686f66"
+    },
+    "src/impl/vamp/bindings/python/init.hh.in": {
+      "sha256": "8cb5940099b8d6632d4596660b3f8903f0b493a42eb7dcd0f8ad69a0918782f1",
+      "upstream_sha256": "8cb5940099b8d6632d4596660b3f8903f0b493a42eb7dcd0f8ad69a0918782f1"
+    },
+    "src/impl/vamp/bindings/python/python.cc.in": {
+      "sha256": "27d0fc3dd365b3ed7802d657066d849a5b9acf0e65007bad8504554f30144f2b",
+      "upstream_sha256": "27d0fc3dd365b3ed7802d657066d849a5b9acf0e65007bad8504554f30144f2b"
+    },
+    "src/impl/vamp/bindings/python/robot.cc.in": {
+      "sha256": "51c5ac6df700c8d43ef648efba221759565369c0566828b80d3b755a9107c180",
+      "upstream_sha256": "51c5ac6df700c8d43ef648efba221759565369c0566828b80d3b755a9107c180"
+    },
+    "src/impl/vamp/bindings/python/robot_helper.hh": {
+      "sha256": "93bfd17c7fd084b29ce7485f742c834e745cb12907bc4897ee2fb9434bef289b",
+      "upstream_sha256": "94fc1ad70699987dbce277c47c0eea4db0dddba6e57f12bc17e1544d11c29feb"
+    },
+    "src/impl/vamp/bindings/python/settings.cc": {
+      "sha256": "106ce9c9cf8ea02237f982d340415232c057b76f3d036ebd01dd9347f8208b9f",
+      "upstream_sha256": "106ce9c9cf8ea02237f982d340415232c057b76f3d036ebd01dd9347f8208b9f"
+    },
+    "src/impl/vamp/bindings/wasm/bindings.cc.in": {
+      "sha256": "a54a2870886ae6fa5e397a287751be1ce52e28894aa1378dc9d1ff4b1598fb05",
+      "upstream_sha256": "a54a2870886ae6fa5e397a287751be1ce52e28894aa1378dc9d1ff4b1598fb05"
+    },
+    "src/impl/vamp/bindings/wasm/robot_helper.hh": {
+      "sha256": "b848b6d599b078986df0ccd7e5cc4027c3af4e57b8cbabacf055efb0c8bbf804",
+      "upstream_sha256": "b848b6d599b078986df0ccd7e5cc4027c3af4e57b8cbabacf055efb0c8bbf804"
+    },
+    "src/impl/vamp/collision/attachments.hh": {
+      "sha256": "4d4060793a584d6b3454812cac7413d48ff292e0c9727d0da287208310c430d5",
+      "upstream_sha256": "4d4060793a584d6b3454812cac7413d48ff292e0c9727d0da287208310c430d5"
+    },
+    "src/impl/vamp/collision/capt.hh": {
+      "sha256": "125ce43f1fcb67f10a430cbd3c1b4f6484a337d091599833b79683bb27e6ee58",
+      "upstream_sha256": "ec37c0fbc7290a291b300058ccf07bf141a31b90b721cb5d84ea4bc0797f5b3e"
+    },
+    "src/impl/vamp/collision/environment.hh": {
+      "sha256": "ef5bb0860c91db64daf1c6bc09d34b5fff06783c315642ab015a5c03365f5541",
+      "upstream_sha256": "ef5bb0860c91db64daf1c6bc09d34b5fff06783c315642ab015a5c03365f5541"
+    },
+    "src/impl/vamp/collision/factory.hh": {
+      "sha256": "95b3d6e9d2623f14c86438c67421d1078558a3a5a88afcfc4be6da3cb49481ba",
+      "upstream_sha256": "95b3d6e9d2623f14c86438c67421d1078558a3a5a88afcfc4be6da3cb49481ba"
+    },
+    "src/impl/vamp/collision/filter.hh": {
+      "sha256": "bf54e4fd7c77bd6525f3c05d453169b5cf1440a4c3dce312cb3e968d9c0c1d44",
+      "upstream_sha256": "bf54e4fd7c77bd6525f3c05d453169b5cf1440a4c3dce312cb3e968d9c0c1d44"
+    },
+    "src/impl/vamp/collision/gjk.hh": {
+      "sha256": "e1c2711c9f1270c98695f53e5e874f086e4dcdbbfe073565284b7ea861df3a81",
+      "upstream_sha256": "e1c2711c9f1270c98695f53e5e874f086e4dcdbbfe073565284b7ea861df3a81"
+    },
+    "src/impl/vamp/collision/math.hh": {
+      "sha256": "16d739516847ca3fd738eb814f7d61f567a31224d9dd491629c9ce5fe0b2d835",
+      "upstream_sha256": "16d739516847ca3fd738eb814f7d61f567a31224d9dd491629c9ce5fe0b2d835"
+    },
+    "src/impl/vamp/collision/polytope_convert.hh": {
+      "sha256": "5caa2fa37d23c4a8875f223fe73a2ed576b7094bf790934385b8cc0232268f11",
+      "upstream_sha256": "5caa2fa37d23c4a8875f223fe73a2ed576b7094bf790934385b8cc0232268f11"
+    },
+    "src/impl/vamp/collision/shapes.hh": {
+      "sha256": "fe501b43cff783202cd457f8846777ffb099369259807a3909c03cc6b7120ff3",
+      "upstream_sha256": "fe501b43cff783202cd457f8846777ffb099369259807a3909c03cc6b7120ff3"
+    },
+    "src/impl/vamp/collision/shapes_iostream.hh": {
+      "sha256": "55e3f8a1d1234135dae3ffdf34affbcf901041edf293a4cbd6cc69f43ffa90ec",
+      "upstream_sha256": "55e3f8a1d1234135dae3ffdf34affbcf901041edf293a4cbd6cc69f43ffa90ec"
+    },
+    "src/impl/vamp/collision/sphere_capsule.hh": {
+      "sha256": "fbb4e316521d495d538e815d48761c250de702cba97398dcb5f67308a035047f",
+      "upstream_sha256": "fbb4e316521d495d538e815d48761c250de702cba97398dcb5f67308a035047f"
+    },
+    "src/impl/vamp/collision/sphere_cuboid.hh": {
+      "sha256": "99964cf84ab4dc7a7c9f46a47f947a85ef82742d13fb3cf348598f17de00df14",
+      "upstream_sha256": "99964cf84ab4dc7a7c9f46a47f947a85ef82742d13fb3cf348598f17de00df14"
+    },
+    "src/impl/vamp/collision/sphere_heightfield.hh": {
+      "sha256": "80c434b746d1dd4457363a74ba8a01b709f85cac3722a04818e6913f3f8fc706",
+      "upstream_sha256": "80c434b746d1dd4457363a74ba8a01b709f85cac3722a04818e6913f3f8fc706"
+    },
+    "src/impl/vamp/collision/sphere_polytope.hh": {
+      "sha256": "016b3eb2450b4ea715603100343b2a5240c5386fc56870479264d6292fdea471",
+      "upstream_sha256": "016b3eb2450b4ea715603100343b2a5240c5386fc56870479264d6292fdea471"
+    },
+    "src/impl/vamp/collision/sphere_sphere.hh": {
+      "sha256": "df355fa2d6efe370ec1855d68581084cbb0bb67999e2e006bbc135bce4cf7fb3",
+      "upstream_sha256": "df355fa2d6efe370ec1855d68581084cbb0bb67999e2e006bbc135bce4cf7fb3"
+    },
+    "src/impl/vamp/collision/validity.hh": {
+      "sha256": "309c3746020019511b8db922d76865b13a6dab14d43d105177164967ef6dfc0e",
+      "upstream_sha256": "168f82942152c04ec2ff54fc797f9ea2d4098907eb190a52ca18e75c886b455d"
+    },
+    "src/impl/vamp/constants.hh": {
+      "sha256": "6e8fe440b748e1aef07286dcb149b3368172fe95697105564a1c962110fc0975",
+      "upstream_sha256": "6e8fe440b748e1aef07286dcb149b3368172fe95697105564a1c962110fc0975"
+    },
+    "src/impl/vamp/planning/aorrtc.hh": {
+      "sha256": "1617ce1174a3d82672447e09ba9717eba6b4b52d4df6c711406bf0c20032726f",
+      "upstream_sha256": "1617ce1174a3d82672447e09ba9717eba6b4b52d4df6c711406bf0c20032726f"
+    },
+    "src/impl/vamp/planning/aorrtc_settings.hh": {
+      "sha256": "52da49b1673a8284d173ee969b6ccea79f44e2815578650b4cc570cf2f90320f",
+      "upstream_sha256": "52da49b1673a8284d173ee969b6ccea79f44e2815578650b4cc570cf2f90320f"
+    },
+    "src/impl/vamp/planning/aox_nn.hh": {
+      "sha256": "329f9c1351e9af12f42a7b56e4b3c6e7631ccd0c68060a9c85bd58abb994cccf",
+      "upstream_sha256": "329f9c1351e9af12f42a7b56e4b3c6e7631ccd0c68060a9c85bd58abb994cccf"
+    },
+    "src/impl/vamp/planning/fcit.hh": {
+      "sha256": "ec81487e5387f2ceba18f23fde75f66217660abab8556b5263085fe9e2693d19",
+      "upstream_sha256": "ec81487e5387f2ceba18f23fde75f66217660abab8556b5263085fe9e2693d19"
+    },
+    "src/impl/vamp/planning/grrtstar.hh": {
+      "sha256": "9aa144f649b6e477ddceb4366abb470ebd857ce86f31c20d31b91a559c44138e",
+      "upstream_sha256": "9aa144f649b6e477ddceb4366abb470ebd857ce86f31c20d31b91a559c44138e"
+    },
+    "src/impl/vamp/planning/grrtstar_settings.hh": {
+      "sha256": "f61f3dc02ebf1e4c8f93f9c281f397bee705cb911e4eeed7b54f58530118bbcd",
+      "upstream_sha256": "f61f3dc02ebf1e4c8f93f9c281f397bee705cb911e4eeed7b54f58530118bbcd"
+    },
+    "src/impl/vamp/planning/nn.hh": {
+      "sha256": "6b006c62ebb661f887582d3ec8493d99b1b05b79d9a31f58e6def2b3f0d4472a",
+      "upstream_sha256": "6b006c62ebb661f887582d3ec8493d99b1b05b79d9a31f58e6def2b3f0d4472a"
+    },
+    "src/impl/vamp/planning/phs.hh": {
+      "sha256": "accfad2801be71b17e69c8015743bf544ef34cb7696054b2a94bd6d2df0dc29d",
+      "upstream_sha256": "accfad2801be71b17e69c8015743bf544ef34cb7696054b2a94bd6d2df0dc29d"
+    },
+    "src/impl/vamp/planning/plan.hh": {
+      "sha256": "d003ef4d6dcbddef3e68f8b3f40595790f78b6e24627ec26ee13a3dc7357737c",
+      "upstream_sha256": "d003ef4d6dcbddef3e68f8b3f40595790f78b6e24627ec26ee13a3dc7357737c"
+    },
+    "src/impl/vamp/planning/prm.hh": {
+      "sha256": "6b361bca94f0f3292413d578f546a27be963e6609f47cf0d7839957ee706ed14",
+      "upstream_sha256": "6b361bca94f0f3292413d578f546a27be963e6609f47cf0d7839957ee706ed14"
+    },
+    "src/impl/vamp/planning/roadmap.hh": {
+      "sha256": "fe5b18a591d0bd52336c6f0857d077aa641f5bab72a7706d5e422d4f700dde97",
+      "upstream_sha256": "fe5b18a591d0bd52336c6f0857d077aa641f5bab72a7706d5e422d4f700dde97"
+    },
+    "src/impl/vamp/planning/rrtc.hh": {
+      "sha256": "916e91a00c19920d42b471dae3a7fc86f0e3ea872582036f7985c19d94c2a7a6",
+      "upstream_sha256": "916e91a00c19920d42b471dae3a7fc86f0e3ea872582036f7985c19d94c2a7a6"
+    },
+    "src/impl/vamp/planning/rrtc_settings.hh": {
+      "sha256": "6d70d536e23747a50ccbe8a4652a018ff7f59a20c80b1090acd433848ccf07bc",
+      "upstream_sha256": "6d70d536e23747a50ccbe8a4652a018ff7f59a20c80b1090acd433848ccf07bc"
+    },
+    "src/impl/vamp/planning/simplify.hh": {
+      "sha256": "3ff058841283410385feff04dedafe5ad96aa38f346225d8d8898fa491cd35eb",
+      "upstream_sha256": "3ff058841283410385feff04dedafe5ad96aa38f346225d8d8898fa491cd35eb"
+    },
+    "src/impl/vamp/planning/simplify_settings.hh": {
+      "sha256": "585e4e216743ef90f0162f61c00529d4e2a530542946f5f887713d0db7ae55c5",
+      "upstream_sha256": "585e4e216743ef90f0162f61c00529d4e2a530542946f5f887713d0db7ae55c5"
+    },
+    "src/impl/vamp/planning/utils.hh": {
+      "sha256": "4c309b69d8d3a7f6c25ff07b9eb51a4d97db119c74bf0fa6467d974bbcb24422",
+      "upstream_sha256": "4c309b69d8d3a7f6c25ff07b9eb51a4d97db119c74bf0fa6467d974bbcb24422"
+    },
+    "src/impl/vamp/planning/validate.hh": {
+      "sha256": "8ca23aa46a1a5ffc6b741b135779e74210c99a13a09b69b9ab18c8ad9a54388d",
+      "upstream_sha256": "8ca23aa46a1a5ffc6b741b135779e74210c99a13a09b69b9ab18c8ad9a54388d"
+    },
+    "src/impl/vamp/random/distribution.hh": {
+      "sha256": "fe4e8b6b467da12f74a69b8e30e59def9c8aad7fdfd34b49d1002fc5560a9bc3",
+      "upstream_sha256": "fe4e8b6b467da12f74a69b8e30e59def9c8aad7fdfd34b49d1002fc5560a9bc3"
+    },
+    "src/impl/vamp/random/halton.hh": {
+      "sha256": "f1762a682d84b435d6e28c82adedd0be28928ecd0d7391cb32f9a6772f6355f4",
+      "upstream_sha256": "f1762a682d84b435d6e28c82adedd0be28928ecd0d7391cb32f9a6772f6355f4"
+    },
+    "src/impl/vamp/random/rng.hh": {
+      "sha256": "c521926a2432abf0edff9da33062ce1849db9165e9c4566d5d72f36d1eb92c50",
+      "upstream_sha256": "c521926a2432abf0edff9da33062ce1849db9165e9c4566d5d72f36d1eb92c50"
+    },
+    "src/impl/vamp/random/xorshift.hh": {
+      "sha256": "db8720ce9943de90fb8305dd82f99c299454694b56490b17b0a1e66c997c627b",
+      "upstream_sha256": "db8720ce9943de90fb8305dd82f99c299454694b56490b17b0a1e66c997c627b"
+    },
+    "src/impl/vamp/robots/baxter.hh": {
+      "sha256": "125e2124e1c44e7be94a16ad13827d260af68c8702fc55f53d013c87b7e9167c",
+      "upstream_sha256": "125e2124e1c44e7be94a16ad13827d260af68c8702fc55f53d013c87b7e9167c"
+    },
+    "src/impl/vamp/robots/fetch.hh": {
+      "sha256": "1f3d80e407c2d3d8ca66c0739ffbd167b5bdc3c795b61a027680d91ffd2a4247",
+      "upstream_sha256": "1f3d80e407c2d3d8ca66c0739ffbd167b5bdc3c795b61a027680d91ffd2a4247"
+    },
+    "src/impl/vamp/robots/panda.hh": {
+      "sha256": "5f3b744a01b248452cf88f01e686fec10b6e4d5adbc40a6b252bb6fb30ff2232",
+      "upstream_sha256": "5f3b744a01b248452cf88f01e686fec10b6e4d5adbc40a6b252bb6fb30ff2232"
+    },
+    "src/impl/vamp/robots/sphere.hh": {
+      "sha256": "d9ccd46daf19c0f555d984770d404f11d4e958934bf1754c6f4af14de28af5f5",
+      "upstream_sha256": "d9ccd46daf19c0f555d984770d404f11d4e958934bf1754c6f4af14de28af5f5"
+    },
+    "src/impl/vamp/robots/ur5.hh": {
+      "sha256": "10735d316494f465f7e8a3f98a2395d88566add0ae69b64071c1ca3c5984c1b6",
+      "upstream_sha256": "10735d316494f465f7e8a3f98a2395d88566add0ae69b64071c1ca3c5984c1b6"
+    },
+    "src/impl/vamp/utils.hh": {
+      "sha256": "4cf63b3fd1e93a253ca82cf5ab84ec48db7bdf097b1ca09144298c7149b88730",
+      "upstream_sha256": "4cf63b3fd1e93a253ca82cf5ab84ec48db7bdf097b1ca09144298c7149b88730"
+    },
+    "src/impl/vamp/vector.hh": {
+      "sha256": "f5ef8d7ba7580359b9b96f2b56c606381cc6dd8cca05d4b084bae50db7a651a6",
+      "upstream_sha256": "f5ef8d7ba7580359b9b96f2b56c606381cc6dd8cca05d4b084bae50db7a651a6"
+    },
+    "src/impl/vamp/vector/eigen.hh": {
+      "sha256": "77cec02ceb5d63d934277dbc5227e9b9199ebc4ad4dfafc57d873f453af4261d",
+      "upstream_sha256": "77cec02ceb5d63d934277dbc5227e9b9199ebc4ad4dfafc57d873f453af4261d"
+    },
+    "src/impl/vamp/vector/interface.hh": {
+      "sha256": "d109018b68071ed2d523e58fb6d621b68a82bf5fb88ea8c02e8803c12e41729c",
+      "upstream_sha256": "d109018b68071ed2d523e58fb6d621b68a82bf5fb88ea8c02e8803c12e41729c"
+    },
+    "src/impl/vamp/vector/isa/avx.hh": {
+      "sha256": "70e2171072d86da0200f97bcf95e04baec50316b83d261093ef3637e08d77ed8",
+      "upstream_sha256": "70e2171072d86da0200f97bcf95e04baec50316b83d261093ef3637e08d77ed8"
+    },
+    "src/impl/vamp/vector/isa/neon.hh": {
+      "sha256": "189fb28bb2a63d2fea63452ec026ac788698f56516f8aa0429b48d302940a13f",
+      "upstream_sha256": "189fb28bb2a63d2fea63452ec026ac788698f56516f8aa0429b48d302940a13f"
+    },
+    "src/impl/vamp/vector/isa/wasm.hh": {
+      "sha256": "1919e42389ad1b2247c460d9b76bc94948b3f830f9aadf5e143457fae95e04b0",
+      "upstream_sha256": "1919e42389ad1b2247c460d9b76bc94948b3f830f9aadf5e143457fae95e04b0"
+    },
+    "src/impl/vamp/vector/math.hh": {
+      "sha256": "a3158a7a289eec33196b8ed02f3f6dcd8440d43db9a64c48ed642655a4444b62",
+      "upstream_sha256": "a3158a7a289eec33196b8ed02f3f6dcd8440d43db9a64c48ed642655a4444b62"
+    },
+    "src/impl/vamp/vector/utils.hh": {
+      "sha256": "07667f4c028b7e2215f401d3166ff72901c6a18586ed2c06d71c13a6af4fe337",
+      "upstream_sha256": "07667f4c028b7e2215f401d3166ff72901c6a18586ed2c06d71c13a6af4fe337"
+    },
+    "src/vamp/__init__.py": {
+      "sha256": "0a082fe9b8b388992765128e713d5f0bad16219dd486c206727ab9224e50e99b",
+      "upstream_sha256": "0a082fe9b8b388992765128e713d5f0bad16219dd486c206727ab9224e50e99b"
+    },
+    "src/vamp/__init__.pyi": {
+      "sha256": "8bcca39ebd43a69ddcff2bee8fae5fb26c33efb4f0701df9e15bb314fdda556c",
+      "upstream_sha256": "8bcca39ebd43a69ddcff2bee8fae5fb26c33efb4f0701df9e15bb314fdda556c"
+    },
+    "src/vamp/_core/__init__.py": {
+      "sha256": "e23478d3d7d1ba378eb693bb4c09b65561aea762401faadf4daa966dafffd0eb",
+      "upstream_sha256": "e23478d3d7d1ba378eb693bb4c09b65561aea762401faadf4daa966dafffd0eb"
+    },
+    "src/vamp/constants.py": {
+      "sha256": "c65d02996944de42e7c584af710632568d5c169cc4ae4094876b7136ff1e86f0",
+      "upstream_sha256": "c65d02996944de42e7c584af710632568d5c169cc4ae4094876b7136ff1e86f0"
+    },
+    "src/vamp/constants.pyi": {
+      "sha256": "4284b1f66fc69aa60af7b427030f73d7466a7f65972c34817d9dfa02f4cea6b6",
+      "upstream_sha256": "4284b1f66fc69aa60af7b427030f73d7466a7f65972c34817d9dfa02f4cea6b6"
+    },
+    "src/vamp/disable_rendering.py": {
+      "sha256": "794ecd8a3daa9c31f534c12f9d0de437f812ec2e6846b7fc537394ca983ee4da",
+      "upstream_sha256": "794ecd8a3daa9c31f534c12f9d0de437f812ec2e6846b7fc537394ca983ee4da"
+    },
+    "src/vamp/disable_rendering.pyi": {
+      "sha256": "95c037c9e2aac5a34efb4491e6f28af4984a8853afa80cd231daf332e1335714",
+      "upstream_sha256": "95c037c9e2aac5a34efb4491e6f28af4984a8853afa80cd231daf332e1335714"
+    },
+    "src/vamp/pointcloud.py": {
+      "sha256": "c5ad6c59b311416b7d2fc7d8ff296becb56406109eb96ada3d351f6d6e1f8127",
+      "upstream_sha256": "c5ad6c59b311416b7d2fc7d8ff296becb56406109eb96ada3d351f6d6e1f8127"
+    },
+    "src/vamp/pybullet_interface.py": {
+      "sha256": "5ea05e092b7fdb618dfbfe0860dfd75ea7165feae67d3db6141c1fa9e1c4872f",
+      "upstream_sha256": "5ea05e092b7fdb618dfbfe0860dfd75ea7165feae67d3db6141c1fa9e1c4872f"
+    },
+    "src/vamp/pybullet_interface.pyi": {
+      "sha256": "2ac187a6a0a58a2059821dc0dc2bcdb0a08376872958c5c43eba4bf4387c0aeb",
+      "upstream_sha256": "2ac187a6a0a58a2059821dc0dc2bcdb0a08376872958c5c43eba4bf4387c0aeb"
+    },
+    "src/vamp/redirect_stream.py": {
+      "sha256": "76ecbcedd0769d272672572d6b65f8763877bb767486a4e6284bee2f1b2b5fa3",
+      "upstream_sha256": "76ecbcedd0769d272672572d6b65f8763877bb767486a4e6284bee2f1b2b5fa3"
+    },
+    "src/vamp/redirect_stream.pyi": {
+      "sha256": "0f48e732f5a14cf7e84e005bfefc33a8cb2dcc96e3dceaa0fa25172f85848cd3",
+      "upstream_sha256": "0f48e732f5a14cf7e84e005bfefc33a8cb2dcc96e3dceaa0fa25172f85848cd3"
+    },
+    "src/vamp/transformations.py": {
+      "sha256": "4081dae6805baefc0e1c378fe2d215c3eabc6be037e80103472dbc0cdb693885",
+      "upstream_sha256": "4081dae6805baefc0e1c378fe2d215c3eabc6be037e80103472dbc0cdb693885"
+    },
+    "src/vamp/transformations.pyi": {
+      "sha256": "3938680a7f920c76392196c40404b5ab020efc7dccafa0350cda830ab7467f08",
+      "upstream_sha256": "3938680a7f920c76392196c40404b5ab020efc7dccafa0350cda830ab7467f08"
+    },
+    "src/vamp/typing.py": {
+      "sha256": "9f5187b5a338fe0b5b4f89eff65f5ea92bdb85f3a2222d5049b73dc6f1db5952",
+      "upstream_sha256": "9f5187b5a338fe0b5b4f89eff65f5ea92bdb85f3a2222d5049b73dc6f1db5952"
+    },
+    "src/vamp/typing.pyi": {
+      "sha256": "b979f14145080c31c29030dc2584bf5031c1efa308d53158c6427e41eef26357",
+      "upstream_sha256": "b979f14145080c31c29030dc2584bf5031c1efa308d53158c6427e41eef26357"
+    }
+  }
+}

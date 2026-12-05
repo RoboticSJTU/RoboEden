@@ -1,0 +1,455 @@
+<!-- roboeden:human-review-report -->
+<!doctype html>
+<html lang="zh-CN">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RoboEden · 联合生成状态图</title>
+<style>{% include 'region_viewer.css' %}
+.tree-caption{font-weight:650;fill:#25425a;stroke:#fff;stroke-width:3;paint-order:stroke;pointer-events:none}
+{% if report_kind=="supervisor" %}
+.edge[data-status="paused"] .edge-line{stroke-dasharray:2 4}
+.edge[data-status="active"] .edge-line{stroke-width:4px}
+.edge[data-status="accepted"],.node[data-status="accepted"]{opacity:.32}
+.node[data-status="active"] .region-circle{stroke-width:3px}
+.legend-item[data-status="active"] .legend-name{font-weight:750}.legend-item[data-status="accepted"] label{opacity:.45}
+.edge.developing .edge-line{stroke:#c62407!important;stroke-width:5px!important;stroke-dasharray:9 3;filter:drop-shadow(0 0 2px #fff)}
+.edge.developing{opacity:1!important}#live-work{background:#fff1df;border-left:5px solid #c62407;padding:.55em}#live-work button{margin:.2em}
+{% endif %}</style></head>
+<body><main>
+<header class="app-header"><div><div class="header-title"><h1>联合生成状态图</h1><span class="badge">共同词表 · 补全前</span></div><p class="header-subtitle"><span id="layout-key">箭头表示动作</span> · {% if report_kind == "supervisor" %}<a href="index.html">总监工监控</a>{% elif report_kind == "sequence" %}<a href="{{ sequence_source|default('') }}validation.json">符号验证结果</a>{% else %}<a href="index.html">验证结果与未纳入项</a>{% endif %}</p></div><div class="scene-control"><label for="scene-select">场景</label><select id="scene-select"></select></div></header><p style="padding:12px;background:#fff4d6;border-radius:8px">
+{% if report_kind == "supervisor" %}仅显示本轮开发任务；已被其他任务覆盖、或初始状态已满足的任务不显示。任务编号与监控页一致。{% elif report_kind == "sequence" %}从锁定的 Imagine 清单生成；每条路径从同一场景起点出发。图表示符号状态转移，不是机器人执行记录。<a href="{{ sequence_source|default('') }}state_graphs.json">图数据</a> · <a href="{{ sequence_source|default('') }}tasks.json">任务清单</a> · <a href="{{ sequence_source|default('') }}joint_generation/{{ scenes[0].scene_id }}/response.json">MCP 生成结果</a> · <a href="{{ sequence_source|default('') }}joint_generation/{{ scenes[0].scene_id }}/conversation.jsonl">完整可见对话</a>
+{% elif report_kind == "design" %}本次运行场景输入（图片、机器人状态及所选配置） → 任务想象 → 共用词表联合 sequence → 验证 → 包含图。未运行额外结果扩展或图补全。无效任务不进入图；符号验证不代表物理执行。<a href="index.html">完整验证与未纳入项</a> · <a href="priority.html">Operator 清单</a>
+{% elif report_kind == "assembly" %}{% if development %}开发规划模式：完整路径以执行假设成立为前提；假设及验证方式见任务总览。{% endif %}本报告按完整场景组装已有运行结果；未调用模型，未扩展额外结果或补全图。无效与失败项保留于总览。<a href="index.html">全部任务与验证</a> · <a href="priority.html">Operator 清单</a> · <a href="assembly_manifest.json">组装来源</a>
+{% else %}联合生成试验：{{ failed_scenes }} 个场景未通过全部联合验证；{{ excluded_count }} 个无效任务未纳入图；{{ failed_reviews }} 次额外结果审查错误；{{ limited_reviews }} 次结果受共同词表限制。离线抽样另发现 {{ semantic_count }} 项文字与公式表达缺口。<a href="index.html">查看逐场景依据与原始输出</a>。图中路径仅经符号检查，非物理执行证明。{% endif %}</p>
+
+{% if report_kind=="supervisor" %}<div id="live-work" role="status">正在读取开发中的动作…</div>{% endif %}
+<div class="workspace">
+<aside class="legend"><section class="scene-info"><img id="scene-image" alt="第三视角场景图片"><div><h2 id="scene-title"></h2><p id="scene-stats" class="stats"></p></div><div class="scene-meta"><span id="overall"></span><br>谓词统一 · 相同状态合并 · subset 包含</div></section><div class="side-title">任务<span>颜色区分任务</span></div><div class="legend-tools"><button id="show-all">全部任务总览</button><button id="hide-all">清空选择</button></div><div id="legend"></div></aside>
+<div class="viewport">
+<div class="toolbar"><label class="compare-toggle"><input id="show-outcomes" type="checkbox" checked>叠加额外结果</label><div class="toolbar-actions"><button id="fit">适应画布</button><button id="zoom-out" aria-label="缩小">−</button><button id="zoom-in" aria-label="放大">＋</button><details class="settings"><summary>显示设置</summary><div class="settings-popover"><label for="graph-mode">视图<select id="graph-mode"><option value="tree"{% if report_kind in ("sequence","supervisor") %} selected{% endif %}>从起点向右展开</option><option value="merged"{% if report_kind not in ("sequence","supervisor") %} selected{% endif %}>嵌套包含</option><option value="original">原始任务图</option></select></label><label><input id="show-operators" type="checkbox" checked>动作连线</label><label><input id="edge-labels" type="checkbox">完整动作文字</label><button id="focus-merged">定位跨任务包含</button><button id="focus-outcome">定位额外结果</button><button id="reset">重置视角</button></div></details></div></div>
+<div class="canvas-key"><span id="visible-count"></span><span class="step-scale" id="step-scale" aria-label="步骤由浅到深、由细到粗">早 <i></i><i></i><i></i><i></i><i></i> 晚</span></div>
+<div class="canvas-shell"><svg id="graph" role="img" aria-label="可交互 PDDL 状态图"><defs id="markers"></defs><g id="world"></g></svg><div class="canvas-note">拖拽平移 · 滚轮缩放 · 额外结果开关保持布局不变</div></div>
+<div class="playback-toolbar"><div class="play-controls"><label for="play-task">轨迹</label><select id="play-task" aria-label="播放任务"></select><select id="play-path" aria-label="播放 sequence"></select><button id="play-toggle">▶ 播放轨迹</button><button id="play-restart" title="从头播放" aria-label="从头播放">↺</button><select id="play-speed" aria-label="播放速度"><option value="0.5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option></select></div><div class="play-caption"><span id="play-status" role="status" aria-live="polite"></span></div><div id="step-strip" class="step-strip" aria-label="轨迹步骤"></div></div>
+</div><aside id="inspector" class="inspector" hidden><div class="inspector-head"><span>详情</span><button id="close-panel" aria-label="关闭详情">×</button></div><div id="panel" class="panel" aria-live="polite"></div></aside></div>
+<section class="details"><details><summary>完整任务与 PDDL 拆解</summary><div id="task-details"></div></details></section>
+<section class="details"><details><summary>联合生成{% if report_kind == "review" %}与额外结果审查{% endif %}记录</summary><details><summary>新增状态检查 Prompt</summary><pre id="outcome-prompt"></pre></details><details><summary>联合生成的场景共用谓词</summary><pre id="mapping"></pre></details><details><summary>联合生成 Prompt</summary><pre id="prompt"></pre></details><details><summary>物体符号 → simulator ID</summary><pre id="symbols"></pre></details></details></section>
+</main><div id="region-tooltip" role="tooltip" hidden></div><script>{% include 'region_circle_layout.js' %}
+{% include 'sequence_tree_layout.js' %}</script><script id="scene-data" type="application/json">{{ scenes | tojson }}</script>
+<script>
+'use strict';
+const scenes=JSON.parse(document.getElementById('scene-data').textContent);
+const palette=['#1764c0','#d34d19','#1c8041','#9843b0','#b12854','#177f86','#776000','#4f53bb','#9a4c10','#456a35','#923977','#35697d','#665340'];
+const byId=id=>document.getElementById(id);
+const escapeHtml=value=>String(value??'').replace(/[&<>"']/g,char=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
+const pre=value=>'<pre>'+escapeHtml(value)+'</pre>';
+const svg=byId('graph'),world=byId('world');
+let mergeFocusIndex=0,outcomeFocusIndex=0;let scene,rawScene,enabled=new Set(),selected=null,view={x:0,y:0,scale:1},gesture=null;let circleLayout={occurrences:[],roots:[]},layoutKey=null,hovered=null,hoveredEdge=null;let canonicalPlacements=new Map(),displayedEdgeIds=new Map();
+let taskRows, nodeRows, edgeRows, groupRows;
+const indexRows = rows => Object.fromEntries(rows.map(r => [r.id, r]));
+function treeMode(){return byId('graph-mode').value==='tree';}
+function mergedData(){return byId('graph-mode').value!=='original';}
+function stateLabel(node){return node.original_node_ids?.length===1?'S'+node.original_node_ids[0]:node.label;}
+function color(taskId){return palette[taskId%palette.length];}
+function svgElement(tag,attrs,parent){const element=document.createElementNS('http://www.w3.org/2000/svg',tag);for(const [key,value]of Object.entries(attrs||{}))element.setAttribute(key,value);if(parent)parent.appendChild(element);return element;}
+function textElement(value,attrs,parent){const element=svgElement('text',attrs,parent);element.textContent=value;return element;}
+function applyView(){
+ world.setAttribute('transform',`translate(${view.x} ${view.y}) scale(${view.scale})`);
+ byId('markers').querySelectorAll('marker').forEach(marker=>{marker.setAttribute('markerWidth',7/view.scale);marker.setAttribute('markerHeight',5/view.scale);});
+ world.querySelectorAll('.edge-step').forEach(badge=>badge.setAttribute('transform',`translate(${badge.dataset.x} ${badge.dataset.y}) scale(${1/view.scale})`));
+ world.querySelectorAll('.tree-caption').forEach(label=>label.setAttribute('font-size',11/view.scale));
+ world.querySelectorAll('.lane-label').forEach(label=>label.setAttribute('font-size',11/view.scale));
+ const dot=world.querySelector('.playback-dot');if(dot)dot.setAttribute('r',4/view.scale);
+}
+function isAdditional(edge){return Boolean(edge.outcome_id&&edge.outcome_id!=='expected');}
+function edgeEnabled(edge){return enabled.has(edge.task_id)&&(byId('show-outcomes').checked||!isAdditional(edge));}
+function visibleNodes(){return scene.nodes.filter(node=>node.occurrences.some(item=>enabled.has(item.task_id)&&(byId('show-outcomes').checked||!item.outcome_id||item.outcome_id==='expected')));}
+function fit(override){
+ const ids=Array.isArray(override)?new Set(override.map(node=>node.id)):null;
+ const points=circleLayout.occurrences.filter(item=>!ids||ids.has(item.nodeId));if(!points.length)return;
+ const minX=Math.min(...points.map(p=>p.x-p.r))-30,maxX=Math.max(...points.map(p=>p.x+p.r))+(!treeMode()&&enabled.size>1?190:35);
+ const minY=Math.min(...points.map(p=>p.y-p.r))-90,maxY=Math.max(...points.map(p=>p.y+p.r))+30;
+ // Keep screen-sized lane labels inside the canvas even in a dense overview.
+ view.scale=Math.min(Math.max(1,svg.clientWidth-48)/(maxX-minX),Math.max(1,svg.clientHeight-48)/(maxY-minY),3);
+ view.x=svg.clientWidth/2-(minX+maxX)*view.scale/2;view.y=svg.clientHeight/2-(minY+maxY)*view.scale/2;applyView();
+}
+function zoom(factor,point){const anchor=point||{x:svg.clientWidth/2,y:svg.clientHeight/2};const scale=Math.max(.06,Math.min(5,view.scale*factor));view.x=anchor.x-(anchor.x-view.x)*scale/view.scale;view.y=anchor.y-(anchor.y-view.y)*scale/view.scale;view.scale=scale;applyView();}
+function defaultPanel(){byId('inspector').hidden=true;byId('panel').replaceChildren();}
+function openPanel(){byId('inspector').hidden=false;}
+
+function taskNames(node){return node.task_ids.map(id=>taskRows[id].instruction_zh||taskRows[id].instruction||taskRows[id].name);}
+function actionOccurrenceKey(edge){return JSON.stringify([edge.task_id,edge.path_id,edge.step.index]);}
+function operatorOccurrences(edge){return scene.edges.filter(item=>operatorKey(item)===operatorKey(edge));}
+function relatedOutcomeEdges(edge){
+ // Follow recorded task/path/step provenance, never endpoint coincidence or
+ // recursively linked merged groups (which could pull in unrelated actions).
+ const sources=new Set(operatorOccurrences(edge).map(actionOccurrenceKey));
+ return scene.edges.filter(item=>sources.has(actionOccurrenceKey(item)));
+}
+function highlight(){
+ const active=hovered??(hoveredEdge===null&&selected?.type==='node'?selected.id:null);
+ const activeEdge=hoveredEdge!==null?edgeRows[hoveredEdge]:hovered===null&&selected?.type==='edge'?edgeRows[selected.id]:null;
+ const family=activeEdge?relatedOutcomeEdges(activeEdge):[],keys=new Set(family.map(operatorKey));
+ const nodeIds=new Set(family.filter(edgeEnabled).flatMap(edge=>[edge.source,edge.target]));
+ world.querySelectorAll('[data-node]').forEach(el=>{const id=Number(el.dataset.node),incident=id===active||nodeIds.has(id);el.classList.toggle('active',incident);el.classList.toggle('muted',(active!==null||activeEdge!==null)&&!incident);});
+ world.querySelectorAll('[data-edge]').forEach(el=>{const edge=edgeRows[Number(el.dataset.edge)],primary=Boolean(activeEdge&&operatorKey(edge)===operatorKey(activeEdge));const incident=activeEdge?keys.has(operatorKey(edge)):edge.source===active||edge.target===active;el.classList.toggle('active',incident);el.classList.toggle('related',Boolean(activeEdge&&incident&&!primary));el.classList.toggle('muted',(active!==null||activeEdge!==null)&&!incident);el.classList.toggle('selected',Boolean(selected?.type==='edge'&&operatorKey(edgeRows[selected.id])===operatorKey(edge)));});
+}
+function hideTooltip(){byId('region-tooltip').hidden=true;hovered=null;hoveredEdge=null;highlight();}
+function showTooltip(id,event){
+ if(gesture?.moved)return;hovered=id;hoveredEdge=null;highlight();const node=nodeRows[id],tip=byId('region-tooltip');
+ const copies=circleLayout.occurrences.filter(item=>item.nodeId===id).length;
+ tip.classList.remove('operator-tooltip');tip.innerHTML='<b>状态条件</b>'+pre(regionFormula(node))+'<p>'+taskNames(node).map(escapeHtml).join('<br>')+'</p>'+(copies>1?'<p>同一状态在 '+copies+' 个包含位置显示，已同步高亮。</p>':'');
+ positionTooltip(event);
+}
+function positionTooltip(event){
+ const tip=byId('region-tooltip');tip.hidden=false;const rect=tip.getBoundingClientRect();tip.style.left=Math.max(8,Math.min(event.clientX+18,innerWidth-rect.width-12))+'px';tip.style.top=Math.max(8,Math.min(event.clientY+18,innerHeight-rect.height-12))+'px';
+}
+function showEdgeTooltip(id,event){
+ if(gesture?.moved)return;hovered=null;hoveredEdge=id;highlight();
+ const edge=edgeRows[id],task=taskRows[edge.task_id],tip=byId('region-tooltip');
+ tip.classList.add('operator-tooltip');
+ tip.innerHTML='<b>Operator · 步骤 '+escapeHtml(edge.step.index)+'</b><p>'+escapeHtml(edge.step.instruction)+'</p><p class="hint">'+escapeHtml(task.instruction_zh||task.instruction||task.name)+'</p>'+(isAdditional(edge)?'<p>额外结果：'+escapeHtml(edge.outcome_description)+'</p>':'')+outcomeRelationsPanel(edge,true)+edgeMergePanel(edge)+'<b>Precondition</b>'+pre(edge.precondition)+'<b>Effect</b>'+pre(edge.effect)+'<p class="hint">点击箭头固定完整详情与结果关系</p>';
+ positionTooltip(event);
+}
+function focusNode(id){const node=nodeRows[id];node.task_ids.forEach(task=>enabled.add(task));byId('show-outcomes').checked=true;updateLegend();selectNode(id);fit([node]);}
+function selectNode(id){
+ pausePlayback();
+ hideTooltip();ensureLayout();openPanel();selected={type:'node',id};const node=nodeRows[id];
+ byId('panel').innerHTML='<h3>状态条件 · '+escapeHtml(stateLabel(node))+'</h3>'+pre(regionFormula(node))+'<h4>关联任务</h4>'+node.task_ids.map(taskId=>'<p style="color:'+color(taskId)+'">'+escapeHtml(taskRows[taskId].instruction_zh||taskRows[taskId].instruction)+'</p>').join('')+nodeMergePanel(node)+'<details><summary>原始显示与验证状态</summary>'+pre(node.state)+pre(node.verification_state)+'</details><h4>出现位置</h4>'+node.occurrences.map(item=>'<p>T'+(item.task_id+1)+' · '+escapeHtml(item.path_id)+' · '+(item.position===0?'初始状态':'步骤 '+escapeHtml(item.position)+' 之后')+'</p>').join('');render();
+}
+function selectEdge(id){pausePlayback();openPanel();selected={type:'edge',id};const edge=edgeRows[id],task=taskRows[edge.task_id],step=edge.step;byId('panel').innerHTML='<h3 style="color:'+color(edge.task_id)+'">T'+(edge.task_id+1)+' · 步骤 '+step.index+'</h3><p>'+escapeHtml(task.instruction_zh||task.instruction)+'</p>'+(isAdditional(edge)?'<h4>额外结果分支</h4><p>'+escapeHtml(edge.outcome_description)+'</p><p>'+escapeHtml(edge.outcome_evidence)+'</p><p class="hint">从原动作前状态应用此分支效果；后续成功步骤不从该状态自动继续。</p>':'<p class="badge">原路径结果</p>')+outcomeRelationsPanel(edge)+edgeMergePanel(edge)+'<h4>当前任务原始动作</h4><p>'+escapeHtml(step.instruction)+'</p><p>'+escapeHtml(edge.path_id)+' · '+'起点 → 终点'+'</p><h4>Precondition</h4>'+pre(edge.precondition)+'<h4>Effect</h4>'+pre(edge.effect)+'<p>'+escapeHtml(step.completion||"")+'</p><details><summary>条件来源（原任务符号）</summary>'+pre(JSON.stringify(step.precondition_sources,null,2))+'</details>'+(edge.issues.length?'<h4 class="warning">验证提示</h4>'+pre(JSON.stringify(edge.issues,null,2)):'<p>该边无验证提示。</p>');render();}
+
+function operatorKey(edge){return mergedData()?(edge.merge_group_id??edge.id):edge.id;}
+function operatorEdges(edges){
+ const groups=new Map();for(const edge of edges)if(!groups.has(operatorKey(edge)))groups.set(operatorKey(edge),edge);
+ return [...groups.values()];
+}
+function graphEdges(){return byId('show-operators').checked?operatorEdges(scene.edges.filter(edgeEnabled)):[];}
+function displayedEdge(edge){return edgeRows[displayedEdgeIds.get(operatorKey(edge))]||edge;}
+function relations(){return mergedData()?(scene.subset_relations||[]):[];}
+function regionFormula(node){return node.region_formula||node.comparison_state||node.verification_state||node.state;}
+function nodeMergePanel(node){
+ const broader=relations().filter(item=>item.narrower===node.id),narrower=relations().filter(item=>item.broader===node.id);
+ const listing=(items,key)=>items.length?items.map(item=>'<details><summary>'+(item.direct?'直接包含':'传递包含')+(item.cross_task?' · 跨任务':'')+'</summary>'+pre(regionFormula(nodeRows[item[key]]))+'<button class="relation-nav" data-focus-region="'+item[key]+'">定位此状态</button></details>').join(''):'<p>无</p>';
+ const copies=circleLayout.occurrences.filter(item=>item.nodeId===node.id).length;
+ return (copies>1?'<p>同一状态出现在 '+copies+' 个包含位置。所有位置对应同一个节点和同一组 operator。</p>':'')+'<h4>包含此状态的大区域</h4>'+listing(broader,'broader')+'<h4>本区域内的更具体状态</h4>'+listing(narrower,'narrower')+(node.state_variants?.length>1?'<details><summary>相同区域的 '+node.state_variants.length+' 个原始来源</summary>'+node.state_variants.map(variant=>'<h4>'+variant.task_ids.map(task=>'T'+(task+1)).join('/')+'</h4>'+pre(variant.verification_state)).join('')+'</details>':'');
+}
+function edgeMergePanel(edge){
+ if(!mergedData())return '';
+ const group=groupRows[edge.merge_group_id];if(!group||group.edge_ids.length<2)return '';
+ return '<h4>共享 operator · '+group.edge_ids.length+' 次出现</h4>'+group.edge_ids.map(id=>{
+  const item=edgeRows[id];return '<p><b>T'+(item.task_id+1)+' · '+escapeHtml(item.path_id)+' · 步骤 '+escapeHtml(item.step.index)+'</b><br>'+escapeHtml(item.step.instruction)+(isAdditional(item)?'<br>额外结果：'+escapeHtml(item.outcome_description):'')+'</p>';
+ }).join('');
+}
+function outcomeRelationsPanel(edge,compact=false){
+ const family=relatedOutcomeEdges(edge),expected=operatorEdges(family.filter(item=>!isAdditional(item))),additional=operatorEdges(family.filter(isAdditional));
+ const hidden=additional.filter(item=>!family.some(other=>operatorKey(other)===operatorKey(item)&&edgeEnabled(other))).length;
+ const heading=isAdditional(edge)?'此额外结果的来源与同动作结果':'由此动作想像的额外结果';
+ if(compact)return '<div class="outcome-relations"><b>'+heading+'</b><p>'+expected.length+' 条预期结果边 · '+additional.length+' 条额外结果边'+(hidden?'（'+hidden+' 条额外结果边当前隐藏）':'')+'；可见关联边已同步高亮。</p></div>';
+ const listing=(items,label)=>items.length?items.map(item=>{
+  const occurrences=family.filter(other=>operatorKey(other)===operatorKey(item));
+  const target=occurrences.find(edgeEnabled)||item,chosen=operatorKey(item)===operatorKey(edge);
+  return '<div class="outcome-relation'+(chosen?' current':'')+'"><button type="button" data-focus-edge="'+target.id+'">'+label+(chosen?' · 当前选择':' · 查看此边')+'</button><p>'+escapeHtml(isAdditional(item)?item.outcome_description:item.step.completion||item.step.instruction)+'</p><p class="hint">'+occurrences.map(other=>'T'+(other.task_id+1)+' · '+escapeHtml(other.path_id)+' · 步骤 '+escapeHtml(other.step.index)).join('<br>')+'</p><details><summary>效果与结果状态</summary>'+pre(item.effect)+pre(regionFormula(nodeRows[item.target]))+'</details></div>';
+ }).join(''):'<p class="hint">没有已记录的额外结果边。</p>';
+ return '<section class="outcome-relations"><h4>'+heading+'</h4><p class="hint">按原任务、路径与步骤关联；所有结果从同一动作前状态分支。</p>'+listing(expected,isAdditional(edge)?'来源预期边':'预期结果边')+listing(additional,'想像结果边')+(hidden?'<p class="hint">'+hidden+' 条额外结果边当前隐藏。</p><button type="button" data-reveal-outcomes="'+edge.id+'">显示关联额外结果</button>':'')+'</section>';
+}
+function ensureLayout(){
+ // Reserve all outcome regions. Visibility never changes geometry or edge routing.
+ const nodes=scene.nodes.filter(node=>node.task_ids.some(id=>enabled.has(id))),key=byId('graph-mode').value+':'+[...enabled].sort().join(',');
+ if(key===layoutKey)return;
+ if(treeMode()){
+  circleLayout=SequenceTreeLayout.layout(nodes,scene.edges.filter(edge=>enabled.has(edge.task_id)));
+  const byNode=new Map(circleLayout.occurrences.map(item=>[item.nodeId,item]));
+  canonicalPlacements=new Map(scene.edges.filter(edge=>enabled.has(edge.task_id)).map(edge=>[edge.id,{start:byNode.get(edge.source),end:byNode.get(edge.target)}]));
+  layoutKey=key;return;
+ }
+ circleLayout=RegionCircleLayout.layout(nodes,relations(),byId('graph-mode').value==='merged',scene.edges.filter(edge=>enabled.has(edge.task_id)));layoutKey=key;
+ canonicalPlacements=new Map();
+ for(const task of scene.tasks)for(const path of task.paths){
+  let previous=null;
+  const edges=scene.edges.filter(edge=>edge.task_id===task.id&&edge.path_id===path.path_id&&!isAdditional(edge)).sort((a,b)=>a.step.index-b.step.index||a.id-b.id);
+  for(const edge of edges){const placement=nearestPlacement(edge,previous?.nodeId===edge.source?previous:null);if(placement){canonicalPlacements.set(edge.id,placement);previous=placement.end;}}
+ }
+ for(const edge of scene.edges)if(!canonicalPlacements.has(edge.id)){const placement=nearestPlacement(edge);if(placement)canonicalPlacements.set(edge.id,placement);}
+}
+function nearestPlacement(edge,previous=null){
+ const from=circleLayout.occurrences.filter(c=>c.nodeId===edge.source&&(!previous||c.key===previous.key)),to=circleLayout.occurrences.filter(c=>c.nodeId===edge.target);let best=null;
+ for(const start of from)for(const end of to){
+  if(edge.source===edge.target&&start.key!==end.key)continue;
+  const distance=Math.hypot(end.x-start.x,end.y-start.y)+(start.rootKey===end.rootKey?0:40)+([start,end].filter(item=>circleLayout.roots.find(root=>root.key===item.rootKey)?.lane!==edge.task_id).length)*300;
+  if(!best||distance<best.distance)best={start,end,distance};
+ }
+ return best;
+}
+function edgePlacement(edge){return canonicalPlacements.get(edge.id);}
+function roundedRoute(points,radius=14){
+ let path=`M ${points[0][0]} ${points[0][1]}`;
+ for(let index=1;index<points.length-1;index++){
+  const previous=points[index-1],current=points[index],next=points[index+1];
+  const incoming=Math.hypot(current[0]-previous[0],current[1]-previous[1]),outgoing=Math.hypot(next[0]-current[0],next[1]-current[1]);
+  if(!incoming||!outgoing)continue;
+  const r=Math.min(radius,incoming/2,outgoing/2),before=current.map((v,i)=>v+(previous[i]-v)*r/incoming),after=current.map((v,i)=>v+(next[i]-v)*r/outgoing);
+  path+=` L ${before[0]} ${before[1]} Q ${current[0]} ${current[1]} ${after[0]} ${after[1]}`;
+ }
+ const end=points.at(-1);return path+` L ${end[0]} ${end[1]}`;
+}
+function routeAroundRegions(start,end,edge,lanes){
+ const roots=circleLayout.roots,startRoot=roots.find(root=>root.key===start.rootKey),endRoot=roots.find(root=>root.key===end.rootKey);
+ if(!startRoot||!endRoot||start.rootKey===end.rootKey)return null;
+ const crossLane=startRoot.lane!==endRoot.lane;
+ const left=Math.min(start.x,end.x),right=Math.max(start.x,end.x);
+ const blocker=roots.some(root=>root.key!==start.rootKey&&root.key!==end.rootKey&&root.lane===startRoot.lane&&root.x>left&&root.x<right&&!root.branch);
+ if(!crossLane&&!blocker&&end.x>=start.x)return null;
+ const topOf=lane=>Math.min(...roots.filter(root=>root.lane===lane).map(root=>root.y-root.r));
+ const route=lanes.get(operatorKey(edge)),sourceY=topOf(startRoot.lane)-24-route.track*12,targetY=topOf(endRoot.lane)-24-route.track*12;
+ const port=(circle,value,padding=0)=>{const x=Math.sin(value)*circle.r;return [circle.x+x,circle.y-Math.sqrt(circle.r*circle.r-x*x)-padding];};
+ const source=port(start,route.sourcePort),target=port(end,route.targetPort,3);
+ const points=[source,[source[0],sourceY]];
+ if(crossLane){const corridorRoots=startRoot.column===endRoot.column?roots.filter(root=>root.column===startRoot.column):roots;const gutter=Math.max(...corridorRoots.map(root=>root.x+root.r))+40+route.gutter*12;points.push([gutter,sourceY],[gutter,targetY]);}
+ points.push([target[0],targetY],target);
+ return {path:roundedRoute(points),labelX:(start.x+end.x)/2,labelY:sourceY-8};
+}
+// Include hidden outcomes when reserving ports and corridors, so comparison never reroutes.
+function routeLanes(edges){
+ const ports=new Map(),tracks=new Map(),result=new Map();let gutter=0;
+ for(const edge of edges){const placement=edgePlacement(edge);if(!placement)continue;
+  for(const [side,circle] of [['source',placement.start],['target',placement.end]]){
+   if(!ports.has(circle.key))ports.set(circle.key,[]);ports.get(circle.key).push([operatorKey(edge),side]);
+  }
+ }
+ for(const edge of edges){const placement=edgePlacement(edge);if(!placement)continue;
+  const {start,end}=placement,roots=circleLayout.roots,a=roots.find(root=>root.key===start.rootKey),b=roots.find(root=>root.key===end.rootKey);
+  const key=operatorKey(edge),port=(circle,side)=>{const entries=ports.get(circle.key),index=entries.findIndex(item=>item[0]===key&&item[1]===side);return (index-(entries.length-1)/2)*Math.min(.18,1.5/Math.max(1,entries.length-1));};
+  const left=Math.min(start.x,end.x)-20,right=a?.lane===b?.lane?Math.max(start.x,end.x)+20:Infinity;
+  const needsRoute=a&&b&&a.key!==b.key&&(a.lane!==b.lane||end.x<start.x||roots.some(root=>root.key!==a.key&&root.key!==b.key&&root.lane===a.lane&&root.x>Math.min(start.x,end.x)&&root.x<Math.max(start.x,end.x)&&!root.branch));
+  const laneIds=needsRoute?[...new Set([a.lane,b.lane])]:[];let track=0;
+  while(laneIds.some(lane=>(tracks.get(lane)?.[track]||[]).some(interval=>left<=interval[1]&&right>=interval[0])))track++;
+  for(const lane of laneIds){if(!tracks.has(lane))tracks.set(lane,[]);const rows=tracks.get(lane);(rows[track]??=[]).push([left,right]);}
+  result.set(key,{track,sourcePort:port(start,'source'),targetPort:port(end,'target'),gutter:a?.lane!==b?.lane?gutter++:0});
+ }
+ return result;
+}
+{% if report_kind=="supervisor" %}
+{% include 'supervisor_projection.js' %}
+let working=[],taskStatus={}, roster=new Set({{ eligible_tasks|default([])|tojson }});
+function styleStatus(ids){
+ const values=ids.filter(id=>enabled.has(id)).map(id=>taskStatus[taskRows[id].name]);
+ return values.includes('active')?'active':values.length&&values.every(s=>s==='accepted')?'accepted':values.includes('paused')?'paused':'';
+}
+function paintWork(){
+ for(const g of world.querySelectorAll('g.edge')){
+   const edge=edgeRows[Number(g.dataset.edge)],group=Number(g.dataset.operator);
+   const ids=mergedData()?groupRows[group].task_ids:[edge.task_id];
+   g.dataset.status=styleStatus(ids);
+   const hits=working.filter(w=>enabled.has(w.task_id)&&(mergedData()?w.group===group:w.raw===edge.id));
+   g.classList.toggle('developing',hits.length>0);
+   if(hits.length)world.appendChild(g);
+ }
+ for(const g of world.querySelectorAll('g.node'))g.dataset.status=styleStatus(nodeRows[Number(g.dataset.node)].task_ids);
+ for(const item of byId('legend').children)item.dataset.status=taskStatus[item.querySelector('input').getAttribute('aria-label')]||'';
+}
+async function refreshWork(){
+ const box=byId('live-work');
+ try{
+  const response=await fetch('live.json',{cache:'no-store'});if(!response.ok)throw Error();
+  const live=(await response.json()).scene;
+  if(live.version!=={{ graph_version|tojson }}){box.textContent='此图为历史版本，不显示实时定位。';working=[];taskStatus={};paintWork();return}
+  taskStatus=live.task_status||{};working=live.working_edges||[];
+  const names=Object.keys(taskStatus);
+  if(names.length!==roster.size||names.some(n=>!roster.has(n))){
+   stopPlayback();roster=new Set(names);loadScene(Number(byId('scene-select').value));
+  }
+  box.replaceChildren(document.createTextNode('加粗：开发中　半透明：已完成　常规：排队中　点线：已暂停　红色虚线：当前动作；L5 测试时点亮整条路径　'));
+  const byJob=new Map();for(const w of working){if(!byJob.has(w.job))byJob.set(w.job,[]);byJob.get(w.job).push(w)}
+  for(const marks of byJob.values()){
+   const w=marks[0],replay=w.scope==='l5',b=document.createElement('button');b.textContent='T'+(w.task_id+1)+' · '+(replay?'L5 全链路独立测试':w.action);
+   b.onclick=()=>{enabled.add(w.task_id);byId('show-operators').checked=true;updateLegend();
+    if(replay){render();const ids=new Set(marks.flatMap(m=>[edgeRows[m.raw].source,edgeRows[m.raw].target]));fit(scene.nodes.filter(n=>ids.has(n.id)))}
+    else{selectEdge(w.raw);fit(scene.nodes.filter(n=>[edgeRows[w.raw].source,edgeRows[w.raw].target].includes(n.id)))}};
+   box.appendChild(b);
+  }
+  paintWork();
+ }catch{working=[];taskStatus={};paintWork();box.textContent='实时定位暂不可用。'}finally{setTimeout(refreshWork,5000)}
+}
+setTimeout(refreshWork,0);
+{% endif %}
+function render(){
+ world.replaceChildren();hideTooltip();ensureLayout();const nodes=visibleNodes(),edges=graphEdges(),visibleIds=new Set(nodes.map(node=>node.id));
+ displayedEdgeIds=new Map(edges.map(edge=>[operatorKey(edge),edge.id]));
+ byId('visible-count').textContent=nodes.length+' 个状态 · '+edges.length+' 条 operator';
+ for(const taskId of !treeMode()&&enabled.size>1?[...new Set(circleLayout.roots.map(root=>root.lane))]:[]){
+  const roots=circleLayout.roots.filter(root=>root.lane===taskId),task=taskRows[taskId];if(!task)continue;
+  const left=Math.min(...roots.map(root=>root.x-root.r)),top=Math.min(...roots.map(root=>root.y-root.r));
+  textElement('T'+(taskId+1)+'  '+(task.instruction_zh||task.instruction||task.name).slice(0,32),{x:left,y:top-70,class:'lane-label',fill:color(taskId)},world);
+ }
+ for(const item of circleLayout.occurrences){
+  if(!visibleIds.has(item.nodeId))continue;
+  const node=nodeRows[item.nodeId],activeTasks=node.task_ids.filter(id=>enabled.has(id));
+  const group=svgElement('g',{class:'node',transform:`translate(${item.x} ${item.y})`,tabindex:'0',role:'button','aria-label':'状态条件 '+regionFormula(node),'data-node':node.id,'data-occurrence':item.key},world);
+  svgElement('circle',{r:item.r,class:'region-circle',fill:item.children.length?'#f0f5fc':'#ffffff',stroke:activeTasks.length===1?color(activeTasks[0]):'#b6c5d7','vector-effect':'non-scaling-stroke'},group);
+  if(activeTasks.length>1&&(!treeMode()||!node.initial))activeTasks.forEach((id,index)=>{
+   const a=-Math.PI/2+index*2*Math.PI/activeTasks.length+.04,b=-Math.PI/2+(index+1)*2*Math.PI/activeTasks.length-.04,r=item.r-2;
+   svgElement('path',{d:`M ${r*Math.cos(a)} ${r*Math.sin(a)} A ${r} ${r} 0 ${b-a>Math.PI?1:0} 1 ${r*Math.cos(b)} ${r*Math.sin(b)}`,class:'task-ring',stroke:color(id),'vector-effect':'non-scaling-stroke'},group);
+  });
+  if(treeMode()){
+   const goals=node.occurrences.filter(o=>enabled.has(o.task_id)&&(!o.outcome_id||o.outcome_id==='expected')&&
+    taskRows[o.task_id].paths.some(p=>p.path_id===o.path_id&&p.atomic_steps.length===o.position));
+   const taskTags=[...new Set(goals.map(o=>'T'+(o.task_id+1)))].join('/');
+   const caption=[node.initial?'起点':null,node.initial||enabled.size===1?stateLabel(node):null,taskTags].filter(Boolean).join(' · ');
+   if(caption)textElement(caption,{x:0,y:-item.r-5,'text-anchor':'middle',class:'tree-caption'},group);
+   if(node.initial)group.querySelector('.region-circle').setAttribute('fill','#153d5a');
+  }
+  const title=svgElement('title',{},group);title.textContent=regionFormula(node)+'\n'+taskNames(node).join('\n');
+  group.addEventListener('pointerenter',event=>showTooltip(node.id,event));group.addEventListener('pointermove',event=>showTooltip(node.id,event));group.addEventListener('pointerleave',hideTooltip);
+  group.addEventListener('focus',()=>{hovered=node.id;hoveredEdge=null;highlight();});group.addEventListener('blur',()=>{hovered=null;highlight();});
+  group.addEventListener('keydown',event=>{if(event.key==='Enter'||event.key===' '){event.preventDefault();selectNode(node.id);}});
+ }
+ const pairs=new Map(),reservedEdges=operatorEdges(scene.edges.filter(edge=>enabled.has(edge.task_id))),lanes=treeMode()?null:routeLanes(reservedEdges);
+ for(const edge of reservedEdges){const key=[Math.min(edge.source,edge.target),Math.max(edge.source,edge.target)].join('-');if(!pairs.has(key))pairs.set(key,[]);pairs.get(key).push(edge.id);}
+ for(const edge of edges){
+  const placement=edgePlacement(edge);if(!placement)continue;const {start,end}=placement;
+  const key=[Math.min(edge.source,edge.target),Math.max(edge.source,edge.target)].join('-'),siblings=pairs.get(key),offset=(siblings.indexOf(edge.id)-(siblings.length-1)/2)*14;
+  let path,labelX,labelY;
+  if(edge.source===edge.target){
+   const r=start.r,height=r+30+siblings.indexOf(edge.id)*15;
+   path=`M ${start.x-r*.45} ${start.y-r*.9} C ${start.x-r-30} ${start.y-height} ${start.x+r+30} ${start.y-height} ${start.x+r*.45} ${start.y-r*.9}`;labelX=start.x;labelY=start.y-height;
+  }else if(treeMode()){
+   ({path,labelX,labelY}=SequenceTreeLayout.straight(start,end,siblings.indexOf(edge.id),siblings.length));
+  }else{
+   const dx=end.x-start.x,dy=end.y-start.y,distance=Math.max(1,Math.hypot(dx,dy)),ux=dx/distance,uy=dy/distance;
+   const contained=distance+Math.min(start.r,end.r)<Math.max(start.r,end.r)+1;
+   const sx=contained?start.x:start.x+ux*start.r,sy=contained?start.y-start.r+10:start.y+uy*start.r;
+   const tx=contained?end.x:end.x-ux*(end.r+3),ty=contained?end.y-end.r+10:end.y-uy*(end.r+3);
+   const canonicalOffset=offset*(edge.source<edge.target?1:-1),curve=contained?24+canonicalOffset:canonicalOffset,cx=(sx+tx)/2-uy*curve,cy=(sy+ty)/2+ux*curve;
+   path=`M ${sx} ${sy} Q ${cx} ${cy} ${tx} ${ty}`;labelX=(sx+2*cx+tx)/4;labelY=(sy+2*cy+ty)/4-8;
+  }
+  const routed=!treeMode()&&routeAroundRegions(start,end,edge,lanes);if(routed){path=routed.path;labelX=routed.labelX;labelY=routed.labelY;}
+  const group=svgElement('g',{class:'edge'+(selected?.type==='edge'&&operatorKey(edgeRows[selected.id])===operatorKey(edge)?' selected':''),tabindex:'0',role:'button','aria-label':edge.step.instruction,'data-edge':edge.id,'data-operator':operatorKey(edge),'data-source-occurrence':start.key,'data-target-occurrence':end.key,style:`--step-width:${1.1+2*edgeProgress(edge)}px`},world);
+  svgElement('path',{d:path,class:'edge-hit','vector-effect':'non-scaling-stroke'},group);svgElement('path',{d:path,class:'edge-line','vector-effect':'non-scaling-stroke',stroke:edgeColor(edge),'marker-end':`url(#arrow-edge-${edge.id})`,'stroke-dasharray':isAdditional(edge)?'7 4':''},group);
+  if(enabled.size===1&&!isAdditional(edge)){
+   const badge=svgElement('g',{class:'edge-step','data-x':labelX,'data-y':labelY+8},group);
+   svgElement('circle',{r:7,fill:'#fff',stroke:edgeColor(edge),'stroke-width':1},badge);
+   textElement(edge.step.index,{x:0,y:3,'text-anchor':'middle'},badge);
+  }
+  if(byId('edge-labels').checked)textElement(edge.step.instruction,{x:labelX,y:labelY,'text-anchor':'middle',fill:edgeColor(edge)},group);
+  group.addEventListener('pointerenter',event=>showEdgeTooltip(edge.id,event));group.addEventListener('pointermove',event=>showEdgeTooltip(edge.id,event));group.addEventListener('pointerleave',hideTooltip);
+  group.addEventListener('focus',()=>{const rect=group.getBoundingClientRect();showEdgeTooltip(edge.id,{clientX:rect.x+rect.width/2,clientY:rect.y+rect.height/2});});group.addEventListener('blur',hideTooltip);
+  group.addEventListener('keydown',event=>{if(event.key==='Enter'||event.key===' '){event.preventDefault();selectEdge(edge.id);}});
+ }
+ world.querySelectorAll('.lane-label').forEach(label=>{label.setAttribute('paint-order','stroke');label.setAttribute('stroke','#fff');label.setAttribute('stroke-width','5');label.setAttribute('stroke-linejoin','round');label.setAttribute('vector-effect','non-scaling-stroke');label.style.pointerEvents='none';world.appendChild(label);});
+ if(!nodes.length)textElement('勾选任务以查看状态。',{x:30,y:70,class:'empty'},world);highlight();applyView();paintPlayback();{% if report_kind=='supervisor' %}paintWork();{% endif %}
+}
+function outcomeDetails(step){if(!step.outcome_review)return '';return '<details><summary>新增状态检查 · '+((step.additional_outcomes||[]).length?'提出一个结果':'未新增')+'</summary><p>'+escapeHtml(step.outcome_review.assessment)+'</p>'+(step.additional_outcomes||[]).map(outcome=>'<h4>'+escapeHtml(outcome.description)+'</h4><p>'+escapeHtml(outcome.evidence)+'</p><h4>分支 Effect</h4>'+pre(outcome.effect)+'<h4>分支 State After</h4>'+pre(outcome.state_after)).join('')+(step.collapsed_outcomes||[]).map(outcome=>'<p>'+escapeHtml(outcome.reason)+'</p>').join('')+'</details>';}
+function showDetails(){byId('task-details').innerHTML=scene.tasks.map(task=>'<details class="task-detail"><summary style="color:'+color(task.id)+'">T'+(task.id+1)+' · '+escapeHtml(task.name)+' · '+task.paths.length+' 条路径</summary><p>'+escapeHtml(task.instruction)+'</p><p>'+escapeHtml(task.instruction_zh)+'</p><p>'+escapeHtml(task.assessment)+'</p>'+(task.graph_error?'<p class="warning">'+escapeHtml(task.graph_error)+'</p>':'')+'<details><summary>初始状态、物体映射与谓词</summary>'+pre(task.initial_state)+(task.required_initial_facts?'<h4>本任务依赖的起始事实</h4>'+pre(task.required_initial_facts):'')+pre(JSON.stringify({objects:task.objects,predicates:task.predicates},null,2))+'</details>'+task.paths.map(path=>'<h3>'+escapeHtml(path.path_id)+' · '+escapeHtml(path.method||"")+'</h3><p>'+((path.complete??task.feasible)?'完整方案':'不完整前缀')+'</p>'+path.atomic_steps.map(step=>'<div class="step-card"><b>'+step.index+' · '+escapeHtml(step.instruction)+'</b><div class="two-cols"><div><h4>Precondition</h4>'+pre(step.precondition)+'</div><div><h4>Effect</h4>'+pre(step.effect)+'</div></div><p>'+escapeHtml(step.completion||"")+'</p><details><summary>相关物体与条件来源</summary>'+pre(JSON.stringify({object_ids:step.object_ids,sources:step.precondition_sources},null,2))+'</details>'+outcomeDetails(step)+'</div>').join('')+'<p>最终状态：'+escapeHtml(path.final_completion)+'</p>').join('')+'<p>不支持部分：'+escapeHtml(task.unsupported_parts.join('；')||'无')+'</p><details><summary>Verifier 结果</summary>'+pre(JSON.stringify(task.verification,null,2))+'</details></details>').join('');}
+function updateLegend(){byId('legend').replaceChildren();for(const task of scene.tasks){const wrapper=document.createElement('div');wrapper.className='legend-item';const label=document.createElement('label'),input=document.createElement('input');input.type='checkbox';input.checked=enabled.has(task.id);input.setAttribute('aria-label',task.name);input.addEventListener('change',()=>{if(input.checked)enabled.add(task.id);else enabled.delete(task.id);selected=null;defaultPanel();render();fit();});const swatch=document.createElement('span');swatch.className='swatch';swatch.style.background='linear-gradient(to right,'+stepColor(task.id,0)+','+stepColor(task.id,1)+')';const name=document.createElement('span');name.className='legend-name';name.textContent='T'+(task.id+1)+' · '+(task.instruction_zh||task.instruction||task.name)+(task.paths.length?'':'（无路径）');name.title=task.instruction_zh||task.instruction||task.name;label.append(input,swatch,name);const button=document.createElement('button');button.textContent='查看此任务';button.addEventListener('click',()=>{byId('play-task').value=task.id;updatePlaybackPaths();enabled=new Set([task.id]);selected=null;updateLegend();defaultPanel();render();fit();});wrapper.append(label,button);byId('legend').append(wrapper);}}
+function loadScene(index){
+ mergeFocusIndex=0;outcomeFocusIndex=0;rawScene=scenes[index];scene=mergedData()?{...rawScene,...(rawScene.region_graph||rawScene.merged_graph)}:rawScene;
+ {% if report_kind=="supervisor" %}
+ scene=projectDevelopmentView(scene,roster);
+ byId('overall').textContent=scene.scene_id+' · 本轮 '+scene.tasks.length+' 个开发任务';
+ {% endif %}
+ taskRows=indexRows(scene.tasks);nodeRows=indexRows(scene.nodes);edgeRows=indexRows(scene.edges);groupRows=indexRows(scene.edge_groups||[]);
+ const firstTask=scene.tasks.find(task=>scene.edges.some(edge=>edge.task_id===task.id&&!isAdditional(edge)));
+ byId('layout-key').textContent=treeMode()?'从左向右读：圆点是状态，箭头是动作，T 编号标记任务路径终点':'大圈包含小圈 · 箭头表示动作';
+ enabled=new Set(!treeMode()&&firstTask?[firstTask.id]:scene.tasks.map(task=>task.id));selected=null;layoutKey=null;
+ byId('focus-merged').disabled=!relations().some(relation=>relation.cross_task);byId('focus-outcome').disabled=!scene.edges.some(isAdditional);
+ byId('scene-image').src=scene.image;byId('scene-title').textContent=scene.scene_id;
+ byId('scene-stats').textContent=`${scene.tasks.length} 个任务 · ${scene.nodes.length} 个状态区域 · ${operatorEdges(scene.edges).length} 个 operator · ${scene.edges.length} 次动作结果记录 · ${relations().filter(item=>item.cross_task).length} 条跨任务包含关系`;
+ prepareStepColors();setupPlayback();
+ const focusNames=new URLSearchParams(location.search).getAll('task');
+ const focusTasks=scene.tasks.filter(t=>focusNames.includes(t.name));
+ if(focusTasks.length){enabled=new Set(focusTasks.map(t=>t.id));byId('play-task').value=focusTasks[0].id;updatePlaybackPaths();}
+
+ byId('markers').replaceChildren();for(const edge of scene.edges){const marker=svgElement('marker',{id:`arrow-edge-${edge.id}`,viewBox:'0 0 10 10',refX:9,refY:5,markerWidth:7,markerHeight:5,markerUnits:'userSpaceOnUse',orient:'auto-start-reverse'},byId('markers'));svgElement('path',{d:'M 0 0 L 10 5 L 0 10 z',fill:edgeColor(edge)},marker);}
+ byId('mapping').textContent=JSON.stringify(scene.unification,null,2);byId('prompt').textContent=(scene.prompt?.system||'未提供 prompt')+'\n\n'+(scene.prompt?.user||'');
+ byId('outcome-prompt').textContent=scene.outcome_prompt?(scene.outcome_prompt.system+'\n\n实际输入示例：'+scene.outcome_prompt_example+'\n'+scene.outcome_prompt.user):'此结果未运行新增状态检查。';byId('symbols').textContent=JSON.stringify(scene.object_symbols,null,2);
+ updateLegend();defaultPanel();showDetails();render();requestAnimationFrame(()=>fit());
+}
+svg.addEventListener('wheel',event=>{event.preventDefault();hideTooltip();const bounds=svg.getBoundingClientRect();zoom(Math.exp(-event.deltaY*.001),{x:event.clientX-bounds.left,y:event.clientY-bounds.top});},{passive:false});
+svg.addEventListener('pointerdown',event=>{if(event.button!==0)return;hideTooltip();const node=event.target.closest('[data-node]'),edge=event.target.closest('[data-edge]');gesture={pointer:event.pointerId,startX:event.clientX,startY:event.clientY,lastX:event.clientX,lastY:event.clientY,node:node?Number(node.dataset.node):null,edge:edge?Number(edge.dataset.edge):null,moved:false};svg.setPointerCapture(event.pointerId);});
+svg.addEventListener('pointermove',event=>{if(!gesture||gesture.pointer!==event.pointerId)return;const dx=event.clientX-gesture.lastX,dy=event.clientY-gesture.lastY;gesture.moved ||= Math.hypot(event.clientX-gesture.startX,event.clientY-gesture.startY)>4;gesture.lastX=event.clientX;gesture.lastY=event.clientY;if(gesture.moved){hideTooltip();view.x+=dx;view.y+=dy;applyView();}});
+svg.addEventListener('pointerup',event=>{if(!gesture)return;const finished=gesture;gesture=null;if(svg.hasPointerCapture(event.pointerId))svg.releasePointerCapture(event.pointerId);if(!finished.moved){if(finished.node!==null)selectNode(finished.node);else if(finished.edge!==null)selectEdge(finished.edge);}});
+svg.addEventListener('pointercancel',()=>{gesture=null;hideTooltip();});
+byId('close-panel').onclick=()=>{defaultPanel();selected=null;highlight();};
+byId('panel').addEventListener('click',event=>{
+ const target=event.target.closest('[data-focus-region]');if(target)focusNode(Number(target.dataset.focusRegion));
+ const edgeTarget=event.target.closest('[data-focus-edge]'),reveal=event.target.closest('[data-reveal-outcomes]');
+ if(edgeTarget||reveal){stopPlayback();const id=Number(edgeTarget?edgeTarget.dataset.focusEdge:reveal.dataset.revealOutcomes),edge=edgeRows[id];
+  if(reveal)relatedOutcomeEdges(edge).forEach(item=>enabled.add(item.task_id));else enabled.add(edge.task_id);
+  if(reveal||isAdditional(edge))byId('show-outcomes').checked=true;
+  byId('show-operators').checked=true;updateLegend();selectEdge(id);
+ }
+});
+byId('graph-mode').onchange=()=>loadScene(Number(byId('scene-select').value));byId('fit').onclick=()=>fit();
+byId('focus-merged').onclick=()=>{
+ const items=relations().filter(item=>item.cross_task);if(!items.length)return;const relation=items[mergeFocusIndex++%items.length],nodes=scene.nodes.filter(node=>[relation.narrower,relation.broader].includes(node.id));
+ enabled=new Set(nodes.flatMap(node=>node.task_ids));byId('show-outcomes').checked=true;updateLegend();selectNode(relation.narrower);fit(nodes);
+};
+byId('zoom-in').onclick=()=>zoom(1.25);byId('zoom-out').onclick=()=>zoom(.8);byId('reset').onclick=()=>{layoutKey=null;render();fit();};byId('edge-labels').onchange=render;byId('show-operators').onchange=render;
+byId('show-outcomes').onchange=()=>{selected=null;defaultPanel();render();};
+byId('focus-outcome').onclick=()=>{const outcomes=scene.edges.filter(isAdditional);if(!outcomes.length)return;const edge=outcomes[outcomeFocusIndex++%outcomes.length];byId('show-outcomes').checked=true;byId('show-operators').checked=true;enabled=new Set([edge.task_id]);updateLegend();selectEdge(edge.id);const expected=scene.edges.find(item=>item.task_id===edge.task_id&&item.path_id===edge.path_id&&item.step.index===edge.step.index&&!isAdditional(item));fit(scene.nodes.filter(node=>[edge.source,edge.target,expected?.target].includes(node.id)));};
+byId('show-all').onclick=()=>{selected=null;defaultPanel();enabled=new Set(scene.tasks.map(task=>task.id));updateLegend();render();fit();};byId('hide-all').onclick=()=>{enabled.clear();selected=null;updateLegend();defaultPanel();render();};
+const playbackLabels = {
+  "initialComplete": "（初态完成 · 0 步）",
+  "incomplete": "（不完整前缀）",
+  "pause": "暂停",
+  "replay": "重播",
+  "resume": "继续",
+  "play": "▶ 播放轨迹",
+  "expectedOnly": "按原始 sequence 播放，自动隐藏额外结果",
+  "initialGoal": "初态已满足目标（模型判断）· 0 步",
+  "noActions": "此任务没有可播放的动作",
+  "disconnected": "该 sequence 的相邻状态不连续，无法播放。",
+  "missingState": "当前视图中缺少轨迹状态，无法播放。",
+  "completed": "轨迹播放完成",
+  "prefixCompleted": "前缀播放结束（任务方案不完整）",
+  "steps": " 步",
+  "ordinal": "第 ",
+  "stepOf": " 步 · ",
+  "step": "步骤 "
+};
+{% include 'region_playback.js' %}
+document.addEventListener('click',event=>{if(!event.target.closest('.settings'))document.querySelector('.settings').open=false;});
+scenes.forEach((item,index)=>{const option=document.createElement('option');option.value=index;option.textContent=item.scene_id;byId('scene-select').append(option);});byId('scene-select').onchange=event=>loadScene(Number(event.target.value));byId('overall').textContent=`${scenes.length} 个场景 · ${scenes.reduce((total,item)=>total+item.tasks.length,0)} 个任务（此前跳过的任务未纳入）`;
+window.addEventListener('resize',()=>fit());loadScene(0);
+</script>
+<style>
+#scene-image{cursor:zoom-in}
+#scene-image:focus-visible{outline:3px solid #2477c5;outline-offset:3px}
+#scene-image-dialog{width:min(1100px,92vw);max-width:92vw;max-height:90vh;padding:0;border:0;border-radius:12px;background:#fff;color:#20304a;box-shadow:0 20px 80px #0005}
+#scene-image-dialog::backdrop{background:rgba(12,24,40,.65)}
+#scene-image-dialog .image-preview-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 18px;border-bottom:1px solid #dde3ec}
+#scene-image-dialog .image-preview-actions{display:flex;gap:8px}
+#scene-image-dialog button{cursor:pointer;padding:7px 12px;border:1px solid #bdcbdc;border-radius:6px;background:#f5f8fc;color:#20304a}
+#scene-image-dialog .image-preview-body{overflow:auto;max-height:calc(90vh - 66px);padding:12px}
+#scene-image-expanded{display:block;width:100%;height:auto;max-width:none;object-fit:contain}
+#scene-image-dialog[data-original] #scene-image-expanded{width:auto}
+</style>
+<dialog id="scene-image-dialog" aria-labelledby="scene-image-preview-title">
+<div class="image-preview-head"><strong id="scene-image-preview-title">场景图片</strong><div class="image-preview-actions"><button id="scene-image-size" type="button">原始尺寸</button><button id="scene-image-dismiss" type="button" aria-label="关闭图片预览">关闭 ×</button></div></div>
+<div class="image-preview-body"><img id="scene-image-expanded" alt="放大的场景相机图片"></div>
+</dialog>
+<script>
+(() => {
+  const thumbnail=document.getElementById('scene-image');
+  const dialog=document.getElementById('scene-image-dialog');
+  const expanded=document.getElementById('scene-image-expanded');
+  const size=document.getElementById('scene-image-size');
+  thumbnail.setAttribute('role','button');
+  thumbnail.setAttribute('tabindex','0');
+  thumbnail.setAttribute('aria-label','点击放大场景图片');
+  thumbnail.setAttribute('aria-haspopup','dialog');
+  thumbnail.title='点击放大';
+  function openPreview(){
+    expanded.src=thumbnail.src;
+    document.getElementById('scene-image-preview-title').textContent=document.getElementById('scene-title').textContent+' · 场景图片';
+    dialog.removeAttribute('data-original');size.textContent='原始尺寸';
+    dialog.showModal();
+    dialog.querySelector('.image-preview-body').scrollTo(0,0);
+  }
+  thumbnail.addEventListener('click',openPreview);
+  thumbnail.addEventListener('keydown',event=>{if(event.key==='Enter'||event.key===' '){event.preventDefault();openPreview();}});
+  size.addEventListener('click',()=>{const original=dialog.toggleAttribute('data-original');size.textContent=original?'适应窗口':'原始尺寸';});
+  document.getElementById('scene-image-dismiss').addEventListener('click',()=>dialog.close());
+  dialog.addEventListener('click',event=>{const r=dialog.getBoundingClientRect();if(event.target===dialog&&(event.clientX<r.left||event.clientX>r.right||event.clientY<r.top||event.clientY>r.bottom))dialog.close();});
+})();
+</script>
+</body></html>

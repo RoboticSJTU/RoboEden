@@ -1,0 +1,21 @@
+schema_version = 1
+
+[robot]
+selection = "../../../robot.toml"
+camera_config = "variants/default_scene/cameras.json"
+package_config = "../../../libraries/config.toml"
+
+[inference]
+network_source = "../../../third_party/GraspGenX"
+network_checkpoints = "../../../resources/models/graspgenx/release"
+
+[observation]
+depth_margin_m = 0.1
+
+[simulation]
+scene_package = "../../../resources/scenes/default"
+
+[application]
+module = "action_skills.server"
+working_directory = "library_mcp"
+source_roots = ["library_mcp/src", "action_tools/src"]

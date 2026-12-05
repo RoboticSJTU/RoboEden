@@ -1,0 +1,10 @@
+schema_version = 1
+name = "task_development"
+skill = "support/stage3/prompts/lead.md"
+# Finite leased clients and the independent planner start their own skill server.
+# An eager editor/specialist MCP connection would take the controller lock.
+mcps = []
+read = ["support/stage3", "libraries", "resources/robots", "resources/scenes", "third_party/GraspGenX", "third_party/vamp"]
+agent_generated_seed = "stages/task_development/agent_generated"
+write = []
+models = ["graspgenx"]

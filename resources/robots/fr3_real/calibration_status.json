@@ -1,0 +1,6 @@
+{
+  "calibration_internal_consistency_passed": null,
+  "absolute_accuracy_verified": false,
+  "source": "calibration/2026-11-16/extrinsics.json",
+  "scope": "New 40-pose fit. Supplier reports split translation and refined-board holdout rotation checks passed; independent absolute accuracy not verified. Original and refined evaluation results are retained without reclassifying old exports."
+}

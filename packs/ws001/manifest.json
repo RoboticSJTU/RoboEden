@@ -1,0 +1,11 @@
+{
+  "format": 1,
+  "name": "Skill & Experience Pack",
+  "robot": "fr3_real",
+  "scenes": [
+    "ws001"
+  ],
+  "method": "learned",
+  "sha256": "2419a1b2cd55cb7d93b8105dd00ea0c739104b06458d5b2413964bf89d44c020",
+  "upstream_revision": "013ec69dc64735a96fff087d8c6e7042fb701a8ae65f11c39203697a6c231b8b"
+}

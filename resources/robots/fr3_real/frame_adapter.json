@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "source_urdf": "source/original_robot.urdf",
+  "source_sha256": "02b3683591b08fd5161b30df95455974c5652f3d319a4697b9a84a67bf8d3dde",
+  "adapted_sha256": "09a386ec69f5b04160eb6e9365869babde6a775307a43850c5fd073340b9c06a",
+  "grasp_frame": "fr3v2_1_grasp",
+  "T_hand_grasp": [
+    [
+      2.220446049250313e-16,
+      -1.0,
+      0.0,
+      0.0
+    ],
+    [
+      1.0,
+      2.220446049250313e-16,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      1.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "modifications": [
+    "Inserted fixed grasp frame with X opening and +Z approach without changing any original link world transform.",
+    "Named the existing fingertip box collision elements; no collision geometry changed.",
+    "Removed the runtime finger_joint2 mimic tag at the user request; both physical fingers are independent. Symmetric normalized commands still target both fingers equally. Original archive URDF is unchanged.",
+    "Wrist optical calibration parent changed from TCP to hand by composing the original fixed hand-to-TCP transform.",
+    "External world-fixed calibration preserved."
+  ],
+  "validation": {
+    "states": 100,
+    "max_original_link_transform_difference": 3.3306690738754696e-16
+  },
+  "nominal_gripper_endpoints": {
+    "source": "URDF [0,0.04] m per finger, explicitly user approved",
+    "physically_homed": false
+  }
+}

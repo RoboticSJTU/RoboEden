@@ -1,0 +1,22 @@
+name: cricket
+channels:
+  - conda-forge
+  - nodefaults
+dependencies:
+  - cgal=6.0
+  - clang-format=18.1.8
+  - cmake=4.1.0
+  - coal=3.0.1
+  - cppad=20250000.2
+  - cxx-compiler=1.11.0
+  - eigen=3.4.0
+  - fmt=11.2.0
+  - git=2.49.0
+  - inja=3.3.0
+  - llvm=20.1.8
+  - ninja=1.13.1
+  - nlohmann_json=3.12.0
+  - patch=2.7.6
+  - pinocchio=3.7.0
+  - pkg-config=0.29.2
+  - python=3.13.5

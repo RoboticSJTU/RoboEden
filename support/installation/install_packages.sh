@@ -1,0 +1,5 @@
+#!/usr/bin/env bash
+# Complete main-environment installer; use install.py for all isolated environments.
+set -euo pipefail
+ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
+exec python "$ROOT/support/functions/install.py" install --profile main "$@"

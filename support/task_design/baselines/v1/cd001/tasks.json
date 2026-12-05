@@ -1,0 +1,327 @@
+[
+  {
+    "scene_id": "cd001",
+    "entities": [
+      {
+        "name": "observed_table",
+        "joints": []
+      },
+      {
+        "name": "rabbit",
+        "joints": []
+      },
+      {
+        "name": "analog_watch",
+        "joints": []
+      },
+      {
+        "name": "blue_tape",
+        "joints": []
+      },
+      {
+        "name": "jar",
+        "joints": []
+      },
+      {
+        "name": "bottle",
+        "joints": []
+      },
+      {
+        "name": "gray_tape",
+        "joints": []
+      },
+      {
+        "name": "smartwatch",
+        "joints": []
+      },
+      {
+        "name": "stand",
+        "joints": []
+      },
+      {
+        "name": "bus",
+        "joints": []
+      },
+      {
+        "name": "eraser",
+        "joints": []
+      },
+      {
+        "name": "orange_tape",
+        "joints": []
+      },
+      {
+        "name": "cabinet",
+        "joints": [
+          {
+            "name": "cabinet__door_slide"
+          }
+        ]
+      },
+      {
+        "name": "drawers",
+        "joints": [
+          {
+            "name": "drawers__upper_slide"
+          },
+          {
+            "name": "drawers__lower_slide"
+          }
+        ]
+      }
+    ],
+    "tasks": [
+      {
+        "name": "expose_cubby",
+        "instruction": "Slide the white cabinet door to the right to uncover the tall left compartment.",
+        "relevant_objects": [
+          "cabinet__door_slide"
+        ]
+      },
+      {
+        "name": "open_upper",
+        "instruction": "Open the purple upper drawer.",
+        "relevant_objects": [
+          "drawers__upper_slide"
+        ]
+      },
+      {
+        "name": "open_lower",
+        "instruction": "Open the pink lower drawer.",
+        "relevant_objects": [
+          "drawers__lower_slide"
+        ]
+      },
+      {
+        "name": "store_bottle",
+        "instruction": "Slide the cabinet door to the right, put the green bottle inside the tall left compartment, and slide the door back over it.",
+        "relevant_objects": [
+          "bottle",
+          "cabinet",
+          "cabinet__door_slide"
+        ]
+      },
+      {
+        "name": "store_pantry",
+        "instruction": "Take the jar off the shelf, slide the cabinet door to the right, and store the jar and green bottle together inside the tall compartment. Cover that compartment again.",
+        "relevant_objects": [
+          "jar",
+          "bottle",
+          "cabinet",
+          "cabinet__door_slide"
+        ]
+      },
+      {
+        "name": "set_out_jar",
+        "instruction": "Take the black-lidded jar off the shelf and set it on the table for use.",
+        "relevant_objects": [
+          "jar",
+          "observed_table"
+        ]
+      },
+      {
+        "name": "group_containers",
+        "instruction": "Bring the jar down from the shelf and set it beside the green bottle on the table.",
+        "relevant_objects": [
+          "jar",
+          "bottle",
+          "observed_table"
+        ]
+      },
+      {
+        "name": "store_stationery",
+        "instruction": "Open the upper drawer, put all three tape rolls and the blue-and-white eraser inside, and close it.",
+        "relevant_objects": [
+          "blue_tape",
+          "gray_tape",
+          "orange_tape",
+          "eraser",
+          "drawers__upper_slide"
+        ]
+      },
+      {
+        "name": "store_eraser",
+        "instruction": "Open the upper drawer, put the eraser inside, and close the drawer.",
+        "relevant_objects": [
+          "eraser",
+          "drawers__upper_slide"
+        ]
+      },
+      {
+        "name": "store_toys",
+        "instruction": "Open the lower drawer, put the yellow bus and the wheeled rabbit inside, and close it.",
+        "relevant_objects": [
+          "bus",
+          "rabbit",
+          "drawers__lower_slide"
+        ]
+      },
+      {
+        "name": "shelve_toys",
+        "instruction": "Put the yellow bus and wheeled rabbit together on the empty lower cabinet shelf.",
+        "relevant_objects": [
+          "bus",
+          "rabbit",
+          "cabinet"
+        ]
+      },
+      {
+        "name": "store_watches",
+        "instruction": "Open the upper drawer, put both the round-faced watch and the green-banded smartwatch inside, and close it.",
+        "relevant_objects": [
+          "analog_watch",
+          "smartwatch",
+          "drawers__upper_slide"
+        ]
+      },
+      {
+        "name": "hang_watches",
+        "instruction": "Hang both watches by their bands on the brown stand.",
+        "relevant_objects": [
+          "analog_watch",
+          "smartwatch",
+          "stand"
+        ]
+      },
+      {
+        "name": "hang_smartwatch",
+        "instruction": "Hang the green-banded smartwatch on a hook of the brown stand.",
+        "relevant_objects": [
+          "smartwatch",
+          "stand"
+        ]
+      },
+      {
+        "name": "hang_analog",
+        "instruction": "Hang the silver round-faced watch on the brown stand.",
+        "relevant_objects": [
+          "analog_watch",
+          "stand"
+        ]
+      },
+      {
+        "name": "hang_tapes",
+        "instruction": "Hang the blue, gray, and orange tape rolls on the stand's hooks so they're easy to pick out.",
+        "relevant_objects": [
+          "blue_tape",
+          "gray_tape",
+          "orange_tape",
+          "stand"
+        ]
+      },
+      {
+        "name": "stack_tapes",
+        "instruction": "Gather the blue, gray, and orange rolls into one stack on top of the cabinet.",
+        "relevant_objects": [
+          "blue_tape",
+          "gray_tape",
+          "orange_tape",
+          "cabinet"
+        ]
+      },
+      {
+        "name": "display_watches",
+        "instruction": "Set the green-banded smartwatch beside the round-faced watch on top of the cabinet.",
+        "relevant_objects": [
+          "analog_watch",
+          "smartwatch",
+          "cabinet"
+        ]
+      },
+      {
+        "name": "shelve_supplies",
+        "instruction": "Collect the three tape rolls and the eraser on the empty lower cabinet shelf so the supplies are easy to reach.",
+        "relevant_objects": [
+          "eraser",
+          "blue_tape",
+          "orange_tape",
+          "gray_tape",
+          "cabinet"
+        ]
+      },
+      {
+        "name": "sort_drawers",
+        "instruction": "Open the upper drawer, put the three tape rolls and eraser inside, and close it. Then open the lower drawer, put the bus and rabbit inside, and close it.",
+        "relevant_objects": [
+          "bus",
+          "rabbit",
+          "gray_tape",
+          "orange_tape",
+          "blue_tape",
+          "eraser",
+          "drawers__upper_slide",
+          "drawers__lower_slide"
+        ]
+      },
+      {
+        "name": "clear_cabinet_top",
+        "instruction": "Clear the cabinet top: hang the round-faced watch on the stand and put the rabbit and blue tape roll on the lower cabinet shelf.",
+        "relevant_objects": [
+          "analog_watch",
+          "stand",
+          "rabbit",
+          "blue_tape",
+          "cabinet"
+        ]
+      },
+      {
+        "name": "move_stand",
+        "instruction": "Free up the top of the drawer unit by setting the brown stand on a clear part of the table.",
+        "relevant_objects": [
+          "stand",
+          "observed_table"
+        ]
+      },
+      {
+        "name": "set_out_eraser",
+        "instruction": "Set the blue-and-white eraser out on the cabinet top.",
+        "relevant_objects": [
+          "eraser",
+          "cabinet"
+        ]
+      },
+      {
+        "name": "separate_shelves",
+        "instruction": "Put the jar on the lower cabinet shelf and use the vacated upper shelf for the bus and rabbit.",
+        "relevant_objects": [
+          "jar",
+          "bus",
+          "rabbit",
+          "cabinet"
+        ]
+      },
+      {
+        "name": "store_jar",
+        "instruction": "Take the jar off the shelf, slide the cabinet door to the right, put the jar inside the left compartment, and cover it with the door.",
+        "relevant_objects": [
+          "jar",
+          "cabinet",
+          "cabinet__door_slide"
+        ]
+      },
+      {
+        "name": "display_bus",
+        "instruction": "Set the yellow bus beside the wheeled rabbit on the cabinet top to display the toys together.",
+        "relevant_objects": [
+          "bus",
+          "rabbit",
+          "cabinet"
+        ]
+      }
+    ],
+    "robot_status": {
+      "camera_count": 2,
+      "camera_names": [
+        "wrist",
+        "external"
+      ],
+      "arm_count": 1,
+      "grippers": [
+        {
+          "max_opening_m": 0.07996,
+          "usable_depth_m": 0.0542
+        }
+      ]
+    }
+  }
+]

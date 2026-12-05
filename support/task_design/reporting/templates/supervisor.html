@@ -1,0 +1,50 @@
+<!-- roboeden:human-review-report -->
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>总监工 · 开发进度</title><style>{% include 'supervisor_base.css' %}
+iframe{width:100%;height:72vh;border:1px solid #b7c9c1}select{padding:.35em}#error{color:#9b341d}</style><main>
+<p id="campaign-pause" role="status" hidden>开发已暂停，监控保持在线。下方为暂停前最后一次上报的状态。</p><h1>总监工 · 开发进度</h1><p id="meta"></p><p id="error" role="alert"></p><div id="summary"></div>
+<h2>开发席位与任务</h2><div class="scroll" id="jobs"></div>
+<h2>最近一次联合选任务</h2><div id="selection"></div><p id="selection-reason"></p><h2>当前状态图</h2>
+<strong id="scene"></strong> · <a id="open" target="_blank" rel="noopener">单独查看当前图</a>
+<small id="version"></small><iframe id="graph" title="当前场景联合状态图"></iframe>
+<h2>Token 使用</h2>
+<section class="plot-card"><header><h3>各任务的累计 token</h3><label>横轴 <select id="token-axis"><option value="completed">已完成开发的动作边数</option><option value="started">已开工动作边数</option></select></label></header>
+<svg id="task-plot" role="img" aria-label="各任务的累计 token 折线图"></svg><div class="plot-legend" id="task-key"></div>
+<p>每个任务一条线。Lead 确认动作达到预期结果后计数，不等待整任务 L5。相同动作边的重试不重复计数，token 继续累计。点击图例可切换曲线。</p></section>
+<section class="plot-card"><h3>各 action skill 的单边 token 与本轮已完成开发的总边数</h3>
+<svg id="skill-plot" role="img" aria-label="按收尾 action skill 查看单边 token 与开工时已完成开发的总边数"></svg><div class="plot-legend" id="skill-key"></div>
+<p>横轴为该动作首次开工时，本轮所有任务已完成开发的不同动作边总数，共用边只算一次。每点代表一条已完成开发的边，包含中途尝试其他技能的 token。按收尾成功回执中的实际 action skill 分组；折线连接同一技能在相同横坐标的平均值。未完成或缺少技能回执的边不入图。</p></section><h2>待开发任务</h2><div id="order"></div><h2>运行巡检</h2><div id="audit"></div>
+<h2>最新变更</h2><div class="scroll" id="events"></div></main>
+<script>
+const el=id=>document.getElementById(id);let live;
+const taskLabel=j=>Number.isInteger(j.task_id)&&j.task_id>=0?'T'+(j.task_id+1):'—';
+const workName=a=>a?.phase==="l5"?"L5 · 全链路独立测试":typeof a==="string"?a:a?a.name+"（第 "+a.occurrence+" 次）":null;
+const labels={waiting_provider_quota:"等待模型额度",resume_pending:"等待原 Lead 确认复工",recovery_requested:"Lead 已请求同席恢复",same_seat_resume_launched:"已发起同席恢复",host_recovery:"等待宿主核验",waiting_recovery:"等待总监工恢复",same_seat_resumed:"原席位已恢复",rework_required:"L5 需返工",action_completed:"已完成动作开发",paused:"已暂停（不再派发）",synchronized:"已同步共享产品",l5_started:"开始全链路独立测试",l5_finished:"结束全链路独立测试",active:"开发中",accepted:"已验收",reserved:"已预留",launch_pending:"等待启动核验",ranked:"重新排序",revised:"局部图已更新",mock_lead_ready:"模拟 Lead 已就绪",initialized:"已初始化",lead_started:"Lead 已启动",feedback_rejected:"反馈未通过",acceptance_rejected:"验收未通过",launch_intent:"准备启动"};
+function table(id,heads,rows){let t=document.createElement('table');let h=t.createTHead().insertRow();heads.forEach(x=>h.appendChild(document.createElement('th')).textContent=x);let body=t.createTBody();rows.forEach(row=>{let r=body.insertRow();row.forEach(x=>r.insertCell().textContent=x)});el(id).replaceChildren(t)}
+function graph(){let s=live.scene;if(!s)return;if(el('graph').getAttribute('src')!==s.graph){el('graph').src=s.graph;el('open').href=s.graph;el('version').textContent=' 版本 '+s.version.slice(0,12)}}
+function selection(){
+ const batch=live.selection;
+ if(!batch){el('selection').textContent='等待首次选择';el('selection-reason').textContent='';return}
+ const scores=batch.normalized;
+ table('selection',['已选任务','经验收益','任务易度','并行差异'],[[
+  batch.tasks.join('、'), scores.downstream_gain.toFixed(2), scores.simplicity.toFixed(2), scores.diversity.toFixed(2)
+ ]]);
+ el('selection-reason').textContent=batch.source==='agent'?batch.reason:'只有一个可选的非支配组合';
+}
+async function refresh(){try{let r=await fetch('live.json',{cache:'no-store'});if(!r.ok)throw Error(r.status);live=await r.json();
+const runStatus=await fetch('campaign-status.json',{cache:'no-store'});const paused=runStatus.ok&&(await runStatus.json()).paused;el('campaign-pause').hidden=!paused;
+el('meta').textContent=(live.mode==='simulation'?'模拟 Stage 3 · 非物理验收':'Stage 3')+' · 每 5 秒检查更新';el('error').textContent='';
+el('summary').textContent=live.scene.id+'：'+live.scene.seats+' 席，已验收 '+live.scene.accepted.length+' 项，已验证动作 '+live.scene.verified;
+el('scene').textContent=live.scene.id;graph();
+table('jobs',['任务 ID','任务','状态',paused?'暂停前最后报告':'当前动作','任务 token','未归属 token'],live.jobs.map(j=>[taskLabel(j),j.task,paused&&!['accepted','paused'].includes(j.status)?'本轮已暂停':labels[j.status]||j.status,j.pause?.reason||(j.status==='waiting_provider_quota'?'额度不足，下次同席重试：'+new Date(j.provider_wait.retry_at*1000).toLocaleTimeString():null)||(j.status==='waiting_recovery'?(j.rework?.reason||(j.startup_exit?'启动代理已退出，隔离 Lead 尚未启动':'原 Lead 不在运行')):workName(j.working_on))||(j.status==='accepted'?'已结束':j.rework?'需返工：'+j.rework.reason:j.l5_ended?'L5 已结束，等待提交或验收':'当前没有上报正在执行的动作'),j.usage.total??'未知',j.usage.unallocated??'未知']));
+drawTokenCharts(live.jobs);
+selection();
+el('order').textContent=live.order.join('、')||'暂无待派任务';let a=live.audit;try{const ar=await fetch('audit.json',{cache:'no-store'});if(ar.ok)a=await ar.json()}catch{}
+if(a)table('audit',['角色或任务','巡检状态','下一步'],a.checks.map(c=>[c.agent,c.status,c.action||'—']));else el('audit').textContent='等待首次独立巡检';
+const schedulingEvents={batch_selected:'已联合选择',batch_waiting:'等待可并行任务',queue_updated:'已更新队列'};
+table('events',['时间','事件','任务或版本'],live.events.slice().reverse().map(e=>[new Date(e.time).toLocaleTimeString(),labels[e.event]||schedulingEvents[e.event]||e.event,e.selection?.tasks.join('、')||e.task||e.job||'—']))
+}catch(e){el('error').textContent='监控数据暂不可用：'+e.message}finally{setTimeout(refresh,5000)}}
+{% include 'supervisor_charts.js' %}
+el('token-axis').onchange=()=>{if(live)drawTokenCharts(live.jobs)};
+refresh();
+</script></html>

@@ -1,0 +1,3 @@
+schema_version = 1
+# The only maintained project-wide robot selection. Paths are relative to this file.
+robot_config = "resources/robots/fr3_real/robot_config.json"

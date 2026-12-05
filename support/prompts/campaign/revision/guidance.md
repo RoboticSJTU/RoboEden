@@ -1,0 +1,1 @@
+Physical validation remains required.

@@ -1,0 +1,20 @@
+---
+name: rgbd-scene-assets
+description: Reconstruct interactive assets from recorded RGB-D and deliver the existing Stage 3 scene bundle.
+---
+
+# Recorded Scene Reconstruction
+
+[Bind the experiment chat](../../../../AGENTS.md#experiment-chats) before starting or resuming. Build a scene the robot can use: recognizable objects, meaningful orientation, approximate metric placement, stable support and working joints.
+
+The robot learns manipulation skills here for zero-shot transfer to the real scene. Prioritize metric accuracy wherever geometry affects grasp, fit, clearance or support. Use calibrated RGB-D evidence to reproduce handle size and finger clearance, opening dimensions, support-rod length and thickness, and the overall dimensions of manipulated objects as accurately as the recording supports. Preserve these dimensions in both the visual model and the effective collision geometry; a plausible-looking mesh is not enough if its collider blocks an opening or changes the grasp. Report any task-critical dimension or contact surface that the recording cannot establish rather than inventing precision.
+
+1. **Import once.** [Normalize the Stage 1 recording](references/recorded-input.md). Start with the inventory, supplied model images and clip labels. [Inspect more footage](subskills/video-observation/SKILL.md) only to resolve identity, state, motion or missing features. Initialize the run once; resume jobs by receipt.
+2. **Model one representative per shape.** Use [Blender MCP directly](subskills/object-model-backup/SKILL.md) for simple shapes. Otherwise [segment one useful image and generate a SAM3D candidate](subskills/sam3d-object-model/SKILL.md). Compare the export with the source; stop at the first usable result. Preserve good geometry, repair local defects, and replace the whole model only when local repair is insufficient. Duplicate matching shapes and proportions; adjust materials per instance.
+3. **Place each ready instance.** [Reuse a same-state RGB-D view and mask](references/frame-selection.md) when possible. [Set direction, scale and placement](subskills/object-registration/SKILL.md) from visible features and metric depth. Do not wait for the other models, a panorama, a validation frame or a point-cloud report. Add a view only to answer a specific question.
+4. **Build for contact and motion.** Bake scale once. [Split demonstrated moving parts](subskills/articulated-object-urdf/SKILL.md) in metric coordinates and generate [CuACD collisions](references/collisions.md) from the selected visual or complete link. Preserve openings and load-bearing surfaces. Reuse collision resources only for matching geometry and scale; if only collisions are defective, leave the accepted visual intact.
+5. **Review and deliver the scene once.** Compare [assembled exports](subskills/scene-validation/SKILL.md) with recorded views. Verify [rest on the intended support](references/validation.md#tabletop-stability) and physical [opening, release and closing](subskills/articulated-object-urdf/references/mobility.md) where applicable. Repair and retest only what changed. Package the complete inventory with the existing Stage 3 schema, robot-base mapping, robot config, loader and synchronized recording. Check resource closure and portable loading once.
+
+Use only the authorized recording, public robot data and current derivatives. Preserve frame/crop mappings, measured cameras and RGB-D alignment; never use private scenes, CAD, true poses or historical assets. Use observed support for gravity, not camera axes. Author geometry and materials through Blender MCP with one editing owner; retain the source and reproducible edits. Never replace source-scene or robot collisions.
+
+[Budgets](references/runtime.md#budgets) limit retries, not required work. [Reuse review evidence](references/gates.md); do not repeat checks for an unchanged export. Keep evidence and limitations outside the bundle. Produce human-review HTML only at final delivery or on request.
