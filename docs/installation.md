@@ -30,7 +30,7 @@ conda activate roboeden-bootstrap
 unset PYTHONPATH LD_LIBRARY_PATH
 ```
 
-The isolated Stage 1–3 agents and Stage 3 planner use the host Codex CLI. Install through the [official entry point](https://developers.openai.com/codex/cli/) and run `codex login` once on the trusted host. The networked stage launcher supplies the existing login to the agent without copying the host profile. Access to the configured model is required; API authorization is not a pip dependency. Never write tokens into the repository or logs.
+The isolated Stage 1–3 agents and Stage 3 planner use the host Codex CLI. Install through the [official entry point](https://developers.openai.com/codex/cli/) and, for the native Codex backend, run `codex login` once on the trusted host. For a custom Responses endpoint configure the [global API profile](../README.md#start-with-planning) instead; do not log into ChatGPT for that mode. The networked stage launcher supplies the existing login to the agent without copying the host profile. Access to the configured model is required; API authorization is not a pip dependency. Never write tokens into the repository or logs.
 
 ## 2. One complete software installation plan
 

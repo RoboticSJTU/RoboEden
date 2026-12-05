@@ -12,6 +12,9 @@ from launch_stage import ROOT, stage_command
 
 
 def main():
+    # The long-lived recorder does not call a model. Never pass a model lease to systemd.
+    for name in ("ROBOEDEN_PROVIDER_MODE", "ROBOEDEN_PROVIDER_URL", "ROBOEDEN_PROVIDER_KEY_NAME", "EDEN_STAGE_LEASE"):
+        os.environ.pop(name, None)
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('action', choices=['start','call','release'])
     parser.add_argument('--run', required=True, type=Path)

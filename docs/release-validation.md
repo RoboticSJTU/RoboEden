@@ -24,6 +24,7 @@ and the simulator video. These local outputs are intentionally not distributed.
 | Symbolic replay | On an archived WS design, selected 57 of 64 directed arcs and verified all 16 goal witnesses against the compiled projected draft. No physical execution is implied. |
 | Supervision | Bounded controller, supervisor, recovery and live working-edge tests; no multi-hour lead dispatch. |
 | Simulation adapter (experimental) | SAPIEN block/table test: calibrated 1920×1080 wrist image, 2,026,384 valid depth pixels, 12 steps, measured 0.0250004 rad joint delta, verified reset. No second engine or real hardware was tested. |
+| Fresh Git checkout | Verified four learned packs and the online starter, eight contract tests, and four original scene builds with mesh/URDF references resolved inside the checkout. No network download or clean driver installation implied. |
 | Installation | Planning profile command plan, dependency discovery, pinned GraspGenX plus patch check and vendored VAMP verification. Not a clean GPU installation. |
 | Studio | Chromium rendered both pages; checked scene choices, settings dialog and a completed job with an actual camera frame. This does not stand in for a live three-stage campaign. |
 
