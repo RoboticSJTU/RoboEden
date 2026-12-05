@@ -1,13 +1,190 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>RoboEden Studio</title><link rel="stylesheet" href="/style.css">
-<header><b>RoboEden <i>Studio</i></b><nav><a href="/offline">Offline Learning</a><a href="/planning">Online Planning</a><button id="settings">Settings</button></nav></header>
-<main><small>ROBOTICS LAB &nbsp; / &nbsp; LOCAL WORKSPACE</small><h1 id="title">Online planning.</h1><p id="intro">Run a task in the original scene. Watch what the robot sees, chooses and actually does.</p>
-<section class="layout"><aside><label>Original scene<select id="scene"></select></label><div id="plans"><label>Method<select id="method"><option value="learned">RoboEden · Skill &amp; Experience Pack</option><option value="online">RoboEden-online · Online authoring</option></select></label><label id="packLabel">Pack source<input id="pack" placeholder="Official scene pack (default)"></label><label>Task instruction<textarea id="task" placeholder="Describe the desired outcome…"></textarea></label></div>
-<div id="learn" hidden><label>Learning stage<select id="phase"><option value="all">Run all stages</option><option value="capture">01 · Scene observation</option><option value="reconstruct">02 · Scene reconstruction</option><option value="tasks">03A · Propose tasks</option><option value="graph">03B · Merge &amp; minimize</option><option value="develop">03C · Practice &amp; verify</option></select></label></div>
-<label>Run ID<input id="rid" maxlength="55"></label><button class="primary" id="start">Start run →</button><label>Inspect a previous run<select id="history"><option value="">Select a run</option></select></label><button id="stop">Request stop</button><output id="message"></output></aside>
-<article><small>EXECUTION MONITOR</small><h2 id="status">Waiting for a run</h2><p id="meta">Starting Studio never starts the robot.</p><section id="composite" hidden aria-label="Simulator and planner decision">
-<div class="choice-head"><small>PLANNER ACTION</small><h3 id="choice">Waiting for a decision</h3><p id="choiceInfo"></p></div><div class="duo"><figure class="field"><figcaption><b>01 / SIMULATOR</b><span id="worldTag">Live field camera</span></figcaption><div class="field-frame"><img id="fieldImage" alt="Simulator field camera" hidden><span id="fieldWait">Waiting for simulator frames</span></div><small>Operator view · never sent to the planner</small></figure>
-<section class="sensors"><div class="sensor-heading"><b>02 / PLANNER OBSERVATIONS</b></div><div id="plannerViews"></div></section></div>
-<div class="decision"><div class="decisionControls"><label for="moment">Show frames</label><select id="moment"><option value="before">Decision input + boxes</option><option value="after">Returned observations</option></select><button id="follow" type="button">Follow latest</button></div>
-<nav id="timeline" aria-label="Planner action timeline"></nav></div></section><div id="visual"></div><div id="details"></div><div id="artifacts"></div></article></section></main>
-<dialog id="dialog"><h2>Global settings</h2><p>New runs inherit this profile. Use an environment variable name, not a secret.</p><form id="profile"><label>Backend<select name="backend"><option value="codex">Local Codex CLI</option><option value="api">Custom Responses API</option></select></label><label>Codex login base URL (optional)<input name="codex_base_url"></label><label>Custom API base URL<input name="api_base_url" placeholder="https://your-provider.example/v1"></label><label>Model<input name="model" required></label><label>Reasoning effort<select name="effort"><option>low</option><option>medium</option><option>high</option><option>xhigh</option></select></label><label>Credential environment variable<input name="key_env"></label><output id="err"></output><button class="primary">Save profile</button> <button type="button" id="cancel">Close</button></form></dialog>
-<script src="/monitor.js" defer></script><script src="/app.js" defer></script></html>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>RoboEden Studio</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="/planning"><b>RoboEden</b> <i>Studio</i></a>
+      <nav class="top-nav" aria-label="Studio workspace">
+        <a href="/planning" data-route="/planning">Online Planning</a>
+        <a href="/offline" data-route="/offline">Offline Learning</a>
+        <button id="settings" type="button" class="nav-settings-btn">Settings</button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="page-head">
+      <small class="eyebrow">ROBOEDEN &nbsp;/&nbsp; LOCAL CONTROL PLANE</small>
+      <div class="page-title-row">
+        <h1 id="title">Online planning.</h1>
+        <p id="intro">Run a task in the original scene. Watch what the robot sees, chooses and actually does.</p>
+      </div>
+    </div>
+
+    <section class="layout">
+      <aside class="control-rail" aria-label="Run configuration">
+        <div class="rail-section">
+          <div class="rail-heading">Configuration</div>
+          <label>Original scene
+            <select id="scene"></select>
+          </label>
+
+          <div id="plans">
+            <label>Method
+              <select id="method">
+                <option value="learned">RoboEden &middot; Skill &amp; Experience Pack</option>
+                <option value="online">RoboEden-online &middot; Online authoring</option>
+              </select>
+            </label>
+            <label id="packLabel">Pack source
+              <input id="pack" placeholder="Official scene pack (default)">
+            </label>
+            <label>Task instruction
+              <textarea id="task" placeholder="Describe the desired outcome&hellip;"></textarea>
+            </label>
+            <label>Time limit (s)
+              <input id="seconds" type="number" min="5" max="7200" step="30" value="900" class="mono-input">
+            </label>
+          </div>
+
+          <div id="learn" hidden>
+            <label>Learning stage
+              <select id="phase">
+                <option value="all">Run all stages</option>
+                <option value="capture">01 &middot; Scene observation</option>
+                <option value="reconstruct">02 &middot; Scene reconstruction</option>
+                <option value="tasks">03A &middot; Propose tasks</option>
+                <option value="graph">03B &middot; Merge &amp; minimize</option>
+                <option value="develop">03C &middot; Practice &amp; verify</option>
+              </select>
+            </label>
+          </div>
+
+          <label>Run ID
+            <input id="rid" maxlength="55" class="mono-input">
+          </label>
+          <div class="rail-actions">
+            <button class="primary" id="start" type="button">Start run &rarr;</button>
+            <button id="stop" type="button" class="secondary-btn">Request stop</button>
+          </div>
+        </div>
+
+        <div class="rail-section rail-history">
+          <div class="rail-heading">Session History</div>
+          <label>Inspect a previous run
+            <select id="history">
+              <option value="">Select a run</option>
+            </select>
+          </label>
+          <output id="message"></output>
+        </div>
+      </aside>
+
+      <article class="monitor-pane" aria-label="Execution monitor">
+        <div class="monitor-head">
+          <div class="monitor-head-top">
+            <small class="eyebrow">EXECUTION MONITOR</small>
+            <h2 id="status">Waiting for a run</h2>
+          </div>
+          <p id="meta">Starting Studio never starts the robot.</p>
+        </div>
+
+        <section id="composite" hidden aria-label="Simulator and planner decision">
+          <div class="choice-head">
+            <small class="eyebrow">PLANNER ACTION</small>
+            <h3 id="choice">Waiting for a decision</h3>
+            <p id="choiceInfo"></p>
+          </div>
+
+          <div class="duo">
+            <figure class="field">
+              <figcaption>
+                <b>01 / SIMULATOR</b>
+                <span id="worldTag">Live field camera</span>
+              </figcaption>
+              <div class="field-frame">
+                <img id="fieldImage" alt="Simulator field camera" hidden>
+                <span id="fieldWait">Waiting for simulator frames</span>
+              </div>
+              <small class="field-note">Operator view &middot; never sent to the planner</small>
+            </figure>
+
+            <section class="sensors">
+              <div class="sensor-heading"><b>02 / PLANNER OBSERVATIONS</b></div>
+              <div id="plannerViews"></div>
+            </section>
+          </div>
+
+          <div class="decision">
+            <div class="decisionControls">
+              <label for="moment">Show frames</label>
+              <select id="moment">
+                <option value="before">Decision input + boxes</option>
+                <option value="after">Returned observations</option>
+              </select>
+              <button id="follow" type="button">Follow latest</button>
+            </div>
+            <nav id="timeline" aria-label="Planner action timeline"></nav>
+          </div>
+        </section>
+
+        <div id="visual"></div>
+        <div id="details"></div>
+        <div id="artifacts"></div>
+      </article>
+    </section>
+  </main>
+
+  <dialog id="dialog">
+    <div class="dialog-head">
+      <small class="eyebrow">USER PROFILE</small>
+      <h2>Global settings</h2>
+      <p>New runs inherit this profile. Use an environment variable name, not a secret.</p>
+    </div>
+    <form id="profile">
+      <label>Backend
+        <select name="backend">
+          <option value="codex">Local Codex CLI</option>
+          <option value="api">Custom Responses API</option>
+        </select>
+      </label>
+      <label>Codex login base URL (optional)
+        <input name="codex_base_url" class="mono-input">
+      </label>
+      <label>Custom API base URL
+        <input name="api_base_url" class="mono-input" placeholder="https://your-provider.example/v1">
+      </label>
+      <div class="form-row-2">
+        <label>Model
+          <input name="model" class="mono-input" required>
+        </label>
+        <label>Reasoning effort
+          <select name="effort">
+            <option>low</option>
+            <option>medium</option>
+            <option>high</option>
+            <option>xhigh</option>
+          </select>
+        </label>
+      </div>
+      <label>Credential environment variable
+        <input name="key_env" class="mono-input">
+      </label>
+      <output id="err"></output>
+      <div class="dialog-actions">
+        <button class="primary" type="submit">Save profile</button>
+        <button type="button" id="cancel" class="secondary-btn">Close</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="/monitor.js" defer></script>
+  <script src="/app.js" defer></script>
+</body>
+</html>

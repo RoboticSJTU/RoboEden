@@ -192,8 +192,8 @@ def serve(port):
                     r"/planner-media/([a-z0-9_-]+)/([A-Za-z0-9_.-]+)", path
                 ):
                     task = ROOT / "runs/evaluation" / identifier(match[1]) / "task"
-                    p = planner_feed.media(task, match[2])
-                    return self.send(200, p.read_bytes(), mimetypes.guess_type(p)[0])
+                    data, mime = planner_feed.media_content(task, match[2])
+                    return self.send(200, data, mime)
                 if match := re.fullmatch(r"/artifacts/([\w-]+)/([a-z.-]+)", path):
                     p = evidence(match[1])[match[2]]
                     if not p.resolve().is_relative_to(ROOT / "runs") or not p.is_file():
@@ -277,6 +277,9 @@ def serve(port):
                 else:
                     if not isinstance(d["task"], str) or not d["task"].strip():
                         raise ValueError("Enter a task instruction")
+                    raw_sec = d.get("seconds", 900)
+                    if not isinstance(raw_sec, int) or isinstance(raw_sec, bool) or not 5 <= raw_sec <= 7200:
+                        raise ValueError("Time limit must be between 5 and 7200 seconds")
                     args += [
                         "plan",
                         "--method",
@@ -285,6 +288,8 @@ def serve(port):
                         scene,
                         "--task",
                         d["task"],
+                        "--seconds",
+                        str(raw_sec),
                         "--id",
                         id,
                     ]

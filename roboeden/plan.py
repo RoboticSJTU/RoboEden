@@ -18,7 +18,7 @@ from .core import (
 )
 
 
-def run(scene, method, task, job_id, *, pack=None, seconds=180, startup=120):
+def run(scene, method, task, job_id, *, pack=None, seconds=900, startup=120):
     identifier(job_id)
     if not task.strip() or not 5 <= seconds <= 7200 or not 5 <= startup <= 600:
         raise ValueError("Invalid task or deadline")

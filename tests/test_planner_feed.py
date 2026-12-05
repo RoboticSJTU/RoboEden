@@ -104,3 +104,52 @@ def test_reject_invalid_and_unbound_boxes():
             == []
         )
     assert not hint_boxes({"bbox_xyxy": [0, 0, 1, 1]})
+
+
+def test_wrapped_codex_inline_base64_images(tmp_path):
+    import base64
+    from roboeden.planner_feed import media_content
+
+    task = tmp_path / "task"
+    (task / "initial").mkdir(parents=True, exist_ok=True)
+    initial = {}
+    for c in ["wrist", "external"]:
+        p = task / "initial" / f"camera-{c}.png"
+        p.write_bytes(b"init-" + c.encode())
+        initial[c] = str(p)
+    (task / "input.json").write_text(json.dumps({"images": initial}))
+
+    w_bytes = b"\x89PNG-wrist-after"
+    e_bytes = b"\x89PNG-ext-after"
+    inner = {
+        "content": [
+            {"type": "text", "text": '{"status": "completed"}'},
+            {"type": "text", "text": "Observation: after_return"},
+            {"type": "text", "text": "Camera: wrist"},
+            {"type": "image", "mimeType": "image/png", "data": base64.b64encode(w_bytes).decode()},
+            {"type": "text", "text": "Camera: external"},
+            {"type": "image", "mimeType": "image/png", "data": base64.b64encode(e_bytes).decode()},
+        ]
+    }
+    ev = {
+        "method": "item/completed",
+        "params": {
+            "item": {
+                "id": "call-1",
+                "server": "roboeden-skills",
+                "type": "mcpToolCall",
+                "tool": "grasp_with_vertical_lift",
+                "status": "completed",
+                "arguments": {},
+                "result": {"content": [{"type": "text", "text": json.dumps(inner)}]},
+            }
+        },
+    }
+    (task / "events.jsonl").write_text(json.dumps(ev) + "\n")
+    proj = projection(task)
+    call = proj["calls"][0]
+    assert call["receipt"] == "completed"
+    assert call["after"]["wrist"]["media"].startswith("inline-")
+    assert call["after"]["external"]["media"].startswith("inline-")
+    assert media_content(task, call["after"]["wrist"]["media"]) == (w_bytes, "image/png")
+    assert media_content(task, call["after"]["external"]["media"]) == (e_bytes, "image/png")

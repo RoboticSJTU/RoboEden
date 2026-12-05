@@ -3,16 +3,40 @@
 The live simulator camera is deliberately not a source for this index.
 """
 
+import base64
 from collections import OrderedDict
+import hashlib
 import json
+import mimetypes
 from pathlib import Path
 import re
 from threading import RLock
 
 CAM = re.compile(r"[A-Za-z0-9_-]{1,64}\Z")
 IMAGE = re.compile(r"[0-9a-f]{20}\.(?:png|jpg)\Z")
+MIME_EXT = {"image/png": "png", "image/jpeg": "jpg", "image/jpg": "jpg", "image/webp": "webp"}
 LOCK = RLock()
 CACHE = OrderedDict()
+
+
+def _iter_result_blocks(content):
+    """Yield raw MCP blocks, unwrapping Codex's JSON-stringified {"content": [...]} wrapper."""
+    for block in content or []:
+        if not isinstance(block, dict):
+            continue
+        if block.get("type") == "text":
+            text = block.get("text", "")
+            if isinstance(text, str) and text.startswith('{"content":'):
+                try:
+                    parsed = json.loads(text)
+                except ValueError:
+                    parsed = None
+                if isinstance(parsed, dict) and isinstance(parsed.get("content"), list):
+                    for inner in parsed["content"]:
+                        if isinstance(inner, dict):
+                            yield inner
+                    continue
+        yield block
 
 
 def hint_boxes(args):
@@ -51,7 +75,66 @@ class Index:
         self.initial = {}
         self.latest = {}
         self.media = {}
+        self.inline_media = {}
         self.calls = {}
+        self.log_actions = []
+        self.log_cursor = 0
+        self.log_mtime = None
+
+    def _sync_control_log(self, task):
+        """Read finished action IDs from host/control/logs/actions.jsonl as fallback when Codex truncates inline PNGs."""
+        log_root = task.parent / "host" / "control" / "logs"
+        actions_path = log_root / "actions.jsonl"
+        if not actions_path.is_file():
+            return
+        mtime = actions_path.stat().st_mtime_ns
+        if self.log_mtime == mtime:
+            return
+        self.log_mtime = mtime
+        entries = []
+        for row in actions_path.read_text(errors="replace").splitlines():
+            try:
+                rec = json.loads(row)
+            except ValueError:
+                continue
+            if rec.get("event") == "finished" and isinstance(rec.get("action_id"), str):
+                entries.append((str(rec.get("action", "")), rec["action_id"]))
+        self.log_actions = entries
+
+    def _fallback_from_control_log(self, task, call):
+        self._sync_control_log(task)
+        if not self.log_actions:
+            return
+        log_root = (task.parent / "host" / "control" / "logs").resolve()
+        want = call["label"] or call["tool"]
+        matched_id = None
+        for idx in range(self.log_cursor, len(self.log_actions)):
+            act_name, act_id = self.log_actions[idx]
+            if act_name == want or want.endswith(act_name) or act_name.endswith(want):
+                matched_id = act_id
+                self.log_cursor = idx + 1
+                break
+        if not matched_id:
+            return
+        act_dir = (log_root / matched_id).resolve()
+        if not act_dir.is_relative_to(log_root) or not act_dir.is_dir():
+            return
+        cam_files = {
+            "wrist": ("final_camera_0.png", "before_return_camera_0.png"),
+            "external": ("final_camera_1.png", "before_return_camera_1.png"),
+        }
+        for cam, names in cam_files.items():
+            if cam not in self.initial:
+                continue
+            for fname in names:
+                p = act_dir / fname
+                if p.is_file() and p.resolve() == p.absolute():
+                    token = f"log-{matched_id[:16]}-{cam}.png"
+                    self.media[token] = p
+                    call["after"][cam] = dict(
+                        media=token, source=f"Action {call['number']} return"
+                    )
+                    break
 
     def initial_packet(self, task):
         if self.initial:
@@ -114,16 +197,13 @@ class Index:
             return
         call["status"] = str(item.get("status", "returned"))[:40]
         camera = None
-        for block in (item.get("result") or {}).get("content", []):
-            if not isinstance(block, dict):
-                continue
+        for block in _iter_result_blocks((item.get("result") or {}).get("content", [])):
             if block.get("type") == "text":
                 text = block.get("text", "")
-                camera = (
-                    text[8:].strip()
-                    if isinstance(text, str) and text.startswith("Camera: ")
-                    else None
-                )
+                if isinstance(text, str) and text.startswith("Camera: "):
+                    camera = text[8:].strip()
+                elif isinstance(text, str) and not text.startswith("Observation: "):
+                    camera = None
                 if isinstance(text, str) and len(text) < 4000 and text.startswith("{"):
                     try:
                         receipt = json.loads(text)
@@ -134,13 +214,33 @@ class Index:
                     except ValueError:
                         pass
             elif block.get("type") == "image" and camera in self.initial:
-                name = Path(str(block.get("path", ""))).name
-                if IMAGE.fullmatch(name):
-                    self.media[name] = task / "images" / name
-                    call["after"][camera] = dict(
-                        media=name, source=f"Action {call['number']} return"
-                    )
+                raw_path = block.get("path")
+                raw_data = block.get("data")
+                if raw_path:
+                    name = Path(str(raw_path)).name
+                    if IMAGE.fullmatch(name):
+                        self.media[name] = task / "images" / name
+                        call["after"][camera] = dict(
+                            media=name, source=f"Action {call['number']} return"
+                        )
+                elif isinstance(raw_data, str) and raw_data:
+                    mime = str(block.get("mimeType") or "image/png").lower()
+                    ext = MIME_EXT.get(mime)
+                    if ext:
+                        try:
+                            payload = base64.b64decode(raw_data, validate=False)
+                        except ValueError:
+                            payload = b""
+                        if payload:
+                            digest = hashlib.sha256(payload).hexdigest()[:16]
+                            token = f"inline-{digest}.{ext}"
+                            self.inline_media[token] = (payload, mime)
+                            call["after"][camera] = dict(
+                                media=token, source=f"Action {call['number']} return"
+                            )
                 camera = None
+        if len(call["after"]) < len(self.initial):
+            self._fallback_from_control_log(task, call)
         self.latest.update(call["after"])
 
     def update(self, task):
@@ -190,3 +290,14 @@ def media(task, token):
         if p is None or not p.is_file() or p.resolve() != p.absolute():
             raise FileNotFoundError("No planner image with that identifier")
         return p
+
+
+def media_content(task, token):
+    with LOCK:
+        idx = _index(task)
+        if token in idx.inline_media:
+            return idx.inline_media[token]
+        p = idx.media.get(token)
+        if p is None or not p.is_file() or p.resolve() != p.absolute():
+            raise FileNotFoundError("No planner image with that identifier")
+        return p.read_bytes(), mimetypes.guess_type(p)[0] or "application/octet-stream"

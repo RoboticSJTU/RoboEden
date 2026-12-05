@@ -16,7 +16,7 @@ def main():
     q.add_argument("--method", choices=["learned", "online"], default="learned")
     q.add_argument("--pack")
     q.add_argument("--task", required=True)
-    q.add_argument("--seconds", type=int, default=180)
+    q.add_argument("--seconds", type=int, default=900)
     q.add_argument("--id")
     l = sub.add_parser("learn")
     l.add_argument("--scene", choices=SCENES, required=True)
