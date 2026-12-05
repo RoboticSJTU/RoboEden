@@ -3,7 +3,7 @@
 **Learning Reusable Robot Skills from Scene Observations through Self-Tasked Practice**
 
 <!-- Update the arXiv link once the paper is live -->
-[Project Website](https://roboticsjtu.github.io/RoboEden-website/) &nbsp;&middot;&nbsp;
+[Project Website](https://www.ropl.ai/RoboEden/) &nbsp;&middot;&nbsp;
 [Paper (arXiv — Coming Soon)](#citation) &nbsp;&middot;&nbsp;
 [Architecture](docs/architecture.md) &nbsp;&middot;&nbsp;
 [Installation](docs/installation.md) &nbsp;&middot;&nbsp;
