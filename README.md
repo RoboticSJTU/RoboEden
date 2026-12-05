@@ -174,6 +174,14 @@ RoboEden-open-source/
 
 ---
 
+## Acknowledgments
+
+We thank the teams behind the following projects:
+
+- **Scene reconstruction:** We use [SAM 3](https://github.com/facebookresearch/sam3) to segment objects, [SAM 3D Objects](https://github.com/facebookresearch/sam-3d-objects) to reconstruct individual object models, and [CuACD](https://github.com/eliphatfs/cuacd) to generate collision geometry.
+- **Grasping and motion planning:** [GraspGenX](https://github.com/NVlabs/GraspGenX) proposes grasps when geometric methods find no valid candidates. [VAMP](https://github.com/KavrakiLab/vamp) provides collision checking and motion planning.
+- **Robot model preparation:** We use [Foam](https://github.com/CoMMALab/foam) and [Cricket](https://github.com/CoMMALab/cricket) to prepare robot collision models offline.
+
 ## Citation
 
 If you find RoboEden useful in your research, please cite:
