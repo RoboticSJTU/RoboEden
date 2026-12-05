@@ -1,5 +1,6 @@
 """Loopback-only control plane; only explicitly selected public evidence is served."""
 
+from functools import lru_cache
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 import json
 import os
@@ -21,6 +22,7 @@ from .core import (
     validate,
 )
 from .learn import PHASES
+from . import planner_feed
 
 JOBS = ROOT / "runs/studio"
 
@@ -42,6 +44,7 @@ def evidence(id):
     bundle = w / "reconstruction" / id / "agent_bundle"
     return {
         "live.jpg": base / "host/evidence/live.jpg",
+        "episode.mp4": base / "host/evidence/recording.mp4",
         "wrist.png": base / "task/initial/camera-wrist.png",
         "external.png": base / "task/initial/camera-external.png",
         "capture.jpg": cap / "initial_objects.jpg",
@@ -56,6 +59,16 @@ def evidence(id):
         "full-graph.json": design / "state_graphs.json",
         "minimum.json": design / "minimum.json",
     }
+
+
+@lru_cache(maxsize=12)
+def host_receipts(path, revision):
+    # Key on the host report revision, not the polling rate. Never send full transcripts.
+    report = obj(path, {})
+    return [
+        {key: row[key] for key in ("index", "tool", "status", "reason") if key in row}
+        for row in report.get("action_ledger", [])
+    ]
 
 
 def summary(id):
@@ -95,10 +108,10 @@ def summary(id):
             detail["supervisor"] = f"http://127.0.0.1:{int(dash['port'])}/"
     else:
         base = ROOT / "runs/evaluation" / id
-        r = obj(base / "report.json", {})
-        detail["actions"] = r.get("action_ledger") or obj(
-            base / "host/control/action_gate.json", {}
-        ).get("selected_skills", [])
+        detail["planner"] = planner_feed.projection(base / "task")
+        report = base / "report.json"
+        if report.is_file():
+            detail["actions"] = host_receipts(report, report.stat().st_mtime_ns)
         detail["phase"] = obj(base / "host/host.json", {}).get(
             "status", s.get("status")
         )
@@ -126,7 +139,7 @@ def serve(port):
             self.send_header("X-Frame-Options", "DENY")
             self.send_header(
                 "Content-Security-Policy",
-                "default-src 'self'; style-src 'self'; img-src 'self' data:; object-src 'none'; frame-ancestors 'none'",
+                "default-src 'self'; style-src 'self'; img-src 'self' data: blob:; object-src 'none'; frame-ancestors 'none'",
             )
             self.end_headers()
             self.wfile.write(data)
@@ -142,7 +155,14 @@ def serve(port):
                 return self.send(403, {"error": "Local host required"})
             path = urlsplit(self.path).path
             try:
-                if path in ("/", "/offline", "/planning", "/app.js", "/style.css"):
+                if path in (
+                    "/",
+                    "/offline",
+                    "/planning",
+                    "/app.js",
+                    "/monitor.js",
+                    "/style.css",
+                ):
                     file = ROOT / "studio" / (path[1:] if "." in path else "index.html")
                     return self.send(
                         200,
@@ -168,12 +188,25 @@ def serve(port):
                     )
                 if match := re.fullmatch(r"/api/jobs/([\w-]+)", path):
                     return self.send(200, summary(match[1]))
+                if match := re.fullmatch(
+                    r"/planner-media/([a-z0-9_-]+)/([A-Za-z0-9_.-]+)", path
+                ):
+                    task = ROOT / "runs/evaluation" / identifier(match[1]) / "task"
+                    p = planner_feed.media(task, match[2])
+                    return self.send(200, p.read_bytes(), mimetypes.guess_type(p)[0])
                 if match := re.fullmatch(r"/artifacts/([\w-]+)/([a-z.-]+)", path):
                     p = evidence(match[1])[match[2]]
                     if not p.resolve().is_relative_to(ROOT / "runs") or not p.is_file():
                         raise FileNotFoundError
                     # Stream large capture files instead of reading them into memory.
+                    tag = f'"{p.stat().st_mtime_ns:x}"'
+                    if self.headers.get("If-None-Match") == tag:
+                        self.send_response(304)
+                        self.end_headers()
+                        return
                     self.send_response(200)
+                    self.send_header("ETag", tag)
+                    self.send_header("Cache-Control", "no-cache")
                     self.send_header(
                         "Content-Type",
                         mimetypes.guess_type(p)[0] or "application/octet-stream",

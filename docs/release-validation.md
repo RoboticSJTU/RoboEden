@@ -26,15 +26,15 @@ and the simulator video. These local outputs are intentionally not distributed.
 | Simulation adapter (experimental) | SAPIEN block/table test: calibrated 1920×1080 wrist image, 2,026,384 valid depth pixels, 12 steps, measured 0.0250004 rad joint delta, verified reset. No second engine or real hardware was tested. |
 | Fresh Git checkout | Verified four learned packs and the online starter, eight contract tests, and four original scene builds with mesh/URDF references resolved inside the checkout. No network download or clean driver installation implied. |
 | Installation | Planning profile command plan, dependency discovery, pinned GraspGenX plus patch check and vendored VAMP verification. Not a clean GPU installation. |
-| Studio | Chromium rendered both pages; checked scene choices, settings dialog and a completed job with an actual camera frame. This does not stand in for a live three-stage campaign. |
+| Studio | Chromium rendered both pages, settings and a real decision with both cameras; checked that the external-camera box is absent from wrist and returned images. A separate live CD001 online episode published the field frame, two planner inputs, an in-flight boxed action, and its two returned images in that order. This does not stand in for a live three-stage campaign. |
 
 ## Repeat short checks
 
-The release and supervisor test selection passed 74 tests. In the configured main environment, from the checkout root:
+The release and supervisor test selection passed 74 tests; the planner-feed checks add two more. In the configured main environment, from the checkout root:
 
 ```bash
 python -m roboeden doctor
-python -m pytest -q tests/test_release.py support/tests
+python -m pytest -q tests/test_release.py tests/test_planner_feed.py support/tests
 python support/functions/bootstrap_sources.py --only graspgenx vamp --check
 python -m roboeden.sim_smoke --output runs/local/verification/bridge-new.json
 PYTHONPATH=. python tests/mock_responses_smoke.py

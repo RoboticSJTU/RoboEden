@@ -4,6 +4,7 @@ import {mkdtemp,rm,writeFile,mkdir} from 'node:fs/promises';
 import {resolve,join} from 'node:path';
 import {once} from 'node:events';
 const [bin,url='http://127.0.0.1:8765',out='runs/local/verification']=process.argv.slice(2);
+const job=process.env.ROBOEDEN_BROWSER_JOB || 'smoke-cd001-learned';
 if (!bin) throw Error('Pass a Chromium executable');
 await mkdir(out,{recursive:true});const profile=await mkdtemp(join(resolve(out),'browser-'));
 const child=spawn(bin,['--headless','--no-sandbox','--disable-gpu','--no-first-run','--disable-background-networking','--remote-debugging-port=0','--remote-allow-origins=*','--user-data-dir='+profile,'about:blank']);
@@ -19,11 +20,18 @@ try{
  for(const [path,title] of [['/planning','Online planning.'],['/offline','Offline learning.']]){
   await call('Page.navigate',{url:url+path});await until('document.querySelector("#title")?.textContent==='+JSON.stringify(title)+' && document.querySelector("#scene")?.options.length===4');
   if(path==='/planning'){
-   await evalJS("document.querySelector('#history').value='smoke-cd001-learned';document.querySelector('#history').dispatchEvent(new Event('change'))");
+   await evalJS("document.querySelector('#history').value="+JSON.stringify(job)+";document.querySelector('#history').dispatchEvent(new Event('change'))");
    await until("document.querySelector('#status')?.textContent==='finished' && document.querySelector('figure img')?.naturalWidth>0");
+   await until("document.querySelector('#fieldImage')?.naturalWidth>0 && document.querySelectorAll('.plannerCamera img').length===2 && [...document.querySelectorAll('.plannerCamera img')].every(i=>i.naturalWidth>0)");
+   const evidence=await(await fetch(url+'/api/jobs/'+job)).json(), external=evidence.planner.calls.at(-1).boxes.find(b=>b.camera==='external').xyxy;
+   await until("Number(document.querySelector('[data-camera=external] rect')?.getAttribute('x'))==="+String(external[0]*1000)+" && !document.querySelector('[data-camera=wrist] rect') && document.querySelector('#choice').textContent.includes('view_localized_target')");
+   await evalJS("document.querySelector('#timeline button').click();document.querySelector('#moment').value='after';document.querySelector('#moment').dispatchEvent(new Event('change'))");
+   await until("!document.querySelector('.plannerCamera rect') && [...document.querySelectorAll('.plannerCamera img')].filter(i=>i.naturalWidth>0 && !i.src.includes('/initial-')).length===2");
+   await evalJS("document.querySelector('#follow').click()");
+   await until("!!document.querySelector('[data-camera=external] rect') && document.querySelector('#follow').getAttribute('aria-pressed')==='true'");
    await evalJS("document.querySelector('#settings').click()");await until("document.querySelector('dialog').open && !!document.querySelector('[name=model]').value");await evalJS("document.querySelector('#cancel').click()");
   }
   const shot=await call('Page.captureScreenshot',{format:'png'});await writeFile(join(out,path.slice(1)+'.png'),Buffer.from(shot.data,'base64'));
  }
- console.log('Passed: both pages, four scenes, settings dialog, real evidence and completed job.');
+ console.log('Passed: pages, scenes, settings, simulator image, two planner cameras, correct camera/box, post-action frames and timeline follow.');
 }finally{socket?.close();const closed=once(child,'close');child.kill('SIGTERM');await closed;await rm(profile,{recursive:true,force:true})}

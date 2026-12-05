@@ -52,6 +52,19 @@ original scene. Offline learning does not mean offline model inference.
    No task starts on page load. STOP is not a scene reset. Reading a result,
    registering a tool, or a planner declaring completion is not a physical success verdict.
 
+### Watch what the planner actually saw
+The planning monitor follows the site's long-horizon demo layout: a large
+simulator field camera on the left and the planner's camera inputs on the
+right. Each timeline entry shows the dispatched tool, target, call status and
+returned skill status when available. Normalized hint rectangles are drawn
+only on their named **decision input** images, never on the post-action frame or
+private field camera. Choose **Returned observations** to see new images delivered
+by that tool. An observation-only action may legitimately have no box.
+Selecting a past decision pins its planner evidence; the field camera remains
+live (or shows the last frame after closeout). Open a saved job directly at
+`/planning?run=RUN_ID`. This monitor is shared by official packs, user packs
+and RoboEden-online.
+
 ## Learn from a scene
 Use **http://127.0.0.1:8765/offline** or run:
 ```bash
