@@ -37,9 +37,17 @@
             </div>
           </div>
         </div>
-        <a href="#baselines" id="nav-baselines">vs. Baselines</a>
+        <div class="nav-dropdown">
+          <a href="#baselines" id="nav-baselines" class="nav-drop-trigger">vs. Baselines <span class="nav-caret" aria-hidden="true">&#9662;</span></a>
+          <div class="nav-drop-panel">
+            <div class="nav-drop-menu">
+              <a href="#baselines" data-nav-baselines><span class="nav-sub-num">01</span>Quantitative Results</a>
+              <a href="#baseline-example"><span class="nav-sub-num">02</span>Side-by-Side Trial</a>
+            </div>
+          </div>
+        </div>
         <a href="#real-world">Real-World</a>
-        <a href="#next">BibTeX</a>
+        <a href="#bibtex">BibTeX</a>
       </nav>
     </div>
   </header>
@@ -73,7 +81,7 @@
         <div class="actions">
           <a href="#" class="btn btn-dark">Paper</a>
           <a href="#" class="btn">Code</a>
-          <a href="#" class="btn">Video</a>
+          <a href="#demos" class="btn">Video</a>
         </div>
       </div>
 
@@ -907,7 +915,7 @@
 
         <div class="bl-example" id="baseline-example" aria-label="Matched long-horizon workstation trial">
           <div class="bl-example-heading">
-            <h3>Workstation Desk <span aria-hidden="true">&middot;</span> Long horizon</h3>
+            <h3>Matched Long-Horizon Trial <span aria-hidden="true">&middot;</span> Workstation Desk</h3>
             <div class="bl-controls" hidden>
               <button type="button" class="bl-group-play">Play together</button>
               <div class="bl-rates" role="group" aria-label="Comparison playback speed">
@@ -917,52 +925,101 @@
               </div>
             </div>
           </div>
-          <p class="demo-prompt">&ldquo;Set up the desk for right-handed use&mdash;put all the tape rolls and the eraser in the drawer and close it, hang the headphones on the stand, straighten the keyboard, and place the mouse to its right.&rdquo;</p>
+          <p class="demo-prompt bl-example-prompt">&ldquo;Set up the desk for right-handed use&mdash;put all the tape rolls and the eraser in the drawer and close it, hang the headphones on the stand, straighten the keyboard, and place the mouse to its right.&rdquo;</p>
           <div class="bl-film-grid">
-            <figure>
+            <figure class="bl-film-card">
               <video id="bl-uni-video" muted controls playsinline preload="metadata" poster="assets/baselines/workstation-start-blender.jpg" src="assets/baselines/uni-robot-agent-blender.mp4" aria-label="uni-robot-agent workstation trial"></video>
-              <figcaption><strong>uni-robot-agent</strong><small>Left the mouse upside down.</small>
-                <button type="button" class="bl-flip-jump" data-time="9.55" aria-controls="bl-uni-video" hidden>Jump to mouse flip <span aria-hidden="true">&rarr;</span></button>
+              <figcaption>
+                <div class="bl-cap-row">
+                  <strong><i class="bl-cap-dot" style="background:#c5bdd4"></i>uni-robot-agent</strong>
+                  <button type="button" class="bl-flip-jump" data-time="9.55" aria-controls="bl-uni-video" hidden>Jump to flip &rarr;</button>
+                </div>
+                <small>Left the mouse upside down.</small>
               </figcaption>
             </figure>
-            <figure>
+            <figure class="bl-film-card">
               <video muted controls playsinline preload="metadata" poster="assets/baselines/workstation-start-blender.jpg" src="assets/baselines/roboeden-online-blender.mp4" aria-label="RoboEden-online workstation trial"></video>
-              <figcaption><strong>RoboEden-online</strong><small>Timed out with the drawer still open.</small></figcaption>
+              <figcaption>
+                <div class="bl-cap-row">
+                  <strong><i class="bl-cap-dot" style="background:#88abc2"></i>RoboEden-online</strong>
+                </div>
+                <small>Timed out with the drawer still open.</small>
+              </figcaption>
             </figure>
-            <figure>
+            <figure class="bl-film-card bl-film-card-ours">
               <video muted controls playsinline preload="metadata" poster="assets/baselines/workstation-start-blender.jpg" src="assets/baselines/roboeden-blender.mp4" aria-label="RoboEden workstation trial"></video>
-              <figcaption><strong>RoboEden (Ours)</strong><small>Completed all 17 steps.</small></figcaption>
+              <figcaption>
+                <div class="bl-cap-row">
+                  <strong><i class="bl-cap-dot" style="background:#0f766e"></i>RoboEden (Ours)</strong>
+                </div>
+                <small>Completed all 17 steps cleanly.</small>
+              </figcaption>
             </figure>
           </div>
         </div>
       </div>
     </section>
 
+    <!-- MODULE 5: ZERO-SHOT REAL-WORLD TRANSFER -->
     <section id="real-world" class="section" aria-labelledby="real-world-title">
       <div class="stage-wrap">
         <div class="section-head">
-          <h2 class="section-title" id="real-world-title">Zero-shot Transfer to the Real World</h2>
+          <h2 class="section-title" id="real-world-title">Zero-Shot Real-World Transfer</h2>
         </div>
-        <div class="real-world-grid">
-          <figure>
-            <video muted controls playsinline preload="metadata" poster="assets/real-world/cabinet.jpg" src="assets/real-world/cabinet-5x.mp4" aria-label="Real robot placing blocks in a sliding-door cabinet"></video>
-            <figcaption><span class="real-world-ref">Fig. 4b &middot; Sliding-door cabinet</span>
-              <p class="demo-prompt">&ldquo;Place one block in each compartment of the cabinet.&rdquo;</p>
-            </figcaption>
-          </figure>
-          <figure>
-            <video muted controls playsinline preload="metadata" poster="assets/real-world/drawers.jpg" src="assets/real-world/drawers-5x.mp4?cut=motion" aria-label="Real robot placing blocks in separate drawers"></video>
-            <figcaption><span class="real-world-ref">Fig. 4c &middot; Drawers</span>
-              <p class="demo-prompt">&ldquo;Put one block in each drawer and close both drawers.&rdquo;</p>
-            </figcaption>
-          </figure>
+        <div class="rw-stage">
+          <div class="real-world-grid">
+            <figure class="rw-card">
+              <video muted controls playsinline preload="metadata" poster="assets/real-world/cabinet.jpg" src="assets/real-world/cabinet-5x.mp4" aria-label="Real robot placing blocks in a sliding-door cabinet"></video>
+              <figcaption>
+                <span class="real-world-ref">Fig. 4b &middot; Sliding-door cabinet</span>
+                <p class="demo-prompt">&ldquo;Place one block in each compartment of the cabinet.&rdquo;</p>
+              </figcaption>
+            </figure>
+            <figure class="rw-card">
+              <video muted controls playsinline preload="metadata" poster="assets/real-world/drawers.jpg" src="assets/real-world/drawers-5x.mp4?cut=motion" aria-label="Real robot placing blocks in separate drawers"></video>
+              <figcaption>
+                <span class="real-world-ref">Fig. 4c &middot; Drawers</span>
+                <p class="demo-prompt">&ldquo;Put one block in each drawer and close both drawers.&rdquo;</p>
+              </figcaption>
+            </figure>
+          </div>
+          <div class="rw-soon-wrap">
+            <span class="real-world-soon"><i class="rw-soon-dot" aria-hidden="true"></i>End-to-end real-world experiments coming soon.</span>
+          </div>
         </div>
-        <p class="real-world-soon">End-to-end real-world experiments coming soon.</p>
       </div>
     </section>
 
-    <div id="next" class="divider-space"></div>
+    <!-- MODULE 6: BIBTEX -->
+    <section id="bibtex" class="section bibtex-section" aria-labelledby="bibtex-title">
+      <div class="stage-wrap">
+        <div class="section-head">
+          <h2 class="section-title" id="bibtex-title">BibTeX</h2>
+        </div>
+        <div class="bib-stage">
+          <div class="bib-card">
+            <div class="bib-head">
+              <span class="bib-label">Citation</span>
+              <button type="button" class="bib-copy-btn" id="bib-copy-btn">Copy BibTeX</button>
+            </div>
+            <pre class="bib-code" id="bib-code">@article{tang2026roboeden,
+  title   = {RoboEden: Learning Reusable Robot Skills from Scene Observations through Self-Tasked Practice},
+  author  = {Tang, Wenjing and Cai, Jintian and Liu, Yuan and Shang, Jingwen and Lu, Cewu and Cai, Panpan},
+  journal = {arXiv preprint},
+  year    = {2026}
+}</pre>
+          </div>
+        </div>
+      </div>
+    </section>
   </main>
+
+  <footer class="site-footer">
+    <div class="stage-wrap footer-inner">
+      <span class="footer-brand">RoboEden</span>
+      <span class="footer-meta">Shanghai Jiao Tong University &middot; Shanghai Innovation Institute &middot; East China Normal University</span>
+    </div>
+  </footer>
 
   <script src="app.js"></script>
 </body>

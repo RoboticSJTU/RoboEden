@@ -1486,10 +1486,38 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   const navBaselines = document.getElementById("nav-baselines");
-  if (navBaselines) {
-    navBaselines.addEventListener("click", () => {
+  document.querySelectorAll("#nav-baselines, [data-nav-baselines]").forEach((el) => {
+    el.addEventListener("click", () => {
       blPlayedOnce = true;
       setTimeout(triggerBaselineAnim, 260);
+    });
+  });
+
+  // One-click BibTeX copy button
+  const bibCopyBtn = document.getElementById("bib-copy-btn");
+  const bibCode = document.getElementById("bib-code");
+  if (bibCopyBtn && bibCode) {
+    bibCopyBtn.addEventListener("click", () => {
+      const text = bibCode.textContent.trim();
+      const markCopied = () => {
+        bibCopyBtn.textContent = "Copied";
+        bibCopyBtn.classList.add("copied");
+        setTimeout(() => {
+          bibCopyBtn.textContent = "Copy BibTeX";
+          bibCopyBtn.classList.remove("copied");
+        }, 1800);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(markCopied).catch(() => {});
+      } else {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        document.body.removeChild(ta);
+        markCopied();
+      }
     });
   }
 
