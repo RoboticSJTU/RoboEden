@@ -4,7 +4,7 @@
 
 <!-- Update the arXiv link once the paper is live -->
 [Project Website](https://www.ropl.ai/RoboEden/) &nbsp;&middot;&nbsp;
-[Paper (arXiv — Coming Soon)](#citation) &nbsp;&middot;&nbsp;
+[Paper (arXiv)]([#citation](https://arxiv.org/pdf/2612.08837)) &nbsp;&middot;&nbsp;
 [Architecture](docs/architecture.md) &nbsp;&middot;&nbsp;
 [Installation](docs/installation.md) &nbsp;&middot;&nbsp;
 [Notices](NOTICES.md)
