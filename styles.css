@@ -223,6 +223,14 @@ body {
   line-height: 1.5;
 }
 
+@media (min-width: 1000px) {
+  .title-sub,
+  .hero-lead {
+    max-width: none;
+    white-space: nowrap;
+  }
+}
+
 .hero-lead strong {
   font-weight: 600;
   color: var(--ink);
