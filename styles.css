@@ -196,7 +196,12 @@ body {
 }
 
 .title-sub {
+  display: block;
+  max-width: 48rem;
+  margin-inline: auto;
   font-size: clamp(1.2rem, 2.05vw, 1.72rem);
+  line-height: 1.25;
+  text-wrap: balance;
   color: var(--ink-secondary);
   font-weight: 400;
   letter-spacing: -0.015em;
