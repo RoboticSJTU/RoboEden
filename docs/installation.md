@@ -1,6 +1,6 @@
 # Complete RoboEden installation
 
-Entry skill: [roboeden_install](../support/skills/roboeden_install/SKILL.md). Full inventory: [install.toml](../support/config/install.toml). Run all commands at the repository root using Python 3.11. Installing software, obtaining model licenses, validating runtime operation, and validating tasks are four separate outcomes.
+Entry skill: [roboeden_install](../support/skills/roboeden_install/SKILL.md). Full inventory: [install.toml](../support/config/install.toml). Run shell commands from the root of the target Git checkout. Use Python 3.11 for the bootstrap and main environments. The installer manages the auxiliary Python versions. Installing software, obtaining model licenses, validating runtime operation, and validating tasks are four separate outcomes.
 
 ## 1. Prerequisites on a clean host
 
@@ -10,7 +10,7 @@ Ubuntu system dependencies (administrative privileges required; inspect existing
 
 ```bash
 sudo apt-get update
-sudo apt-get install -y git curl ca-certificates build-essential cmake ninja-build \
+sudo apt-get install -y git git-lfs patch curl ca-certificates build-essential cmake ninja-build \
   pkg-config libeigen3-dev ffmpeg bubblewrap libvulkan1 vulkan-tools \
   libgl1 libegl1 libglib2.0-0 libx11-6 libxi6 libxrender1 libxfixes3 \
   libxkbcommon0 libsm6 libice6 libgomp1 xvfb xauth
@@ -23,32 +23,65 @@ Install NVIDIA drivers appropriate for the GPU/system, supporting the main envir
 Install [Miniforge](https://github.com/conda-forge/miniforge#install), verify the installer against the platform release checksum, and initialize the shell. Reuse existing Conda/Mamba rather than reinstalling it.
 
 ```bash
-git clone https://github.com/Applesoups/RoboEden.git
-cd RoboEden
+# Start in the root of a clean Git checkout of the target release.
+git rev-parse --show-toplevel
+git lfs version
+git lfs install --local
+unset PYTHONPATH LD_LIBRARY_PATH
+export PYTHONNOUSERSITE=1
+export ROBOEDEN_ENV_ROOT="${ROBOEDEN_ENV_ROOT:-$HOME/.local/share/roboeden/envs}"
 conda create -n roboeden-bootstrap python=3.11 pip -y
 conda activate roboeden-bootstrap
-unset PYTHONPATH LD_LIBRARY_PATH
 ```
 
-The isolated Stage 1–3 agents and Stage 3 planner use the host Codex CLI. Install through the [official entry point](https://developers.openai.com/codex/cli/) and, for the native Codex backend, run `codex login` once on the trusted host. For a custom Responses endpoint configure the [global API profile](../README.md#start-with-planning) instead; do not log into ChatGPT for that mode. The networked stage launcher supplies the existing login to the agent without copying the host profile. Access to the configured model is required; API authorization is not a pip dependency. Never write tokens into the repository or logs.
+The stage agents and planner use the host Codex CLI. Install the complete distribution from the [official entry point](https://developers.openai.com/codex/cli/). For the native backend run `codex login` on the trusted host. For a custom Responses endpoint use the [API profile](../README.md#2-configure-inference-backend). Keep credentials outside the checkout and installation logs.
 
-## 2. One complete software installation plan
+## 2. Install the software
+
+For the complete environment use the following commands. The installer creates isolated prefixes, restores pinned sources, installs the CLI and project packages in editable mode and checks dependencies. Run from the same checkout that you will use for planning and development.
 
 ```bash
 python support/functions/install.py plan --profile all
-python support/functions/install.py install --profile all --output runs/install/new-install/software
+python support/functions/install.py install --profile all
+conda activate "$ROBOEDEN_ENV_ROOT/roboeden-main"
+python -m pip check
+python support/functions/bootstrap_sources.py --check
+python support/functions/verify_installation.py --output runs/install/fr3.json
 ```
 
-The default prefix is `~/.local/share/roboeden/envs/`; override it with `--env-root "$ROBOEDEN_ENV_ROOT"`. For existing environments, select only the required `--profile main sam3d blender native` entries. Review the plan first and do not overwrite checkouts with mismatched source versions. The script stops on the first failed command and reuses existing environments on rerun. Use a new `--output` directory for each attempt; without it, installation creates a unique directory under `runs/install/`. It does not start services/tasks or modify global MCP registrations.
+The installer writes its plan to a unique directory under `runs/install/`. Use `--output` with an unused path to choose the directory. Each profile can also run separately. After correcting a network or build failure, rerun the affected profile with a fresh output path. The installer reuses existing prefixes. Preserve local edits in third-party sources and resolve mismatched checkouts before retrying.
+
+### Planning profile
+
+For planning with the published FR3 and official packs, choose this smaller installation from the bootstrap environment. The MCP package is installed separately for CLI diagnostics and tool access. Continue with the SAM3 and GraspGenX instructions in section 3 and the planning checks below. For offline learning with the published robot, select `--profile main sam3d blender` instead.
+
+```bash
+python support/functions/install.py plan --profile planning
+python support/functions/install.py install --profile planning
+conda activate "$ROBOEDEN_ENV_ROOT/roboeden-main"
+python -m pip install -c support/config/runtime-constraints.txt mcp
+python -m pip check
+python support/functions/bootstrap_sources.py --only sam3 graspgenx vamp dinov2 --check
+python support/functions/verify_installation.py --output runs/install/planning.json
+```
+
+### Planning runtime
+
+The planning and main profiles use Torch 2.7.1 and torchvision 0.22.1 for CUDA 12.6, PyTorch Kinematics 0.10.0, the CUDA 12 build of Warp 1.19.0 verified by SHA-256, and `roboeden-pointcloud` 0.1.3. The action tools and the published packs use the same pointcloud visibility code. Keep the whole checkout together. No separate cuRobo repository is required. Warp caches kernels on first use and requires a writable user cache.
+
+The checkout supplies the FR3 VAMP binding, drawer and gripper libraries, x86-64 coverage and projection kernels, and SM 8.9 CUDA geometry and fusion kernels. The latter use the Torch or native paths on other GPU architectures. The FR3 check exercises the installed binding, a Warp contact query, the simulator, pointcloud projection and grasp generation. Inspect `planning_kernels` in its JSON report. Coverage and projection should be available on the supported CPU. Geometry and fusion should also be available on SM 8.9. For an explicit rebuild of the four optional kernels on the supported build host, use C++20 and CUDA 12.6 with `NVCC=/usr/local/cuda-12.6/bin/nvcc bash support/installation/build_planning_kernels.sh`. Rebuilding the FR3 binding also requires a matching drawer binary and publication receipts. Do not mix binaries across robot releases.
+
+### Profile inventory
 
 | Profile | Complete contents |
 |---|---|
+| `planning` | CLI, official pack dependencies, simulator, robot, grasping, pointcloud, runtime, SAM3, GraspGenX and segmentation |
 | `main` | Torch 2.7.1 / torchvision 0.22.1 cu126, SAPIEN 3.0.3, NumPy 1.26.4; eight shared libraries and the reconstruction perception package, capture functions/MCP, reconstruction functions/MCP, Stage 3 action_tools/library_mcp, asset_conversion/robot_spheres MCP, SAM3/GraspGenX, and direct dependencies of retained workflows |
 | `sam3d` | Separate Torch 2.5.1 / torchvision 0.20.1 / torchaudio 2.5.1 cu121; CUDA toolkit, pinned SAM3D source, Kaolin/PyTorch3D/spconv/xformers, MoGe/utils3d/gsplat, Open3D/xatlas/meshoptimizer, and reconstruction worker |
 | `blender` | Separate bpy 4.2.23 converter; mcp-for-blender 2.2.4; checksum-verified Blender GUI 4.5.1 download, matching addon, dedicated Xvfb, and deployment.json; independent configuration that does not occupy existing editing sessions |
 | `native` | Conda native environment, pinned Foam/Cricket/Coal, and build dependencies; supports generating/validating models from new URDFs. Built-in robots need no recompilation for runtime use, but complete installation includes this development chain |
 
-Sources are pinned in [sources.json](../third_party/sources.json). Modified VAMP is distributed directly; see [sources and build](../third_party/robot_spheres/README.md) for the native toolchain. LIBERO/VGGT/Depth-Anything/RGB-only are no longer installed.
+Sources are pinned in [sources.json](../third_party/sources.json). Modified VAMP is distributed directly; see [sources and build](../third_party/robot_spheres/README.md) for the native toolchain.
 
 SAM3 inference requires `pycocotools`; Foam generation requires `xmltodict`. Their owning packages declare these dependencies, and `runtime-constraints.txt` pins the tested versions. Package metadata checks alone do not exercise these import paths; actual acceptance remains required.
 
@@ -60,9 +93,9 @@ To reuse a downloaded GUI, run `support/mcps/blender/install.py --directory ... 
 
 ### Stage 2 CuACD collision generation
 
-New Stage 2 collision resources use **CuACD 0.1.0 default**, installed in the
+Stage 2 collision resources use **CuACD 0.1.0 default**, installed in the
 **main** environment, not SAM3D or Blender Python. The reconstruction package's
-`simulation` extra pins it, so `install.py --profile main` includes it through
+`simulation` extra pins it, so `install.py install --profile main` includes it through
 the declared package inventory. On an existing main environment, install only the
 missing dependency without upgrading shared environments:
 
@@ -119,24 +152,24 @@ for coordinates, output receipts, CLI/MCP usage and runtime file-limit handling.
 Activate the main environment:
 
 ```bash
-conda activate "$HOME/.local/share/roboeden/envs/roboeden-main"
-python support/functions/bootstrap_sources.py --check
+conda activate "$ROBOEDEN_ENV_ROOT/roboeden-main"
 ```
 
 ### SAM3 and GraspGenX
 
 Obtain Hugging Face access to `facebook/sam3` and log in first. Report missing access as a blocker rather than bypassing it. `resources/models/provenance.json` records expected SHA-256 values; GraspGenX pins its repository/revision.
 
-To reuse resources, first set `SAM3_CHECKPOINT` and `GRASPGENX_MODELS` to actual local files/directories. Resolve relative paths from the repository root.
+Choose one of the two methods below. For local resources, set `SAM3_CHECKPOINT` and `GRASPGENX_MODELS` to actual local files/directories. Resolve relative paths from the repository root.
 
 ```bash
 python support/functions/prepare_models.py --sam3 "$SAM3_CHECKPOINT" \
   --graspgenx "$GRASPGENX_MODELS"
 ```
 
-Download from scratch (using the HF cache, still verifying hashes afterward):
+To download into the Hugging Face cache, run the following commands after access is granted.
 
 ```bash
+huggingface-cli login
 python - <<'PY'
 import json,subprocess,sys
 from pathlib import Path
@@ -150,14 +183,24 @@ PY
 
 Even if the SAM3 download entry changes, its contents must match the recorded hash or be rejected.
 
+After the SAM3 and GraspGenX hash checks succeed, verify the planning runtime from the main environment. A planning-only installation can stop here and continue to [inference backend configuration](../README.md#2-configure-inference-backend).
+
+```bash
+python support/functions/verify_installation.py --perception --output runs/install/planning-perception.json
+roboeden doctor
+```
+
 ### SAM3D and MoGe
 
 Accept the `facebook/sam-3d-objects` model license and ensure authenticated HF access first.
 
 ```bash
 python support/functions/prepare_reconstruction_models.py --download
-# Or reuse existing resources:
-# Set SAM3D_MODELS (directory containing pipeline.yaml) and MOGE_CHECKPOINT first.
+```
+
+Alternatively, set `SAM3D_MODELS` to the local directory containing pipeline.yaml and `MOGE_CHECKPOINT` to the local model file.
+
+```bash
 python support/functions/prepare_reconstruction_models.py \
   --sam3d "$SAM3D_MODELS" --moge "$MOGE_CHECKPOINT"
 ```
@@ -173,9 +216,9 @@ Generate an MCP profile for one stage:
 ```bash
 python support/functions/manage_mcps.py config --stage reconstruction \
   --run "$PWD/runs/reconstruction/session1" \
-  --sam3d-python "$HOME/.local/share/roboeden/envs/roboeden-sam3d/bin/python" \
-  --blender-python "$HOME/.local/share/roboeden/envs/roboeden-blender/bin/python" \
-  --blender-deployment "$HOME/.local/share/roboeden/blender/deployment.json"
+  --sam3d-python "$ROBOEDEN_ENV_ROOT/roboeden-sam3d/bin/python" \
+  --blender-python "$ROBOEDEN_ENV_ROOT/roboeden-blender/bin/python" \
+  --blender-deployment "$ROBOEDEN_ENV_ROOT/../blender/deployment.json"
 ```
 
 The profile is written into the run, not automatically merged into global configuration. MCP discovery does not start the recorder or its owner. For a live Stage 1 run, the recording window starts the owner through the user systemd manager before entering its sandbox; see [Stage 1 startup](../README.md#learn-from-a-scene). capture gets only capture MCP; reconstruction gets scene-assets + conversion + mandatory Blender MCP; task_development gets only the existing product skill MCP; peripheral onboarding uses the support profile. Blender runs inside the same stage sandbox through private Xvfb/network, not a fully privileged host connection. All formal-agent shell/file tools must share the restrictions; see [architecture and startup](architecture.md).
@@ -192,7 +235,7 @@ python -m pip check
 python support/functions/manage_mcps.py check --stage capture --run runs/install/capture
 # Run Stage 2 protocol checks in its sandbox; maintained dependencies must already be installed in the current main environment.
 RUN="$PWD/runs/reconstruction/install-check"
-DEPLOY="$HOME/.local/share/roboeden/blender/deployment.json"
+DEPLOY="$ROBOEDEN_ENV_ROOT/../blender/deployment.json"
 python support/functions/launch_stage.py --run "$RUN" --blender-deployment "$DEPLOY" reconstruction -- \
   python "$PWD/support/functions/manage_mcps.py" check --stage reconstruction --run "$RUN" --blender-deployment "$DEPLOY"
 python support/functions/manage_mcps.py check --stage support --run runs/install/support
@@ -208,33 +251,37 @@ PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 python -m pytest tests libraries/runtime/tests 
   libraries/robot_interface/tests libraries/inference_runtime/tests stages/capture/functions/tests \
   stages/reconstruction/functions/scene_assets/tests \
   stages/reconstruction/skills/rgbd_scene_assets/tests --import-mode=importlib -q
+ROBOEDEN_TEST_SAM3=1 python -m pytest stages/reconstruction/libraries/segmentation/tests -q
 python support/functions/verify_installation.py --perception --output runs/install/runtime.json
 ```
 
-The final command actually exercises published-robot FK/collision/planning, SAPIEN RGB-D, grasping, and SAM3. Compilation during acceptance is prohibited. Coordinate first if the GPU is busy; do not preempt or terminate other people's services. Without models/GPU, omit `--perception` and explicitly mark SAM3 unverified.
+The final command actually exercises published-robot FK/collision/planning, SAPIEN RGB-D, grasping, and SAM3. The check forbids external native builds. Warp may populate its per-user CUDA kernel cache. Coordinate first if the GPU is busy; do not preempt or terminate other people's services. Without SAM3 weights, omit `--perception` and mark SAM3 unverified. CUDA is required for this check.
 
 **C. Independent reconstruction, conversion, and native onboarding**
 
-Use a visually reviewed single-object installation image under a dedicated `runs/capture/<id>/` input directory. It is an installation fixture, not a completed capture campaign. Set `SAM3D_PREFIX` and `BLENDER_DEPLOY` to the actual auxiliary environment and Blender deployment found during inventory. Run the real generation inside Stage 2 with no `--network`:
+Review the [synthetic fixture](../stages/reconstruction/libraries/segmentation/tests/fixtures/blue_cube.png) and identify the single blue cube on the left. Use a dedicated capture input directory for this fixture. Run Stage 2 with its own environment, a fresh private home and networking disabled.
 
 ```bash
 export ROOT="$PWD"
+mkdir -p "$ROOT/runs/capture/install-check"
+export REVIEWED_OBJECT_IMAGE="$ROOT/runs/capture/install-check/blue_cube.png"
+cp stages/reconstruction/libraries/segmentation/tests/fixtures/blue_cube.png "$REVIEWED_OBJECT_IMAGE"
 export SAM3D_PREFIX="${ROBOEDEN_ENV_ROOT:-$HOME/.local/share/roboeden/envs}/roboeden-sam3d"
-export BLENDER_DEPLOY="${ROBOEDEN_BLENDER_DEPLOYMENT:-$HOME/.local/share/roboeden/blender/deployment.json}"
+export BLENDER_DEPLOY="${ROBOEDEN_BLENDER_DEPLOYMENT:-$ROBOEDEN_ENV_ROOT/../blender/deployment.json}"
 export RUN="$ROOT/runs/reconstruction/new-install-sam3d"
 python support/functions/bootstrap_sources.py --only dinov2 --check
 python support/functions/launch_stage.py --run "$RUN" --input "$REVIEWED_OBJECT_IMAGE" \
   --environment "$SAM3D_PREFIX" --blender-deployment "$BLENDER_DEPLOY" reconstruction -- \
   env SCENE_ASSETS_SAM3D_PYTHON="$SAM3D_PREFIX/bin/python" \
   python "$ROOT/stages/reconstruction/functions/scene_assets/tests/smoke_sam3d.py" \
-  --image "$REVIEWED_OBJECT_IMAGE" --prompt 'Description of the object' \
-  --source-frame 'Actual provenance of the installation image' --output "$RUN/smoke"
-export ASSET_CONVERTER_PYTHON="$HOME/.local/share/roboeden/envs/roboeden-blender/bin/python"
+  --image "$REVIEWED_OBJECT_IMAGE" --prompt 'blue cube' \
+  --source-frame 'Bundled synthetic segmentation fixture blue_cube.png' --output "$RUN/smoke"
+export ASSET_CONVERTER_PYTHON="$ROBOEDEN_ENV_ROOT/roboeden-blender/bin/python"
 python support/mcps/asset_conversion/tests/smoke_stdio.py --output runs/install/new-install/conversion
 python support/mcps/robot_spheres/tests/smoke_stdio.py --output runs/install/new-install/native
 ```
 
-Set `REVIEWED_OBJECT_IMAGE` to the repository-root-resolved path of that reviewed image before running; each output directory must be new. The private HOME must start without a Torch Hub cache. SAM3D smoke is an explicitly authorized single-image reconstruction test, not evidence of scene/task success. Multiple segmentation instances stop the test for human selection. Blender MCP must pass the [restricted smoke.py acceptance procedure](../support/mcps/blender/README.md#actual-acceptance), covering query → create/edit → export → independent loading; installed alone is not validated. Native onboarding uses the independent synthetic robot in `support/mcps/robot_spheres/tests/smoke_stdio.py` without replacing published robot artifacts. Full Stage 3 integration uses a run-local product copy, host and session; it does not automatically resume an old campaign. The install profile provides the checked-in seed packages for standalone checks. Do not reinstall each run’s copy into the shared environment: the Stage 3 launcher and the Stage 4 host/planner select their run-local sources explicitly.
+Use a new output directory for each test. The private HOME must start without a Torch Hub cache. SAM3D smoke is an explicitly authorized single-image reconstruction test, not evidence of scene/task success. Multiple segmentation instances stop the test for human selection. Blender MCP must pass the [restricted smoke.py acceptance procedure](../support/mcps/blender/README.md#actual-acceptance), covering query → create/edit → export → independent loading; installed alone is not validated. Native onboarding uses the independent synthetic robot in `support/mcps/robot_spheres/tests/smoke_stdio.py` without replacing published robot artifacts. Full Stage 3 integration uses a run-local product copy, host and session; it does not automatically resume an old campaign. The install profile provides the checked-in seed packages for standalone checks. Do not reinstall each run’s copy into the shared environment: the Stage 3 launcher and the Stage 4 host/planner select their run-local sources explicitly.
 
 ## 6. Common failures and completion criteria
 

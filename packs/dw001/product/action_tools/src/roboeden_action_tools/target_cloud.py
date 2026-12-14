@@ -11,6 +11,8 @@ from scipy.sparse import coo_matrix
 from scipy.sparse.csgraph import connected_components
 from scipy.spatial import cKDTree
 
+from ._pointcloud import unique_rows as _unique_rows
+
 
 @dataclass(frozen=True)
 class TargetCloudOptions:
@@ -75,7 +77,7 @@ def _components(points, radius):
     # Avoid integer overflow or unreliable cell assignment at extreme scales.
     if not np.isfinite(scaled).all() or scaled.max() > 2**50:
         return _sparse_components(points, radius)
-    _, first, inverse, sizes = np.unique(
+    _, first, inverse, sizes = _unique_rows(
         np.floor(scaled).astype(np.int64), axis=0,
         return_index=True, return_inverse=True, return_counts=True)
     # Direct sparse graphs are cheaper when contraction removes few vertices
@@ -176,7 +178,7 @@ def refine_target_cloud(body_cloud, selected_indices, *, options=None, eligible_
         return result(original)
 
     # Work on unique coordinates so duplicates cannot consume the cluster budget.
-    unique, inverse = np.unique(cloud, axis=0, return_inverse=True)
+    unique, inverse = _unique_rows(cloud, axis=0, return_inverse=True)
     selected = np.zeros(len(unique), bool)
     selected[inverse[original]] = True
     rows = np.flatnonzero(selected)

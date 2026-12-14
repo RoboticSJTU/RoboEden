@@ -13,13 +13,13 @@ import tomllib
 ROOT=Path(__file__).resolve().parents[2]
 
 CHECKS={
- 'main':['numpy','scipy','torch','sapien','cv2','mcp','coacd','cuacd','manifold3d','pycocotools','xmltodict','msgpack','msgpack_numpy','zmq','robot_interface','roboeden_runtime','roboeden_robot','roboeden_capture','roboeden_capture_mcp','scene_assets_mcp','roboeden_scene_assets_mcp','action_skills','robot_spheres_mcp','asset_conversion_mcp'],
+ 'main':['warp','roboeden_grasping','roboeden_pointcloud','roboeden_action_tools','numpy','scipy','torch','sapien','cv2','mcp','coacd','cuacd','manifold3d','pycocotools','xmltodict','msgpack','msgpack_numpy','zmq','robot_interface','roboeden_runtime','roboeden_robot','roboeden_capture','roboeden_capture_mcp','scene_assets_mcp','roboeden_scene_assets_mcp','action_skills','robot_spheres_mcp','asset_conversion_mcp'],
  'sam3d':['torch','pytorch3d','kaolin','spconv','xformers','gsplat','moge','utils3d','scene_assets_mcp','open3d','xatlas','pymeshfix'],
  'blender':['bpy','blender_mcp'],
 }
 
 def main():
-    p=argparse.ArgumentParser(description=__doc__);p.add_argument('--env-root',type=Path,default=Path.home()/'.local/share/roboeden/envs');p.add_argument('--main-python',type=Path);p.add_argument('--sam3d-python',type=Path);p.add_argument('--blender-python',type=Path);p.add_argument('--blender-deployment',type=Path);p.add_argument('--output',type=Path);a=p.parse_args()
+    p=argparse.ArgumentParser(description=__doc__);p.add_argument('--env-root',type=Path,default=Path(os.environ.get('ROBOEDEN_ENV_ROOT', Path.home()/'.local/share/roboeden/envs')).expanduser());p.add_argument('--main-python',type=Path);p.add_argument('--sam3d-python',type=Path);p.add_argument('--blender-python',type=Path);p.add_argument('--blender-deployment',type=Path);p.add_argument('--output',type=Path);a=p.parse_args()
     rows=[]
     for name,imports in CHECKS.items():
         python=getattr(a,name+'_python') or a.env_root/('roboeden-'+name)/'bin/python'

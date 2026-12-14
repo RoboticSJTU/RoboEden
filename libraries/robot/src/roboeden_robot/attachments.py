@@ -88,6 +88,19 @@ def _compact(local, flat, centers, radii, keep, occupied, margin, guard, torch):
     # Bound GPU workspace, then store the combinatorial problem as packed CPU
     # bitsets. Integer bit operations avoid a GPU synchronization per swap.
     chunk = max(8, (4_000_000 // len(candidates) // 8) * 8)
+    if len(candidates)*len(witnesses) <= 16_000_000:
+        from .cover import solve, _load
+        if _load() is not None:
+            matrix = np.empty((len(witnesses), len(candidates)), dtype=np.bool_)
+            for start in range(0, len(witnesses), chunk):
+                distances = torch.cdist(witnesses[start:start + chunk], candidates)
+                covered = (distances + bounds[start:start + chunk, None]
+                           < sizes[None] + margin - 2 * guard)
+                matrix[start:start + chunk] = covered.cpu().numpy()
+            cpu = sizes.cpu().numpy()
+            selected = solve(matrix, np.argsort(-cpu, kind='stable'), cpu)
+            if selected is not None:
+                return candidates[selected], sizes[selected]
     packed, inverse = [], []
     sizes_cpu = sizes.cpu().numpy()
     radius_order = np.argsort(-sizes_cpu, kind='stable').tolist()

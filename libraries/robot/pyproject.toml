@@ -21,5 +21,5 @@ roboeden-robot = "roboeden_robot.__main__:main"
 where = ["src"]
 
 [tool.setuptools.package-data]
-roboeden_robot = ["package_config.toml"]
+roboeden_robot = ["package_config.toml", "cover.cpp"]
 "roboeden_robot.motion_planning" = ["native/CMakeLists.txt", "native/*.hh", "native/patches/*"]

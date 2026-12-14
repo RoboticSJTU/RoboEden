@@ -260,6 +260,19 @@ void vamp::binding::init_environment(nanobind::module_ &pymodule)
                 e.sort();
             })
         .def(
+            "_add_posed", [](vc::Environment<float> &env, const vc::Attachment<float>& attachment) {
+                env.spheres.insert(env.spheres.end(),attachment.posed_spheres.begin(),attachment.posed_spheres.end());
+                env.sort();
+            })
+        .def(
+            "_add_array", [](vc::Environment<float> &env,
+                const nb::ndarray<const float,nb::numpy,nb::shape<-1,3>,nb::c_contig,nb::device::cpu>& cloud,
+                float low,float high,float r,bool updatable) {
+                std::vector<vc::Point> p(cloud.shape(0));
+                if (!p.empty()) std::memcpy(p.data(),cloud.data(),sizeof(vc::Point)*p.size());
+                env.pointclouds.emplace_back(p,low,high,r,updatable);
+            })
+        .def(
             "add_pointcloud",
             [](vc::Environment<float> &e,
                const std::vector<collision::Point> &pc,
@@ -331,6 +344,13 @@ void vamp::binding::init_environment(nanobind::module_ &pymodule)
             "add_sphere",
             [](vc::Attachment<float> &a, collision::Sphere<float> &sphere)
             { a.spheres.emplace_back(sphere); })
+        .def(
+            "_add_sphere_array", [](vc::Attachment<float> &a,
+                const nb::ndarray<const float,nb::numpy,nb::shape<-1,4>,nb::c_contig,nb::device::cpu>& balls){
+                    a.spheres.reserve(a.spheres.size()+balls.shape(0));
+                    for(size_t i=0;i<balls.shape(0);++i)
+                        a.spheres.emplace_back(balls(i,0),balls(i,1),balls(i,2),balls(i,3));
+                })
         .def(
             "add_spheres",
             [](vc::Attachment<float> &a, std::vector<collision::Sphere<float>> &spheres)

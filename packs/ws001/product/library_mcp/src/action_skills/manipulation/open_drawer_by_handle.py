@@ -1,9 +1,8 @@
 """Grasp a protruding knob and pull perpendicular to the observed front panel."""
 
 import numpy as np
-from roboeden_action_tools.box_perception import box_points
-from roboeden_action_tools.geometry import PlanningGeometry
 from roboeden_action_tools.motion import translation_tracks
+from ._drawer import box_rows, plan_drawer
 from ._motion import compile_segments, planning_snapshot
 
 
@@ -52,15 +51,16 @@ def grasp_poses(center, normal, side, up, fingertip_depth):
 def open_drawer_by_handle(controller, request):
     if (controller.memory.state or {}).get("held"):
         return dict(status="not_executed", reason="gripper_occupied")
-    robot = controller.robot
-    mp = robot.motion_planning
     controller.set_phase("target_perception")
-    snapshot = controller.capture_views()
-    environment = controller.environment(snapshot)
+    return plan_drawer(controller, request, _plan_handle, "no_connected_drawer_path")
+
+
+def _plan_handle(controller, request, snapshot, environment, mp):
+    robot = controller.robot
     cloud = environment.pointcloud
     panel = request.panel_hint
-    patch_rows, _ = box_points(snapshot, cloud, {panel.camera_id: panel.bbox_xyxy})
-    knob_rows, _ = box_points(snapshot, cloud, {h.camera_id: h.bbox_xyxy for h in request.target_hints})
+    patch_rows = box_rows(snapshot, cloud, {panel.camera_id: panel.bbox_xyxy})
+    knob_rows = box_rows(snapshot, cloud, {h.camera_id: h.bbox_xyxy for h in request.target_hints})
     up = snapshot.T_world_root[2, :3]
     try:
         center, normal, side, origin, knob = handle_frame(cloud[patch_rows], cloud[knob_rows], up)
@@ -104,7 +104,7 @@ def open_drawer_by_handle(controller, request):
               abs(knob_centered @ side) < .13) & (abs(knob_centered @ up) < .06)
     shifted = cloud.copy()
     shifted[moving] += normal * distance
-    opened_context = PlanningGeometry(robot, snapshot, shifted, [], point_radius=environment.point_radius).context
+    opened_context = mp.prepare_context(pointcloud=shifted, point_radius=environment.point_radius)
     for index in order:
         start, candidate = starts[index], ids[index]
         axis = grasps[candidate, :3, 2]

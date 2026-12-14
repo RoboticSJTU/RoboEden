@@ -18,4 +18,4 @@ network = ["graspgenx[serve]==1.0.0"]
 where = ["src"]
 
 [tool.setuptools.package-data]
-roboeden_grasping = ["package_config.toml", "native/*.cpp"]
+roboeden_grasping = ["package_config.toml", "native/*.cpp", "native/*.cu"]

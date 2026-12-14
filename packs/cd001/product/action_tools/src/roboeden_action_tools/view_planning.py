@@ -1,192 +1,22 @@
 """Wrist-camera motion toward a localized target."""
 
 import numpy as np
+
+from roboeden_pointcloud._camera_views import (
+    angle_samples as angle_samples,
+    camera_rotation as camera_rotation,
+    view_candidates as _view_candidates,
+    view_rotations as view_rotations,
+    viewing_range,
+)
+from roboeden_pointcloud._visibility import (
+    ViewScreen,
+    depth_interval,
+    evaluate_view as evaluate_view,
+)
+
 from .diagnostics import save_arrays
-from scipy.spatial import cKDTree
 from .geometry import without
-
-
-def depth_interval(camera, margin):
-    """Return the preferred optical-depth interval for view poses, not image filtering."""
-    if not np.isfinite(margin) or margin < 0:
-        raise ValueError("Invalid observation depth margin")
-    bounds = camera.get("depth_range_m")
-    if bounds is None:
-        return None
-    near, far = map(float, bounds)
-    if not np.isfinite([near, far]).all() or not 0 < near < far:
-        return None
-    return (near + margin, far - margin) if near + margin < far - margin else None
-
-
-def evaluate_view(T_root_camera, points, obstacles, camera, *, depth_margin_m):
-    """Return eligibility, reason, distance and estimated usable target fraction."""
-    distance = float(np.linalg.norm(points - T_root_camera[:3, 3], axis=1).min())
-    camera_points = (points - T_root_camera[:3, 3]) @ T_root_camera[:3, :3]
-    interval = depth_interval(camera, depth_margin_m)
-    if interval is None:
-        return False, "no_usable_depth_interval", distance, 0.0
-    near, far = interval
-    depth_ok = (camera_points[:, 2] >= near) & (camera_points[:, 2] <= far)
-    visible = np.flatnonzero(depth_ok)
-    if not len(visible):
-        return False, "depth_range", distance, 0.0
-    uv = camera_points[visible] @ np.asarray(camera["K"]).T
-    uv = uv[:, :2] / uv[:, 2, None] / [camera["width"], camera["height"]]
-    visible = visible[np.all((uv >= 0) & (uv <= 1), axis=1)]
-    if not len(visible):
-        return False, "field_of_view", distance, 0.0
-    coverage = len(visible) / len(points)
-    if len(obstacles):
-        target = points[visible[:: max(1, len(visible) // 16)]]
-        fractions = np.linspace(0.1, 0.90, 16)
-        rays = T_root_camera[:3, 3] + fractions[:, None, None] * (
-            target[None] - T_root_camera[:3, 3]
-        )
-        blocked = (
-            cKDTree(obstacles).query(rays.reshape(-1, 3))[0].reshape(len(fractions), -1) < 0.012
-        ).any(axis=0)
-        if blocked.all():
-            return False, "known_occlusion", distance, 0.0
-        coverage *= 1.0 - blocked.mean()
-    return True, "eligible", distance, float(coverage)
-
-
-def viewing_range(camera, margin, requested=None):
-    """Clamp each requested distance bound to the usable optical-depth interval."""
-    interval = depth_interval(camera, margin)
-    if interval is None:
-        return None, []
-    if requested is None:
-        return interval, []
-    clipped = tuple(float(x) for x in np.clip(requested, *interval))
-    warnings = []
-    if not np.allclose(clipped, requested, rtol=0, atol=1e-12):
-        warnings.append(
-            dict(
-                code="distance_range_clipped",
-                requested_m=list(requested),
-                effective_m=list(clipped),
-                usable_depth_m=list(interval),
-            )
-        )
-    return clipped, warnings
-
-
-def angle_samples(bounds, defaults, *, periodic=False, count=3):
-    if bounds is None:
-        return np.unique(defaults)
-    low, high = bounds
-    if periodic and low > high:
-        high += 360
-    samples = np.linspace(low, high, count)
-    return np.unique((samples + 180) % 360 - 180 if periodic else samples)
-
-
-def camera_rotation(azimuth, elevation, roll=0):
-    """Root-frame target-to-camera azimuth/elevation; right-hand roll about optical +Z."""
-    az, el, roll = np.radians([azimuth, elevation, roll])
-    direction = np.array([np.cos(el) * np.cos(az), np.cos(el) * np.sin(az), np.sin(el)])
-    z = -direction
-    x = np.array([-np.sin(az), np.cos(az), 0.0])
-    y = np.cross(z, x)
-    return np.column_stack(
-        (np.cos(roll) * x + np.sin(roll) * y, -np.sin(roll) * x + np.cos(roll) * y, z)
-    )
-
-
-def view_rotations(current_pose, center, constraints, pose_sampling=None):
-    """Sample each supplied angular interval; omitted axes have no acceptance bounds."""
-    sampling = dict(
-        azimuth_step_deg=45,
-        elevation_deg=(-45, 0, 45, 90),
-        roll_deg=(0,),
-        constrained_axis_samples=3,
-    )
-    sampling.update(pose_sampling or {})
-    count = sampling["constrained_axis_samples"]
-    direction = current_pose[:3, 3] - center
-    az = np.degrees(np.arctan2(direction[1], direction[0]))
-    el = np.degrees(np.arctan2(direction[2], np.linalg.norm(direction[:2])))
-    azimuths = angle_samples(
-        constraints.get("azimuth_deg"),
-        np.r_[az, np.arange(-180, 180, sampling["azimuth_step_deg"])],
-        periodic=True,
-        count=count,
-    )
-    elevations = angle_samples(
-        constraints.get("elevation_deg"), [el, *sampling["elevation_deg"]], count=count
-    )
-    for azimuth in azimuths:
-        for elevation in elevations:
-            base = camera_rotation(azimuth, elevation)
-            close_roll = np.degrees(
-                np.arctan2(current_pose[:3, 0] @ base[:, 1], current_pose[:3, 0] @ base[:, 0])
-            )
-            for roll in angle_samples(
-                constraints.get("roll_deg"),
-                [*sampling["roll_deg"], close_roll],
-                periodic=True,
-                count=count,
-            ):
-                yield (
-                    camera_rotation(azimuth, elevation, roll),
-                    [float(azimuth), float(elevation), float(roll)],
-                )
-
-
-def _view_candidates(
-    root_pose,
-    center,
-    eef_camera,
-    points,
-    obstacles,
-    camera,
-    *,
-    distance_range,
-    angle_constraints,
-    pose_sampling,
-    depth_margin_m,
-):
-    """Sample camera poses and apply depth, field-of-view and occlusion screens."""
-    poses = []
-    distances = []
-    coverage = []
-    rejected = {}
-    near, far = distance_range
-    pose_sampling = pose_sampling or {}
-    offsets = np.unique(
-        np.r_[
-            np.clip(
-                near + np.asarray(pose_sampling.get("distance_offsets_m", [0.0, 0.1, 0.2])),
-                near,
-                far,
-            ),
-            (near + far) / 2,
-            far,
-        ]
-    )
-    camera_poses = []
-    angles = []
-    for rotation, orientation in view_rotations(
-        root_pose, center, angle_constraints, pose_sampling
-    ):
-        for offset in offsets:
-            pose = np.eye(4)
-            pose[:3, 3] = center - rotation[:, 2] * offset
-            pose[:3, :3] = rotation
-            valid, why, _, fraction = evaluate_view(
-                pose, points, obstacles, camera, depth_margin_m=depth_margin_m
-            )
-            if valid:
-                poses.append(pose @ np.linalg.inv(eef_camera))
-                distances.append(float(offset))
-                camera_poses.append(pose)
-                angles.append(orientation)
-                coverage.append(fraction)
-            else:
-                rejected[why] = rejected.get(why, 0) + 1
-    return poses, distances, camera_poses, angles, np.asarray(coverage), rejected
 
 
 def plan_view(
@@ -203,8 +33,11 @@ def plan_view(
     directory=None,
 ):
     """Plan a constrained wrist-camera view before execution; constraints use robot root axes."""
-    camera_names = [name for name, camera in robot.get_parameters()["cameras"].items()
-                    if camera["parent_link"] != "world"]
+    camera_names = [
+        name
+        for name, camera in robot.get_parameters()["cameras"].items()
+        if camera["parent_link"] != "world"
+    ]
     if len(camera_names) != 1:
         return None, dict(reason="ambiguous_or_missing_wrist_camera")
     camera_name = camera_names[0]
@@ -221,22 +54,19 @@ def plan_view(
     root_pose = np.linalg.inv(snapshot.T_world_root) @ world_pose
     eef_camera = np.linalg.inv(snapshot.T_root_eef) @ root_pose
     obstacles = without(environment.pointcloud, points)
-    usable, _, _, current_coverage = evaluate_view(
-        root_pose, points, obstacles, camera, depth_margin_m=depth_margin_m
-    )
+    screen = ViewScreen(points, obstacles, camera, depth_margin_m)
+    current_reason, current_coverage = next(screen.evaluate([root_pose]))
+    usable = current_reason == "eligible"
     center = np.median(points, axis=0)
     angle_constraints = angle_constraints or {}
     poses, distances, camera_poses, angles, coverage, rejected = _view_candidates(
         root_pose,
         center,
         eef_camera,
-        points,
-        obstacles,
-        camera,
+        screen,
         distance_range=distance_range,
         angle_constraints=angle_constraints,
         pose_sampling=pose_sampling,
-        depth_margin_m=depth_margin_m,
     )
     diagnostics = dict(
         reason="no_view_path",
@@ -265,7 +95,9 @@ def plan_view(
         )
     if not poses:
         return None, diagnostics
-    fingers = robot.get_parameters().get("planning_gripper_joint_names", robot.get_parameters()["gripper_joint_names"])
+    fingers = robot.get_parameters().get(
+        "planning_gripper_joint_names", robot.get_parameters()["gripper_joint_names"]
+    )
     ids = [robot.joint_names.index(n) for n in fingers]
     ik = timing.call(
         "view_ik",

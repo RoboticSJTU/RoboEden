@@ -73,7 +73,7 @@
       "upstream_sha256": "87902231395314947f048f7c9765975b250170517160a5a288f86073a8bcc8bd"
     },
     "src/impl/vamp/bindings/python/environment.cc": {
-      "sha256": "491879f572b4a9ccfdb9abd1cd032e62aeb8676fecd50581a2e5f07159c12ca2",
+      "sha256": "e8b06c4111377031e71598cdf236b83689a6da2600d346d07303777074cb77c6",
       "upstream_sha256": "6506ef3e02488e9732698c78290ff5f857e6cbb3191f1c810276f6bc90686f66"
     },
     "src/impl/vamp/bindings/python/init.hh.in": {
@@ -89,7 +89,7 @@
       "upstream_sha256": "51c5ac6df700c8d43ef648efba221759565369c0566828b80d3b755a9107c180"
     },
     "src/impl/vamp/bindings/python/robot_helper.hh": {
-      "sha256": "93bfd17c7fd084b29ce7485f742c834e745cb12907bc4897ee2fb9434bef289b",
+      "sha256": "af07981e2c08ba2c1fec9705c911e5ebf59d02c40a9600115ec9bed1d284cd6f",
       "upstream_sha256": "94fc1ad70699987dbce277c47c0eea4db0dddba6e57f12bc17e1544d11c29feb"
     },
     "src/impl/vamp/bindings/python/settings.cc": {
@@ -109,7 +109,7 @@
       "upstream_sha256": "4d4060793a584d6b3454812cac7413d48ff292e0c9727d0da287208310c430d5"
     },
     "src/impl/vamp/collision/capt.hh": {
-      "sha256": "125ce43f1fcb67f10a430cbd3c1b4f6484a337d091599833b79683bb27e6ee58",
+      "sha256": "e373cf8f4a576283ca3ec91515d961c1d694f6b0b494453f80afa05453d8caf5",
       "upstream_sha256": "ec37c0fbc7290a291b300058ccf07bf141a31b90b721cb5d84ea4bc0797f5b3e"
     },
     "src/impl/vamp/collision/environment.hh": {
@@ -375,6 +375,10 @@
     "src/vamp/typing.pyi": {
       "sha256": "b979f14145080c31c29030dc2584bf5031c1efa308d53158c6427e41eef26357",
       "upstream_sha256": "b979f14145080c31c29030dc2584bf5031c1efa308d53158c6427e41eef26357"
+    },
+    "src/impl/vamp/collision/scene.cc": {
+      "upstream_sha256": null,
+      "sha256": "0922250680854230ae3ff2bb08e79e991fa57810b499d640867734b6b2a588b5"
     }
   }
 }

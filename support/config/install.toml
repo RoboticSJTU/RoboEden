@@ -18,7 +18,9 @@ packages = [
   "support/mcps/asset_conversion", "support/mcps/robot_spheres"
 ]
 # Direct optional imports used by the retained workflows, not upstream training extras.
-extras = ["coacd>=1.0.14,<2", "manifold3d>=3", "rtree>=1", "jinja2>=3.1,<4", "imageio-ffmpeg", "build", "ninja", "pytest>=8,<9"]
+extras = [
+  "warp-lang @ https://github.com/NVIDIA/warp/releases/download/v1.19.0/warp_lang-1.19.0%2Bcu12-py3-none-manylinux_2_28_x86_64.whl#sha256=f95d9581ed12663df272e45a50101b171e143fde1ef7b2433a8bfc9fba096598",
+  "coacd>=1.0.14,<2", "manifold3d>=3", "rtree>=1", "jinja2>=3.1,<4", "imageio-ffmpeg", "build", "ninja", "pytest>=8,<9"]
 [sam3d]
 python = "3.11"
 torch = "2.5.1"

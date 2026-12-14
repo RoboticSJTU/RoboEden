@@ -51,7 +51,7 @@ Final trajectory validation batches waypoints from every path, then batches segm
 | Python build | setuptools `>=68` |
 | Native build | GCC/G++, GNU patch, Python development headers, CMake `>=3.18`, nanobind `>=3.1,<4` |
 | Native sources | VAMP, Eigen, nigh, pdqsort, SIMDxorshift, cddlib |
-| Tests | pytest `>=8`, CUDA GPU, published Panda, robot-spheres independent FK tools, SAPIEN bridge, Vulkan rendering |
+| Tests | pytest `>=8`, CUDA GPU, published FR3 (legacy Panda tests require a separate publication), robot-spheres independent FK tools, SAPIEN bridge, Vulkan rendering |
 
 Current build targets Linux x86_64 with AVX2/FMA/BMI2. Python `>=3.11` does not mean one library works across Python ABIs; use a matching build after changing interpreters.
 
@@ -155,7 +155,7 @@ robot-spheres publication proceeds as follows:
 
 `publish_robot` returns a long-running `job_id`; callers must poll for success. Compilation/validation failures leave current published artifacts usable. Same-robot publications are serialized; separate robots build independently, without rebuilding others when adding one.
 
-`robot_config.json.python_bindings` is authoritative for loading directory, module name, build-manifest hash, extension hash, and optimization. Built-in FR3 and legacy Panda bindings are distributed through Git under `native/linux-x86_64-cp311/` with libraries/`build.json`. Development builds in `vamp_python/<fingerprint>/` are not committed. Registering one updates current configuration; before publishing, return validated artifacts to the distribution directory and update receipts. See [dependencies/distribution](../../../docs/dependencies.md).
+`robot_config.json.python_bindings` is authoritative for loading directory, module name, build-manifest hash, extension hash, and optimization. Built-in FR3 bindings are distributed through Git under `native/linux-x86_64-cp311/` with libraries/`build.json`. Development builds in `vamp_python/<fingerprint>/` are not committed. Registering one updates current configuration; before publishing, return validated artifacts to the distribution directory and update receipts. See [dependencies/distribution](../../../docs/dependencies.md).
 
 `robot_rebuild.sh` / `gripper_rebuild.sh` regenerate/validate headers, then reuse this publication transaction to update bindings at the recorded optimization level. Sphere-model modifications should use refinement/build/publish.
 
@@ -230,7 +230,7 @@ Success prints the artifact directory alongside compilation logs, not pure JSON.
 
 Offline generation is robot-spheres [self_filter.py](../../../support/mcps/robot_spheres/src/robot_spheres_mcp/self_filter.py). Publication reads quality reports matching sphere hashes, rounding maximum sampled uncovered gaps for inscribed links upward to 0.5 mm; enclosing links add zero margin. Values above 15 mm are rejected.
 
-`pointcloud_self_filter.global_extra_margin_m` is the maximum margin across full-robot and independent-gripper links. Runtime reads only this global value and checks sphere hashes, without rerunning quality evaluation. Current Panda uses 0.0125 m plus default independent collision-point radius 0.002 m, for actual expansion 0.0145 m.
+`pointcloud_self_filter.global_extra_margin_m` is the maximum margin across full-robot and independent-gripper links. Runtime reads only this global value and checks sphere hashes, without rerunning quality evaluation. The legacy Panda example uses 0.0125 m plus default independent collision-point radius 0.002 m, for actual expansion 0.0145 m.
 
 This removes observed robot/attachment points, without changing collision spheres, environment-obstacle radii, or planning clearance. Global compensation may remove real object points near robot surfaces; interpret filtering according to observation use. Finite sampling is not a continuous coverage proof.
 

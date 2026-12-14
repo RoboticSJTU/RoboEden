@@ -746,6 +746,19 @@ namespace vamp::binding
            "environment"_a = vamp::collision::Environment<float>(),
            "check_bounds"_a = true);
 
+        submodule.def("_filter_rows", [](const nb::ndarray<const float,nb::numpy,nb::shape<-1,3>,nb::c_contig,nb::device::cpu>& cloud,
+                      float r, const Array& q, const collision::Environment<float>& env) {
+            std::vector<collision::Point> p(cloud.shape(0));
+            if (!p.empty()) std::memcpy(p.data(),cloud.data(),p.size()*sizeof(collision::Point));
+            const auto filtered=HPA::filter_self_from_pointcloud(p,r,q,env);
+            auto *rows=new int64_t[filtered.size()];
+            nb::capsule owner(rows,[](void* x) noexcept {delete[] static_cast<int64_t*>(x);});
+            size_t j=0;
+            for(size_t i=0;i<p.size() && j<filtered.size();++i)
+                if (p[i]==filtered[j]) rows[j++]=i;
+            if(j!=filtered.size()) throw std::logic_error("Self filter changed point order");
+            return nb::ndarray<nb::numpy,int64_t>(rows,{j},owner);
+        });
         MF("filter_self_from_pointcloud",
            filter_self_from_pointcloud,
            "Removes points from pointcloud which collide with the robot and environment.",

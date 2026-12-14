@@ -98,48 +98,30 @@ int main() {
         copy.update_points({},{{99.F,99.F,99.F}});
         require(!tree.collides({99.F,99.F,99.F},.01F),"Snapshot shares mutable geometry");
     }
-    // Dense bounded cells exercise deletion of representative-only affordances.
+    // Dense spatial blocks must survive representative deletion, including
+    // queries between points. The sparse index stores each point directly.
     std::vector<Point> grid;
     for (int x=0;x<6;++x) for (int y=0;y<6;++y) for (int z=0;z<6;++z)
         grid.push_back({x*.015625F,y*.015625F,z*.015625F});
     CAPT dense(grid,.0625F,.125F,0.F,true);
     std::vector<uint32_t> remove;
-    for (std::size_t leaf=0;leaf<dense.aabbs.size();++leaf) {
-        const auto start=dense.aff_starts[leaf], end=dense.aff_ends[leaf];
-        if (end==start+1 && std::isfinite(dense.affordances[0][start].to_array()[0])
-            && !std::isfinite(dense.affordances[0][start].to_array()[1])) {
-            const Point rep{dense.affordances[0][start].to_array()[0],dense.affordances[1][start].to_array()[0],
-                            dense.affordances[2][start].to_array()[0]};
-            remove.push_back(uint32_t(std::find(grid.begin(),grid.end(),rep)-grid.begin()));
-        }
-    }
-    std::sort(remove.begin(),remove.end());remove.erase(std::unique(remove.begin(),remove.end()),remove.end());
-    require(!remove.empty(),"Representative pruning fixture did not prune");
     std::vector<unsigned char> active(grid.size(),1);
-    const auto recovered=dense.update_points(remove,{});
-    require(recovered.recovered_leaves>0,"Representative deletion did not recover candidates");
-    for (auto id:remove) active[id]=0;
+    for (uint32_t i=0;i<grid.size();i+=3) {
+        remove.push_back(i);
+        active[i]=0;
+    }
+    const auto delta_dense=dense.update_points(remove,{});
+    require(delta_dense.removed_count==remove.size(),"Dense deletion count differs");
     compare(dense,grid,active,rng);
-    // Query inside bounded cells, rather than only at median split planes.
-    std::size_t interiors=0;
-    for (const auto &cell : dense.updates->cells) {
-        Point q;
-        bool interior=true;
-        for (int k=0;k<3;++k) {
-            interior = interior && std::isfinite(cell.lower[k]) && std::isfinite(cell.upper[k])
-                                && cell.lower[k]<cell.upper[k];
-            q[k]=.5F*cell.lower[k]+.5F*cell.upper[k];
-        }
-        if (!interior) continue;
-        ++interiors;
+    for (auto q : grid) {
+        for (auto &x : q) x+=.0078125F;
         bool brute=false;
         for (std::size_t id=0;id<grid.size();++id) if (active[id]) {
             const auto dx=grid[id][0]-q[0],dy=grid[id][1]-q[1],dz=grid[id][2]-q[2];
             brute = brute || dx*dx+dy*dy+dz*dz<=dense.r_min*dense.r_min;
         }
-        require(dense.collides(q,dense.r_min)==brute,"Representative recovery missed cell interior");
+        require(dense.collides(q,dense.r_min)==brute,"Dense edit missed cell interior");
     }
-    require(interiors>0,"Recovery fixture has no queryable bounded cell interiors");
     // Tangency, all-delete, previously empty infinite leaves, and duplicates.
     CAPT boundary({{0,0,0}},.125F,.125F,.125F,true);
     require(boundary.collides({.25F,0,0},.125F),"Initial tangency missed");
@@ -157,6 +139,6 @@ int main() {
     for (int i=0;i<128;++i) clusters.push_back({float(i/64)*10.F, float(i%64)*.001F, 0});
     CAPT local(clusters,.001F,.01F,.001F,true);
     const auto result=local.update_points({0},{{0,.0005F,0}});
-    require(result.affected_leaves<local.aabbs.size(),"Local update touched every leaf");
-    std::cout << checked << " batch-update lane queries passed; representative leaves=" << remove.size() << '\n';
+    require(result.affected_leaves==1,"Local update touched every leaf");
+    std::cout << checked << " batch-update lane queries passed; dense removals=" << remove.size() << '\n';
 }

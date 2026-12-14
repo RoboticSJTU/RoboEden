@@ -9,6 +9,7 @@
 #include <cmath>
 #include <cassert>
 #include <map>
+#include <memory>
 #include <optional>
 #include <stdexcept>
 #include <chrono>
@@ -62,10 +63,15 @@ namespace vamp::collision
         }
     };
 
+    struct SceneIndex;
     struct CAPT
     {
         using FVectorT = FloatVector<>;
         using IVectorT = IntVector<>;
+
+        std::shared_ptr<const SceneIndex> scene;
+        bool make_scene(const std::vector<Point>& points, bool updatable);
+        auto query_scene(const std::array<FVectorT,3>& centers, FVectorT radii, bool any) const noexcept -> FVectorT;
 
         // A hacky structure used for unrolling recursive tree construction.
         // Emulates a stack frame.
@@ -325,6 +331,7 @@ namespace vamp::collision
                     for (const float x : p)
                         if (!std::isfinite(x)) throw std::invalid_argument("Points must be finite");
             }
+            if (points.size() >= 2 && make_scene(points,updatable)) return;
             const float max_affordance_l1 = r_max + r_point;
             const float max_affordance_l2 = max_affordance_l1 * max_affordance_l1;
             const float min_affordance_l2 = (r_min + r_point) * (r_min + r_point);
@@ -404,6 +411,7 @@ namespace vamp::collision
 
         // The partition is immutable. Mutable leaves use independent arena
         // ranges rather than packed prefix offsets. IDs are never recycled.
+        auto edit_scene(const std::vector<uint32_t>& removed,const std::vector<Point>& added) -> UpdateResult;
         struct UpdateIndex
         {
             std::vector<Point> points;
@@ -462,6 +470,7 @@ namespace vamp::collision
                            const std::vector<Point> &add_points) -> UpdateResult
         {
             const auto began = std::chrono::steady_clock::now();
+            if (scene) return edit_scene(remove_ids,add_points);
             if (!updates) throw std::invalid_argument("CAPT is not updatable");
             auto &u = *updates;
             // Validate the entire batch before changing any geometry or IDs.
@@ -641,6 +650,7 @@ namespace vamp::collision
         //  Returns `true` if in collision and `false` if not.
         [[nodiscard]] auto collides(const Point &center, float r) const noexcept -> bool
         {
+            if (scene) return !query_scene({FVectorT(center[0]),FVectorT(center[1]),FVectorT(center[2])},FVectorT(r),true).none();
             // Pad query radii by radius of points.
             r = r + r_point;
             const float radius_sq = r * r;
@@ -696,6 +706,7 @@ namespace vamp::collision
         // - `radii`: SIMD vector of the radii of each sphere.
         auto collides_simd(const std::array<FVectorT, 3> &centers, FVectorT radii) const noexcept -> bool
         {
+            if (scene) return !query_scene(centers,radii,true).none();
             // Pad radii by radius of points.
             radii = radii + r_point;
             // Test against top AABB
@@ -788,6 +799,7 @@ namespace vamp::collision
 
         auto collides_simd_mask(const std::array<FVectorT, 3> &centers, FVectorT radii) const noexcept -> FVectorT
         {
+            if (scene) return query_scene(centers,radii,false);
             // Pad radii by radius of points.
             radii = radii + r_point;
             // Test against top AABB
@@ -878,6 +890,7 @@ namespace vamp::collision
 
         auto is_valid() const noexcept -> bool
         {
+            if (scene) return true;
             if (updates) {
                 if (aff_ends.size() != aabbs.size()) return false;
                 for (std::size_t i = 0; i < aff_ends.size(); ++i)

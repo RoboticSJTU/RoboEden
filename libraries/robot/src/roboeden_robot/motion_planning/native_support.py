@@ -190,4 +190,22 @@ def generate_model(source, header_name, *, attachment_ignored_links=()):
         sources[name] = (f'#include "{header_name}"\nnamespace vamp::robots {{\n'
                          + definition + code[opening:end] + '\n' + explicit + '\n}\n')
         code = code[:match.start()] + signature.replace('static inline ', 'static ') + ';\n' + code[end:]
+    if class_name == "FR3RealRobot":
+        # Compile each existing guarded link pair as a separate function.
+        # The order and expressions inside the guards remain unchanged.
+        for name, body in sources.items():
+            if name == "fkcc_debug":
+                continue
+            starts = [x.start() for x in re.finditer(r"^// fr3v2_1_.* vs\. fr3v2_1_",body,re.M)]
+            end = body.index("// attaching at") if "attach" in name else body.rindex("return ")
+            assert starts and end > starts[-1]
+            for i, j in reversed(list(zip(starts, starts[1:]+[end]))):
+                part = body[i:j]
+                assert part.count("{") == part.count("}")
+                if name.endswith("mask"):
+                    block = "[&]() __attribute__((noinline)) {\n"+part+"\n}();\n"
+                else:
+                    block = "if (![&]() __attribute__((noinline)) {\n"+part+"\nreturn true; }()) return false;\n"
+                body = body[:i] + block + body[j:]
+            sources[name] = body
     return code, sources

@@ -16,7 +16,12 @@ paths={'foam':'foam-src','cricket':'cricket-src','morphit':'morphit-src',
 
 
 def download(url,destination):
-    subprocess.run(['curl','-fL','--retry','3','--connect-timeout','15','--max-time','180',url,'-o',str(destination)],check=True)
+    # A failed transfer must never look like a reusable archive on the next install.
+    pending = destination.with_suffix(destination.suffix + '.part')
+    subprocess.run(['curl', '-fsSL', '--retry', '4', '--retry-all-errors',
+                    '--connect-timeout', '20', '--speed-time', '45', '--speed-limit', '1024',
+                    url, '-o', str(pending)], check=True)
+    pending.replace(destination)
 
 
 def main():

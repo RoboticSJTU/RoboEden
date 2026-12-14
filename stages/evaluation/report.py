@@ -126,18 +126,18 @@ def write_report(root):
         return html.escape(str(value))
 
     status_label = {
-        "completed": "完成",
-        "stopped": "停止",
-        "failed": "失败",
-        "partial": "部分执行",
-        "not_executed": "未执行",
-        "unknown": "结果未知",
-        "validated": "已验证",
-        "blocked": "未验证",
+        "completed": "Completed",
+        "stopped": "Stopped",
+        "failed": "Failed",
+        "partial": "Partially executed",
+        "not_executed": "Not executed",
+        "unknown": "Outcome unknown",
+        "validated": "Validated",
+        "blocked": "Not validated",
     }
     rows = "".join(
-        f"<tr><td>{entry['index']}</td><td>{'修复代理' if entry['actor'] == 'skill-repair' else '规划器'}</td>"
-        f"<td>{esc(entry['tool'])}</td><td>{esc(status_label.get(entry['status'], '无回执'))}</td>"
+        f"<tr><td>{entry['index']}</td><td>{'Repair agent' if entry['actor'] == 'skill-repair' else 'Planner'}</td>"
+        f"<td>{esc(entry['tool'])}</td><td>{esc(status_label.get(entry['status'], 'No receipt'))}</td>"
         f"<td>{esc(entry['reason'] or '')}</td></tr>"
         for entry in ledger
     )
@@ -147,68 +147,67 @@ def write_report(root):
         for failure in (
             e for e in repair_events if e.get("event") == "preflight_failed"
         ):
-            phase = {"agent_start": "代理启动", "catalog_review": "目录检查"}.get(
-                failure.get("phase"), "阶段未知"
+            phase = {"agent_start": "Agent startup", "catalog_review": "Catalog review"}.get(
+                failure.get("phase"), "Unknown phase"
             )
             panels.append(
-                f"<p>在线修复预检失败（{phase}）：<code>{esc(failure.get('reason', 'unknown'))}</code>。</p>"
+                f"<p>Online repair preflight failed ({phase}). <code>{esc(failure.get('reason', 'unknown'))}</code></p>"
             )
         if blocked:
             panels.append(
-                f"<p>规划器调用了修复工具，但有 {blocked} 次请求在预检处被拦截，未交接或执行修复动作。</p>"
+                f"<p>Repair requests blocked during preflight · {blocked}. These requests never reached handoff or execution.</p>"
             )
     for exchange in result["repair_handoffs"]:
         published = exchange.get("published")
         revision = (
-            f"<p>本轮启用修订：<code>{esc(published['name'])}@{esc(published['revision'][:12])}</code></p>"
+            f"<p>Active revision <code>{esc(published['name'])}@{esc(published['revision'][:12])}</code></p>"
             if published
-            else "<p>未启用新修订。</p>"
+            else "<p>No new revision was activated.</p>"
         )
         receipt = (
-            f'<a href="{esc(exchange["receipt"])}">原始动作回执</a>'
+            f'<a href="{esc(exchange["receipt"])}">Original action receipt</a>'
             if exchange.get("receipt") and (root / exchange["receipt"]).is_file()
-            else "无最后动作回执"
+            else "No final action receipt"
         )
         request_id = exchange["request_id"]
         request = read(f"repair/{request_id}/request.json", {})
         panels.append(
-            f"<article><h3>{esc(status_label[exchange['status']])} · {esc(request.get('skill') or '能力缺口')}</h3>"
-            f"<p><b>目标：</b>{esc(request.get('goal', ''))}</p><p><b>请求依据：</b>{esc(request.get('evidence', ''))}</p>"
-            f"<p><b>代理反馈：</b>{esc(exchange['summary'])}</p>{revision}<p>{receipt}</p></article>"
+            f"<article><h3>{esc(status_label[exchange['status']])} · {esc(request.get('skill') or 'Missing capability')}</h3>"
+            f"<p><b>Goal</b> {esc(request.get('goal', ''))}</p><p><b>Supporting evidence</b> {esc(request.get('evidence', ''))}</p>"
+            f"<p><b>Agent feedback</b> {esc(exchange['summary'])}</p>{revision}<p>{receipt}</p></article>"
         )
     if online and not result["repair_handoffs"]:
         requests = [e for e in repair_events if e["event"] == "request"]
         if requests:
-            panels.append("<p>网关已登记修复请求，但没有收到完整交接。</p>")
+            panels.append("<p>The gateway logged a repair request but received no complete handoff.</p>")
         elif not blocked:
-            panels.append("<p>网关没有登记修复请求。</p>")
+            panels.append("<p>The gateway logged no repair requests.</p>")
     if not online:
-        panels.append("<p>本轮未启用在线修复。</p>")
+        panels.append("<p>Online repair was disabled for this run.</p>")
     video = (
         '<video controls preload="metadata" src="host/evidence/recording.mp4"></video>'
         if available
-        else "<p>未生成物理执行录像。</p>"
+        else "<p>No execution video was recorded.</p>"
     )
     pictures = (
         "".join(
-            f'<figure><img src="host/evidence/{esc(Path(path).name)}"><figcaption>结束状态：{esc(name)}</figcaption></figure>'
+            f'<figure><img src="host/evidence/{esc(Path(path).name)}"><figcaption>Final state · {esc(name)}</figcaption></figure>'
             for name, path in host.get("final_images", {}).items()
             if (root / "host/evidence" / Path(path).name).is_file()
         )
-        or "<p>没有记录结束画面。</p>"
+        or "<p>No final images were recorded.</p>"
     )
     page = f"""<!doctype html>
-<!-- roboeden:human-review-report -->
-<html lang="zh-CN"><meta charset="utf-8"><title>Stage 4 · 原始场景评估</title>
+<html lang="en"><meta charset="utf-8"><title>Stage 4 · Original scene evaluation</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <style>body{{font:16px system-ui;background:#f3f5f8;color:#1c2939;max-width:1100px;margin:40px auto;padding:24px}}section{{background:white;padding:24px;border-radius:12px;margin:20px 0}}video,img{{max-width:100%}}td,th{{padding:9px;border-bottom:1px solid #ddd;text-align:left}}td,code{{overflow-wrap:anywhere}}figure{{margin:18px 0}}</style>
-<h1>Stage 4 · 原始场景评估</h1>
-<section><h2>运行结论：{esc(status_label.get(task["status"], task["status"]))}</h2><p>{esc(task.get("reason", ""))}</p>
-<p>主机：{esc(status_label.get(host.get("status"), host.get("status", "未知")))}。规划器的完成判断不等于独立验收。</p>
-<p><b>任务：</b>{esc(read("task/input.json", {}).get("instruction", "未收到任务"))}</p></section>
-<section><h2>在线修复交接</h2>{"".join(panels)}</section>
-<section><h2>物理执行录像</h2>{video}<p>共 {result["video_frames"]} 帧；不包含模型推理和等待时间。</p></section>
-<section><h2>动作明细</h2><p>共准入 {len(admissions)} 次，包含未执行和修复试验。<a href="report.json">完整机器记录</a></p>
-<table><thead><tr><th>顺序</th><th>控制方</th><th>技能</th><th>结果</th><th>诊断</th></tr></thead><tbody>{rows}</tbody></table></section>
-<section><h2>结束画面</h2>{pictures}</section></html>"""
+<h1>Stage 4 · Original scene evaluation</h1>
+<section><h2>Run outcome · {esc(status_label.get(task["status"], task["status"]))}</h2><p>{esc(task.get("reason", ""))}</p>
+<p>Host status · {esc(status_label.get(host.get("status"), host.get("status", "Unknown")))}. Verify task completion independently of the planner's assessment.</p>
+<p><b>Task</b> {esc(read("task/input.json", {}).get("instruction", "No task received"))}</p></section>
+<section><h2>Online repair handoffs</h2>{"".join(panels)}</section>
+<section><h2>Execution video</h2>{video}<p>{result["video_frames"]} frames. The recording excludes model inference and waiting time.</p></section>
+<section><h2>Action log</h2><p>Admitted calls · {len(admissions)} (including unexecuted calls and repair trials). <a href="report.json">Full JSON report</a></p>
+<table><thead><tr><th>Order</th><th>Actor</th><th>Skill</th><th>Outcome</th><th>Diagnostics</th></tr></thead><tbody>{rows}</tbody></table></section>
+<section><h2>Final images</h2>{pictures}</section></html>"""
     (root / "report.html").write_text(page, encoding="utf-8")

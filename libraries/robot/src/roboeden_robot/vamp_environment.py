@@ -82,7 +82,8 @@ class VampEnvironment:
                 data.pointcloud, data.observation.joints, attachment=attachment,
                 point_radius=data.point_radius, return_indices=True)
             grid = clock.call('voxel_selection', data.context.voxel_grid.select, keep)
-            update = clock.call('capt_delete', mp.update_voxel_context, context, grid)
+            from .motion_planning.voxel_context import remove_subset
+            update = clock.call('capt_delete', remove_subset, mp, context, grid, keep)
             points = data.pointcloud[keep]
             points.setflags(write=False)
             metrics = clock.metrics('derive', len(data.raw_pointcloud), len(points), update)
@@ -129,8 +130,21 @@ def _workspace_rows(points, radius):
     return np.flatnonzero(np.linalg.norm(points.astype(np.float64), axis=1) <= radius)
 
 
+def _body_points(mp, observed, radius, voxel_radius, workspace_radius, clock):
+    from roboeden_pointcloud import voxelize, to_pointcloud
+    grid = clock.call('voxelize', voxelize, list(observed.images.values()),
+                      voxel_radius=voxel_radius)
+    transform = np.linalg.inv(observed.T_world_root)
+    raw = clock.call('pointcloud', to_pointcloud, grid, T_target_world=transform)
+    workspace = clock.call('workspace_filter', _workspace_rows, raw, workspace_radius)
+    body_keep = clock.call('body_filter', mp.filter_self_from_pointcloud, raw[workspace], observed.joints,
+                      point_radius=radius, return_indices=True)
+    keep = workspace[body_keep]
+    return grid, transform, raw, workspace, keep
+
+
 def prepare(robot, *, context, point_radius, query_radius_range, config_path):
-    from roboeden_pointcloud import voxelize, to_pointcloud, get_voxel_radius
+    from roboeden_pointcloud import get_voxel_radius
     from .motion_planning.api import _point_radius
     from .motion_planning.config import get_workspace_radius
     from .motion_planning.voxel_context import prepare as prepare_voxels
@@ -169,14 +183,8 @@ def prepare(robot, *, context, point_radius, query_radius_range, config_path):
                 ('workspace_radius_m', 'workspace_points', 'workspace_excluded_points')})
             saved._data = replace(data, metrics=metrics)
             return saved
-        grid = clock.call('voxelize', voxelize, list(observed.images.values()),
-                          voxel_radius=voxel_radius)
-        transform = np.linalg.inv(observed.T_world_root)
-        raw = clock.call('pointcloud', to_pointcloud, grid, T_target_world=transform)
-        workspace = clock.call('workspace_filter', _workspace_rows, raw, workspace_radius)
-        body_keep = clock.call('body_filter', mp.filter_self_from_pointcloud, raw[workspace], observed.joints,
-                          point_radius=radius, return_indices=True)
-        keep = workspace[body_keep]
+        grid, transform, raw, workspace, keep = _body_points(
+            mp, observed, radius, voxel_radius, workspace_radius, clock)
         filtered = clock.call('voxel_selection', grid.select, keep)
         points = raw[keep]
         update = None

@@ -12,8 +12,10 @@ For the four original demos start with `install.py plan --profile planning`
 and the matching install command. Reuse and verify separately obtained model
 resources; never package weights or log credentials. Select `main sam3d blender`
 only for full offline learning. Add `native` only for robot onboarding. Follow
-the [public quick start](../../../README.md#start-with-planning) and verify a real
+the [public quick start](../../../README.md#quickstart) and verify a real
 short camera/action cycle, not merely package imports.
+
+Use the same absolute `ROBOEDEN_ENV_ROOT` for installation, activation and diagnostics. The default is `$HOME/.local/share/roboeden/envs`. Both planning and main install the pinned CUDA 12 Warp wheel. Run `python support/functions/verify_installation.py --perception` after weight verification and inspect the planning kernel report against the GPU architecture in the manual.
 
 ## Full installation order
 

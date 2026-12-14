@@ -14,6 +14,6 @@
 | `scene_memory` | Perception summaries, local held-object geometry, and release records |
 | `motion`, `timing`, `diagnostics` | Command trajectory compilation, timing, and collision diagnostics |
 
-See [package entry point](../README.md#installation) for installation, [API](docs/api.md) for interfaces, and [computation modules](docs/development.md) for data flow. Caller examples are in [MCP skills](../library_mcp/README.md).
+See [package entry point](../../../README.md#installation) for installation, [API](docs/api.md) for interfaces, and [computation modules](docs/development.md) for data flow. Caller examples are in [MCP skills](../library_mcp/README.md).
 
 Product skills acquire target geometry through `box_perception`, using mandatory boxes, calibrated depth, support removal, and clustering.

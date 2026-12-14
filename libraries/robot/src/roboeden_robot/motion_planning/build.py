@@ -65,7 +65,7 @@ def source_digest(source: Path, *, bindings=True) -> str:
     for path in sorted((source / "src/impl").rglob("*")):
         # Robot headers come from robot_configs, not VAMP's installed copies.
         if (path.is_file() and path.suffix in (".hh", ".cc", ".in") and "robots" not in path.parts
-                and (bindings or 'bindings' not in path.parts)):
+                and (bindings or ('bindings' not in path.parts and path.name != 'scene.cc'))):
             h.update(str(path.relative_to(source)).encode())
             h.update(bytes.fromhex(sha256(path)))
     return h.hexdigest()

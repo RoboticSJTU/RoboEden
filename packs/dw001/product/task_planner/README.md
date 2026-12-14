@@ -12,7 +12,7 @@ Each task uses one Codex thread, action MCP worker, and robot session. The model
 | `experience.md` | Initially empty; campaign-local usage lessons may be added during development |
 | `config.toml` | Host-configured model, reasoning effort, and time budget |
 
-Requires Python 3.11, installed `roboeden_runtime` and `action_skills`, and an authenticated local `codex`. Model names come from the local Codex model catalog. See the [package entry point](../README.md) for installation and robot-host dependencies.
+Requires Python 3.11, installed `roboeden_runtime` and `action_skills`, and an authenticated local `codex`. Model names come from the local Codex model catalog. See the [package entry point](../../../README.md#installation) for installation and robot-host dependencies.
 
 ## Running
 
@@ -68,7 +68,7 @@ The task conclusion is saved before connections close; cleanup errors do not ove
 
 ## Stage 4 Original-Environment Testing
 
-[Stage 4](../../../evaluation/README.md) snapshots its explicitly selected source into the evaluation run and invokes this runner from that copy through the same launcher. Its host information supplies fixed task output, a skill-call limit, and an external-stop path. The runner manages termination, not action selection. Reaching the call limit returns `stopped/action_limit_reached`; external stop interrupts the turn, preserving `action_outcome_unknown` for actions without receipts. The MCP side independently enforces the host limit before dispatch; reconnecting cannot reset it. Ordinary hosts without these fields retain the original flow.
+[Stage 4](../../../../stages/evaluation/README.md) snapshots its explicitly selected source into the evaluation run and invokes this runner from that copy through the same launcher. Its host information supplies fixed task output, a skill-call limit, and an external-stop path. The runner manages termination, not action selection. Reaching the call limit returns `stopped/action_limit_reached`; external stop interrupts the turn, preserving `action_outcome_unknown` for actions without receipts. The MCP side independently enforces the host limit before dispatch; reconnecting cannot reset it. Ordinary hosts without these fields retain the original flow.
 
 The product receives only its task instruction, actual configured robot RGB, discoverable registered tools and generic skill experience. Do not supply development node contracts, checkpoints, successful action sequences or VLM validation answers as product inputs. Independent L4 begins from the authorized same-version initial/shared state only after all required L3 development closes.
 

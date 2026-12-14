@@ -27,14 +27,20 @@ def prepare(mp, voxels, transform, geometry, *, points=None):
     from .api import PlanningContext
     if not isinstance(voxels, VoxelGrid): raise TypeError('voxels must be VoxelGrid')
     with mp._lock:
-        voxel_difference(voxels, voxels)  # Validate grid invariants once at creation.
+        if points is None:
+            voxel_difference(voxels, voxels)
+        else:
+            # The internal RGB-D path already has an ordered voxel subset.
+            from roboeden_pointcloud.difference import _validate
+            _validate(voxels, torch)
         snapshot = voxels.clone()
         transform = np.array(np.eye(4) if transform is None else transform, dtype=np.float64, copy=True)
         points = to_pointcloud(snapshot, T_target_world=transform) if points is None else points
         transform.setflags(write=False)
         context = mp.prepare_context(pointcloud=points, updatable_pointcloud=True, **geometry)
         ids = torch.arange(len(snapshot), dtype=torch.int64, device='cuda:0')
-        return PlanningContext(mp, context.environment, _VoxelState(snapshot, ids, transform))
+        return PlanningContext(mp, context.environment, _VoxelState(snapshot, ids, transform),
+                               _read_only_queries=context._read_only_queries)
 
 
 def fork(mp, context, attachment):
@@ -47,7 +53,7 @@ def fork(mp, context, attachment):
         state = context._voxel_state
         if state is not None:
             state = _VoxelState(state.grid.clone(), state.point_ids.clone(), state.transform)
-        return PlanningContext(mp, native, state)
+        return PlanningContext(mp, native, state, _read_only_queries=attachment is None)
 
 
 def update(mp, context, voxels):
@@ -89,3 +95,16 @@ def update(mp, context, voxels):
         context._voxel_state.grid, context._voxel_state.point_ids = snapshot, ids
         return VoxelUpdateResult(result, difference_ns, pointcloud_ns, mapping_ns,
                                  time.perf_counter_ns()-began, delta.algorithm)
+
+def remove_subset(mp, context, grid, keep):
+    """A derived grid has an exact, sorted map to the parent, even with non-dense IDs."""
+    import torch
+    began = time.perf_counter_ns()
+    state = context._voxel_state
+    removed = np.ones(len(state.grid), dtype=np.bool_)
+    removed[keep] = False
+    removed_ids = state.point_ids[torch.as_tensor(np.flatnonzero(removed), device='cuda:0')].cpu().numpy()
+    retained = state.point_ids[torch.as_tensor(keep,device='cuda:0')]
+    result = mp._update_pointcloud(context, remove_ids=removed_ids)
+    state.grid, state.point_ids = grid, retained
+    return VoxelUpdateResult(result, 0, 0, 0, time.perf_counter_ns()-began, 'ordered_subset')

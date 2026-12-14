@@ -154,7 +154,7 @@ attachment is a required sphere-array/EEF-relative-transform mapping, following 
 
 include_attachment is bool, default True, adding payload collision geometry with sphere radii inside the base query range. False still removes payload points but checks only robot/environment, for an explicitly caller-chosen contact policy. Invalid parameter types/source environments/radius ranges fail before returning a derived result without contaminating the base. Derivation consumes independent CPU/GPU memory, reclaimed after references are released. CAPT copying costs real time; it is not shared zero-copy storage.
 
-Run this complete synthetic-observation example from the repository root with published Panda and CUDA; it executes no physical motion:
+Run this synthetic observation example from the repository root with the published FR3 and CUDA. It executes no physical motion.
 
 ```python
 from types import SimpleNamespace

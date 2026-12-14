@@ -15,11 +15,12 @@ def check():
 
     for name in ("codex", "bwrap", "ffmpeg"):
         row(name, shutil.which(name))
-    for mod in ("sapien", "torch", "mcp", "roboeden_robot", "roboeden_runtime"):
+    for mod in ("sapien", "torch", "warp", "mcp", "roboeden_robot", "roboeden_runtime"):
         row(mod, importlib.util.find_spec(mod))
     for scene in SCENES:
         for m in ("learned", "online"):
             row(scene + " " + m, select_pack(scene, m))
+    row("SAM3 weights", (ROOT / "resources/models/sam3/sam3.pt").is_file())
     row("GraspGenX source", (ROOT / "third_party/GraspGenX/graspgenx").is_dir())
     row(
         "GraspGenX weights",

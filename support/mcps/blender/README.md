@@ -22,7 +22,7 @@ Run from the repository root in the main Python environment. `RUN` must be a ded
 
 ```bash
 RUN="$PWD/runs/reconstruction/blender-install-check"
-DEPLOY="$HOME/.local/share/roboeden/blender/deployment.json"
+DEPLOY="${ROBOEDEN_ENV_ROOT:-$HOME/.local/share/roboeden/envs}/../blender/deployment.json"
 python support/functions/launch_stage.py --run "$RUN" --blender-deployment "$DEPLOY" reconstruction -- \
   python "$PWD/support/mcps/blender/smoke.py" --deployment "$DEPLOY" --output "$RUN/evidence"
 ```

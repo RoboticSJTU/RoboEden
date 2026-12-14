@@ -23,6 +23,25 @@ def main():
     from roboeden_grasping import GraspGenerator
     from roboeden_simulator_bridge import PhysicsBackend, PhysicsConfig, SimulatorBridge, JointPositionCommand
     from roboeden_pointcloud import voxelize, to_pointcloud
+    import torch
+    from importlib.metadata import version
+    from roboeden_grasping import geometry_cuda
+    from roboeden_grasping._sphere_cloud import Cloud, tensor
+    from roboeden_pointcloud import _roi, fused
+    from roboeden_robot import cover
+
+    # Exercise the actual CUDA query, including a point exactly on the sphere.
+    cloud = Cloud(np.zeros((1, 3), dtype=np.float32), 0.0)
+    spheres = tensor([[[0.125, 0, 0, 0.125]], [[1, 0, 0, 0.125]]])
+    if cloud.free(spheres).tolist() != [False, True]:
+        raise RuntimeError("Unexpected Warp gripper collision result")
+    kernels = {
+        "warp": version("warp-lang"),
+        "coverage": cover._load() is not None,
+        "projection": _roi._load() is not None,
+        "geometry_sm89": geometry_cuda.enabled(torch),
+        "fusion_sm89": torch.cuda.get_device_capability(0) == (8, 9) and fused._load() is not None,
+    }
     registry = RobotRegistry(root/'resources/robots')
     from roboeden_robot import load_selection
     selected=load_selection(root/'robot.toml')
@@ -52,7 +71,7 @@ def main():
             depth=data['depth'],T_world_camera=data['T_world_camera'],
             T_world_root=data['T_world_root'],joints=data['observed_joints'])
     assert len(poses) == len(scores) > 0
-    report={'no_compilation':True,'robot_models':list(registry.models),'native_directories':{name:str(registry.robot(name).registry.native_dir) for name in sorted({spec.robot_id for spec in registry.models.values()})},'default_robot':robot.robot_id,'cameras':list(robot.cameras),
+    report={'planning_kernels':kernels,'no_compilation':True,'robot_models':list(registry.models),'native_directories':{name:str(registry.robot(name).registry.native_dir) for name in sorted({spec.robot_id for spec in registry.models.values()})},'default_robot':robot.robot_id,'cameras':list(robot.cameras),
             'rgbd_points':len(points),'grasp_candidates':len(poses),'sam3_checked':False}
     if args.perception:
         from PIL import Image

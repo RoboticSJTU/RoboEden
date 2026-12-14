@@ -146,6 +146,9 @@ class PlanningContext:
     owner: object
     environment: object
     _voxel_state: object = None
+    # Attachment checks write posed_spheres. Opaque or externally supplied
+    # contexts must be treated as non-shareable.
+    _read_only_queries: bool = False
 
     @property
     def voxel_grid(self):
@@ -285,6 +288,16 @@ class MotionPlanning:
         with self._lock:
             return self._cuda_kinematics().joint_names
 
+    def _sphere_batch(self, joints):
+        """Validated GPU spheres in the same native order as fk()."""
+        values = self._configurations(joints, "joints")
+        with self._lock:
+            gpu = self._cuda_kinematics()
+            with gpu.torch.no_grad():
+                if gpu.sphere_order is None:
+                    gpu.prepare_sphere_order()
+                return gpu.sphere_tensor(values)[:, gpu.sphere_order]
+
     def fk(self, joints) -> np.ndarray:
         """CUDA batched FK: (B,D) -> (B,N,4), preserving VAMP sphere order."""
         values = self._configurations(joints, "joints")
@@ -354,14 +367,16 @@ class MotionPlanning:
             if any(not isinstance(c, PlanningContext) or c.owner is not self for c in group_contexts):
                 raise ValueError("All planning contexts must belong to the tracking robot")
             environments = tuple(c.environment for c in group_contexts)
+            read_only = all(c._read_only_queries for c in group_contexts)
             environment = None
         else:
             environments = None
+            read_only = context._read_only_queries if isinstance(context, PlanningContext) else attachment is None
             environment = self._collision_context(self._make_environment(
                 pointcloud=filtered_pointcloud, point_radius=point_radius, spheres=spheres,
                 attachment=attachment, query_radius_range=query_radius_range, config_path=config_path, context=context))
         with self._lock:
-            return track_batch(self, target_poses, start, environment, environments=environments,
+            return track_batch(self, target_poses, start, environment, environments=environments, read_only=read_only,
                                num_solutions=num_solutions,
                                num_retries=num_retries, retry_configs=retry_configs,
                                max_joint_step=max_joint_step, joint_limits=joint_limits,
@@ -381,7 +396,10 @@ class MotionPlanning:
                 or not np.isclose(np.linalg.det(transform[:3, :3]), 1, atol=1e-5)):
             raise ValueError("T_eef_object must be a rigid 4 x 4 transform")
         result = self.backend.Attachment(np.ascontiguousarray(transform))
-        result.add_spheres([self.backend.Sphere(s[:3].tolist(), float(s[3])) for s in balls])
+        if hasattr(result, "_add_sphere_array"):
+            result._add_sphere_array(balls)
+        else:
+            result.add_spheres([self.backend.Sphere(s[:3].tolist(), float(s[3])) for s in balls])
         return result
 
     def _make_environment(self, *, pointcloud=None, point_radius=None, spheres=None,
@@ -417,7 +435,9 @@ class MotionPlanning:
             if (not np.isfinite([rmin, rmax]).all() or not 0 < rmin <= rmax
                     or rmin > native_min or rmax < native_max):
                 raise ValueError("query_radius_range must cover all robot sphere radii")
-            if updatable_pointcloud:
+            if hasattr(env, "_add_array") and (updatable_pointcloud or len(points)):
+                env._add_array(points, float(rmin), float(rmax), float(point_radius), bool(updatable_pointcloud))
+            elif updatable_pointcloud:
                 env.add_pointcloud(points.tolist(), float(rmin), float(rmax), float(point_radius), True)
             elif len(points):
                 env.add_pointcloud(points.tolist(), float(rmin), float(rmax), float(point_radius))
@@ -461,8 +481,15 @@ class MotionPlanning:
         if attachment is not None:
             payload = self._attachment(attachment)
             payload.set_ee_pose(self.native.eefk(joints))
-            for sphere in payload.posed_spheres:
-                environment.add_sphere(sphere)
+            if hasattr(environment, "_add_posed"):
+                environment._add_posed(payload)
+            else:
+                for sphere in payload.posed_spheres:
+                    environment.add_sphere(sphere)
+        if hasattr(self.native, "_filter_rows"):
+            keep = np.asarray(self.native._filter_rows(
+                points, float(point_radius + self.self_filter_extra_margin_m), joints, environment), dtype=np.int64)
+            return keep if return_indices else points[keep]
         filtered = self.native.filter_self_from_pointcloud(
             points.tolist(), float(point_radius + self.self_filter_extra_margin_m), joints, environment)
         result = np.asarray(filtered, dtype=np.float32).reshape(-1, 3)
@@ -599,7 +626,7 @@ class MotionPlanning:
             raise ValueError("motion_planning.interpolation.resolution must be a positive integer")
         return resolution
 
-    def _postprocess_trajectories(self, planned, environment, resolution, fixed):
+    def _postprocess_trajectories(self, planned, environment, resolution, fixed, *, read_only=False):
         native = self.native
         output = [None] * len(planned)
         pending = list(range(len(planned)))
@@ -623,7 +650,19 @@ class MotionPlanning:
                 except ValueError:
                     continue
                 indices.append(index); candidates.append(waypoints)
-            for index, path, checked in zip(indices, candidates, self._validate_trajectories(candidates, environment)):
+            if read_only and len(candidates) >= 8 and sum(map(len, candidates)) >= 256:
+                # The caller owns the model lock until every native query finishes.
+                # Only share a context with no mutable attachment pose buffer.
+                from concurrent.futures import ThreadPoolExecutor
+                workers = min(8, len(candidates) // 2)
+                splits = np.linspace(0, len(candidates), workers + 1, dtype=int)
+                chunks = [candidates[a:b] for a, b in zip(splits, splits[1:])]
+                with ThreadPoolExecutor(max_workers=workers) as pool:
+                    batches = pool.map(lambda batch: self._validate_trajectories(batch, environment), chunks)
+                    checks = [check for batch in batches for check in batch]
+            else:
+                checks = self._validate_trajectories(candidates, environment)
+            for index, path, checked in zip(indices, candidates, checks):
                 if checked.valid:
                     output[index] = path
             pending = [i for i in pending if output[i] is None]
@@ -676,7 +715,9 @@ class MotionPlanning:
                 if not np.all(waypoints[:, list(fixed)] == a[list(fixed)]):
                     raise RuntimeError('Native batch planner changed locked joints')
                 planned.append(waypoints)
-            processed_paths = self._postprocess_trajectories(planned, environment, resolution, fixed)
+            read_only = context._read_only_queries if context is not None else attachment is None
+            processed_paths = self._postprocess_trajectories(planned, environment, resolution, fixed,
+                                                             read_only=read_only)
             for index, processed in zip(result.goal_indices, processed_paths):
                 if processed is None:
                     statuses[index] = 'postprocessing_failed'
@@ -694,7 +735,8 @@ class MotionPlanning:
         """Build reusable geometry; optionally enable explicit batched point edits."""
         with self._lock:
             return PlanningContext(self, self._collision_context(self._make_environment(
-                **geometry, updatable_pointcloud=updatable_pointcloud)))
+                **geometry, updatable_pointcloud=updatable_pointcloud)),
+                _read_only_queries=geometry.get("attachment") is None)
 
     def update_pointcloud(self, context, *, remove_ids=(), add_points=None):
         """Edit one updatable context in place, once per affected CAPT leaf.

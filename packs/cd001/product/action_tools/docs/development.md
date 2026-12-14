@@ -1,6 +1,6 @@
 # Computation Modules and Data Flow
 
-This package reuses foundational packages for perception, IK, collision checking, and path planning, without accessing simulator bridge. See [code structure](../../DEVELOPMENT.md) for the overall layers.
+This package reuses foundational packages for perception, IK, collision checking, and path planning, without accessing simulator bridge. See [code structure](../../../../README.md#package-layout) for the overall layers.
 
 - `perception` uses original depth for geometric association; `box_perception` extracts target geometry from mandatory agent boxes and calibrated depth.
 - `target_cloud` corrects only target membership after mask/depth association: bounded residual components can fill small omissions, and small disconnected target components are removed. Residual connectivity uses the full observed cloud, not a cropped neighborhood. Shared defaults live in `pointcloud.target_postprocess`; see the [API](api.md#target-cloud-completion-and-isolated-clusters) for safety boundaries and overrides.

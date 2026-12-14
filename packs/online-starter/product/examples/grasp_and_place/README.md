@@ -2,7 +2,7 @@
 
 [run.py](run.py) connects to the installed MCP, executes a grasp or grasp-and-place sequence, and saves returned status and RGB. A separate host manages the scene, models, action logs, and recordings.
 
-After [installation](../../README.md#installation), start the host from the repository root:
+After [installation](../../../../README.md#installation), start the host from the repository root:
 
 ```bash
 python -B -m roboeden_runtime.hosting.host --output runs/task_development/host-001

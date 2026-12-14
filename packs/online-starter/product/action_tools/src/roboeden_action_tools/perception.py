@@ -4,6 +4,8 @@ from dataclasses import replace
 import numpy as np
 from scipy.spatial import cKDTree
 
+from ._pointcloud import project_mask as _project_mask
+
 
 def mask_world_points(frame, mask):
     """Return valid-depth pixel indices and their world-frame points."""
@@ -17,6 +19,10 @@ def mask_world_points(frame, mask):
 
 def mask_in_hint(frame, mask, hint_frame, box):
     """Select current depth points using a source RGB box; its depth is not needed."""
+    if _project_mask is not None:
+        result = _project_mask(frame, mask, hint_frame, box)
+        if result is not None:
+            return result
     pixels, world = mask_world_points(frame, mask)
     points = (world - hint_frame.T_world_camera[:3, 3]) @ hint_frame.T_world_camera[:3, :3]
     visible = points[:, 2] > 0

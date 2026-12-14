@@ -1,6 +1,6 @@
 # Architecture and Development Guide
 
-Applicable version: `roboeden-pointcloud 0.1.2`. See the [README](../README.md) for usage and the [API Reference](api.md) for parameters and data contracts.
+Applicable version: `roboeden-pointcloud 0.1.3`. See the [README](../README.md) for usage and the [API Reference](api.md) for parameters and data contracts.
 
 ## Components
 
@@ -49,6 +49,6 @@ env -u LD_LIBRARY_PATH OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 \
   libraries/robot/tests
 ```
 
-Motion-planning integration tests require published Panda native bindings. Standalone point-cloud tests use synthetic RGB-D without models, a simulator, or external images. Coverage includes multiple views, skew, negative coordinates, color reduction, empty observations, invalid calibration, GPU-only execution, target-frame transforms, configuration reloading, and HTML structure. [Radius integration tests](../../robot/tests/test_pointcloud_config.py) verify that actual VAMP collision boundaries change with shared configuration.
+The legacy motion-planning tests in `test_pointcloud_config.py` require a separate Panda publication. Standalone point-cloud tests use synthetic RGB-D without models, a simulator, or external images. Coverage includes multiple views, skew, negative coordinates, color reduction, empty observations, invalid calibration, GPU-only execution, target-frame transforms, configuration reloading, and HTML structure. [Radius integration tests](../../robot/tests/test_pointcloud_config.py) verify that actual VAMP collision boundaries change with shared configuration.
 
 After building a wheel, validate imports, configuration resources, CUDA fusion, and motion-planning integration in isolation. Write validation results to the designated output directory for the current round; remove build directories, one-off rendering outputs, and test caches before delivery.

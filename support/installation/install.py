@@ -64,7 +64,7 @@ def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('action',choices=['plan','install'])
     parser.add_argument('--profile',nargs='+',choices=['all','planning',*PROFILES],default=['all'])
-    parser.add_argument('--env-root',type=Path,default=Path.home()/'.local/share/roboeden/envs')
+    parser.add_argument('--env-root',type=Path,default=Path(os.environ.get('ROBOEDEN_ENV_ROOT', Path.home()/'.local/share/roboeden/envs')).expanduser())
     parser.add_argument('--conda',default='conda')
     parser.add_argument('--output',type=Path,help='New task-owned installation evidence directory')
     args=parser.parse_args();profiles=PROFILES if 'all' in args.profile else args.profile

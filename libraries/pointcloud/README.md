@@ -5,7 +5,7 @@ Build colored sparse voxels from multiple aligned RGB-D views, output uncolored 
 | Item | Value |
 |---|---|
 | Distribution / import name | `roboeden-pointcloud` / `roboeden_pointcloud` |
-| Applicable version | `0.1.2` |
+| Applicable version | `0.1.3` |
 | Python | `>=3.11` |
 | Compute backend | PyTorch `2.7.1`, `cuda:0`; requires an available CUDA GPU |
 | Visualization | Plotly `>=5.18,<7`, browser WebGL |

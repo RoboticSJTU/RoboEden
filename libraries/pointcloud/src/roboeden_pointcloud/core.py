@@ -29,6 +29,12 @@ def _tensor(value, torch, *, dtype=None):
 
 
 def _rigid(value, torch, name):
+    if isinstance(value, np.ndarray) and value.shape == (4,4):
+        a = np.asarray(value,dtype=np.float64)
+        if (np.isfinite(a).all() and np.allclose(a[3], [0,0,0,1], rtol=0, atol=1e-7)
+            and np.allclose(a[:3,:3].T @ a[:3,:3], np.eye(3), rtol=0, atol=1e-5)
+            and abs(np.linalg.det(a[:3,:3])-1.) <= 1e-5):
+            return _tensor(a, torch, dtype=torch.float64)
     matrix = _tensor(value, torch, dtype=torch.float64)
     if (matrix.shape != (4, 4) or not torch.isfinite(matrix).all()
             or not torch.allclose(matrix[3], matrix.new_tensor([0, 0, 0, 1]), atol=1e-7, rtol=0)
@@ -176,6 +182,10 @@ def voxelize(images, *, voxel_radius=None, origin=(0.0, 0.0, 0.0), config_path=N
         origin = _tensor(origin, torch, dtype=torch.float64)
         if origin.shape != (3,) or not torch.isfinite(origin).all():
             raise ValueError("origin must be a finite world-frame 3-vector")
+        from .fused import fused
+        images=list(images)
+        result=fused(torch,images,radius,origin)
+        if result is not None:return result
         points, colors = [], []
         for image in images:
             p, c = _project(image, torch)

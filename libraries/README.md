@@ -1,6 +1,6 @@
 # Shared Libraries
 
-See the [installation guide](../docs/installation.md) for the unified installation procedure. The repository includes precompiled modules for the complete Panda robot and gripper; use them directly on a compatible Linux x86_64 / CPython 3.11 environment without recompiling VAMP. The build commands in this document are only for new models, explicit modifications, or incompatible platforms.
+See the [installation guide](../docs/installation.md) for the unified installation procedure. The repository includes precompiled modules for the complete FR3 robot and gripper; use them directly on a compatible Linux x86_64 / CPython 3.11 environment without recompiling VAMP. The build commands in this document are only for new models, explicit modifications, or incompatible platforms.
 
 This directory provides Python APIs. The inference runtime also provides explicitly launched persistent local workers that applications or action skills can compose. Model resources, robot configurations, and assets are managed separately; imports do not download resources, start services, or compile code.
 
@@ -17,16 +17,10 @@ This directory provides Python APIs. The inference runtime also provides explici
 
 ## Installation
 
-Use Python 3.11, working CUDA PyTorch 2.7.1, and a Vulkan environment. See [dependencies](../docs/dependencies.md) for pinned model dependency source revisions and restoration instructions. Restore the `third_party/GraspGenX` source trees before installing local packages; prepare weights separately only when their inference functionality is needed. From the repository root, in an environment with dependencies already available:
-
-```bash
-python -m pip install --no-deps --no-build-isolation \
-  -e libraries/robot_interface -e libraries/sapien -e libraries/simulator_bridge \
-  -e libraries/pointcloud -e libraries/robot \
-  -e libraries/grasping -e libraries/inference_runtime -e libraries/runtime
-```
-
-`--no-deps` applies only to a prepared environment; each package's `pyproject.toml` defines its full dependencies. Each package can be built into a wheel independently; provide explicit paths to precompiled robot models, weights, and VAMP/network source resources as described in the corresponding development documentation. Installing wheels does not prepare GPU or external resources.
+Follow the [installation guide](../docs/installation.md) from the repository root.
+The planning profile installs the runtime and FR3 dependencies. The main profile
+also installs the stage packages. The editable checkout supplies configuration,
+native artifacts and the robot resources that wheels alone do not provide.
 
 ## Composition conventions
 
@@ -52,22 +46,6 @@ For pick/place performance comparisons, report only **perception** and **primary
 
 ## Validation
 
-```bash
-python -m pytest -c pytest.ini \
-  libraries/robot/tests \
-  libraries/grasping/tests libraries/sapien/tests libraries/robot_interface/tests -q
-```
-
-VAMP, CUDA, and SAPIEN integration tests require the corresponding resources. See the [repository validation entry point](../docs/validation.md) for detailed scope and isolated wheel-installation acceptance.
-
-The cross-package acceptance entry point for installed wheels is [validate_installation.py](tools/validate_installation.py). First install the required shared-library wheels using `pip install --no-deps --target <directory>`, then run:
-
-```bash
-python -I libraries/tools/validate_installation.py \
-  --site-dir runs/validation/roboeden-wheel-site --repository "$PWD" \
-  --output runs/validation/roboeden-wheel-validation/results.json
-```
-
-This entry point checks actual import origins, configuration, and all robot meshes outside the source directories, and executes bridge → FK → voxel → point-cloud filtering → collision checks, recording and grasp generation. Resources come from `--repository`, whose native Panda models and network weights must be prepared; JSON and stepwise records are written beside `--output`. It does not install dependencies or compile models.
-
-Package execution, tests, and wheel acceptance depend only on this layer's public interfaces and declared external resources. Upper layers choose cameras, test initial states, and candidate scheduling; motion spacing and speed follow the unified configuration above.
+Follow [release validation](../docs/release-validation.md) for CPU checks and
+the FR3 test selection. Use [the complete installation checks](../docs/installation.md#5-layered-acceptance)
+for wheel imports, the simulator, inference and stage tools.

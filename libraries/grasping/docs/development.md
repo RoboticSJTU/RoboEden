@@ -21,7 +21,7 @@ Missing/corrupt resources raise errors without automatic downloads or disguising
 
 ## Native Build and Distribution
 
-The repository includes FR3 and legacy Panda precompiled models matching Linux x86_64 / CPython 3.11. This command is only for explicit rebuilds, new models, or incompatible platforms, not routine operation:
+The repository includes precompiled FR3 models matching Linux x86_64 / CPython 3.11. This command is only for explicit rebuilds, new models, or incompatible platforms, not routine operation:
 
 ```bash
 python -m roboeden_grasping.build  # Uses the project robot.toml selection.

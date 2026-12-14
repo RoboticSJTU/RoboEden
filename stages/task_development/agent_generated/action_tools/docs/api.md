@@ -135,7 +135,7 @@ Contact segments check robot/environment collisions; payload contact is relaxed 
 
 `view_planning.plan_view` takes target points, the environment, distance range, angle constraints, and sampling configuration. It checks valid depth, field of view, and known occlusion before batched IK; feasible results rank by the fraction of visible valid target samples, with joint distance breaking ties. Paths are planned in batches of four; failed batches advance to the next. Within a successful batch, better coverage is preferred, then shorter paths. Returns `path/camera_id`.
 
-Only some target samples need satisfy depth and field-of-view requirements. See [skill configuration](../../library_mcp/docs/api.md#developer-configuration) for distance/angle definitions and sampling defaults.
+Only some target samples need satisfy depth and field-of-view requirements. See [skill configuration](../../library_mcp/docs/api.md) for distance/angle definitions and sampling defaults.
 
 ## Trajectory Compilation
 

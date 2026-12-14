@@ -78,9 +78,10 @@ def test_native_capt_masks_against_scalar_and_brute_force(tmp_path):
         pytest.skip('Native CAPT regression requires g++')
     root=Path(__file__).resolve().parents[3]
     binary=tmp_path/'capt_masks'
-    subprocess.run([compiler,'-std=c++17','-O1','-mavx2','-mfma','-Wno-ignored-attributes',
+    subprocess.run([compiler,'-std=c++17','-O1','-mavx2','-mfma', '-mbmi2','-Wno-ignored-attributes',
         '-I'+str(root/'third_party/vamp/src/impl'),
-        '-I'+str(root/'third_party/robot_spheres/vendor/pdqsort'),
+        '-I'+str(root/'resources/robots/fr3_real/drawer_native'),
+        str(root/'third_party/vamp/src/impl/vamp/collision/scene.cc'),
         str(Path(__file__).parent/'native/capt_masks.cpp'),'-o',str(binary)],check=True,capture_output=True)
     result=subprocess.run([str(binary)],check=True,capture_output=True,text=True)
     assert '12288 independent lane queries passed' in result.stdout
@@ -95,10 +96,11 @@ def test_native_capt_batch_updates_against_rebuild_and_brute_force(tmp_path):
         pytest.skip('Native CAPT regression requires g++')
     root = Path(__file__).resolve().parents[3]
     binary = tmp_path/'capt_updates'
-    subprocess.run([compiler, '-std=c++17', '-O1', '-mavx2', '-mfma', '-Wno-ignored-attributes',
+    subprocess.run([compiler, '-std=c++17', '-O1', '-mavx2', '-mfma', '-mbmi2', '-Wno-ignored-attributes',
         '-I'+str(root/'third_party/vamp/src/impl'),
-        '-I'+str(root/'third_party/robot_spheres/vendor/pdqsort'),
+        '-I'+str(root/'resources/robots/fr3_real/drawer_native'),
+        str(root/'third_party/vamp/src/impl/vamp/collision/scene.cc'),
         str(Path(__file__).parent/'native/capt_updates.cpp'), '-o', str(binary)],
         check=True, capture_output=True)
     result = subprocess.run([str(binary)], check=True, capture_output=True, text=True)
-    assert 'batch-update lane queries passed; representative leaves=' in result.stdout
+    assert 'batch-update lane queries passed; dense removals=' in result.stdout

@@ -1,48 +1,75 @@
-# Release candidate validation
+# Release validation
 
-These are bounded integration checks on a provisioned Linux GPU host. Native Codex
-used its existing host login. Evidence comes from the evaluation host and action
-ledger, not just the planner's final text. This is not a benchmark reproduction.
+Run these commands from the repository root. Use fresh output paths under
+`runs/`. See [reproduction](../stages/evaluation/README.md) for the comparison protocol.
 
-| Original scene | Official learned pack: completed camera motion (applied steps) | RoboEden-online: completed action |
-|---|---|---|
-| Workstation Desk | view_localized_target (52) | Authored and called a read-only skill reporting the current observation cameras |
-| Cabinet & Drawers | view_localized_target (54) | observe_current |
-| Cluttered Tabletop | view_localized_target (64) | observe_current |
-| Kitchen Counter | view_localized_target (34) | observe_current |
+## CPU checks
 
-All eight evaluation hosts closed with a report. Online checks used the starter
-only, returned observations and applied zero motion steps. The tested tasks
-were deliberately small; these checks do not establish grasp or full-task success.
-Per-run evidence includes the action ledger, camera frames, applied-step counters
-and the simulator video. These local outputs are intentionally not distributed.
-
-| Check | Result and boundary |
-|---|---|
-| Custom base URL and local pack | A local mock Responses endpoint received the selected non-default model, image inputs and tools through the real Codex app-server. The real WS scene used a round-tripped pack in a different directory. No third-party provider or paid API was tested. |
-| Offline handoffs | Recording and bundle gates, edited-receipt rejection, isolated provider lease, and separate task-to-graph workspace tested with short fixtures. No full capture, reconstruction or development campaign was run. |
-| Symbolic replay | On an archived WS design, selected 57 of 64 directed arcs and verified all 16 goal witnesses against the compiled projected draft. No physical execution is implied. |
-| Supervision | Bounded controller, supervisor, recovery and live working-edge tests; no multi-hour lead dispatch. |
-| Simulation adapter (experimental) | SAPIEN block/table test: calibrated 1920×1080 wrist image, 2,026,384 valid depth pixels, 12 steps, measured 0.0250004 rad joint delta, verified reset. No second engine or real hardware was tested. |
-| Fresh Git checkout | Verified four learned packs and the online starter, eight contract tests, and four original scene builds with mesh/URDF references resolved inside the checkout. No network download or clean driver installation implied. |
-| Installation | Planning profile command plan, dependency discovery, pinned GraspGenX plus patch check and vendored VAMP verification. Not a clean GPU installation. |
-| Studio | Chromium rendered both pages, settings and a real decision with both cameras; checked that the external-camera box is absent from wrist and returned images. A separate live CD001 online episode published the field frame, two planner inputs, an in-flight boxed action, and its two returned images in that order. This does not stand in for a live three-stage campaign. |
-
-## Repeat short checks
-
-The release and supervisor test selection passed 74 tests; the planner-feed checks add two more. In the configured main environment, from the checkout root:
+Use a Git checkout on Linux with Python 3.11. The following checks require
+no GPU, model downloads or API key. The tests use a local HTTP fixture.
 
 ```bash
-python -m roboeden doctor
-python -m pytest -q tests/test_release.py tests/test_planner_feed.py support/tests
-python support/functions/bootstrap_sources.py --only graspgenx vamp --check
-python -m roboeden.sim_smoke --output runs/local/verification/bridge-new.json
-PYTHONPATH=. python tests/mock_responses_smoke.py
+python3.11 -m venv runs/validation/cpu
+source runs/validation/cpu/bin/activate
+unset PYTHONPATH LD_LIBRARY_PATH
+python -m pip install -c support/config/runtime-constraints.txt -e . 'pytest>=8,<9' 'jinja2>=3.1,<4' 'numpy>=1.26,<2'
+python -m pip check
+python support/functions/bootstrap_sources.py --only vamp --check
+PYTHONPATH="$PWD/libraries/robot_interface/src:$PWD/libraries/runtime/src" python -m pytest -q tests
+deactivate
 ```
 
-Use the [planning quick start](../README.md#start-with-planning) for a bounded
-real policy call. The optional browser check takes a Chromium executable and
-expects a local Studio with the CD001 learned smoke run (see the test's CLI
-arguments). Run the full workflow only as a separately budgeted acceptance
-campaign. Licensing, clean-host installation and independent end-to-end learning
-remain publication/validation gates; see [NOTICES.md](../NOTICES.md).
+These tests cover official pack compatibility and checksums, planner input
+handling, a local provider relay, graph selection and offline handoff checks.
+
+## FR3 planning checks
+
+Activate the [main environment](installation.md#2-install-the-software) with the full stage packages.
+Use Bash for brace expansion. The C++ reference tests need a compiler and
+Eigen. The optional SM 8.9 checks require a matching GPU. The two reverse
+planning suites also define cases for a separate Panda publication, so the
+FR3 selection excludes that parameter.
+
+```bash
+python -m pip check
+roboeden doctor
+python support/functions/verify_installation.py --perception --output runs/install/fr3-runtime.json
+ROBOEDEN_RUN_NATIVE_TESTS=1 python -m pytest -q --import-mode=importlib \
+  libraries/robot/tests/test_{batch_track_scheduling,build,drawer_fast_path,jacobian_replay,native_runtime,pose_step}.py \
+  libraries/robot/tests/test_native_support.py::test_exact_baseline_patch_idempotence_and_unknown_rejection \
+  libraries/robot/tests/test_native_support.py::test_native_capt_masks_against_scalar_and_brute_force \
+  libraries/robot/tests/test_native_support.py::test_native_capt_batch_updates_against_rebuild_and_brute_force \
+  libraries/grasping/tests/test_{contact_policy,geometry_accel,grasp_fast,screening,sphere_cloud,support}.py \
+  libraries/pointcloud/tests stages/task_development/agent_generated/action_tools/tests -k 'not libero_panda'
+```
+
+Check the reported kernel availability for the host architecture. The GPU
+suite compares accelerated and reference paths, including FR3 drawer queries,
+trajectory scheduling, view selection, gripper geometry and collision masks.
+
+## System integration
+
+Use the full [installation and stage acceptance procedure](installation.md#5-layered-acceptance)
+for independent wheel imports, segmentation, isolated reconstruction,
+editing, geometry conversion and synthetic robot onboarding. For additional
+checks on the installed main environment, use the following commands.
+
+```bash
+python -m pytest -q support/tests
+ROBOEDEN_NATIVE_TESTS=1 ROBOEDEN_CUDA_RECORDING_TESTS=1 ROBOEDEN_TEST_SIM=1 \
+  python -m pytest -q libraries/runtime/tests/test_recording_steps_native.py \
+  stages/reconstruction/functions/scene_assets/tests/test_bundle_physics_sapien.py
+python -m roboeden.sim_smoke --output runs/local/verification/bridge.json
+python tests/mock_responses_smoke.py
+```
+
+The simulator check uses a synthetic scene and measures motion, camera
+output and reset. The transport test uses the installed Codex app-server
+and a loopback Responses fixture. It verifies a local pack, image and tool
+delivery without a paid inference request. It does not evaluate a real policy.
+Use the [quickstart](../README.md#quickstart) for a bounded live planning run.
+
+Record the Git revision, hardware and driver versions, installed profiles,
+weight verification, selected tests, skips and failures alongside each run.
+Full campaign reproduction, real hardware and third-party distribution rights
+require separate review. See [notices](../NOTICES.md).

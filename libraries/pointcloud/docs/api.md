@@ -1,6 +1,6 @@
 # API Reference
 
-Applicable version: `roboeden-pointcloud 0.1.2`. The public namespace is `roboeden_pointcloud`. Public geometry interfaces are `RGBDImage`, `VoxelGrid`, `VoxelDelta`, `get_voxel_radius`, `voxelize`, `masked_pointclouds`, `voxel_difference`, `to_pointcloud`, `visualize_voxels`, and `visualize_pointcloud`; CPU filtering interfaces are linked at the end.
+Applicable version: `roboeden-pointcloud 0.1.3`. The public namespace is `roboeden_pointcloud`. Public geometry interfaces are `RGBDImage`, `VoxelGrid`, `VoxelDelta`, `get_voxel_radius`, `voxelize`, `masked_pointclouds`, `voxel_difference`, `to_pointcloud`, `visualize_voxels`, and `visualize_pointcloud`; CPU filtering interfaces are linked at the end.
 
 ## 1. General Conventions
 

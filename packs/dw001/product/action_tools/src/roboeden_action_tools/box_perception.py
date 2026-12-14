@@ -12,6 +12,8 @@ from .perception import mask_in_hint, masked_object_points, mask_world_points
 from .target_cloud import TargetCloudOptions, refine_target_cloud, _components
 from .diagnostics import save_arrays
 
+from ._pointcloud import workers as _workers
+
 
 def box_masks(snapshot, hints, *, camera_ids=None):
     """Intersect calibrated box frusta across available target-source views."""
@@ -108,7 +110,7 @@ def geometry_masks(snapshot, cloud, rows, eligible):
     for name, frame in snapshot.images.items():
         pixels, world = mask_world_points(frame, eligible[name])
         root = world @ inverse[:3, :3].T + inverse[:3, 3]
-        distance, nearest = tree.query(root)
+        distance, nearest = tree.query(root, workers=_workers(len(root)) if _workers else 1)
         keep = (distance <= .012) & selected[nearest]
         mask = np.zeros(frame.depth.shape, bool)
         mask[pixels[0][keep], pixels[1][keep]] = True

@@ -51,3 +51,7 @@ target_compile_options(${MODULE_NAME} PRIVATE
     -mavx2 -mfma -mbmi2 -Wno-ignored-attributes -Wno-sign-compare)
 target_link_libraries(${MODULE_NAME} PRIVATE vamp_dependencies vamp_kernels)
 set_target_properties(${MODULE_NAME} PROPERTIES LIBRARY_OUTPUT_DIRECTORY "${GENERATED_DIR}")
+
+set(SCENE_SRC "${VAMP_SOURCE}/src/impl/vamp/collision/scene.cc")
+target_sources(${MODULE_NAME} PRIVATE "${SCENE_SRC}")
+set_source_files_properties("${SCENE_SRC}" PROPERTIES COMPILE_OPTIONS "-O3")

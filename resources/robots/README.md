@@ -1,6 +1,6 @@
 # Robot Configuration and Integration Specification
 
-See the [installation guide](../../docs/installation.md). The repository includes precompiled Panda whole-robot/gripper modules for matching Linux x86_64 / CPython 3.11 environments; no VAMP rebuild is needed. Build commands here are only for new models, explicit modifications, or incompatible platforms.
+See the [installation guide](../../docs/installation.md). The repository includes precompiled FR3 whole-robot/gripper modules for matching Linux x86_64 / CPython 3.11 environments; no VAMP rebuild is needed. Build commands here are only for new models, explicit modifications, or incompatible platforms.
 
 The agent workflow for adding robots starts at [roboeden-add-robot](../../support/skills/roboeden_add_robot/SKILL.md).
 
@@ -8,7 +8,7 @@ Each robot has a separate `resources/robots/<robot_id>/` directory. `robot_confi
 
 Path conventions: URDF mesh paths are relative to the URDF file. Published JSON `./` and `../` paths are relative to the record's directory. Paths in `graspgenx/gripper.json` are relative to the robot package root per Robot API. Loaders resolve paths at runtime, without developer-machine binding. Existing publications received path-only relocation and corresponding checksum updates: mesh targets, non-path XML, joints, sphere parameters, generated headers, and native binaries were unchanged. This was not respherization or recompilation.
 
-The current example/default robot is `fr3_real`, with calibrated `wrist` and `external` cameras. Reconstructed runs publish their own robot/camera snapshot through Stage 2; do not substitute a legacy camera calibration. The retained `libero_panda` and `reconstructed_scene_gemini335` resources are explicit historical fixtures, not runtime defaults.
+The current example/default robot is `fr3_real`, with calibrated `wrist` and `external` cameras. Reconstructed runs publish their own robot/camera snapshot through Stage 2; do not substitute a legacy camera calibration. Historical Panda tests require separate data.
 
 `robot-spheres` MCP / `robot-spheres-vamp` skill are for adding robots or explicitly requested collision-model regeneration. Routine collision detection, grasp filtering, IK, and planning use validated artifacts directly. Rebuild scripts apply only to header regeneration with unchanged sphere parameters.
 
@@ -19,7 +19,7 @@ The current example/default robot is `fr3_real`, with calibrated `wrist` and `ex
 | `robot.urdf` | Expanded, unspherized source model retaining actual collision/visual geometry, inertia, link/joint names, axes, limits, and fixed joints. No support stand; represent scene stands as environment obstacles. |
 | `assets/` | Referenced meshes/materials and necessary provenance/licenses. Prefer relative paths; `package://` requires explicit package_map. |
 | `provenance.json` | Source, version, conversion notes, model/asset hashes. Do not present converted models as manufacturer originals. |
-| `robot_config.json` | schema_version=1, robot_id, source_urdf, assets, cameras, provenance, root_link, end_effector, gripper_root_link, models, graspgenx_config, and both joint orders. Follow Panda's field structure. |
+| `robot_config.json` | schema_version=1, robot_id, source_urdf, assets, cameras, provenance, root_link, end_effector, gripper_root_link, models, graspgenx_config, and both joint orders. Follow the FR3 field structure. |
 | `simulation_collision_meshes` | Optional robot_config.json mapping from existing link names to nonempty lists of package-relative convex mesh paths. Replaces only those links' SAPIEN collisions; vertices are in the original link frame, in metres. Visuals, inertia, joints, SRDF and published planning models are unchanged. Ship and validate the meshes; startup never decomposes geometry. |
 | `camera_depth_ranges_m` | Optional camera-name → `[min_m,max_m]` mapping in robot_config.json; optical-axis Z in metres, inclusive endpoints, finite `0 < min < max`. Out-of-range values become 0; unspecified cameras have no range clipping. Distinct from rendering near/far; RGB is unchanged. |
 | `cameras.json` | Schema 2, initial `T_world_base`, original camera names, intrinsics, parent_link, and `T_parent_camera`. World-fixed third-person parent is world. Robot-mounted cameras record joint mounting relationships. With no cameras, use an empty list but still provide initial base pose. |
@@ -65,7 +65,7 @@ Carried-object collision policy uses `"attachment_collision": {"ignore_gripper":
 
 `publish_robot` is a long-running job returning job_id; poll until success before using final artifacts. Before committing files it synchronously compiles, imports, and validates that robot's VAMP native Python bindings, including currently published whole-robot/gripper models and gripper-locking adapters when available. Failure preserves prior releases. Serialize publication for a robot to prevent concurrent whole-robot/gripper configuration overwrites.
 
-`robot_config.json.python_bindings` records actual module directory/name, library hash, build-manifest hash, and optimization level. Bundled Panda `native/linux-x86_64-cp311/` modules are distributed in Git for direct use after cloning in compatible environments. Development caches `vamp_python/<fingerprint>` are not committed. Run `python -m robot_spheres_mcp.python_bindings resources/robots/<robot_id>` only to restore missing development bindings or support an incompatible environment. Reads/planning do not compile automatically; source-header rebuilds refresh bindings. See [Grasping development](../../libraries/grasping/docs/development.md#native-build-and-distribution) for explicit grasp-pose collision-library builds.
+`robot_config.json.python_bindings` records actual module directory/name, library hash, build-manifest hash, and optimization level. Bundled FR3 `native/linux-x86_64-cp311/` modules are distributed in Git for direct use after cloning in compatible environments. Development caches `vamp_python/<fingerprint>` are not committed. Run `python -m robot_spheres_mcp.python_bindings resources/robots/<robot_id>` only to restore missing development bindings or support an incompatible environment. Reads/planning do not compile automatically; source-header rebuilds refresh bindings. See [Grasping development](../../libraries/grasping/docs/development.md#native-build-and-distribution) for explicit grasp-pose collision-library builds.
 
 ## 3. GraspGenX Gripper Parameters
 
@@ -110,12 +110,9 @@ source support/functions/activate.sh
 env -u LD_LIBRARY_PATH OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 \
   python resources/robots/tools/validate_config.py resources/robots/fr3_real \
   --native --output runs/validation/roboeden-fr3-validation.json
-# In isolation: recertify current Panda sphere seed → Cricket → VAMP, publish, and rebuild gripper:
-env -u LD_LIBRARY_PATH OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 \
-  python resources/robots/tools/verify_generation.py
 ```
 
-The second command smoke-tests recertification/compilation/publication of the current Panda sphere seed (link7 is a visual-derived open mesh, without Foam preprocessing), not replacement of refined production models. On success it removes its temporary models/jobs and retains a summary; on failure it preserves state. Standard checks cover paths, model hashes, joint/camera configuration, gripper parameters, and published certified artifacts. `--native` loads configured native bindings and compares each model against independent FK/collision references on 32 fresh states, without relying on local `collision_check` executables. Finite sampling and floating-point surface certification do not prove no missed collisions in continuous space; retain task-scene workspace reports and cross-sections for quality evaluation.
+For independent onboarding validation, run the [synthetic robot test](../../support/mcps/robot_spheres/tests/smoke_stdio.py) with a new output directory as described in [layered acceptance](../../docs/installation.md#5-layered-acceptance).
 
 Rebuild commands are `bash resources/robots/<robot_id>/robot_rebuild.sh` and `gripper_rebuild.sh`; they regenerate, compile, validate, then update final headers. Sphere-model changes require refinement / build / publish, not editing final URDF and rebuilding alone.
 

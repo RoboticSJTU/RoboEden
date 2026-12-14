@@ -1,6 +1,6 @@
 # RoboEden Robot
 
-See the [installation guide](../../docs/installation.md) for installation. The repository includes prebuilt FR3 and legacy Panda full-robot/gripper modules for matching Linux x86_64 / CPython 3.11 environments; rebuilding VAMP is unnecessary. Build commands here are only for new models, explicit modifications, or incompatible platforms.
+See the [installation guide](../../docs/installation.md) for installation. The repository includes prebuilt FR3 full-robot/gripper modules for matching Linux x86_64 / CPython 3.11 environments; rebuilding VAMP is unnecessary. Build commands here are only for new models, explicit modifications, or incompatible platforms.
 
 
 Load published robot and camera configurations from `resources/robots`, create robot objects, compute camera extrinsics with CUDA FK, convert segmentation masks or body-filtered object point clouds into sphere-based attachments, and access the `motion_planning` submodule. Voxel operations come from the sibling [pointcloud package](../pointcloud/README.md). Robot maintains the current body-filtered voxel/CAPT environment on demand; payload-filtered environments are derived independently.

@@ -14,7 +14,7 @@ The Python package is `action_skills`, the command is `action-skills`, and the C
 
 ## Calling Through Codex
 
-[Install the three source packages](../README.md#installation), then register the Codex service using the selected Python environment's resolved executable:
+[Install the three source packages](../../../README.md#installation), then register the Codex service using the selected Python environment's resolved executable:
 
 ```bash
 codex mcp add roboeden-skills -- "$(command -v python)" -I -B -m roboeden_runtime.hosting.launch

@@ -1,6 +1,6 @@
 # Optional robot-generation toolchain
 
-Ordinary use of the built-in Panda does not need this toolchain. Prefer the Git-distributed precompiled modules described in the [installation guide](../../docs/installation.md).
+Ordinary use of the built-in FR3 does not need this toolchain. Prefer the Git-distributed precompiled modules described in the [installation guide](../../docs/installation.md).
 
 Install the separate native environment only when adding a robot or explicitly regenerating sphere models:
 

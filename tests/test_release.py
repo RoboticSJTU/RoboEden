@@ -208,3 +208,12 @@ def test_isolated_provider_lease(monkeypatch):
         finally:
             upstream.shutdown()
             thread.join()
+
+
+def test_view_planning_uses_shared_geometry():
+    module = "src/roboeden_action_tools/view_planning.py"
+    source = ROOT / "stages/task_development/agent_generated/action_tools" / module
+    template = source.read_bytes()
+    assert b"roboeden_pointcloud._visibility" in template
+    for name in (*SCENES, "online-starter"):
+        assert (ROOT / "packs" / name / "product/action_tools" / module).read_bytes() == template

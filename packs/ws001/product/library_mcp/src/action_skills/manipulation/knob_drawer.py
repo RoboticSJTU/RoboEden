@@ -2,6 +2,7 @@
 
 import numpy as np
 
+from ._drawer import plan_drawer
 from ._motion import compile_segments, planning_snapshot
 from .slide_geometry import _face_axis, _hint_points
 
@@ -45,10 +46,11 @@ def finger_dict(robot, q):
 def open_knob_drawer(controller, request):
     if controller.memory.state.get("held"):
         return dict(status="not_executed", reason="empty_hand_required")
-    snapshot = controller.capture_views()
+    return plan_drawer(controller, request, _plan_knob, "no_connected_knob_pull")
+
+
+def _plan_knob(controller, request, snapshot, env, mp):
     robot = controller.robot
-    mp = robot.motion_planning
-    env = controller.environment(snapshot)
     cloud = env.pointcloud
     try:
         center, out, side, up, front = drawer_geometry(snapshot, cloud, request)

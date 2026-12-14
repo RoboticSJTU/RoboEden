@@ -86,9 +86,9 @@
   "python_bindings": {
     "schema_version": 1,
     "directory": "native/linux-x86_64-cp311",
-    "build_manifest_sha256": "bc8b63a155242ba218cff2607015e0996633cfcd72162f7c846a88a842bc4ba0",
-    "module_name": "_roboeden_vamp_1afd131eb0a78f18",
-    "extension_sha256": "4a618e995a42618c7990b6f7643184ff3ffaa6c1bc8319f17318359ec7eaebfc",
+    "build_manifest_sha256": "51d9d114473dda9d25c841da61ee33e5a6cb6c3137fc023f25cc1828f04e5482",
+    "module_name": "_roboeden_vamp_be24a08375375415",
+    "extension_sha256": "f87e4e09c1e98572b3bd3206ea6947bc71fafb72e9e5a10504a3f3bb30e80499",
     "optimization": "1",
     "scope": "Native VAMP Python bindings verified against published robot_configs; no runtime compilation."
   },

@@ -1,6 +1,6 @@
 # Start a Stage 3 scene campaign and give feedback from its dashboard
 
-For code ownership and prompt editing, see the [support architecture](../README.md) and
+For code ownership and prompt editing, see the [runtime boundaries](../../docs/architecture.md) and
 [prompt library](../prompts/README.md).
 
 Use a dedicated campaign directory for one reconstructed scene. The campaign

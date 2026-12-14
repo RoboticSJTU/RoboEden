@@ -11,6 +11,20 @@ from mcp.client.stdio import stdio_client
 
 ROOT = Path(__file__).resolve().parents[4]
 
+def textured_triangle(directory):
+    """Create an independent textured OBJ without access to host scene assets."""
+    from PIL import Image
+
+    Image.new("RGB", (4, 4), (18, 110, 240)).save(directory / "blue.png")
+    (directory / "triangle.mtl").write_text("newmtl blue\nKd 1 1 1\nmap_Kd blue.png\n")
+    source = directory / "triangle.obj"
+    source.write_text(
+        "mtllib triangle.mtl\no triangle\nv 0 0 0\nv 1 0 0\nv 0 1 0\n"
+        "vt 0 0\nvt 1 0\nvt 0 1\nusemtl blue\nf 1/1 2/2 3/3\n"
+    )
+    return source
+
+
 async def main(evidence=None):
     env = dict(os.environ)
     env.pop('PYTHONPATH', None)
@@ -31,7 +45,7 @@ async def main(evidence=None):
             formats = await session.call_tool('supported_formats', {})
             assert formats.structuredContent['worker_available'], formats
             for extension in ['obj']:
-                source = ROOT/'simulation_human/scenes/examples/objects/rubber_duck_bullet'/('duck.'+extension)
+                source = textured_triangle(evidence)
                 dest = output/('\u6d4b\u8bd5 model '+extension+'.glb')
                 response = await session.call_tool('convert_model', {'source': str(source), 'destination': str(dest)})
                 assert not response.isError, response

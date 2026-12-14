@@ -25,7 +25,10 @@ def build(robot_configs, robot_id=None, *, output=None, eigen_include=None):
     if eigen is None:
         raise FileNotFoundError('Provide --eigen-include or NATIVE_PREFIX with Eigen headers')
     folders = [project/'third_party/vamp/src/impl', project/'third_party/robot_spheres/vendor/pdqsort', eigen]
-    for path in [folders[0]/'vamp/collision/capt.hh', folders[1]/'pdqsort.h']:
+    if not (folders[1]/'pdqsort.h').is_file():
+        folders[1] = project/'resources/robots/fr3_real/drawer_native'
+    scene = folders[0]/'vamp/collision/scene.cc'
+    for path in [scene, folders[0]/'vamp/collision/capt.hh', folders[1]/'pdqsort.h']:
         if not path.is_file():
             raise FileNotFoundError(path)
     includes = [value for folder in folders for value in ('-I', str(folder))]
@@ -34,11 +37,12 @@ def build(robot_configs, robot_id=None, *, output=None, eigen_include=None):
     binary = output / 'posed_collision.so'
     with tempfile.TemporaryDirectory(prefix='grasping-build-', dir=output) as temp:
         pending = Path(temp) / binary.name
-        args = ['g++', '-shared', '-fPIC', '-O3', '-std=c++17', '-mavx2', '-mfma', '-pthread',
-                '-Wno-ignored-attributes', *includes, str(source), '-o', str(pending)]
+        args = ['g++', '-shared', '-fPIC', '-O3', '-std=c++17', '-mavx2', '-mfma', '-mbmi2', '-pthread',
+                f'-ffile-prefix-map={project}=.', '-Wno-ignored-attributes', *includes, str(scene), str(source), '-o', str(pending)]
         subprocess.run(args, check=True)
         pending.replace(binary)
     receipt = {'schema_version': 1, 'source_sha256': hashlib.sha256(source.read_bytes()).hexdigest(),
+               'scene_sha256': hashlib.sha256(scene.read_bytes()).hexdigest(),
                'binary_sha256': hashlib.sha256(binary.read_bytes()).hexdigest(), 'command': [*args[:-1], str(binary)],
                'backend': 'VAMP CAPT / AVX2 eight independent query lanes'}
     (output / 'build.json').write_text(json.dumps(receipt, indent=2) + '\n')

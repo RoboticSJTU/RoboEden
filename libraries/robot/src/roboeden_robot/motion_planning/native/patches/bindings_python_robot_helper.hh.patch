@@ -1,17 +1,17 @@
 --- a/bindings/python/robot_helper.hh
 +++ b/bindings/python/robot_helper.hh
 @@ -2,6 +2,7 @@
- 
+
  #include <Eigen/Dense>
  #include <Eigen/Geometry>
 +#include <limits>
- 
+
  #include <vamp/planning/phs.hh>
  #include <vamp/random/rng.hh>
 @@ -57,6 +58,14 @@
  {
      static constexpr const std::size_t rake = vamp::FloatVectorWidth;
- 
+
 +    template <typename Robot, typename = void>
 +    struct HasLaneMasks : std::false_type {};
 +
@@ -64,7 +64,7 @@
 +        }
 +        return possible;
 +    }
- 
+
      template <typename Robot, typename Input>
      struct Helper
 @@ -315,28 +361,70 @@
@@ -74,10 +74,10 @@
 -            // TODO: Do this smarter with SIMD CC
 +            // Preserve scalar robot-sphere arithmetic and ordered point output.
              EnvironmentVector ev(environment);
- 
+
              typename Robot::template Spheres<1> out;
              Robot::template sphere_fk<1>(Input::template block<1>(c_in), out);
- 
+
 +            // Index sphere centers with the largest radius as a conservative
 +            // envelope. SIMD CAPT queries can only skip exact tests on a miss.
 +            std::vector<collision::Point> centers;
@@ -104,7 +104,7 @@
 +
              std::vector<collision::Point> filtered;
              filtered.reserve(pc.size());
- 
+
 -            for (const auto &point : pc)
 -            {
 +            for (std::size_t point_index = 0; point_index < pc.size(); ++point_index)
@@ -117,7 +117,7 @@
 +                    continue;
 +                }
                  const float x = point[0], y = point[1], z = point[2], r = point_radius;
- 
+
                  bool valid = true;
 -                for (auto i = 0U; i < Robot::n_spheres; ++i)
 +                for (auto i = 0U; sphere_candidate and i < Robot::n_spheres; ++i)
@@ -143,11 +143,11 @@
 +                        valid = false;
                      }
                  }
- 
+
 @@ -600,6 +688,56 @@
             "environment"_a = vamp::collision::Environment<float>(),
             "check_bounds"_a = false);
- 
+
 +        // Unadapted upstream robots retain their scalar API; robot_configs builds
 +        // generate both mask kernels and expose this overload automatically.
 +        if constexpr (HasLaneMasks<Robot>::value) {
@@ -201,3 +201,23 @@
          MF("validate_motion",
             validate_motion,
             "Check if a configuration is valid. Returns true if valid.",
+@@ -608,6 +746,19 @@
+            "environment"_a = vamp::collision::Environment<float>(),
+            "check_bounds"_a = true);
+
++        submodule.def("_filter_rows", [](const nb::ndarray<const float,nb::numpy,nb::shape<-1,3>,nb::c_contig,nb::device::cpu>& cloud,
++                      float r, const Array& q, const collision::Environment<float>& env) {
++            std::vector<collision::Point> p(cloud.shape(0));
++            if (!p.empty()) std::memcpy(p.data(),cloud.data(),p.size()*sizeof(collision::Point));
++            const auto filtered=HPA::filter_self_from_pointcloud(p,r,q,env);
++            auto *rows=new int64_t[filtered.size()];
++            nb::capsule owner(rows,[](void* x) noexcept {delete[] static_cast<int64_t*>(x);});
++            size_t j=0;
++            for(size_t i=0;i<p.size() && j<filtered.size();++i)
++                if (p[i]==filtered[j]) rows[j++]=i;
++            if(j!=filtered.size()) throw std::logic_error("Self filter changed point order");
++            return nb::ndarray<nb::numpy,int64_t>(rows,{j},owner);
++        });
+         MF("filter_self_from_pointcloud",
+            filter_self_from_pointcloud,
+            "Removes points from pointcloud which collide with the robot and environment.",

@@ -1,7 +1,8 @@
 {
   "schema_version": 1,
   "source_sha256": "4b0fb36726d13a4150c435219e232a1276cb85461be666d7cc32c04d25dbf816",
-  "binary_sha256": "6dc9575d5283400018ff00ab9cb47059797c27c30f24265b6622076110130980",
+  "scene_sha256": "0922250680854230ae3ff2bb08e79e991fa57810b499d640867734b6b2a588b5",
+  "binary_sha256": "f23f5847419b7b1facd62254b62a22d4f3160571f45192c1f2837f4af2f09148",
   "command": [
     "g++",
     "-shared",
@@ -10,14 +11,17 @@
     "-std=c++17",
     "-mavx2",
     "-mfma",
+    "-mbmi2",
     "-pthread",
+    "-ffile-prefix-map=../../../..=.",
     "-Wno-ignored-attributes",
     "-I",
     "../../../../third_party/vamp/src/impl",
     "-I",
-    "../../../../third_party/robot_spheres/vendor/pdqsort",
+    "../drawer_native",
     "-I",
     "/usr/include/eigen3",
+    "../../../../third_party/vamp/src/impl/vamp/collision/scene.cc",
     "../../../../libraries/grasping/src/roboeden_grasping/native/posed_collision.cpp",
     "-o",
     "./posed_collision.so"

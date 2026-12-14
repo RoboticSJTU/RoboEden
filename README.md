@@ -4,15 +4,16 @@
 
 [Project Website](https://www.ropl.ai/RoboEden/) &nbsp;&middot;&nbsp;
 [Paper (arXiv)](https://arxiv.org/pdf/2612.08837) &nbsp;&middot;&nbsp;
+[Reproduction](stages/evaluation/README.md) &nbsp;&middot;&nbsp;
 [Architecture](docs/architecture.md) &nbsp;&middot;&nbsp;
 [Installation](docs/installation.md) &nbsp;&middot;&nbsp;
-[Notices](NOTICES.md)
+[Citation](#citation)
 
 ---
 
 **RoboEden** observes a target scene once through passive RGB-D cameras, reconstructs a manipulable digital twin, proposes and minimizes a task graph, and practices skills offline in simulation to build a reusable **Skill & Experience Pack**. At deployment time, the robot plans zero-shot from live public camera observations in the original scene.
 
-This open-source repository provides a unified CLI and local **RoboEden Studio** web console supporting both methods in simulation:
+This release provides four simulated scenes, 20 task instructions, four learned packs and one online starter. Run either method through the CLI or **RoboEden Studio**.
 
 - **RoboEden** (`--method learned`): Deploys a scene-specific **Skill & Experience Pack** learned offline in the reconstructed digital twin.
 - **RoboEden-online** (`--method online`): Starts from the [online starter pack](packs/online-starter/manifest.json) without scene-specific offline practice and authors missing skills on the fly during the current episode.
@@ -21,45 +22,39 @@ This open-source repository provides a unified CLI and local **RoboEden Studio**
 
 ---
 
-## Benchmark Scenes & Official Packs
+## Scenes and tasks
 
-| Scene | CLI ID | Official Pack |
-| :--- | :---: | :--- |
-| **Workstation Desk** | `ws001` | [`packs/ws001/manifest.json`](packs/ws001/manifest.json) |
-| **Cabinet & Drawers** | `cd001` | [`packs/cd001/manifest.json`](packs/cd001/manifest.json) |
-| **Cluttered Tabletop** | `ts001` | [`packs/ts001/manifest.json`](packs/ts001/manifest.json) |
-| **Kitchen Counter** | `dw001` | [`packs/dw001/manifest.json`](packs/dw001/manifest.json) |
+| Scene | CLI ID | Tasks | Official pack |
+| :--- | :---: | :--- | :--- |
+| **Workstation Desk** | `ws001` | [5 instructions](simulation_human/scenes_new/complex_workstation_v1/test_tasks.txt) | [`packs/ws001/manifest.json`](packs/ws001/manifest.json) |
+| **Cabinet & Drawers** | `cd001` | [5 instructions](simulation_human/scenes_new/cd001/test_tasks.txt) | [`packs/cd001/manifest.json`](packs/cd001/manifest.json) |
+| **Cluttered Tabletop** | `ts001` | [5 instructions](simulation_human/scenes_new/toy_sorting_v1/test_tasks.txt) | [`packs/ts001/manifest.json`](packs/ts001/manifest.json) |
+| **Kitchen Counter** | `dw001` | [5 instructions](simulation_human/scenes_new/countertop_dishwasher_v1/test_tasks.txt) | [`packs/dw001/manifest.json`](packs/dw001/manifest.json) |
 
 ---
 
 ## Quickstart
 
-### 1. Environment & Model Weights
-Requires a **Linux x86-64 GPU host** with Vulkan, NVIDIA driver, Conda, Python 3.11, `bubblewrap`, and the Codex CLI. Follow the [installation skill](support/skills/roboeden_install/SKILL.md) or [installation guide](docs/installation.md):
-
 ```bash
-# Clone the repository
 git clone https://github.com/RoboticSJTU/RoboEden.git
 cd RoboEden
-
-# Inspect and install the planning environment
-python3.11 support/functions/install.py plan --profile planning
-python3.11 support/functions/install.py install --profile planning
-
-# Activate the main Conda environment, then install RoboEden in editable mode
-python -m pip install --no-deps -e .
+git rev-parse HEAD
 ```
 
-- **Editable source checkout required:** The CLI resolves adjacent scenes, packs, and isolated stage launchers relative to the repository root; do not relocate only the Python wheel.
-- **Weights:** Download and verify required model weights separately—see [Weights & Verification](docs/installation.md#3-weights-licenses-pinned-versions-and-verification).
-- **Full offline learning:** Also install profiles `main`, `sam3d`, and `blender` (the optional `native` profile is only needed when compiling new robot models).
+For a [CPU-only check](docs/release-validation.md#cpu-checks) you can skip the GPU setup.
+
+### 1. Environment and model weights
+
+On a Linux x86-64 GPU host, follow the [prerequisites](docs/installation.md#1-prerequisites-on-a-clean-host), then install the [planning profile](docs/installation.md#planning-profile) and [verify SAM3 and GraspGenX](docs/installation.md#sam3-and-graspgenx). Keep the checkout in place and use the activated `roboeden-main` environment for the commands below.
+
+For offline learning or robot onboarding, see the [full installation guide](docs/installation.md#2-install-the-software).
 
 ### 2. Configure Inference Backend
 Configure your model backend once (saved to `${XDG_CONFIG_HOME:-~/.config}/roboeden/settings.json`; also editable in **RoboEden Studio → Settings**):
 
 ```bash
-# Option A: Local Codex CLI (uses existing host login)
-roboeden configure --backend codex --model gpt-6.2-astra
+# Option A. Replace YOUR_MODEL with a model available to your Codex login.
+roboeden configure --backend codex --model YOUR_MODEL
 
 # Option B: Custom Responses-compatible endpoint (image + tool calling required)
 # Export MY_MODEL_KEY in your shell before launching Studio or CLI jobs.
@@ -107,6 +102,8 @@ roboeden plan --scene ws001 --method online \
 
 ---
 
+<a id="learn-from-a-scene"></a>
+
 ## Offline Learning Pipeline
 
 Run all stages end-to-end or step through them with a single fresh run ID:
@@ -147,7 +144,7 @@ Only load code packs you trust. The host validates compatibility and digests, th
 ## Repository Structure
 
 ```text
-RoboEden-open-source/
+RoboEden/
 ├── roboeden/            # Public CLI (`roboeden`), Studio server, graph minimizer, and job coordinators
 ├── studio/              # Loopback Studio web UI (Online Planning & Offline Learning console)
 ├── packs/               # Four official Skill & Experience Packs (`ws001`, `cd001`, `ts001`, `dw001`) + `online-starter`
@@ -169,21 +166,21 @@ RoboEden-open-source/
 - **Robot Selection & Adding a Robot:** [`docs/robot-selection.md`](docs/robot-selection.md) · [`support/skills/roboeden_add_robot/SKILL.md`](support/skills/roboeden_add_robot/SKILL.md)
 - **Adding a Simulation (Experimental):** [`support/skills/roboeden_add_simulation/SKILL.md`](support/skills/roboeden_add_simulation/SKILL.md)
 - **Demonstrator Guide (Capture Clarification):** [`simulation_human/skills/scene_demo_agent/SKILL.md`](simulation_human/skills/scene_demo_agent/SKILL.md)
-- **Validation Scope & Notices:** [`docs/release-validation.md`](docs/release-validation.md) · [`NOTICES.md`](NOTICES.md)
+- **Validation Scope & Notices:** [`docs/release-validation.md`](docs/release-validation.md) · [License](LICENSE) · [Third-party notices](NOTICES.md)
 
 ---
 
 ## Acknowledgments
 
-We thank the teams behind the following projects:
+We thank the teams behind the following projects.
 
 - **Scene reconstruction:** We use [SAM 3](https://github.com/facebookresearch/sam3) to segment objects, [SAM 3D Objects](https://github.com/facebookresearch/sam-3d-objects) to reconstruct individual object models, and [CuACD](https://github.com/eliphatfs/cuacd) to generate collision geometry.
-- **Grasping and motion planning:** [GraspGenX](https://github.com/NVlabs/GraspGenX) proposes grasps when geometric methods find no valid candidates. [VAMP](https://github.com/KavrakiLab/vamp) provides collision checking and motion planning.
+- **Grasping and motion planning:** [GraspGenX](https://github.com/NVlabs/GraspGenX) proposes grasps when geometric methods find no valid candidates. [VAMP](https://github.com/KavrakiLab/vamp) provides collision checking and motion planning. [Warp](https://github.com/NVIDIA/warp) supports GPU point-to-sphere queries.
 - **Robot model preparation:** We use [Foam](https://github.com/CoMMALab/foam) and [Cricket](https://github.com/CoMMALab/cricket) to prepare robot collision models offline.
 
 ## Citation
 
-If you find RoboEden useful in your research, please cite:
+Please cite the paper and record the Git revision for your experiment. [CITATION.cff](CITATION.cff) contains the software metadata.
 
 ```bibtex
 @misc{tang2026roboedenlearningreusablerobot,
