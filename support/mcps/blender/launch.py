@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Dedicated Blender MCP, inside Stage 2's filesystem and a private network."""
+"""Dedicated Blender MCP, inside the reconstruction sandbox and a private network."""
 import argparse
 import json
 import os

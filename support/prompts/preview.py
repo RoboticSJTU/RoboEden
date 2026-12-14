@@ -7,8 +7,8 @@ import sys
 
 from jinja2 import TemplateError
 
-from support.task_design.design.requests import build_imagination_prompt, build_joint_prompt, build_revision_prompt
-from support.task_design.design.observation import read_packet
+from stages.task_imagination.proposal.requests import build_imagination_prompt, build_joint_prompt, build_revision_prompt
+from stages.task_imagination.proposal.observation import read_packet
 from . import ROOT, render_prompt
 
 

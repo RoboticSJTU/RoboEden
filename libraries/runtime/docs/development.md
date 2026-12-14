@@ -1,6 +1,6 @@
 # Runtime support and data boundaries
 
-This package manages scene hosts, configuration, robot sessions, communication, logs, and resource lifecycles. See [code structure](../../../stages/task_development/agent_generated/DEVELOPMENT.md) for the overall layering.
+This package manages scene hosts, configuration, robot sessions, communication, logs, and resource lifecycles. See [code structure](../../../stages/skill_learning/seed/DEVELOPMENT.md) for the overall layering.
 
 - `hosting.scene` reads robot_base scene packages and applies the robot-base transform; scene layout and initialization remain host-side only.
 - `hosting.host` establishes simulation and inference services and publishes session information; `hosting.launch` configures communication and resource isolation for skill workers.

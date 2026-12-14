@@ -119,8 +119,8 @@ The original source URDF and standard `robot_config.json` must already be inside
 After publication:
 
 ```bash
-bash <project>/resources/robots/example/robot_rebuild.sh
-bash <project>/resources/robots/example/gripper_rebuild.sh
+bash "${PROJECT:?}"/resources/robots/"${ROBOT_ID:?}"/robot_rebuild.sh
+bash "${PROJECT:?}"/resources/robots/"${ROBOT_ID:?}"/gripper_rebuild.sh
 ```
 
 The rebuild script enters the existing SAPIEN Python environment, regenerates Cricket output from the frozen model/SRDF, compiles and verifies FK/collision, then compiles and checks native Python bindings through the same publication transaction. Only after both checks succeed does it replace the final artifacts and `robot_config.json`. It preserves the profile's binding optimization level. Binding API and restoration commands are documented in the motion planning package README.

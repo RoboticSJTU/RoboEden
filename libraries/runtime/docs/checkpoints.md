@@ -84,7 +84,7 @@ This standalone seed validation is not a Stage 3 campaign. Actual simulation val
 
 ```bash
 python -B libraries/runtime/tests/verify_checkpoint.py \
-  --agent-config stages/task_development/agent_generated/config.toml \
+  --agent-config stages/skill_learning/seed/config.toml \
   --scene-package resources/scenes/default \
   --output runs/validation/checkpoint/roundtrip
 ```

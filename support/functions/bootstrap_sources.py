@@ -1,1 +1,1 @@
-../installation/bootstrap_sources.py
+../../tools/installation/bootstrap_sources.py

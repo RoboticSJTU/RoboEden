@@ -8,7 +8,7 @@ Each robot has a separate `resources/robots/<robot_id>/` directory. `robot_confi
 
 Path conventions: URDF mesh paths are relative to the URDF file. Published JSON `./` and `../` paths are relative to the record's directory. Paths in `graspgenx/gripper.json` are relative to the robot package root per Robot API. Loaders resolve paths at runtime, without developer-machine binding. Existing publications received path-only relocation and corresponding checksum updates: mesh targets, non-path XML, joints, sphere parameters, generated headers, and native binaries were unchanged. This was not respherization or recompilation.
 
-The current example/default robot is `fr3_real`, with calibrated `wrist` and `external` cameras. Reconstructed runs publish their own robot/camera snapshot through Stage 2; do not substitute a legacy camera calibration. Historical Panda tests require separate data.
+The current example/default robot is `fr3_real`, with calibrated `wrist` and `external` cameras. Reconstructed runs publish their own robot/camera snapshot through Reconstruction; do not substitute a legacy camera calibration. Historical Panda tests require separate data.
 
 `robot-spheres` MCP / `robot-spheres-vamp` skill are for adding robots or explicitly requested collision-model regeneration. Routine collision detection, grasp filtering, IK, and planning use validated artifacts directly. Rebuild scripts apply only to header regeneration with unchanged sphere parameters.
 
@@ -53,8 +53,8 @@ Actual runtime filter-radius expansion is `base margin + global_extra_margin_m`.
 Migrate existing published models/check configuration:
 
 ```bash
-python -m robot_spheres_mcp.self_filter resources/robots/<robot_id>
-python -m robot_spheres_mcp.self_filter resources/robots/<robot_id> --check
+python -m robot_spheres_mcp.self_filter resources/robots/"${ROBOT_ID:?}"
+python -m robot_spheres_mcp.self_filter resources/robots/"${ROBOT_ID:?}" --check
 ```
 
 These commands use persisted `*_vamp_build/model` snapshots, not deleted historical jobs. Standard `tools/validate_config.py` also checks consistency with publication evidence. After sphere changes, regenerate compensation through publishing rather than manually inheriting old values.
@@ -106,13 +106,13 @@ resources/robots/<robot_id>/
 Run from repository root:
 
 ```bash
-source support/functions/activate.sh
+source tools/installation/activate.sh
 env -u LD_LIBRARY_PATH OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 \
   python resources/robots/tools/validate_config.py resources/robots/fr3_real \
   --native --output runs/validation/roboeden-fr3-validation.json
 ```
 
-For independent onboarding validation, run the [synthetic robot test](../../support/mcps/robot_spheres/tests/smoke_stdio.py) with a new output directory as described in [layered acceptance](../../docs/installation.md#5-layered-acceptance).
+For independent onboarding validation, run the [synthetic robot test](../../support/mcps/robot_spheres/tests/smoke_stdio.py) with a new output directory as described in [layered acceptance](../../docs/release-validation.md#full-distribution-checks).
 
 Rebuild commands are `bash resources/robots/<robot_id>/robot_rebuild.sh` and `gripper_rebuild.sh`; they regenerate, compile, validate, then update final headers. Sphere-model changes require refinement / build / publish, not editing final URDF and rebuilding alone.
 

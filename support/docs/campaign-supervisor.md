@@ -7,7 +7,7 @@ Each supervisor owns exactly one scene. Start a new root for a different scene; 
 Prepare one fresh board per scene using the existing `start_campaign init` with its approved Sequence and observations. Use the project Python from the repository root:
 
 ```bash
-python -m support.task_design.start_campaign start "$BOARD" \
+python -m stages.skill_learning.start_campaign start "$BOARD" \
   --supervisor-root "$SUPERVISOR" --bind 127.0.0.1 --port 8082
 ```
 
@@ -23,7 +23,7 @@ check does not guarantee upstream model availability.
 For a nonphysical end-to-end check (new output directory required):
 
 ```bash
-python -m support.task_design.supervisor.mock_check "$NEW_OUTPUT" "$BOARD"
+python -m stages.skill_learning.supervisor.mock_check "$NEW_OUTPUT" "$BOARD"
 ```
 
 It uses real model calls plus a synthetic lead/replay producer, including synthetic token receipts. Simulation mode cannot launch production leads. To inspect after a test, serve the output's public dashboard without starting a scheduler.
@@ -37,13 +37,13 @@ The board records `covered_sequences.json`; the supervisor recomputes coverage o
 
 For each scene version the supervisor inspects the initial image and all eligible routes. It supplies a reusable `method/family` label for each distinct (action description, ordered object references) pair. On a route change, preserve known labels and classify new steps. A family predicts an implementation match. A method match suggests a similar control strategy.
 
-The host enumerates [compatible bundles](../task_design/supervisor/batch_selection.py) that fill as many vacant seats as possible. Reserved and active tasks claim their unpublished families. A candidate is held if it shares an unverified merged edge, if a claimed family is its first unpublished family or covers at least half of its distinct unpublished families, or if one active Lead claims its entire remaining multi-method strategy. The same checks apply within a proposed batch. Stable operator fingerprints use verified endpoints, preconditions, effects and outcome kind.
+The host enumerates [compatible bundles](../../stages/task_imagination/scheduling/batch_selection.py) that fill as many vacant seats as possible. Reserved and active tasks claim their unpublished families. A candidate is held if it shares an unverified merged edge, if a claimed family is its first unpublished family or covers at least half of its distinct unpublished families, or if one active Lead claims its entire remaining multi-method strategy. The same checks apply within a proposed batch. Stable operator fingerprints use verified endpoints, preconditions, effects and outcome kind.
 
 The host measures downstream gain as the number of future task–family reuse opportunities unlocked by the selected bundle. It measures development cost as action steps with unpublished families. It measures parallel overlap by summing family and method Jaccard overlap within the bundle and against active routes. The host normalizes all three objectives across feasible bundles and gives the Agent the nondominated options to maximize gain, simplicity and diversity. The Agent selects a single bundle and explains the trade-off. The host records every reservation in that batch together before dispatch.
 
 Publication, pause and route revision update the evidence for the next decision. Existing Leads keep their assignments. Pauses release claims. Only independently verified published skills qualify for reuse. The journal records the selected bundle, its three scores, and the Agent's reason. The dashboard displays the latest decision.
 
-To replay the historical per-seat baseline **without launching any Stage 3 process**, run `python -m support.task_design.supervisor.replay_ranking BOARDS NEW_OUTPUT` from the repository root. BOARDS contains one unstarted board per scene. Optional `--replay-from PRIOR_OUTPUT` reuses fingerprint-matched supervisor responses offline. Only replay roots receive hypothetical publication events. Results include every cold seat, the remaining queues, and a before/after probe (default: the ts001 bus-storage task). Where the probe is not selected naturally, a separately labelled cold intervention isolates its effect.
+To replay the historical per-seat baseline **without launching any Stage 3 process**, run `python -m stages.skill_learning.supervisor.replay_ranking BOARDS NEW_OUTPUT` from the repository root. BOARDS contains one unstarted board per scene. Optional `--replay-from PRIOR_OUTPUT` reuses fingerprint-matched supervisor responses offline. Only replay roots receive hypothetical publication events. Results include every cold seat, the remaining queues, and a before/after probe (default: the ts001 bus-storage task). Where the probe is not selected naturally, a separately labelled cold intervention isolates its effect.
 
 - **Supervisor**: [capability labelling](../prompts/campaign/supervisor/label_families.md.j2), [joint selection](../prompts/campaign/supervisor/select_bundle.md.j2). Defaults to GPT-6.2 Astra high.
 - **Local Sequence agent**: [prompt](../prompts/campaign/local_sequence/system.md.j2), [guidance](../prompts/campaign/local_sequence/guidance.md). Inherits the configured joint Sequence model and effort. Its only MCP applies a host-scoped splice, validates the full derived scene and returns the graph digest. The agent cannot replace another task, the scene initial state or an unrelated path. Graph numbering may change. Publication and ranking use persisted revisions.
@@ -51,7 +51,7 @@ To replay the historical per-seat baseline **without launching any Stage 3 proce
 
 ## Single-task Stage 3 handoff
 
-The [support Stage 3](../stage3/README.md) owns the [Lead prompt](../stage3/prompts/lead.md) and [complete protocol](../stage3/protocol.md). Operational rules are not part of the natural-language task. A name is exact and scoped by assignment fingerprint. A repeated action is represented by `{"name":"Lift the cup.","occurrence":2}`. Occurrence is within identically named actions, not a step number. The lead never needs a graph ID.
+The [support Stage 3](../../stages/skill_learning/practice/README.md) owns the [Lead prompt](../../stages/skill_learning/practice/prompts/lead.md) and [complete protocol](../../stages/skill_learning/practice/protocol.md). Operational rules are not part of the natural-language task. A name is exact and scoped by assignment fingerprint. A repeated action is represented by `{"name":"Lift the cup.","occurrence":2}`. Occurrence is within identically named actions, not a step number. The lead never needs a graph ID.
 
 - `action_started`: exact action. Until reported, the current action is **unknown**.
 - `action_attempt`: exact action and hashed trial evidence; include known planner/development usage. Not a completion verdict.
@@ -72,11 +72,11 @@ The task chart updates on publication, one cumulative token series per task. Its
 
 The GPU broker admits one concurrent finite phase per configured development seat, never two for the same lane. An unresolved physical outcome retains its seat pending verified idle recovery; other seats may continue. Set development seats according to available VRAM. GPU status lists all active leases under `active`; `current` is only for legacy single-seat consumers.
 
-The scene supervisor shares full product revisions, including planner and action skills. Paused tasks retain their exact reason and evidence, release their seat, and are never automatically retried. See the [Stage 3 lifecycle](../stage3/README.md).
+The scene supervisor shares full product revisions, including planner and action skills. Paused tasks retain their exact reason and evidence, release their seat, and are never automatically retried. See the [Stage 3 lifecycle](../../stages/skill_learning/practice/README.md).
 
-The supervisor owns immutable corrected Stage 2 bundles under `reconstruction/versions/<revision>/agent_bundle` in the scene campaign. Original deliveries are never edited. It broadcasts model edits, gates new GPU phases until each branch judges impact, permits safe host shutdown, and journals publication/adoption separately from skill publication. Use the [Lead protocol](../stage3/protocol.md#correcting-a-reconstruction). To audit at five-minute intervals use `python -m support.task_design.supervisor serve "$SUPERVISOR" --review-seconds 300`.
+The supervisor owns immutable corrected Reconstruction bundles under `reconstruction/versions/<revision>/agent_bundle` in the scene campaign. Original deliveries are never edited. It broadcasts model edits, gates new GPU phases until each branch judges impact, permits safe host shutdown, and journals publication/adoption separately from skill publication. Use the [Lead protocol](../../stages/skill_learning/practice/protocol.md#correcting-a-reconstruction). To audit at five-minute intervals use `python -m stages.skill_learning.supervisor serve "$SUPERVISOR" --review-seconds 300`.
 
-The read-only HTTP listener is a separate process (`dashboard.json`, `dashboard.log`). Pausing or restarting the guardian does not stop the listener. Reload the same URL to see the pause banner and the last published task evidence. To serve artifacts alone use `python -m support.task_design.supervisor dashboard ROOT --bind HOST --port PORT`; this never launches the worker.
+The read-only HTTP listener is a separate process (`dashboard.json`, `dashboard.log`). Pausing or restarting the guardian does not stop the listener. Reload the same URL to see the pause banner and the last published task evidence. To serve artifacts alone use `python -m stages.skill_learning.supervisor dashboard ROOT --bind HOST --port PORT`; this never launches the worker.
 
 An interrupted recorded-input `agent_generated.video_validation ... plan` may release only its own GPU lease. The broker recognizes the finite command, snapshots the original host and idle controller logs before grant, and checks the new plan result for exactly zero submissions, unchanged controller records, idle controller locks and no live process from that lease. The journal event is `offline_idle_recovered`, not an action success. A missing or ambiguous proof, live replay, or physical controller attempt remains quarantined.
 

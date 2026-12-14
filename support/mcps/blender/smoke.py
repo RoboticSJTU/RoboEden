@@ -25,6 +25,7 @@ async def check(deployment, output):
                 code=f'''import bpy,json
 from pathlib import Path
 assert not Path({str(root/'simulation_human')!r}).exists()
+assert not Path({str(root/'simulation')!r}).exists()
 bpy.ops.object.select_all(action='SELECT')
 bpy.ops.object.delete(use_global=False)
 bpy.ops.mesh.primitive_cube_add(size=0.1)

@@ -30,7 +30,7 @@ def isolated_worker_command(
     output = Path(control_output).resolve()
 
     runtime = load_runtime_configuration(
-        agent_config or root / "stages/task_development/agent_generated/config.toml"
+        agent_config or root / "stages/skill_learning/seed/config.toml"
     )
     application = tomllib.loads(runtime.path.read_text())["application"]
     if agent_generated is not None:
@@ -134,7 +134,7 @@ def shared_inference(
     root = Path(repository).resolve()
 
     runtime = load_runtime_configuration(
-        agent_config or root / "stages/task_development/agent_generated/config.toml"
+        agent_config or root / "stages/skill_learning/seed/config.toml"
     )
     grasping_options = runtime.grasping_options()
     if camera_config is not None:

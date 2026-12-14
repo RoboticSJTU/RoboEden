@@ -12,11 +12,23 @@ ROOT=Path(__file__).resolve().parents[2]
 MODULES={'capture':'roboeden_capture_mcp.server','scene-assets':'roboeden_scene_assets_mcp.server','asset-conversion':'asset_conversion_mcp.server','robot-spheres':'robot_spheres_mcp.server','roboeden-skills':'roboeden_runtime.hosting.launch'}
 EXPECTED={'capture':{'get_observation','start_capture','capture_status','stop_capture','get_capture_review','observe_box','track_camera','record_demonstration','finish_capture'},'scene-assets':{'prepare_agent_bundle','start_object_segmentation','start_sam3d_generation','get_model_attempts','reserve_backup_revision','capabilities','create_rgbd_run','import_generated_model','inspect_mesh','check_clearance','start_mesh_review','start_collision_generation','get_job','cancel_job'},'asset-conversion':{'supported_formats','convert_model','inspect_glb'},'robot-spheres':{'capabilities','inspect_robot','start_spherization','start_refinement','start_workspace_evaluation','start_vamp_build','get_job','cancel_job','extract_subrobot','publish_robot'}}
 
+# Run directory names are persisted independently of the source layout.
+PROFILES = {
+    'capture': 'scene_replication/observation',
+    'reconstruction': 'scene_replication/reconstruction',
+    'task_development': 'skill_learning',
+}
+
+
+def stage_manifest(root, stage, supervised):
+    profile = 'skill_learning/practice' if supervised else PROFILES[stage]
+    return root / 'stages' / profile / 'stage.toml'
+
+
 def configuration(stage,*,run,python=sys.executable,blender_python=None,sam3d_python=None,capture_socket=None,blender_deployment=None):
     run=Path(run).resolve()
     supervised = stage == 'task_development' and (run/'SUPERVISED-LEAD.md').is_file()
-    manifest = ROOT/'support/stage3/stage.toml' if supervised else ROOT/'stages'/stage/'stage.toml'
-    names=['robot-spheres','asset-conversion'] if stage=='support' else tomllib.loads(manifest.read_text())['mcps']
+    names=['robot-spheres','asset-conversion'] if stage=='support' else tomllib.loads(stage_manifest(ROOT, stage, supervised).read_text())['mcps']
     envroot=Path(python).parent.parent.parent
     native=envroot/'roboeden-native'
     if not (native/'include/eigen3/Eigen/Core').is_file() and Path('/usr/include/eigen3/Eigen/Core').is_file():

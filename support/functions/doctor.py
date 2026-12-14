@@ -1,1 +1,1 @@
-../installation/doctor.py
+../../tools/installation/doctor.py

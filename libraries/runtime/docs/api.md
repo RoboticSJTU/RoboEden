@@ -7,7 +7,7 @@ The package root exports `RobotSession`, `TimingRecorder`, and `ModuleCache`; im
 ```python
 from roboeden_runtime.configuration import load_runtime_configuration
 
-runtime = load_runtime_configuration("stages/task_development/agent_generated/config.toml")
+runtime = load_runtime_configuration("stages/skill_learning/seed/config.toml")
 ```
 
 Relative paths resolve against the TOML directory. Results include robot/camera configuration, shared-library configuration, inference code and weight paths, and depth margins; `robot_dir` is the robot directory, and `grasping_options()` supplies grasp-generator parameters.
@@ -46,13 +46,13 @@ A simulation deployment may inject named assistance callbacks at session constru
 
 Commands follow the arm-joint-name ordering in observations; the last column is normalized gripper opening, 0 closed and 1 open. The execution loop only sends commands and records results; it inserts no perception, collision checking, or replanning. Session construction may supply `on_step` as a host recording/logging callback.
 
-`recording_only_steps=True` opts into a bridge's advertised `supports_recording_steps` capability. Here `on_step` receives a `RecordingFrame` (RGB images, step index, simulation time), not a full observation. The session materializes current RGB-D once on completion, stop, truncation, or failure; a failed final capture invalidates the cache rather than returning stale data. Unsupported backends and bridges with dense `OutputConfig` recording fall back to ordinary steps. The option defaults to false; only the simulation action host enables it, not Stage 1 capture. Public receipts and observations are unchanged.
+`recording_only_steps=True` opts into a bridge's advertised `supports_recording_steps` capability. Here `on_step` receives a `RecordingFrame` (RGB images, step index, simulation time), not a full observation. The session materializes current RGB-D once on completion, stop, truncation, or failure; a failed final capture invalidates the cache rather than returning stale data. Unsupported backends and bridges with dense `OutputConfig` recording fall back to ordinary steps. The option defaults to false; only the simulation action host enables it, not scene capture. Public receipts and observations are unchanged.
 
 The shared simulation action host (including Stage 3 and Stage 4) preflights RGB readback before Ready. `host.json.initial_recording_rgb` reports `"cuda"` or `"cpu"` at startup. Set `recording_rgb = "cpu"` in the deployment TOML’s `[simulation]` table to force CPU; the default is `"auto"`. Only intermediate color packing and transfer change, not camera selection, frame rate, encoder, final observations, or clip finalization. Existing host processes are not hot-upgraded; exact-build checkpoint restore still requires matching sources.
 
 Before execution, the command column count is checked against the current robot joint count. Sending stops on backend exceptions or reported episode termination; if commands remain, status is `interrupted`, with no resend or replanning. Episode termination is not equivalent to task success.
 
-Execution receipts include `status` (`completed` or `interrupted`), `completed_steps`, `total_steps`, `command_outcome_unknown`, `truncated`, `recording_errors`, and the final step's `observation`. `truncated` indicates backend-reported terminated or truncated; backend exceptions also record `error_type`. This internal receipt is separate from [MCP feedback](../../../stages/task_development/agent_generated/library_mcp/docs/api.md#planner-feedback).
+Execution receipts include `status` (`completed` or `interrupted`), `completed_steps`, `total_steps`, `command_outcome_unknown`, `truncated`, `recording_errors`, and the final step's `observation`. `truncated` indicates backend-reported terminated or truncated; backend exceptions also record `error_type`. This internal receipt is separate from [MCP feedback](../../../stages/skill_learning/seed/library_mcp/docs/api.md#planner-feedback).
 
 The simulation host additionally supplies `recording` with `recording_id`, a host-output-relative `manifest` path, recording `status`, and `errors`. The referenced per-camera trajectory videos are closed before the receipt returns. Action logs preserve this field in `executions[]`, including the separate automatic return. Product MCP feedback remains final RGB/status only. See [immediate video review](../README.md#immediate-action-video-review).
 
@@ -99,7 +99,7 @@ Proxy observation `extras` include `observation_id` and `truncated`, allowing ho
 - `trajectory(...)`: complete commands and phase boundaries.
 - `finish(record)`: full results and history end events.
 
-The host specifies locations; logging errors go to stderr without changing action status. See [host logs](../../../stages/task_development/agent_generated/library_mcp/docs/api.md#host-logs) for directory structure.
+The host specifies locations; logging errors go to stderr without changing action status. See [host logs](../../../stages/skill_learning/seed/library_mcp/docs/api.md#host-logs) for directory structure.
 
 ## Lifecycle and isolation
 

@@ -33,7 +33,7 @@ See the [API Reference](docs/api.md) for detailed contracts and the [Development
 Run in the RoboEden CUDA environment from the repository root:
 
 ```bash
-source support/functions/activate.sh
+source tools/installation/activate.sh
 python -m pip install -e libraries/pointcloud
 ```
 

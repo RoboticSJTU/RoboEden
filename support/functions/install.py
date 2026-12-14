@@ -1,1 +1,1 @@
-../installation/install.py
+../../tools/installation/install.py

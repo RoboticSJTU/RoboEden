@@ -187,7 +187,7 @@ def test_mesh_sphere_and_published_robot_config():
                                        image_width=64, image_height=64, default_scene=False))
     with SimulatorBridge(backend) as bridge:
         obs = bridge.reset(0)
-        path = str(ROOT/'simulation_human/scenes/examples/objects/rubber_duck_bullet/duck.obj')
+        path = str(ROOT/'simulation/scenes/examples/objects/rubber_duck_bullet/duck.obj')
         backend.scene.add_object(ObjectConfig(name='mesh', shape='mesh', body_type='static',
             visual_mesh=path, collision_meshes=[path], scale=(.02,)*3, T_world_object=transform(.5, 1.)))
         backend.scene.add_object(ObjectConfig(name='ball', shape='sphere', radius=.03, T_world_object=transform(.7)))

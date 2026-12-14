@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Start one durable Stage 1 owner, or make one reconnectable client request."""
+"""Start one durable capture owner, or make one reconnectable client request."""
 import argparse
 import hashlib
 import os

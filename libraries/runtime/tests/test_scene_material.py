@@ -1,4 +1,4 @@
-"""Stage 2 material schemas used by Stage 3 scene reconstruction."""
+"""Reconstruction material schemas used by Stage 3 scene reconstruction."""
 
 from types import SimpleNamespace
 import sys

@@ -10,8 +10,8 @@ if __name__ == "__main__":
 
     sys.path.insert(0, str(Path(__file__).resolve().parents[3]))
 
-from support.task_design.infra.artifacts import digest
-from support.task_design.supervisor.graph import rebuild
+from stages.task_imagination.infra.artifacts import digest
+from stages.task_imagination.task_graph.routes import rebuild
 
 SERVER = "local-sequence"
 TOOL = "check_local_sequence"

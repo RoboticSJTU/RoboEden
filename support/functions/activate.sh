@@ -1,1 +1,1 @@
-../installation/activate.sh
+../../tools/installation/activate.sh

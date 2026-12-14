@@ -1,1 +1,1 @@
-../installation/prepare_models.py
+../../tools/installation/prepare_models.py

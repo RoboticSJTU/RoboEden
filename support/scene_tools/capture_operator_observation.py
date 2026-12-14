@@ -11,7 +11,7 @@ from pathlib import Path
 import tempfile
 
 from PIL import Image, ImageDraw
-from simulation_human.functions.host_setup import load_scene, prepare_robot, resolve_robot_inputs
+from simulation.tools.host_setup import load_scene, prepare_robot, resolve_robot_inputs
 
 
 def write_json(path, value):

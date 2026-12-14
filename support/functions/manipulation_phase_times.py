@@ -1,1 +1,1 @@
-../diagnostics/manipulation_phase_times.py
+../../tools/diagnostics/manipulation_phase_times.py

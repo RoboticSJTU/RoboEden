@@ -38,7 +38,7 @@ new or recently modified evidence is hashed on every check. A digest first obtai
 the two-second ctime settling window is never cached; settled, unchanged files can
 reuse a verified digest. This applies to both the source and the run-local mirror.
 Before every attempt run
-`python -m support.task_design.stage3_edge_io prepare RUN E123`. The resulting
+`python -m stages.skill_learning.edge_io prepare RUN E123`. The resulting
 packet contains the entire published registry, with raw evidence references and
 transfer notes. Matching relationships determine display order without limiting
 the list. Use the packet's relative evidence paths inside the run. The independent
@@ -69,7 +69,7 @@ candidate IDs from the same original action class. The review does not edit the
 original attempt or grant acceptance to other edges.
 
 The trusted campaign caller runs `observe_campaign` in
-`support.task_design.feedback.observe`. It checks and publishes new attempts,
+`stages.skill_learning.feedback.observe`. It checks and publishes new attempts,
 synchronizes the worker registries, and records which pending edge classes and
 ranks changed. Supply a version-pinned specification callback from
 `create_revision_callback` when the caller can regenerate the full design.
@@ -101,8 +101,8 @@ Run the feedback watcher and dispatcher in separate supervised processes from
 the repository root.
 
 ```sh
-python -m support.task_design.watch_campaign "$board" --model "$model" --image "$scene_image"
-python -m support.task_design.continuous_dispatch "$board" --config "$dispatch_config"
+python -m stages.skill_learning.watch_campaign "$board" --model "$model" --image "$scene_image"
+python -m stages.skill_learning.continuous_dispatch "$board" --config "$dispatch_config"
 ```
 
 The dispatcher reads a JSON file with this structure. Relative paths resolve
@@ -126,7 +126,7 @@ from the repository root. The slot log is the trusted root Codex JSONL output.
 ```
 
 The broker can be started with
-`python -m support.task_design.stage3_runtime.gpu_lease serve --tokens "$tokens" --state-dir "$gpu_dir"`.
+`python -m stages.skill_learning.execution.gpu_lease serve --tokens "$tokens" --state-dir "$gpu_dir"`.
 The local tokens file maps seat aliases to private tokens. Each seat's
 `gpu_lease.json` supplies its lane, token and broker port. The optional
 `broker_restart_command` is a trusted argument array that restarts the same
@@ -180,7 +180,7 @@ Record exactly which operations depend on unresolved feedback. A reply is
 reviewed when received and included in the next affected decomposition.
 A human infeasibility decision removes the task from future development and
 refreshes the order. Existing skill and trial records remain in the registry.
-Reply with `python -m support.task_design.task_feasibility BOARD REQUEST --hint TEXT`
+Reply with `python -m stages.task_imagination.task_feasibility BOARD REQUEST --hint TEXT`
 or use `--infeasible REASON` to stop the task.
 
 Development order uses action classes and verified experience. Each operator
@@ -190,7 +190,7 @@ observation covers.
 
 ## Review actual development progress
 
-The [development progress review](../../stages/task_development/agent_system/protocols/experiments.md#development-progress-review)
+The [development progress review](../../stages/skill_learning/agents/protocols/experiments.md#development-progress-review)
 applies to standalone tasks and campaigns in every scene. The dispatcher
 writes `progress-review.json` and preserves individual checks under
 `progress-reviews/`. The default cadence is ten minutes. Set `review_seconds`

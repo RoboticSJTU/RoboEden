@@ -3,18 +3,18 @@ from types import SimpleNamespace
 
 import pytest
 
-from support.task_design.stage3_edge_io import digest, write_atomic
-from support.task_design.stage3_runtime.stage_phase import (
+from stages.skill_learning.edge_io import digest, write_atomic
+from stages.skill_learning.execution.stage_phase import (
     pending_restore,
     check_restore_args,
     verify_generation,
 )
-from support.task_design.supervisor.simulator_retirement import freeze
+from stages.skill_learning.supervisor.simulator_retirement import freeze
 
 
 def scenario(tmp, monkeypatch):
-    from support.task_design.supervisor import recovery
-    from support.task_design.supervisor import simulator_retirement as retire
+    from stages.skill_learning.supervisor import recovery
+    from stages.skill_learning.supervisor import simulator_retirement as retire
 
     monkeypatch.setattr(recovery, "relay_alive", lambda j: False)
     monkeypatch.setattr(recovery, "session_processes", lambda r, t: [])
@@ -85,7 +85,7 @@ def scenario(tmp, monkeypatch):
 def test_refuse_ambiguous_or_live(tmp_path, monkeypatch, block):
     root, run, t, s, cp, orphan = scenario(tmp_path, monkeypatch)
     if block == "live":
-        from support.task_design.supervisor import recovery
+        from stages.skill_learning.supervisor import recovery
 
         monkeypatch.setattr(recovery, "session_processes", lambda *a: [2])
     if block == "real":

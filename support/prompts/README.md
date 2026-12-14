@@ -15,7 +15,7 @@ connection in the renderer or preview.
 | Legacy campaign queue, skill applicability, feasibility, redesign, failed transition or blocker review | [Campaign reviewer instructions](campaign/) | Structured JSON brief and optional actual images |
 | First development assignment, alternate route, C0 replay, trusted root, attempt reporting | [Stage 3 work orders](stage3/) | Pinned task/route, paths, seat and shell-quoted official command |
 
-The [request adapters](../task_design/design/requests.py) validate modes and supply values.
+The [request adapters](../../stages/task_imagination/proposal/requests.py) validate modes and supply values.
 Python owns tool invocations, retries, output schemas/validators, scheduling and acceptance.
 A wording change belongs here. A new field, response shape or execution policy also needs
 a matching change in the consuming code and tests.
@@ -55,9 +55,8 @@ JSON
 Design previews emit the production request: `system`, `user`, and for final Imagine
 the scene-bound inventory tool scope (for revisions, any evidence image references). Campaign previews show the reviewer instructions, not the
 live board brief; Stage 3 previews show the handoff text and require its template fields.
-Use the same context before and after an edit to diff two previews. Run
-`python -m pytest -q support/tests/test_prompt_workflow.py` to exercise mode selection,
-cache invalidation and the design-to-assignment contract without the simulator or a model.
+Use the same context before and after an edit to compare the two previews.
+The commands above run locally without a simulator or a model.
 
 The renderer reads the templates for each request. An actual design run retains its
 rendered `prompt.json`; the cache key includes the rendered message, ordered camera names and image bytes, model and
@@ -76,4 +75,4 @@ and Stage 3 role documents are separate interfaces.
 
 The host sends the trusted launch relay both the full Lead input and one shell-quoted launcher command. The same input goes to launcher stdin; task text never becomes shell code. A relay-only interruption starts the first isolated Lead on that assignment. An existing isolated Lead resumes its exact thread with the current task, sequence and continuation guidance. A relay reply or PID is not evidence of a running Lead.
 
-The [Lead](../stage3/prompts/lead.md) owns one task; [specialist role files](../stage3/team/roles/) specify what each specialist receives and returns to its assigning lead. The [client contract](../stage3/protocol.md) defines named events, evidence and acknowledgments. The independent planner receives the instruction and observations, not the development sequence. The [assessor](../stage3/prompts/l5_review.md) returns a review of original evidence; the supervisor alone accepts and publishes.
+The [Lead](../../stages/skill_learning/practice/prompts/lead.md) owns one task; [specialist role files](../../stages/skill_learning/practice/team/roles/) specify what each specialist receives and returns to its assigning lead. The [client contract](../../stages/skill_learning/practice/protocol.md) defines named events, evidence and acknowledgments. The independent planner receives the instruction and observations, not the development sequence. The [assessor](../../stages/skill_learning/practice/prompts/l5_review.md) returns a review of original evidence; the supervisor alone accepts and publishes.

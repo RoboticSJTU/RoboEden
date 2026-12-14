@@ -42,10 +42,10 @@ Do not change shared configuration during an action, to avoid mixing old and new
 
 The example pick/place skills use the shared `motion_planning.tracking.cartesian_spacing_m=0.02` (20 mm) as the maximum distance between straight-line IK targets and `motion_planning.execution.joint_speed_rad_s=0.6` (rad/s) for arm execution speed. Change these settings in the shared configuration, not in individual stages. The general `ik_track` API still accepts caller-supplied target sequences; VAMP collision sampling density is configured independently.
 
-For pick/place performance comparisons, report only **perception** and **primary planning** wall time. Run `python3 support/functions/manipulation_phase_times.py ACTION_LOG_DIR ...` from the repository root with the original controller action directories. The report uses ordered phase boundaries; an incomplete interval is null. Execution, protected return, and RPC overhead outside those phases are not included. Raw receipts and safety evidence remain intact.
+For pick/place performance comparisons, report only **perception** and **primary planning** wall time. Run `python3 tools/diagnostics/manipulation_phase_times.py ACTION_LOG_DIR ...` from the repository root with the original controller action directories. The report uses ordered phase boundaries; an incomplete interval is null. Execution, protected return, and RPC overhead outside those phases are not included. Raw receipts and safety evidence remain intact.
 
 ## Validation
 
 Follow [release validation](../docs/release-validation.md) for CPU checks and
-the FR3 test selection. Use [the complete installation checks](../docs/installation.md#5-layered-acceptance)
+the FR3 test selection. Use [the complete installation checks](../docs/release-validation.md#full-distribution-checks)
 for wheel imports, the simulator, inference and stage tools.

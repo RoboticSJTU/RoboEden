@@ -1,1 +1,1 @@
-../diagnostics/benchmark_target_cloud.py
+../../tools/diagnostics/benchmark_target_cloud.py

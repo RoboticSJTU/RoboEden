@@ -10,9 +10,9 @@ The `roboeden-install` `blender` profile installs bpy 4.2.23 (format conversion)
 
 ## Stage Deployment
 
-Pass the same `--blender-deployment "$ROBOEDEN_BLENDER_DEPLOYMENT"` when generating the MCP profile and launching Stage 2. Reconstruction profile generation rejects a missing parameter. Deployment resources are mounted read-only; models are written under the current run.
+Pass the same `--blender-deployment "$ROBOEDEN_BLENDER_DEPLOYMENT"` when generating the MCP profile and launching Reconstruction. Reconstruction profile generation rejects a missing parameter. Deployment resources are mounted read-only; models are written under the current run.
 
-`launch.py --headless` means no desktop window: Blender still runs its GUI on dedicated Xvfb, not `blender -b`, which does not support the addon command loop. GUI, addon, and stdio MCP inherit Stage 2's file allowlist; private networking and `/tmp` isolate TCP/X11 without connecting to an existing host editor. Shutdown closes only owned processes. This entry point runs only inside the reconstruction launcher.
+`launch.py --headless` means no desktop window: Blender still runs its GUI on dedicated Xvfb, not `blender -b`, which does not support the addon command loop. GUI, addon, and stdio MCP inherit Reconstruction's file allowlist; private networking and `/tmp` isolate TCP/X11 without connecting to an existing host editor. Shutdown closes only owned processes. This entry point runs only inside the reconstruction launcher.
 
 One editor per instance at a time; the lead agent assigns time slots. Save state and edit independent candidates. Record source hashes, MCP calls, bpy code, and new hashes; preserve coordinates/units and textures. If MCP is unavailable, pause repairs rather than bypassing it. Independently render exports in SAPIEN and recheck affected geometry/physics properties.
 

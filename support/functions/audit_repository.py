@@ -1,1 +1,1 @@
-../diagnostics/audit_repository.py
+../../tools/diagnostics/audit_repository.py

@@ -212,9 +212,10 @@ def test_rebuild_script_selects_its_own_checkout(bundle, tmp_path, monkeypatch):
     clone = tmp_path/'clone with spaces'
     relocated = clone/'resources/robots'/destination.name
     shutil.copytree(destination, relocated)
-    (clone/'support/functions').mkdir(parents=True)
+    activation = clone/'tools/installation/activate.sh'
+    activation.parent.mkdir(parents=True)
     (clone/'AGENTS.md').write_text('fixture')
-    (clone/'support/functions/activate.sh').write_text(':\n')
+    activation.write_text(':\n')
     (clone/'bin').mkdir()
     interpreter = clone/'bin/python'
     interpreter.write_text('#!/bin/sh\nprintf "%s\\n" "$ROBOT_SPHERES_PROJECT" "$@"\n')

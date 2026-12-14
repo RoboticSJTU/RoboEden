@@ -31,13 +31,13 @@ def run(destination):
             box("block", [0.53, 0, 0.827], [0.025] * 3, "dynamic"),
         ],
     )
-    from simulation_human.functions.host_setup import prepare_robot
+    from simulation.tools.host_setup import prepare_robot
     from tempfile import TemporaryDirectory
 
     out = Path(destination)
     out.parent.mkdir(parents=True, exist_ok=True)
     with TemporaryDirectory(dir=out.parent) as folder:
-        preset = ROOT / "simulation_human/scenes_new/complex_workstation_v1"
+        preset = ROOT / "simulation/scenes/ws001"
         _, robot = prepare_robot(
             ROOT / "resources/robots/fr3_real/robot_config.json",
             preset / "cameras.json",

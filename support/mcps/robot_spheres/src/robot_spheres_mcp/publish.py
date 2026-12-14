@@ -130,7 +130,7 @@ def _publish(model_dir,build_dir,stem,sync,replace_existing=False,binding_optimi
             updated_profile=with_reserve(profile,stem,reserve)
             updated_profile['python_bindings']=prepare_python_bindings(dest,stage,updated_profile,optimization=binding_optimization)
             save(stage/'robot_config.json',updated_profile)
-        script='#!/usr/bin/env bash\nset -euo pipefail\nROBOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"\nPROJECT_DIR="$ROBOT_DIR"\nwhile [[ ! -f "$PROJECT_DIR/AGENTS.md" ]]; do\n  [[ "$PROJECT_DIR" != / ]] || exit 1\n  PROJECT_DIR="$(dirname "$PROJECT_DIR")"\ndone\nsource "$PROJECT_DIR/support/functions/activate.sh"\nenv -u LD_LIBRARY_PATH ROBOT_SPHERES_PROJECT="$PROJECT_DIR" OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python -m robot_spheres_mcp.rebuild "$ROBOT_DIR/'+paths['manifest'].name+'"\n'
+        script='#!/usr/bin/env bash\nset -euo pipefail\nROBOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"\nPROJECT_DIR="$ROBOT_DIR"\nwhile [[ ! -f "$PROJECT_DIR/AGENTS.md" ]]; do\n  [[ "$PROJECT_DIR" != / ]] || exit 1\n  PROJECT_DIR="$(dirname "$PROJECT_DIR")"\ndone\nsource "$PROJECT_DIR/tools/installation/activate.sh"\nenv -u LD_LIBRARY_PATH ROBOT_SPHERES_PROJECT="$PROJECT_DIR" OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python -m robot_spheres_mcp.rebuild "$ROBOT_DIR/'+paths['manifest'].name+'"\n'
         (stage/paths['rebuild'].name).write_text(script);(stage/paths['rebuild'].name).chmod(0o755)
         if replace_existing:
             backup=stage/'previous';backup.mkdir()

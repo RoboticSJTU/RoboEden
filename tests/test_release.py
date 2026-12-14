@@ -14,8 +14,8 @@ from roboeden.graph import minimum, project
 from roboeden.learn import checked_recording, checked_bundle, verify, receipt
 from roboeden.studio import evidence
 from support.tests.test_supervisor import fixture
-from support.task_design.supervisor.store import scene_data
-from support.task_design.supervisor.graph import routes
+from stages.skill_learning.supervisor.store import scene_data
+from stages.task_imagination.task_graph.routes import routes
 
 
 def test_profiles(tmp_path, monkeypatch):
@@ -212,7 +212,7 @@ def test_isolated_provider_lease(monkeypatch):
 
 def test_view_planning_uses_shared_geometry():
     module = "src/roboeden_action_tools/view_planning.py"
-    source = ROOT / "stages/task_development/agent_generated/action_tools" / module
+    source = ROOT / "stages/skill_learning/seed/action_tools" / module
     template = source.read_bytes()
     assert b"roboeden_pointcloud._visibility" in template
     for name in (*SCENES, "online-starter"):

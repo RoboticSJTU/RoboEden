@@ -8,11 +8,21 @@ from urllib.parse import urlsplit
 
 ROOT = Path(__file__).resolve().parents[1]
 SCENES = {
-    "ws001": ("Workstation Desk", "complex_workstation_v1"),
-    "cd001": ("Cabinet & Drawers", "cd001"),
-    "ts001": ("Cluttered Tabletop", "toy_sorting_v1"),
-    "dw001": ("Kitchen Counter", "countertop_dishwasher_v1"),
+    "ws001": "Workstation Desk",
+    "cd001": "Cabinet & Drawers",
+    "ts001": "Cluttered Tabletop",
+    "dw001": "Kitchen Counter",
 }
+# Execution phases are finer-grained than the research stages.
+PHASE_LABELS = {
+    "capture": "01 · Scene observation",
+    "reconstruct": "01 · Scene reconstruction",
+    "tasks": "02 · Task imagination",
+    "graph": "02 · Multi-task graph and minimization",
+    "develop": "03 · Skill learning and verification",
+}
+PHASES = tuple(PHASE_LABELS)
+
 DEFAULT = {
     "backend": "codex",
     "model": "gpt-6.2-astra",
@@ -108,7 +118,9 @@ def env():
 
 
 def scene_dir(scene):
-    return ROOT / "simulation_human/scenes_new" / SCENES[scene][1]
+    if scene not in SCENES:
+        raise ValueError("Unknown scene")
+    return ROOT / "simulation/scenes" / scene
 
 
 def pack_digest(product):

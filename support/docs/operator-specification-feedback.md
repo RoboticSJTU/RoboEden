@@ -31,7 +31,7 @@ See [revision visualization](specification-revision-visualization.md) for render
 
 ## Wiring the coordinator
 
-The rebuild uses RoboEden's local validators and renderers in `support/task_design`.
+The rebuild uses RoboEden's local validators and renderers in `stages/task_imagination`.
 Install NumPy and SciPy with `scipy.optimize.milp` in the development Python
 environment for the minimum path cover.
 

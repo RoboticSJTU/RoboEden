@@ -1,0 +1,9 @@
+schema_version = 1
+name = "task_development"
+skill = "stages/skill_learning/agents/README.md"
+mcps = ["roboeden-skills"]
+read = ["stages/skill_learning/agents", "stages/skill_learning/seed", "libraries", "resources/robots", "resources/scenes", "third_party/GraspGenX", "third_party/vamp"]
+agent_generated_seed = "stages/skill_learning/seed"
+# The launcher mounts only the selected run writable.
+write = []
+models = ["graspgenx"]

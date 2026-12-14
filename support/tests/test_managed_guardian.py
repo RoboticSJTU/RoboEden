@@ -10,9 +10,9 @@ import time
 import pytest
 
 from support.tests.test_supervisor import fixture
-from support.task_design.stage3_edge_io import read_json, write_atomic
-from support.task_design.supervisor import managed_service, worker_owner
-from support.task_design.campaign.start import process_identity
+from stages.skill_learning.edge_io import read_json, write_atomic
+from stages.skill_learning.supervisor import managed_service, worker_owner
+from stages.skill_learning.campaign.start import process_identity
 
 
 def test_proxy_file_is_private_and_scoped(tmp_path, monkeypatch):

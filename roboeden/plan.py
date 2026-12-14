@@ -129,7 +129,7 @@ def run(scene, method, task, job_id, *, pack=None, seconds=900, startup=120):
 
     state("starting")
     try:
-        host = start("stages.evaluation.host", args, "host")
+        host = start("stages.deployment.host", args, "host")
         info = execution / "host/host.json"
         wait_for(
             lambda: (

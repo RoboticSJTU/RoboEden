@@ -31,7 +31,7 @@ DESIGN=runs/operator_design/ws001
 DELIVERY=runs/reconstruction/ws001
 BOARD=runs/task_design/ws001-development
 
-python -m support.task_design.run_roboeden_task_design \
+python -m stages.task_imagination.run_roboeden_task_design \
   --input "$DELIVERY/agent_bundle" --agent-config "$DELIVERY/agent_config.toml" \
   --scene "$SCENE" --output "$DESIGN" \
   --prompt-mode simulator --planning-mode development
@@ -48,12 +48,12 @@ during Stage 3 development.
 For approved Sequence runs, the default start now uses the [single-scene supervisor](campaign-supervisor.md). The commands and service lifecycle below describe the explicitly selected legacy edge-contract mode.
 
 ```bash
-python -m support.task_design.start_campaign init "$BOARD" \
+python -m stages.skill_learning.start_campaign init "$BOARD" \
   --scene "$SCENE" --design "$DESIGN" \
   --bundle "$DELIVERY/agent_bundle" --agent-config "$DELIVERY/agent_config.toml" \
   --seats 3
 
-python -m support.task_design.start_campaign start "$BOARD" --legacy-edge-campaign \
+python -m stages.skill_learning.start_campaign start "$BOARD" --legacy-edge-campaign \
   --bind 127.0.0.1 --port 8082
 ```
 
@@ -140,5 +140,5 @@ Keep the board and generated records under `runs/`.
   for broker and controller checks.
 
 For scripted feedback to an existing request, the same board supports
-`python -m support.task_design.task_feasibility BOARD REQUEST --hint TEXT`
+`python -m stages.task_imagination.task_feasibility BOARD REQUEST --hint TEXT`
 or `--infeasible REASON`.

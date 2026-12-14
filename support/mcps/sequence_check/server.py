@@ -7,8 +7,8 @@ if __name__ == "__main__":
     import sys
     sys.path.insert(0, str(Path(__file__).resolve().parents[3]))
 
-from support.task_design.design.sequence_contract import DraftError, compile_draft
-from support.task_design.infra.artifacts import digest
+from stages.task_imagination.proposal.sequence_contract import DraftError, compile_draft
+from stages.task_imagination.infra.artifacts import digest
 
 SERVER = "sequence-check"
 TOOL = "check_sequence"

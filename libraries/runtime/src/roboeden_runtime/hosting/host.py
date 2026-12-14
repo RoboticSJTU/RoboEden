@@ -288,7 +288,7 @@ def main():
             parser.error(str(error))
     else:
         args.agent_config = (
-            args.agent_config or args.repository / "stages/task_development/agent_generated/config.toml"
+            args.agent_config or args.repository / "stages/skill_learning/seed/config.toml"
         )
     with exclusive(
         args.session_file.with_suffix(".lock"), "A host already owns this session file."

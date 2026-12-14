@@ -1,1 +1,1 @@
-../installation/install_packages.sh
+../../tools/installation/install_packages.sh

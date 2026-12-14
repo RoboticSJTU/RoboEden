@@ -14,6 +14,8 @@ from urllib.parse import urlsplit
 from .core import (
     ROOT,
     SCENES,
+    PHASE_LABELS,
+    PHASES,
     atomic,
     env,
     identifier,
@@ -21,7 +23,6 @@ from .core import (
     settings_file,
     validate,
 )
-from .learn import PHASES
 from . import planner_feed
 
 JOBS = ROOT / "runs/studio"
@@ -181,7 +182,8 @@ def serve(port):
                         200,
                         dict(
                             token=token,
-                            scenes={k: v[0] for k, v in SCENES.items()},
+                            scenes=SCENES,
+                            phases=PHASE_LABELS,
                             settings=settings(),
                             runs=ids[:100],
                         ),

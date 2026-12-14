@@ -9,11 +9,11 @@ import sys
 
 import pytest
 
-from support.stage3.runtime_pin import freeze, mount_source
-from support.stage3.replay import assess
-from support.task_design.stage3_edge_io import read_json, write_atomic
-from support.task_design.stage3_runtime import gpu_lease
-from support.task_design.supervisor import recovery, relay, stall_watch
+from stages.skill_learning.practice.runtime_pin import freeze, mount_source
+from stages.skill_learning.practice.replay import assess
+from stages.skill_learning.edge_io import read_json, write_atomic
+from stages.skill_learning.execution import gpu_lease
+from stages.skill_learning.supervisor import recovery, relay, stall_watch
 
 
 def test_pinned_libraries_survive_host_edits_and_reject_tampering(tmp_path):
@@ -91,7 +91,7 @@ def test_wait_phase_identifies_sender_not_a_timeout():
     # A fresh Linux process has no unrelated native threads sharing signal disposition.
     probe = """
 import os, signal, subprocess, sys
-from support.task_design.stage3_runtime.gpu_lease import wait_phase
+from stages.skill_learning.execution.gpu_lease import wait_phase
 watched = {signal.SIGUSR1}
 signal.pthread_sigmask(signal.SIG_BLOCK, watched)
 p = subprocess.Popen([sys.executable, '-c', 'import time;time.sleep(9)'])
@@ -128,7 +128,7 @@ def test_relay_claim_wins_once_even_for_overlapping_startup(tmp_path):
 def test_watchdog_notifies_supervisor_and_only_supervisor_resumes(
     tmp_path, monkeypatch, phase
 ):
-    from support.task_design.supervisor import limits, events
+    from stages.skill_learning.supervisor import limits, events
 
     run = tmp_path / "lane"
     run.mkdir()
@@ -207,11 +207,11 @@ def test_interrupted_l5_reconciliation_from_original_records(
     tmp_path, monkeypatch, mismatch, orphan_worker
 ):
     """No submission from the lost Lead is required; all calls and all issued receipts must agree."""
-    from support.task_design.supervisor.idle_reconciliation import interrupted_replay
-    from support.task_design.stage3_runtime import offline_idle
+    from stages.skill_learning.supervisor.idle_reconciliation import interrupted_replay
+    from stages.skill_learning.execution import offline_idle
     from datetime import datetime, timezone
 
-    from support.task_design.supervisor import replay_inference
+    from stages.skill_learning.supervisor import replay_inference
     parked = []
     monkeypatch.setattr(offline_idle, "phase_gone", lambda *a: not orphan_worker or bool(parked))
     monkeypatch.setattr(replay_inference, "park", lambda *a: parked.append(a[-1]))
@@ -307,7 +307,7 @@ def test_interrupted_l5_reconciliation_from_original_records(
 def test_live_stall_drains_before_guard_exit_and_same_assignment_resume(
     tmp_path, monkeypatch
 ):
-    from support.task_design.supervisor import limits
+    from stages.skill_learning.supervisor import limits
 
     run = tmp_path / "lane"
     run.mkdir()
@@ -475,7 +475,7 @@ def test_resume_uses_revised_assignment_and_pending_deliveries(tmp_path):
 
 def test_publish_recovery_after_pointer_swap_and_peer_publish(tmp_path):
     from support.tests.test_supervised_stage3 import lanes
-    from support.stage3 import products
+    from stages.skill_learning.practice import products
 
     _, [(a, ra), (b, rb)] = lanes(tmp_path)
     for j, run, filename in ((a, ra, "one"), (b, rb, "two")):
@@ -492,8 +492,8 @@ def test_publish_recovery_after_pointer_swap_and_peer_publish(tmp_path):
 
 
 def test_quota_wait_retries_same_seat_without_fake_progress(tmp_path, monkeypatch):
-    from support.task_design.supervisor import limits
-    from support.task_design.supervisor.provider_wait import quota_failure
+    from stages.skill_learning.supervisor import limits
+    from stages.skill_learning.supervisor.provider_wait import quota_failure
 
     run = tmp_path / "original"
     run.mkdir()
@@ -544,8 +544,8 @@ def test_quota_wait_retries_same_seat_without_fake_progress(tmp_path, monkeypatc
 
 
 def test_confirm_observed_effect_after_crash_without_repeating_motion(tmp_path):
-    from support.stage3.client import send
-    from support.task_design.supervisor import events
+    from stages.skill_learning.practice.client import send
+    from stages.skill_learning.supervisor import events
     from support.tests.test_supervised_stage3 import lanes
 
     state, [(job, run), _] = lanes(tmp_path)
@@ -613,7 +613,7 @@ def test_confirm_observed_effect_after_crash_without_repeating_motion(tmp_path):
 
 def test_lead_can_request_immediate_guarded_restart(tmp_path, monkeypatch):
     from hashlib import sha256
-    from support.task_design.supervisor import limits
+    from stages.skill_learning.supervisor import limits
 
     run = tmp_path / "lane"
     run.mkdir()
@@ -645,7 +645,7 @@ def test_lead_can_request_immediate_guarded_restart(tmp_path, monkeypatch):
 
 def test_resumed_relay_usage_counts_once_and_only_for_its_task(tmp_path):
     from support.tests.test_supervised_stage3 import lanes
-    from support.task_design.supervisor.telemetry import usage
+    from stages.skill_learning.supervisor.telemetry import usage
 
     state, [(a, _), (b, _)] = lanes(tmp_path)
     jid = next(k for k, j in state["jobs"].items() if j is a)

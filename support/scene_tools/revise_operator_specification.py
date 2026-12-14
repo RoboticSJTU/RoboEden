@@ -19,7 +19,7 @@ def create_revision_callback(parent_dir, versions_dir, scene_id,
     review_output optionally refreshes a shared review dashboard only.
     Symbolic rebuilding does not authorize promotion or transfer physical PASS.
     """
-    from support.task_design.design.revision import revise_specification
+    from stages.task_imagination.proposal.revision import revise_specification
 
     def revise(request):
         version_id = version_id_factory(deepcopy(request))

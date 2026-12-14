@@ -19,6 +19,10 @@ try{
  await call('Emulation.setDeviceMetricsOverride',{width:1366,height:900,deviceScaleFactor:1,mobile:false});
  for(const [path,title] of [['/planning','Online planning.'],['/offline','Offline learning.']]){
   await call('Page.navigate',{url:url+path});await until('document.querySelector("#title")?.textContent==='+JSON.stringify(title)+' && document.querySelector("#scene")?.options.length===4');
+  if(path==='/offline'){
+   await until("[...document.querySelector('#phase').options].map(o=>o.value).join(',')==='all,capture,reconstruct,tasks,graph,develop'");
+   await until("document.querySelector('#phase option[value=graph]').textContent.startsWith('02') && document.querySelector('#phase option[value=develop]').textContent.startsWith('03')");
+  }
   if(path==='/planning'){
    await evalJS("document.querySelector('#history').value="+JSON.stringify(job)+";document.querySelector('#history').dispatchEvent(new Event('change'))");
    await until("document.querySelector('#status')?.textContent==='finished' && document.querySelector('figure img')?.naturalWidth>0");

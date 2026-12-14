@@ -7,6 +7,22 @@ Use the [planning profile](../docs/installation.md#2-install-the-software) and
 checkout. The host chooses the pack and imports its snapshot directly. Installing
 a pack into the shared environment can mix skills from different scenes.
 
+## Learning products
+
+The [learning team](../stages/skill_learning/README.md) produces three
+components for [deployment](../stages/deployment/README.md).
+
+- **Skill library** (Π) contains verified policies exposed by `library_mcp`.
+- **Experience library** (ℳ) supplies guidance for learning and planning.
+  The planner reads the distilled lessons in `task_planner/experience.md`.
+- **Online task planner** selects skills from public observations and evaluates
+  feedback. It is separate from the agents that developed it.
+
+The starter contains generic examples and instructions. Only the learned
+products contain offline practice for a specific scene. Shared geometry,
+planning and inference implementations belong in [libraries](../libraries/README.md).
+Treat published products as versioned snapshots, including their documentation.
+
 ## Package layout
 
 Each pack has a manifest and a product directory. The manifest binds the robot,

@@ -7,12 +7,9 @@ import os
 import shutil
 import subprocess
 import sys
-import time
 import tomllib
-from .core import ROOT, atomic, identifier, env, scene_dir, settings, pack_digest
+from .core import PHASES, ROOT, atomic, identifier, env, scene_dir, settings, pack_digest
 from .relay import stage_environment
-
-PHASES = ("capture", "reconstruct", "tasks", "graph", "develop")
 
 
 def read(p):
@@ -200,12 +197,12 @@ def learn(scene, job_id, phase="all", seats=1):
                             "--initial-joints",
                             s / "initial_joints.json",
                             "--capture-config",
-                            ROOT / "stages/capture/config/capture.json",
+                            ROOT / "stages/scene_replication/observation/config/capture.json",
                         ]
                         if (s / "demo.json").exists():
                             flags += ["--demo-config", s / "demo.json"]
                         run(
-                            "simulation_human/functions/scene_service.py",
+                            "simulation/tools/scene_service.py",
                             "start",
                             demo,
                             "--public",
@@ -233,7 +230,7 @@ def learn(scene, job_id, phase="all", seats=1):
                                 )
                             finally:
                                 run(
-                                    "simulation_human/functions/scene_service.py",
+                                    "simulation/tools/scene_service.py",
                                     "stop",
                                     demo,
                                 )
@@ -246,7 +243,7 @@ def learn(scene, job_id, phase="all", seats=1):
                         data = tomllib.loads(
                             (
                                 ROOT
-                                / "stages/task_development/agent_generated/config.toml"
+                                / "stages/skill_learning/seed/config.toml"
                             ).read_text()
                         )
                         data.pop("application")
@@ -284,7 +281,7 @@ def learn(scene, job_id, phase="all", seats=1):
                             graph_handoff(proposal, design, scene)
                         run(
                             "-m",
-                            "support.task_design.run_roboeden_task_design",
+                            "stages.task_imagination.run_roboeden_task_design",
                             "--input",
                             bundle,
                             "--agent-config",
@@ -343,16 +340,11 @@ def learn(scene, job_id, phase="all", seats=1):
                                 )
                             ]
                     else:
-                        from support.task_design.supervisor.store import init
-                        from support.task_design.supervisor.graph import (
-                            development_routes,
-                        )
-                        from support.task_design.supervisor.store import scene_data
-                        from support.stage3.products import load, head
+                        from stages.skill_learning.supervisor.practice import practice
 
                         run(
                             "-m",
-                            "support.task_design.start_campaign",
+                            "stages.skill_learning.start_campaign",
                             "init",
                             board,
                             "--scene",
@@ -370,65 +362,10 @@ def learn(scene, job_id, phase="all", seats=1):
                             board / "development-draft.json",
                             read(design / "development-draft.json"),
                         )
-                        init(sup, board)
-                        worker = subprocess.Popen(
-                            [
-                                sys.executable,
-                                "-B",
-                                "-m",
-                                "support.task_design.supervisor",
-                                "serve",
-                                str(sup),
-                                "--model-config",
-                                str(model),
-                                "--port",
-                                "0",
-                            ],
-                            cwd=ROOT,
-                            env=e,
+                        version = practice(
+                            repository=ROOT, environment=e, board=board, sup=sup,
+                            job=job, scene=scene, model=model,
                         )
-                        routes, accepted = {}, set()
-                        try:
-                            while worker.poll() is None:
-                                current = read(sup / "state.json")
-                                accepted = set(current["scene"]["accepted"])
-                                routes, _ = development_routes(
-                                    scene_data(sup, current, scene)["graph"],
-                                    current["scene"]["pinned"],
-                                    accepted,
-                                )
-                                if (
-                                    routes
-                                    and set(routes) <= accepted
-                                    and all(
-                                        j["status"] == "accepted"
-                                        and j.get("published_product")
-                                        for j in current["jobs"].values()
-                                    )
-                                ):
-                                    (sup / "pause.request").touch()
-                                    break
-                                if (job / "stop.request").exists():
-                                    (sup / "pause.request").touch()
-                                    raise InterruptedError(
-                                        "Paused scheduling; inspect any live assigned leads before resuming"
-                                    )
-                                time.sleep(3)
-                            worker.wait(timeout=30)
-                            if (
-                                worker.returncode
-                                or not routes
-                                or not set(routes) <= accepted
-                            ):
-                                raise ValueError(
-                                    "Development stopped before acceptance"
-                                )
-                        finally:
-                            (sup / "pause.request").touch()
-                            if worker.poll() is None:
-                                worker.wait(timeout=30)
-                        version = head(sup)
-                        load(sup, version)
                         export_product(
                             sup / "products" / version / "agent_generated",
                             job / "pack",

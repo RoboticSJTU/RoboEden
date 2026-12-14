@@ -47,8 +47,8 @@ Run in the repository's existing SAPIEN Python environment, with repository-root
 
 ```bash
 env -u LD_LIBRARY_PATH OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 \
-  python resources/robots/tools/validate_config.py resources/robots/<robot_id> \
-  --native --output resources/robots/<robot_id>/validation/config_validation.json
+  python resources/robots/tools/validate_config.py resources/robots/"${ROBOT_ID:?}" \
+  --native --output resources/robots/"${ROBOT_ID:?}"/validation/config_validation.json
 ```
 
 This checks standard configuration and native kernels, not simulator/application behavior. Additionally verify SAPIEN loading, source/sphere-model FK, camera/base alignment, GraspGenX parameter loading, batched IK-to-VAMP filtering, and return of all valid candidates when too few exist. Extend and test Panda-specific adapters first; changing the configuration ID alone is insufficient.

@@ -100,7 +100,7 @@ The earlier coupled-model repository regression passed 728 tests with 6 skipped.
 Activate the maintained environment from the repository root. Ordinary runtime loading never compiles.
 
 ```bash
-source support/functions/activate.sh
+source tools/installation/activate.sh
 python resources/robots/tools/validate_config.py resources/robots/fr3_real --native --output runs/validation/fr3-config.json
 python resources/robots/fr3_real/tools/validate_runtime.py --output runs/validation/fr3-runtime
 ```
@@ -119,7 +119,7 @@ Geometry/sphere changes require the complete add-robot generation/refinement/pub
 
 `robot_config.json.simulation_collision_meshes` replaces only `fr3v2_1_link5` in SAPIEN with 13 source-derived convex pieces. The default single-hull import fills the wrist recess and falsely blocks some camera poses. See [piece provenance and regeneration](assets/simulation/link5/README.md). Original URDF, kinematics, inertia, SRDF, gripper geometry and planning spheres are unchanged; no collision pair is disabled. The bundled standalone bridge fixture ships the same configuration and meshes. Existing running hosts retain their loaded model; start a new run to apply this setting. This is a simulator geometry correction, not hardware collision calibration.
 
-The seven private source scenes share `simulation_human/config/fr3_initial_joints.json` (repository-root-relative). Scene deployment camera files preserve the calibrated optics and camera mounts while retaining their existing simulation base placements. The public `variants/default_scene/cameras.json` preset uses the same joints for the retained reconstructed example in robot-base coordinates. Neither variant changes this package's source `cameras.json` calibration or fixed external-camera transform. Initial visibility is not a task-success or hardware-motion claim.
+The four public simulation presets specify their startup joints in `simulation/scenes/<id>/initial_joints.json`. Scene deployment camera files preserve the calibrated optics and camera mounts while retaining their existing simulation base placements. The public `variants/default_scene/cameras.json` preset uses the same joints for the retained reconstructed example in robot-base coordinates. Neither variant changes this package's source `cameras.json` calibration or fixed external-camera transform. Initial visibility is not a task-success or hardware-motion claim.
 
 Both `wrist` and `external` use the Orbbec Gemini 335 observation range specified by `camera_depth_ranges_m` in `robot_config.json`. The optical Z interval is 0.26 to 3.0 m inclusive. The current runtime observation margin is 0.10 m at each end, giving a preferred view-planning interval of 0.36 to 2.90 m. The existing simulator sensor model sets depth outside 0.26–3.0 m to unknown (zero); the view-pose margin is not an additional image filter. Action skills do not additionally clip received depth images. Calibrated intrinsics, extrinsics and initial poses are unchanged. This is a reused deployment policy, not a newly measured hardware-range certification.
 

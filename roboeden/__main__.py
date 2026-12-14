@@ -2,7 +2,7 @@ import argparse
 import json
 import sys
 import uuid
-from .core import DEFAULT, SCENES, atomic, settings, settings_file, validate
+from .core import DEFAULT, PHASES, SCENES, atomic, settings, settings_file, validate
 
 
 def main():
@@ -11,21 +11,21 @@ def main():
     c = sub.add_parser("configure")
     for k in DEFAULT:
         c.add_argument("--" + k.replace("_", "-"))
-    q = sub.add_parser("plan")
+    q = sub.add_parser("plan", help="Deployment with RoboEden or RoboEden-online")
     q.add_argument("--scene", choices=SCENES, required=True)
     q.add_argument("--method", choices=["learned", "online"], default="learned")
     q.add_argument("--pack")
     q.add_argument("--task", required=True)
-    q.add_argument("--seconds", type=int, default=900)
+    q.add_argument("--seconds", type=int, default=900, help="Planner wall-clock limit in seconds")
     q.add_argument("--id")
-    l = sub.add_parser("learn")
+    l = sub.add_parser("learn", help="Observe & replicate, imagine tasks and learn skills")
     l.add_argument("--scene", choices=SCENES, required=True)
     l.add_argument("--id", required=True)
     l.add_argument("--seats", type=int, choices=[1, 2, 3], default=1)
     mode = l.add_mutually_exclusive_group(required=True)
     mode.add_argument("--all", action="store_true")
     mode.add_argument(
-        "--phase", choices=("capture", "reconstruct", "tasks", "graph", "develop")
+        "--phase", choices=PHASES
     )
     v = sub.add_parser("studio")
     v.add_argument("--port", type=int, default=8765)

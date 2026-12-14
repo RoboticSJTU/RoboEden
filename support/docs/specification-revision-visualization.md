@@ -22,9 +22,3 @@ The HTML uses text nodes for untrusted strings and escapes embedded JSON delimit
 Revision directories from the task design pipeline retain compatibility with historical PyRMDP artifacts. Pass their `manifest.json` or directory directly. `load_manifest(path) -> dict` reads sibling `predicate_changes.json`, `node_mapping.json`, `state_graphs.json`, `priorities.json`, and `path_cover.json`, selects the revised scene, and groups mappings by the old version-qualified ID. It follows available parent manifests to display version history and rejects ancestry cycles. A missing recomputation artifact remains visibly empty. `synthetic: true` in the native manifest becomes the explicit TEST banner.
 
 `edge_mapping.json` supplies version-qualified operator mappings and changed preconditions/effects. Downstream `dependency_revalidation` is displayed separately from direct state changes. The graph uses amber for directly changed nodes and purple for unchanged nodes requiring dependency revalidation. The page shows native version status and rebuilt scene IDs. A rejected revision retains its reason and mappings for review but suppresses partial graph, path, and priority artifacts from the executable-plan display.
-
-Focused CPU-only checks:
-
-```bash
-python -m unittest discover -s support/tests -p test_render_specification_revision.py -v
-```

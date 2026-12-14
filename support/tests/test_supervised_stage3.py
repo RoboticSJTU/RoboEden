@@ -4,15 +4,15 @@ import json
 
 import pytest
 
-from support.stage3 import products
-from support.stage3.client import post, send
-from support.task_design.infra.model_config import load_models
-from support.task_design.stage3_edge_io import read_json, write_atomic
-from support.task_design.supervisor import limits
-from support.task_design.supervisor.events import lane, receive
-from support.task_design.supervisor.leads import dispatch
-from support.task_design.supervisor.planning import schedule
-from support.task_design.supervisor.watchdog import audit
+from stages.skill_learning.practice import products
+from stages.skill_learning.practice.client import post, send
+from stages.task_imagination.infra.model_config import load_models
+from stages.skill_learning.edge_io import read_json, write_atomic
+from stages.skill_learning.supervisor import limits
+from stages.skill_learning.supervisor.events import lane, receive
+from stages.skill_learning.supervisor.leads import dispatch
+from stages.skill_learning.supervisor.planning import schedule
+from stages.skill_learning.supervisor.watchdog import audit
 from support.tests.test_supervisor import fixture, model
 
 
@@ -261,7 +261,7 @@ def test_real_replay_contract_from_mock_peer(tmp_path, review_case):
     assert job["acks"][bad]["status"] == "rework_required"
     assert job["acks"][bad]["rework"]["stage"] == "submission"
     if review_case == "repair":
-        from support.stage3.client import wait_ack
+        from stages.skill_learning.practice.client import wait_ack
 
         ack = wait_ack(run, submission)
         assert ack == read_json(run / "supervisor-inbox/l5-review.json")
@@ -298,7 +298,7 @@ def test_guard_stops_only_after_safe_boundary(tmp_path):
     import sys
     import time
 
-    from support.stage3 import guard
+    from stages.skill_learning.practice import guard
 
     (tmp_path / "supervisor-inbox").mkdir()
     proc = subprocess.Popen(
@@ -331,7 +331,7 @@ def test_only_finite_clients_get_a_controller(tmp_path):
 
 
 def test_old_snapshot_does_not_pause_long_or_interrupted_actions(tmp_path, monkeypatch):
-    from support.task_design.supervisor import telemetry
+    from stages.skill_learning.supervisor import telemetry
 
     (tmp_path / limits.CONFIG.name).write_text(
         "[limits]\naction_seconds=1\naction_tokens=100\ntask_tokens=1000\n"

@@ -8,22 +8,22 @@ import time
 import pytest
 
 from support.mcps.local_sequence import server
-from support.stage3 import products
-from support.task_design.supervisor.action_names import locate, reference, splice
-from support.task_design.supervisor.graph import rebuild
-from support.task_design.supervisor.events import receive, lane
-from support.task_design.supervisor.contract import packet_ok
-from support.task_design.supervisor.leads import dispatch
-from support.task_design.supervisor.planning import schedule
-from support.task_design.supervisor.projection import working_edges
-from support.task_design.supervisor.simulation import propose, finish
-from support.task_design.supervisor.store import scene_data, version
-from support.task_design.supervisor.service import heartbeat
-from support.task_design.supervisor.watchdog import audit
-from support.task_design.supervisor.telemetry import usage
-from support.stage3.client import send
-from support.task_design.infra.model_config import load_models
-from support.task_design.stage3_edge_io import write_atomic, read_json
+from stages.skill_learning.practice import products
+from stages.skill_learning.supervisor.action_names import locate, reference, splice
+from stages.task_imagination.task_graph.routes import rebuild
+from stages.skill_learning.supervisor.events import receive, lane
+from stages.skill_learning.supervisor.contract import packet_ok
+from stages.skill_learning.supervisor.leads import dispatch
+from stages.skill_learning.supervisor.planning import schedule
+from stages.skill_learning.supervisor.projection import working_edges
+from stages.skill_learning.supervisor.simulation import propose, finish
+from stages.skill_learning.supervisor.store import scene_data, version
+from stages.skill_learning.supervisor.service import heartbeat
+from stages.skill_learning.supervisor.watchdog import audit
+from stages.skill_learning.supervisor.telemetry import usage
+from stages.skill_learning.practice.client import send
+from stages.task_imagination.infra.model_config import load_models
+from stages.skill_learning.edge_io import write_atomic, read_json
 
 
 def fixture(root, *, nested=False):
@@ -274,7 +274,7 @@ def test_policy_inherits_actual_sequence_override(tmp_path):
 
 
 def test_one_scene_only_and_named_insert_delete(tmp_path):
-    from support.task_design.supervisor.store import init
+    from stages.skill_learning.supervisor.store import init
 
     with pytest.raises(ValueError, match="exactly one"):
         init(tmp_path / "other", [tmp_path / "b1", tmp_path / "b2"])
@@ -312,7 +312,7 @@ def test_one_scene_only_and_named_insert_delete(tmp_path):
 
 
 def test_watchdog_model_review_is_once_per_audit(tmp_path):
-    from support.task_design.supervisor.watchdog import investigate
+    from stages.skill_learning.supervisor.watchdog import investigate
 
     s = fixture(tmp_path)
     m = load_models()
@@ -347,7 +347,7 @@ def test_guardian_restarts_dead_worker_without_dispatching(tmp_path):
     import signal
     import subprocess
     import sys
-    from support.task_design.supervisor.store import ROOT
+    from stages.skill_learning.supervisor.store import ROOT
 
     s = fixture(tmp_path)
     s["scene"]["accepted"] = [
@@ -363,7 +363,7 @@ def test_guardian_restarts_dead_worker_without_dispatching(tmp_path):
         [
             sys.executable,
             "-m",
-            "support.task_design.supervisor",
+            "stages.skill_learning.supervisor",
             "serve",
             str(tmp_path),
             "--port",
@@ -400,7 +400,7 @@ def test_guardian_restarts_dead_worker_without_dispatching(tmp_path):
         (tmp_path / "pause.request").touch()
         proc.wait(timeout=8)
         from urllib.request import urlopen
-        from support.task_design.supervisor.dashboard_server import ensure
+        from stages.skill_learning.supervisor.dashboard_server import ensure
         web = read_json(tmp_path / "dashboard.json")
         try:
             assert ensure(tmp_path, "127.0.0.1", 0) == web["port"]
@@ -411,7 +411,7 @@ def test_guardian_restarts_dead_worker_without_dispatching(tmp_path):
 
 
 def test_l5_selected_route_live_status_and_development_counts(tmp_path):
-    from support.task_design.supervisor.monitor import publish
+    from stages.skill_learning.supervisor.monitor import publish
 
     state = fixture(tmp_path)
     # Prefer the two-step route; the single-step tasks share its unknown operators.
@@ -474,7 +474,7 @@ def test_l5_selected_route_live_status_and_development_counts(tmp_path):
 
 
 def test_drain_requires_acceptance_and_publication_without_backfill(tmp_path, monkeypatch):
-    from support.task_design.supervisor import service
+    from stages.skill_learning.supervisor import service
 
     s = dict(jobs={"bowl":dict(task="nest",status="accepted",published_product="p1"),
                    "cups":dict(task="group",status="active",l5_ended=True)})
@@ -512,7 +512,7 @@ def test_peer_reviews_previously_covered_and_preserves_live_job(tmp_path):
 
 
 def test_peer_rejects_cross_task_and_overlap():
-    from support.task_design.supervisor.peer_revision import selections
+    from stages.skill_learning.supervisor.peer_revision import selections
     opts = {"1": dict(task="a", start=0, count=2), "2": dict(task="a", start=1, count=1)}
     brief = {"unstarted": {"a": {}, "b": {}}}
     for a, b in [(["1", "2"], []), ([], ["1"])]:

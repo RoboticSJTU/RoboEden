@@ -1,5 +1,5 @@
-"""Design tasks and render operator priorities from a Stage 2 reconstruction."""
-from support.task_design.design.generate import main as generate
+"""Design tasks and render operator priorities from a scene reconstruction."""
+from stages.task_imagination.proposal.generate import main as generate
 
 
 def main(argv=None):

@@ -1,1 +1,1 @@
-../installation/verify_wheels.py
+../../tools/installation/verify_wheels.py

@@ -1,13 +1,13 @@
 # Reconstruction input for task imagination
 
-Use the same inputs as Stage 3: one Stage 2 agent bundle directory and its matching
+Use the same inputs as Stage 3: one Reconstruction agent bundle directory and its matching
 runtime TOML. Run in the Stage 3 simulation environment. There is no default scene
 and no path from an original-scene capture or demonstration into generation.
 
 ```bash
 DELIVERY=runs/reconstruction/cd001
 DESIGN=runs/task_design/cd001-design
-python -m support.task_design.run_roboeden_task_design \
+python -m stages.task_imagination.run_roboeden_task_design \
   --input "$DELIVERY/agent_bundle" --agent-config "$DELIVERY/agent_config.toml" \
   --output "$DESIGN" --prepare-only
 python -m support.prompts.preview design/imagination --packet "$DESIGN/observations/cd001"
@@ -68,14 +68,14 @@ the same arguments. It writes priorities alongside the design on successful full
 By default, generation reads [the model policy](../config/task-design-models.toml);
 no model flag is required. The supplied defaults use the existing Codex ChatGPT login.
 For SDK-backed calls, set a bare model ID and configure SDK credentials. See
-[model selection and overrides](../task_design/README.md#model-and-reasoning-settings).
+[model selection and overrides](../../stages/task_imagination/README.md#model-and-reasoning-settings).
 Preparing inputs or previewing prompts does not require credentials.
 
 To review all instructions from a completed single-pass Imagine run, run
-`python -m support.task_design.reporting.imagination "$DESIGN"` and open the resulting
+`python -m stages.task_imagination.reporting.imagination "$DESIGN"` and open the resulting
 `instructions.html`. Rendering does not call a model.
 
-See the [projection](../task_design/design/reconstruction.py), [packet validator](../task_design/design/observation.py),
+See the [projection](../../stages/task_imagination/proposal/reconstruction.py), [packet validator](../../stages/task_imagination/proposal/observation.py),
 [imagination prompts](../prompts/design/imagination/) and [campaign handoff](stage3-scene-campaign.md).
 
 ## Versioned experimental reruns
@@ -83,13 +83,13 @@ See the [projection](../task_design/design/reconstruction.py), [packet validator
 From the repository root in the project Python environment:
 
 ```bash
-python -m support.task_design.rerun_imagine ts001 cd001 ws001 dw001 \
+python -m stages.task_imagination.rerun_imagine ts001 cd001 ws001 dw001 \
   --reconstruction-root runs/reconstruction --workers 4
 ```
 
 Omit the optional packet source to render the reconstruction anew. If specified,
 only named camera packets are copied; the generator verifies their fingerprints
-against Stage 2 before making a fresh request. No model responses are reused.
+against Reconstruction before making a fresh request. No model responses are reused.
 Each invocation creates a unique UTC/UUID folder under `runs/task_design/experiments`
 and retains successful, failed and partial runs separately. Do not delete or replace
 them on retry. A running receipt without an end event is not a completed experiment.
@@ -104,7 +104,7 @@ private reasoning, credentials, environment dumps or unrelated desktop conversat
 The batch verifier compares the transcript with retained inputs, raw output and tool
 exchanges before accepting the scene. `sha256.json` hashes every final artifact except
 itself. Verify from Python with `checksums(batch) == json.loads((batch / "sha256.json").read_text())`
-using `checksums` from `support.task_design.rerun_imagine` and a `Path` for `batch`.
+using `checksums` from `stages.task_imagination.rerun_imagine` and a `Path` for `batch`.
 
 ## Official Imagine baseline
 

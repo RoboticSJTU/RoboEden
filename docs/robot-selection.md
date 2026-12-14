@@ -40,8 +40,8 @@ No host chooses an original scene or robot implicitly.
 
 Hosts copy the chosen package into the new run and write a runtime pointer to that
 copy's `robot_config.json`. Effective calibration and initial-pose overrides are
-materialized there. Stage 1's self-contained `deployment/robot.toml` uses the same
-pointer form; Stage 2 and Stage 3 consume that run's snapshot, not a later global
+materialized there. Scene observation's self-contained `deployment/robot.toml` uses the same
+pointer form; Reconstruction and Stage 3 consume that run's snapshot, not a later global
 selection. Derived run metadata may record identity and hashes as evidence; it is
 not another maintained configuration source.
 

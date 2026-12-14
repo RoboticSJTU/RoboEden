@@ -31,7 +31,7 @@ def _apply_material(shapes, parameters):
                      "restitution_estimate")
     for shape in shapes:
         if any(key in parameters for key in material_keys):
-            # Match Stage 2 validation: older bundles supply one friction estimate for static and dynamic friction.
+            # Match reconstruction validation: older bundles supply one friction estimate for static and dynamic friction.
             old = shape.get_physical_material()
             friction = parameters.get("friction_estimate")
             static = parameters.get("static_friction_estimate", old.static_friction if friction is None else friction)

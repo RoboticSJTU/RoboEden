@@ -16,6 +16,11 @@ import subprocess
 import sys
 import tomllib
 
+if __package__:
+    from .manage_mcps import stage_manifest
+else:
+    from manage_mcps import stage_manifest
+
 ROOT=Path(__file__).resolve().parents[2]
 
 def within(path, roots):
@@ -145,7 +150,7 @@ def stage_command(stage, run, argv, *, inputs=(), public=None, environments=(), 
     from roboeden_runtime.isolation import isolated_command
     run=Path(run).absolute()
     supervised = stage == 'task_development' and (run/'SUPERVISED-LEAD.md').is_file()
-    manifest = ROOT/'support/stage3/stage.toml' if supervised else ROOT/'stages'/stage/'stage.toml'
+    manifest = stage_manifest(ROOT, stage, supervised)
     config=tomllib.loads(manifest.read_text())
     allowed_run=ROOT/'runs'/stage
     if not run.is_relative_to(allowed_run) or run==allowed_run:
@@ -195,7 +200,7 @@ def stage_command(stage, run, argv, *, inputs=(), public=None, environments=(), 
         reads.append(env)
     for path in reads+writes:
         if not path.exists():raise FileNotFoundError(path)
-        if path.resolve().is_relative_to(ROOT/'simulation_human') or path.resolve()==ROOT:
+        if path.resolve().is_relative_to(ROOT/'simulation') or path.resolve()==ROOT:
             raise ValueError('Private world/full repository mounts are prohibited')
     pyroots=[]
     for directory in reads:
@@ -242,7 +247,7 @@ def stage_command(stage, run, argv, *, inputs=(), public=None, environments=(), 
         trace = ROOT/'libraries/runtime/src/roboeden_runtime/experiment_trace.py'
         if revision := checkout_revision():environment['ROBOEDEN_TRACE_REVISION'] = revision
         if supervised:
-            argv = [sys.executable, str(ROOT/'support/stage3/guard.py'), *argv]
+            argv = [sys.executable, str(ROOT/'stages/skill_learning/practice/guard.py'), *argv]
         argv = [sys.executable, str(trace), 'wrap', str(run), '--', *argv]
     command=isolated_command(argv,reads=reads,writes=writes,cwd=run,environment=environment,network=network)
     # Hide nested Git histories in explicitly allowed third-party sources.
@@ -275,7 +280,7 @@ def stage_command(stage, run, argv, *, inputs=(), public=None, environments=(), 
     if supervised and pin:
         # ROOT is not importable in the isolated launcher's Python -I mode.
         from importlib.util import spec_from_file_location, module_from_spec
-        spec = spec_from_file_location("supervised_runtime_pin", ROOT/"support/stage3/runtime_pin.py")
+        spec = spec_from_file_location("supervised_runtime_pin", ROOT/"stages/skill_learning/practice/runtime_pin.py")
         module = module_from_spec(spec)
         spec.loader.exec_module(module)
         source = module.mount_source(ROOT, run, pin)
@@ -290,7 +295,7 @@ def supervised_lead_command(stage, run, argv):
         return argv
     if os.getenv('ROBOEDEN_PUBLIC_JOB'):
         return argv  # The public job configuration selects this role's backend and model.
-    role = tomllib.loads((ROOT/'support/stage3/team/agent_models.toml').read_text())['agents']['lead']
+    role = tomllib.loads((ROOT/'stages/skill_learning/practice/team/agent_models.toml').read_text())['agents']['lead']
     cut = 3 if argv[2:3] == ['resume'] else 2
     model_flags = [] if role['model'] == 'inherit' else ['-m', role['model']]
     effort_flags = [] if role['reasoning_effort'] == 'inherit' else ['-c', 'model_reasoning_effort=' + json.dumps(role['reasoning_effort'])]
@@ -320,7 +325,7 @@ def main():
     parser.add_argument('--input',type=Path,action='append',default=[])
     parser.add_argument('--public',type=Path)
     parser.add_argument('--agent-config',type=Path,help='Stage 3 runtime TOML; read-only mount of this file and its selected public robot package')
-    parser.add_argument('--blender-deployment',type=Path,help='Stage 2 Blender MCP deployment; editor resources mounted read-only')
+    parser.add_argument('--blender-deployment',type=Path,help='reconstruction Blender MCP deployment; editor resources mounted read-only')
     parser.add_argument('--environment',type=Path,action='append',default=[])
     parser.add_argument('--network',action='store_true',help='Allow network for model/API access; filesystem boundary stays in place')
     parser.add_argument('--no-codex-bootstrap',action='store_true',help='Use separate authentication instead of the trusted host login for networked Codex')

@@ -114,7 +114,7 @@ def demo_command(args, run, public, tail, py):
             with target.open('x') as stream:
                 json.dump(settings, stream, indent=2)
         tail = [*tail, '--demo-config', target]
-    return [py, '-B', ROOT / 'simulation_human/functions/scene_service.py',
+    return [py, '-B', ROOT / 'simulation/tools/scene_service.py',
             'start', run, '--public', public, *tail]
 
 
@@ -152,7 +152,7 @@ def production_command(args, run, public, message, env_root, py, env):
         if (run / 'SUPERVISED-LEAD.md').is_file():
             message += (
                 '\n\nYour shell starts in the run directory. Read the Lead prompt at '
-                '"$ROBOEDEN_ROOT/support/stage3/prompts/lead.md" using the repository-root '
+                '"$ROBOEDEN_ROOT/stages/skill_learning/practice/prompts/lead.md" using the repository-root '
                 'environment variable. Keep run outputs in the current directory. '
                 'This single assignment is your entire scope.'
             )
@@ -205,7 +205,7 @@ def start(args, tail):
     if role == 'demo':
         command = demo_command(args, run, public, tail, py)
     elif role == 'evaluation':
-        command = [py, '-B', '-m', 'stages.evaluation.host',
+        command = [py, '-B', '-m', 'stages.deployment.host',
                    '--online-skill-repair', *tail, '--output', run]
     else:
         message = sys.stdin.read()

@@ -13,8 +13,8 @@ Model sources are in `third_party/sam3` and `third_party/GraspGenX`. Robot gripp
 
 Compute packages reference this directory through configuration. External SAM3 targets must exist; after machine migration, first locate existing weights, relink, and verify provenance SHA-256. Do not treat symlinks themselves as packaged model files.
 
-The [segmentation package](../../stages/reconstruction/libraries/segmentation/README.md) reads `sam3/sam3.pt` through `stages/reconstruction/libraries/config.toml` by default; `initialize(checkpoint_path=...)` can select existing weights. Models remain resident for reuse in the calling process and are excluded from Python wheels.
+The [segmentation package](../../stages/scene_replication/reconstruction/libraries/segmentation/README.md) reads `sam3/sam3.pt` through `stages/scene_replication/reconstruction/libraries/config.toml` by default; `initialize(checkpoint_path=...)` can select existing weights. Models remain resident for reuse in the calling process and are excluded from Python wheels.
 
-Git stores source/hash records and model configuration, not checkpoints. Links may not be ready after a fresh clone. Restore weights from existing storage and verify SHA-256 before using tools. `support/functions/bootstrap_sources.py` restores pinned source versions, not models.
+Git stores source/hash records and model configuration, not checkpoints. Links may not be ready after a fresh clone. Restore weights from existing storage and verify SHA-256 before using tools. `tools/installation/bootstrap_sources.py` restores pinned source versions, not models.
 
-Use `support/functions/prepare_models.py` per the [installation guide](../../docs/installation.md) to verify and link existing weights.
+Use `tools/installation/prepare_models.py` per the [installation guide](../../docs/installation.md) to verify and link existing weights.

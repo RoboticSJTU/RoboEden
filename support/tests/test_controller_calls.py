@@ -2,8 +2,8 @@
 
 import pytest
 
-from support.stage3 import controller_calls as binding
-from support.task_design.stage3_edge_io import write_atomic
+from stages.skill_learning.practice import controller_calls as binding
+from stages.skill_learning.edge_io import write_atomic
 
 
 def test_proven_precontroller_call_never_receives_a_motion_credit(tmp_path, monkeypatch):

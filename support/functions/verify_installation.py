@@ -1,1 +1,1 @@
-../installation/verify_installation.py
+../../tools/installation/verify_installation.py

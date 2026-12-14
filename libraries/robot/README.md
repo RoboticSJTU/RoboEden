@@ -25,7 +25,7 @@ Load published robot and camera configurations from `resources/robots`, create r
 Run from the repository root in a CUDA-enabled RoboEden environment:
 
 ```bash
-source support/functions/activate.sh
+source tools/installation/activate.sh
 python -m pip install -e libraries/pointcloud -e libraries/robot
 python -m roboeden_robot list --robot-configs resources/robots
 ```

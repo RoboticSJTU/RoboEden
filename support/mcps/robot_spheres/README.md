@@ -66,9 +66,9 @@ bash resources/robots/fr3_real/robot_rebuild.sh
 bash resources/robots/fr3_real/gripper_rebuild.sh
 ```
 
-Scripts load existing `support/functions/activate.sh`, read the final published snapshot, rerun Cricket, compile standalone validators, execute FK/collision checks, compile/validate native Python bindings, then update headers, build snapshots, and configuration through the publication transaction. Compilation/validation failures preserve prior releases. Source/asset/sphere changes invalidate hashes; generate/evaluate/publish a new candidate rather than bypass validation.
+Scripts load existing `tools/installation/activate.sh`, read the final published snapshot, rerun Cricket, compile standalone validators, execute FK/collision checks, compile/validate native Python bindings, then update headers, build snapshots, and configuration through the publication transaction. Compilation/validation failures preserve prior releases. Source/asset/sphere changes invalidate hashes; generate/evaluate/publish a new candidate rather than bypass validation.
 
-Inspect actual compilation options, timing, and maximum errors in:
+After rebuilding, inspect compilation options, timing and maximum errors in the generated files below. A fresh clone omits these local build reports.
 
 ```text
 resources/robots/fr3_real/robot_vamp_build/compile_command.json
@@ -103,7 +103,7 @@ Both `publish_robot` and `*_rebuild.sh` use the [motion planning package](../../
 Development build caches reside in `resources/robots/<robot_id>/vamp_python/`; bundled FR3 distribution bindings are in `native/linux-x86_64-cp311/`. Configuration determines actual loading locations, registered in `robot_config.json.python_bindings`. Changed models, binding sources, dependencies, or Python ABI produce new builds; identical builds reuse caches. Runtime planning does not compile. Bundled robots use supplied precompiled modules. Rebuild explicitly only after model changes or environment incompatibility:
 
 ```bash
-source support/functions/activate.sh
+source tools/installation/activate.sh
 python -m robot_spheres_mcp.python_bindings resources/robots/fr3_real
 ```
 
@@ -111,25 +111,17 @@ Whole-robot and independent-gripper models compile into that robot's independent
 
 ## Installation and MCP Registration
 
-First prepare the service using the [shared installation entry point](../../../docs/installation.md#4-robots-stage-deployment-and-isolation). Model generation additionally requires the [Foam/Cricket toolchain](../../../third_party/robot_spheres/README.md). Reuse existing environments. This is only a Codex registration example:
+Use the [full installation](../../../docs/installation.md#2-install-the-software)
+for the service and the [native toolchain](../../../third_party/robot_spheres/README.md).
+The [support profile](../../../docs/release-validation.md#full-distribution-checks)
+checks the MCP connection. For standalone clients, use [mcp.json](mcp.json).
 
-```bash
-source support/functions/activate.sh
-codex mcp add robot-spheres \
-  --env "ROBOT_SPHERES_PROJECT=$PWD" \
-  --env OPENBLAS_NUM_THREADS=1 --env OMP_NUM_THREADS=1 --env LD_LIBRARY_PATH= \
-  -- "$CONDA_PREFIX/bin/python" -I -m robot_spheres_mcp.server
-codex mcp get robot-spheres
-```
-
-Existing environments contain dependencies. Fresh environments first need Python dependencies declared in `pyproject.toml` and Foam/Cricket/Coal development dependencies from the [production toolchain build path](../../../third_party/robot_spheres/README.md). Override paths with `ROBOT_SPHERES_PROJECT` / `ROBOT_SPHERES_TOOLCHAIN` / `ROBOT_SPHERES_VAMP` / `ROBOT_SPHERES_NATIVE` / `ROBOT_SPHERES_JOBS`; do not hardcode current-machine absolute paths in application code.
-
-Other MCP clients may use [mcp.json](mcp.json). Follow the [official OpenAI MCP documentation](https://learn.chatgpt.com/docs/extend/mcp?surface=cli) for registration. MCP and skill install independently without a plugin wrapper.
+Override paths with `ROBOT_SPHERES_PROJECT` / `ROBOT_SPHERES_TOOLCHAIN` / `ROBOT_SPHERES_VAMP` / `ROBOT_SPHERES_NATIVE` / `ROBOT_SPHERES_JOBS`; do not hardcode current-machine absolute paths in application code.
 
 ## Validation Records
 
 ```bash
-source support/functions/activate.sh
+source tools/installation/activate.sh
 python support/mcps/robot_spheres/tests/smoke_stdio.py --output runs/support/robot_spheres/acceptance
 ```
 

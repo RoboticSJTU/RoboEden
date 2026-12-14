@@ -58,7 +58,7 @@ Current build targets Linux x86_64 with AVX2/FMA/BMI2. Python `>=3.11` does not 
 Install build/test dependencies in the existing project SAPIEN environment:
 
 ```bash
-source support/functions/activate.sh
+source tools/installation/activate.sh
 python -m pip install -e libraries/pointcloud -e "libraries/robot[build,test]"
 ```
 
