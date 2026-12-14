@@ -2,7 +2,6 @@
 
 **Learning Reusable Robot Skills from Scene Observations through Self-Tasked Practice**
 
-<!-- Update the arXiv link once the paper is live -->
 [Project Website](https://www.ropl.ai/RoboEden/) &nbsp;&middot;&nbsp;
 [Paper (arXiv)](https://arxiv.org/pdf/2612.08837) &nbsp;&middot;&nbsp;
 [Architecture](docs/architecture.md) &nbsp;&middot;&nbsp;
@@ -187,10 +186,13 @@ We thank the teams behind the following projects:
 If you find RoboEden useful in your research, please cite:
 
 ```bibtex
-@article{tang2026roboeden,
-  title   = {RoboEden: Learning Reusable Robot Skills from Scene Observations through Self-Tasked Practice},
-  author  = {Tang, Wenjing and Cai, Jintian and Liu, Yuan and Shang, Jingwen and Lu, Cewu and Cai, Panpan},
-  journal = {arXiv preprint},
-  year    = {2026}
+@misc{tang2026roboedenlearningreusablerobot,
+  title         = {RoboEden: Learning Reusable Robot Skills from Scene Observations through Self-Tasked Practice},
+  author        = {Wenjing Tang and Jintian Cai and Yuan Liu and Jingwen Shang and Siwei Chen and Cewu Lu and Panpan Cai},
+  year          = {2026},
+  eprint        = {2612.08837},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.RO},
+  url           = {https://arxiv.org/abs/2612.08837}
 }
 ```
