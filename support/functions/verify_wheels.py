@@ -1,1 +1,0 @@
-../../tools/installation/verify_wheels.py

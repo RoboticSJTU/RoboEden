@@ -1,1 +1,0 @@
-../scene_tools/capture_operator_observation.py

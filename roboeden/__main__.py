@@ -2,7 +2,7 @@ import argparse
 import json
 import sys
 import uuid
-from .core import DEFAULT, PHASES, SCENES, atomic, settings, settings_file, validate
+from .cli.core import DEFAULT, PHASES, SCENES, atomic, settings, settings_file, validate
 
 
 def main():
@@ -31,22 +31,22 @@ def main():
     v.add_argument("--port", type=int, default=8765)
     sub.add_parser("doctor")
     args = p.parse_args()
-    from .core import env
+    from .cli.core import env
     import os
 
     sys.path[:0] = env()["PYTHONPATH"].split(os.pathsep)
     if args.cmd == "learn":
-        from .learn import learn
+        from .cli.learn import learn
 
         print(learn(args.scene, args.id, args.phase or "all", args.seats))
         return
     if args.cmd == "studio":
-        from .studio import serve
+        from .cli.studio import serve
 
         serve(args.port)
         return
     if args.cmd == "doctor":
-        from .doctor import check
+        from .cli.doctor import check
 
         check()
         return
@@ -57,7 +57,7 @@ def main():
             atomic(settings_file(), cfg)
         print(json.dumps(cfg, indent=2))
     elif args.cmd == "plan":
-        from .plan import run
+        from .cli.plan import run
 
         print(
             run(

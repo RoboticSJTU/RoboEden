@@ -1,1 +1,0 @@
-../scene_tools/design_scene_operators.py

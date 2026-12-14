@@ -1,1 +1,0 @@
-../../tools/installation/prepare_models.py

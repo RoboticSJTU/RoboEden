@@ -1,6 +1,6 @@
 # Robot Selection
 
-The repository-root [robot.toml](../robot.toml) is the single project-wide robot
+The [runtime/robot.toml](../runtime/robot.toml) is the single project-wide robot
 selection. Change its pointer, not robot IDs or copies of robot parameters:
 
 ```toml
@@ -16,21 +16,21 @@ the selector. A new selection must reference an onboarded, validated package.
 ## Consumers
 
 - Runtime and reconstruction TOML files use `[robot] selection = "<relative path
-  to robot.toml>"`. They do not repeat `robot_id` or `robot_configs`.
-- The capture policy template uses `robot_selection = "robot.toml"`, relative to
+  to runtime/robot.toml>"`. They do not repeat `robot_id` or `robot_configs`.
+- The capture policy template uses `robot_selection = "runtime/robot.toml"`, relative to
   the repository root like its other launch inputs.
-- Private capture and Stage 4 hosts receive `--robot-selection robot.toml`.
+- Private capture and Stage 4 hosts receive `--robot-selection runtime/robot.toml`.
   `--camera-config` is an optional deployment-specific calibration/base/initial-state
   override, not a second robot selection. An omitted `--camera-name` is derived
   when exactly one robot-mounted camera exists; otherwise supply it explicitly.
 - `load_selection()` returns the selected profile and derived paths/identity.
   `Robot.load_parameters()`, `RobotRegistry().robot()`, and `GraspGenerator()`
-  follow it. Explicit robot IDs remain supported for model-specific tools/tests.
+  follow it. Explicit robot IDs remain supported for model-specific tools and tests.
 - Source-deployment `PhysicsConfig()` uses the selected package. Its generic demo
   objects are placed in robot-base coordinates; original-scene hosts disable that
   demo and use their explicitly supplied scene.
 
-The sample simulator camera override in the checked-in `agent_generated/config.toml` seed and the
+The sample simulator camera override in the [skill learning seed](../roboeden/stages/skill_learning/seed/config.toml) and the
 source-scene camera/initial-joint presets belong to their particular deployment.
 After switching robot models, supply matching deployment calibration and initial
 joints; incompatible joint/camera names fail instead of being silently relabeled.
@@ -56,4 +56,4 @@ it is not a second project selector. Wheel-only applications should supply a rob
 package explicitly. Source deployments can locate the checkout through
 `ROBOEDEN_ROOT`; no workstation-specific path belongs in the selector.
 
-`load_robot_configuration("robot.toml")` can also consume the selector directly when only robot metadata is needed. Full runtime configurations still provide inference/application settings separately.
+`load_robot_configuration("runtime/robot.toml")` can also consume the selector directly when only robot metadata is needed. Full runtime configurations still provide inference/application settings separately.

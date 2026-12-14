@@ -1,1 +1,0 @@
-../../tools/installation/bootstrap_sources.py

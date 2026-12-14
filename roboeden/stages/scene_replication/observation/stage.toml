@@ -1,0 +1,7 @@
+schema_version = 1
+name = "capture"
+skill = "roboeden/stages/scene_replication/observation/skills/robot_video_capture/SKILL.md"
+mcps = ["capture"]
+read = ["runtime/robot.toml", "roboeden/stages/scene_replication/observation", "runtime/libraries", "runtime/resources/robots", "runtime/third_party/vamp"]
+write = []
+models = []

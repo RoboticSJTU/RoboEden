@@ -1,0 +1,8 @@
+schema_version = 1
+name = "reconstruction"
+skill = "roboeden/stages/scene_replication/reconstruction/skills/rgbd_scene_assets/SKILL.md"
+required_editor = "blender" # Registered by manage_mcps with an explicit deployment.
+mcps = ["scene-assets", "asset-conversion"]
+read = ["runtime/robot.toml", "roboeden/stages/scene_replication/reconstruction", "roboeden/services/mcps/asset_conversion", "roboeden/services/mcps/blender", "runtime/libraries", "runtime/resources/robots", "runtime/third_party/sam3", "runtime/third_party/sam-3d-objects", "runtime/third_party/dinov2", "runtime/third_party/meshoptimizer"]
+write = []
+models = ["sam3", "sam3d", "moge"]

@@ -9,5 +9,6 @@ dependencies = ["httpx[socks]>=0.27,<1", "zstandard>=0.22", "scipy>=1.11"]
 description = "Self-tasked robot skill learning and online planning in simulation"
 [project.scripts]
 roboeden = "roboeden.__main__:main"
-[tool.setuptools]
-packages = ["roboeden"]
+[tool.setuptools.packages.find]
+include = ["roboeden", "roboeden.cli", "roboeden.stages*", "roboeden.services*", "roboeden.simulation.tools", "roboeden.evaluation"]
+exclude = ["*.tests*", "*.seed*", "*.mcps.*.src*", "*.libraries*", "*.scene_assets.src*"]

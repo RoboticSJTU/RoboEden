@@ -43,10 +43,10 @@ conda activate roboeden-bootstrap
 Use this profile for the four published scenes, including both learned and online planning. For offline learning or a new robot, skip this block and use the alternative below.
 
 ```bash
-python tools/installation/install.py plan --profile planning
-python tools/installation/install.py install --profile planning
+python roboeden/tools/installation/install.py plan --profile planning
+python roboeden/tools/installation/install.py install --profile planning
 conda activate "$ROBOEDEN_ENV_ROOT/roboeden-main"
-python -m pip install -c support/config/runtime-constraints.txt mcp
+python -m pip install -c roboeden/services/config/runtime-constraints.txt mcp
 python -m pip check
 ```
 
@@ -56,8 +56,8 @@ python -m pip check
 For offline learning with FR3, run the following from `roboeden-bootstrap`. To include the native toolchain for new robots, replace `main sam3d blender` with `all` in both commands.
 
 ```bash
-python tools/installation/install.py plan --profile main sam3d blender
-python tools/installation/install.py install --profile main sam3d blender
+python roboeden/tools/installation/install.py plan --profile main sam3d blender
+python roboeden/tools/installation/install.py install --profile main sam3d blender
 conda activate "$ROBOEDEN_ENV_ROOT/roboeden-main"
 python -m pip check
 ```
@@ -66,13 +66,13 @@ The installer creates separate environments for reconstruction and Blender. See 
 
 </details>
 
-Continue when `pip check` reports no broken requirements. In a new shell, use `source tools/installation/activate.sh` from the repository root. If you chose a custom `ROBOEDEN_ENV_ROOT`, export that same absolute path first.
+Continue when `pip check` reports no broken requirements. In a new shell, use `source roboeden/tools/installation/activate.sh` from the repository root. If you chose a custom `ROBOEDEN_ENV_ROOT`, export that same absolute path first.
 
 ## 3. Prepare the weights
 
 ### SAM3 and GraspGenX
 
-Prepare these files for both planning and offline learning. Download them after access is granted, or use the local option below. The preparation script checks the [recorded hashes](../resources/models/provenance.json) before linking the files.
+Prepare these files for both planning and offline learning. Download them after access is granted, or use the local option below. The preparation script checks the [recorded hashes](../runtime/resources/models/provenance.json) before linking the files.
 
 ```bash
 huggingface-cli login
@@ -81,10 +81,10 @@ import json, subprocess, sys
 from pathlib import Path
 from huggingface_hub import hf_hub_download, snapshot_download
 
-p = json.loads(Path("resources/models/provenance.json").read_text())
+p = json.loads(Path("runtime/resources/models/provenance.json").read_text())
 sam = hf_hub_download("facebook/sam3", "sam3.pt")
 grasp = snapshot_download(p["model_repo"], revision=p["model_revision"], allow_patterns=list(p["files"]))
-subprocess.run([sys.executable, "tools/installation/prepare_models.py",
+subprocess.run([sys.executable, "roboeden/tools/installation/prepare_models.py",
                 "--sam3", sam, "--graspgenx", grasp], check=True)
 PY
 ```
@@ -95,7 +95,7 @@ PY
 Set `SAM3_CHECKPOINT` to the checkpoint file and `GRASPGENX_MODELS` to the directory containing `gen/` and `dis/`.
 
 ```bash
-python tools/installation/prepare_models.py --sam3 "${SAM3_CHECKPOINT:?}" \
+python roboeden/tools/installation/prepare_models.py --sam3 "${SAM3_CHECKPOINT:?}" \
   --graspgenx "${GRASPGENX_MODELS:?}"
 ```
 
@@ -106,13 +106,13 @@ python tools/installation/prepare_models.py --sam3 "${SAM3_CHECKPOINT:?}" \
 <details>
 <summary>Offline learning only</summary>
 
-Use your authorized Hugging Face login to download the [pinned reconstruction models](../support/config/reconstruction-models.json).
+Use your authorized Hugging Face login to download the [pinned reconstruction models](../roboeden/services/config/reconstruction-models.json).
 
 ```bash
-python tools/installation/prepare_reconstruction_models.py --download
+python roboeden/tools/installation/prepare_reconstruction_models.py --download
 ```
 
-If you already have the files, use `python tools/installation/prepare_reconstruction_models.py --sam3d "$SAM3D_MODELS" --moge "$MOGE_CHECKPOINT"` instead. Supply the directory containing `pipeline.yaml` and the MoGe checkpoint file.
+If you already have the files, use `python roboeden/tools/installation/prepare_reconstruction_models.py --sam3d "$SAM3D_MODELS" --moge "$MOGE_CHECKPOINT"` instead. Supply the directory containing `pipeline.yaml` and the MoGe checkpoint file.
 
 </details>
 
@@ -142,9 +142,9 @@ Run both checks in `roboeden-main`. The first checks installed resources. The se
 
 ```bash
 roboeden doctor
-python tools/installation/verify_installation.py --perception --output runs/install/planning-perception.json
+python roboeden/tools/installation/verify_installation.py --perception --output runs/install/planning-perception.json
 ```
 
 Confirm that every doctor check shows `OK` and the report contains `"sam3_checked": true`. [Launch Studio or try a CLI task](../README.md#quickstart) to check your model connection. You can change the backend in **Studio → Settings**.
 
-For offline learning, check the [stage services](release-validation.md#stage-services) and [reconstruction tools](release-validation.md#reconstruction-and-conversion) before starting a campaign. For robot development, follow [robot onboarding](../support/skills/roboeden_add_robot/SKILL.md). See [troubleshooting](dependencies.md#troubleshooting) if a check fails.
+For offline learning, check the [stage services](release-validation.md#stage-services) and [reconstruction tools](release-validation.md#reconstruction-and-conversion) before starting a campaign. For robot development, follow [robot onboarding](../roboeden/services/skills/roboeden_add_robot/SKILL.md). See [troubleshooting](dependencies.md#troubleshooting) if a check fails.

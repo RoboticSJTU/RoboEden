@@ -1,1 +1,0 @@
-../../tools/installation/repair_bpy_metadata.py

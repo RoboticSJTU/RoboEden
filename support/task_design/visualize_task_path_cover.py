@@ -1,1 +1,0 @@
-../../stages/task_imagination/visualize_task_path_cover.py

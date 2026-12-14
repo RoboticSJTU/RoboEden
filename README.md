@@ -4,7 +4,7 @@
 
 [Project Website](https://www.ropl.ai/RoboEden/) &nbsp;&middot;&nbsp;
 [Paper (arXiv)](https://arxiv.org/pdf/2612.08837) &nbsp;&middot;&nbsp;
-[Reproduction](evaluation/README.md) &nbsp;&middot;&nbsp;
+[Reproduction](roboeden/evaluation/README.md) &nbsp;&middot;&nbsp;
 [Architecture](docs/architecture.md) &nbsp;&middot;&nbsp;
 [Installation](docs/installation.md) &nbsp;&middot;&nbsp;
 [Citation](#citation)
@@ -16,7 +16,7 @@
 This release provides four simulated scenes, 20 task instructions, four learned packs and one online starter. Run either method through the CLI or **RoboEden Studio**.
 
 - **RoboEden** (`--method learned`): Deploys a scene-specific **Skill & Experience Pack** learned offline in the reconstructed digital twin.
-- **RoboEden-online** (`--method online`): Starts from the [online starter pack](packs/online-starter/manifest.json) without scene-specific offline practice and authors missing skills on the fly during the current episode.
+- **RoboEden-online** (`--method online`): Starts from the [online starter pack](runtime/packs/online-starter/manifest.json) without scene-specific offline practice and authors missing skills on the fly during the current episode.
 
 > Offline learning takes place in the digital replica before deployment. Model inference can still require network access.
 
@@ -26,13 +26,13 @@ This release provides four simulated scenes, 20 task instructions, four learned 
 
 | Stage | Role in RoboEden | Paper |
 |---|---|---|
-| [01 · Observe & Replicate](stages/scene_replication/README.md) | Record a scene and reconstruct an interactive digital replica. | III-A.1 |
-| [02 · Task Imagination](stages/task_imagination/README.md) | Propose tasks, minimize a shared task graph and schedule practice. | III-A.2–3 |
-| [03 · Skill Learning](stages/skill_learning/README.md) | Develop, verify and consolidate skills and experience through closed-loop practice. | III-B |
-| [04 · Deployment](stages/deployment/README.md) | Plan and execute unseen requests with current observations and action feedback. | III-C |
+| [01 · Observe & Replicate](roboeden/stages/scene_replication/README.md) | Record a scene and reconstruct an interactive digital replica. | III-A.1 |
+| [02 · Task Imagination](roboeden/stages/task_imagination/README.md) | Propose tasks, minimize a shared task graph and schedule practice. | III-A.2–3 |
+| [03 · Skill Learning](roboeden/stages/skill_learning/README.md) | Develop, verify and consolidate skills and experience through closed-loop practice. | III-B |
+| [04 · Deployment](roboeden/stages/deployment/README.md) | Plan and execute unseen requests with current observations and action feedback. | III-C |
 
 The [architecture guide](docs/architecture.md) maps the paper to the implementation.
-[Evaluation](evaluation/README.md) covers the released simulation subset and its
+[Evaluation](roboeden/evaluation/README.md) covers the released simulation subset and its
 differences from the paper protocol.
 
 ---
@@ -41,10 +41,10 @@ differences from the paper protocol.
 
 | Scene | CLI ID | Tasks | Official pack |
 | :--- | :---: | :--- | :--- |
-| **Workstation Desk** | `ws001` | [5 instructions](simulation/scenes/ws001/test_tasks.txt) | [`packs/ws001/manifest.json`](packs/ws001/manifest.json) |
-| **Cabinet & Drawers** | `cd001` | [5 instructions](simulation/scenes/cd001/test_tasks.txt) | [`packs/cd001/manifest.json`](packs/cd001/manifest.json) |
-| **Cluttered Tabletop** | `ts001` | [5 instructions](simulation/scenes/ts001/test_tasks.txt) | [`packs/ts001/manifest.json`](packs/ts001/manifest.json) |
-| **Kitchen Counter** | `dw001` | [5 instructions](simulation/scenes/dw001/test_tasks.txt) | [`packs/dw001/manifest.json`](packs/dw001/manifest.json) |
+| **Workstation Desk** | `ws001` | [5 instructions](roboeden/simulation/scenes/ws001/test_tasks.txt) | [`runtime/packs/ws001/manifest.json`](runtime/packs/ws001/manifest.json) |
+| **Cabinet & Drawers** | `cd001` | [5 instructions](roboeden/simulation/scenes/cd001/test_tasks.txt) | [`runtime/packs/cd001/manifest.json`](runtime/packs/cd001/manifest.json) |
+| **Cluttered Tabletop** | `ts001` | [5 instructions](roboeden/simulation/scenes/ts001/test_tasks.txt) | [`runtime/packs/ts001/manifest.json`](runtime/packs/ts001/manifest.json) |
+| **Kitchen Counter** | `dw001` | [5 instructions](roboeden/simulation/scenes/dw001/test_tasks.txt) | [`runtime/packs/dw001/manifest.json`](runtime/packs/dw001/manifest.json) |
 
 ---
 
@@ -72,7 +72,7 @@ roboeden plan --scene ws001 --seconds 60 \
   --task "Get a closer wrist view of the white mug without touching it."
 ```
 
-Use `--method online` to start with the online starter. See [Deployment](stages/deployment/README.md) for both methods and how to load your own pack.
+Use `--method online` to start with the online starter. See [Deployment](roboeden/stages/deployment/README.md) for both methods and how to load your own pack.
 
 ## RoboEden Studio
 
@@ -93,7 +93,7 @@ To build a new pack, install the [offline learning profile](docs/installation.md
 roboeden learn --scene cd001 --id cabinet-learning --all
 ```
 
-The coordinator verifies each handoff before continuing. You can also [run the five phases separately](docs/architecture.md#run-offline-learning-in-phases). After verification, [deploy the exported pack](stages/deployment/README.md#deploy-a-local-pack) from `runs/studio/cabinet-learning/pack/`.
+The coordinator verifies each handoff before continuing. You can also [run the five phases separately](docs/architecture.md#run-offline-learning-in-phases). After verification, [deploy the exported pack](roboeden/stages/deployment/README.md#deploy-a-local-pack) from `runs/studio/cabinet-learning/pack/`.
 
 ---
 
@@ -101,19 +101,9 @@ The coordinator verifies each handoff before continuing. You can also [run the f
 
 ```text
 RoboEden/
-├── roboeden/     # CLI, job coordinators and Studio server
-├── stages/       # The four research stages
-├── libraries/    # Robot, geometry, perception, inference and execution libraries
-├── packs/        # Four learned products and the online starter
-├── simulation/   # Original scenes, assets and trusted host tools
-├── evaluation/   # Task protocol, timing and reports
-├── resources/    # Robot models, calibration and model provenance
-├── studio/       # Local web interface
-├── tools/        # Installation and diagnostics
-├── support/      # Isolation launchers, MCP services, prompts and compatibility paths
-├── third_party/  # Vendored code and pinned external sources
-├── tests/        # Contract and integration checks
-└── docs/         # Architecture, installation and verification
+├── roboeden/    # CLI, four research stages, simulation, evaluation and Studio
+├── runtime/     # Shared libraries, FR3 resources, packs and third-party code
+└── docs/        # Installation, architecture and release validation
 ```
 
 ---
@@ -122,10 +112,10 @@ RoboEden/
 
 - **Architecture & Runtime Boundaries:** [`docs/architecture.md`](docs/architecture.md)
 - **Installation & Weights:** [`docs/installation.md`](docs/installation.md) · [`docs/dependencies.md`](docs/dependencies.md)
-- **Robot Selection & Adding a Robot:** [`docs/robot-selection.md`](docs/robot-selection.md) · [`support/skills/roboeden_add_robot/SKILL.md`](support/skills/roboeden_add_robot/SKILL.md)
-- **Adding a Simulation (Experimental):** [`support/skills/roboeden_add_simulation/SKILL.md`](support/skills/roboeden_add_simulation/SKILL.md)
-- **Demonstrator Guide (Capture Clarification):** [`simulation/skills/scene_demo_agent/SKILL.md`](simulation/skills/scene_demo_agent/SKILL.md)
-- **Validation Scope & Notices:** [`docs/release-validation.md`](docs/release-validation.md) · [License](LICENSE) · [Third-party notices](NOTICES.md)
+- **Robot Selection & Adding a Robot:** [`docs/robot-selection.md`](docs/robot-selection.md) · [`roboeden/services/skills/roboeden_add_robot/SKILL.md`](roboeden/services/skills/roboeden_add_robot/SKILL.md)
+- **Adding a Simulation (Experimental):** [`roboeden/services/skills/roboeden_add_simulation/SKILL.md`](roboeden/services/skills/roboeden_add_simulation/SKILL.md)
+- **Demonstrator Guide (Capture Clarification):** [`roboeden/simulation/skills/scene_demo_agent/SKILL.md`](roboeden/simulation/skills/scene_demo_agent/SKILL.md)
+- **Validation Scope & Notices:** [`docs/release-validation.md`](docs/release-validation.md) · [License](LICENSE) · [Third-party notices](docs/references/NOTICES.md)
 
 ---
 

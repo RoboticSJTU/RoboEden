@@ -5,4 +5,4 @@
 *.png binary
 *.so binary
 *.gz binary
-third_party/** -whitespace
+runtime/third_party/** -whitespace

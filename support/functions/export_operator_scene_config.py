@@ -1,1 +1,0 @@
-../scene_tools/export_operator_scene_config.py

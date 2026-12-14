@@ -1,1 +1,0 @@
-../scene_tools/render_specification_revision.py
