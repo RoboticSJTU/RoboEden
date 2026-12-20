@@ -24,7 +24,7 @@ This release provides four simulated scenes, 20 task instructions, four learned 
 
 ## RoboEden V2 · Coming soon
 
-RoboEden V2 is in development. In these simulations, the robot draws the same landscape twice, once with a wireless mouse and once with five colored markers.
+RoboEden V2 can handle more complex tasks over longer horizons.
 
 | Drawing with a mouse | Drawing on a whiteboard |
 | :---: | :---: |
