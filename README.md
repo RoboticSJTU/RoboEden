@@ -24,7 +24,7 @@ This release provides four simulated scenes, 20 task instructions, four learned 
 
 ## RoboEden V2 · Coming soon
 
-RoboEden V2 can handle more complex tasks over longer horizons.
+RoboEden V2’s enhanced skill-learning framework will enable robots to perform more complex tasks over longer horizons.
 
 | Drawing with a mouse | Drawing on a whiteboard |
 | :---: | :---: |
