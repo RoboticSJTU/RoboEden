@@ -26,9 +26,9 @@ This release provides four simulated scenes, 20 task instructions, four learned 
 
 RoboEden V2’s enhanced skill-learning framework will enable robots to perform more complex tasks over longer horizons.
 
-| Drawing with a mouse | Drawing on a whiteboard |
-| :---: | :---: |
-| ![The robot moves a wireless mouse to paint a sun, a house and a tree on screen.](docs/media/mouse-paint.gif) | ![The robot switches markers to draw the same scene on a whiteboard.](docs/media/whiteboard.gif) |
+| Drawing with a mouse | Drawing on a whiteboard | Maze navigation |
+| :---: | :---: | :---: |
+| ![The robot moves a wireless mouse to paint a sun, a house and a tree on screen.](docs/media/mouse-paint.gif) | ![The robot switches markers to draw the same scene on a whiteboard.](docs/media/whiteboard.gif) | ![The robot presses down on a toy bus and steers it through a maze to the checkered finish.](docs/media/maze-a.gif) |
 
 ---
 
